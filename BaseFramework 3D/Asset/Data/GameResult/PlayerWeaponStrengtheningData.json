@@ -57,58 +57,58 @@
     },
     "sword": {
         "attack": {
-            "Lv": 4,
-            "nextLvNum": 3,
+            "Lv": 6,
+            "nextLvNum": 4,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 113
+            "strengtheningItemNum": 33
         },
         "body": {
             "Lv": 1,
             "nextLvNum": 2,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 113
+            "strengtheningItemNum": 33
         },
         "characteristic": {
-            "Lv": 2,
-            "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 111
+            "Lv": 3,
+            "nextLvNum": 11,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 1
         },
         "characteristic1": {
-            "Lv": 5,
-            "nextLvNum": 9,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 111
+            "Lv": 8,
+            "nextLvNum": 11,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 1
         },
         "characteristic2": {
             "Lv": 0,
             "nextLvNum": 5,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 111
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 1
         },
         "characteristic3": {
             "Lv": 2,
             "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 111
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 1
         },
         "chargeTime": {
             "Lv": 0,
             "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 113
+            "strengtheningItemNum": 33
         },
         "defenseIgnore": {
             "Lv": 10,
             "nextLvNum": 6,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 113
+            "strengtheningItemNum": 33
         },
         "stamina": {
-            "Lv": 0,
-            "nextLvNum": 2,
+            "Lv": 1,
+            "nextLvNum": 3,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 113
+            "strengtheningItemNum": 33
         }
     }
 }

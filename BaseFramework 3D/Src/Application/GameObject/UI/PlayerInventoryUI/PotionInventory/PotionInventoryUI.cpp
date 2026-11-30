@@ -245,6 +245,8 @@ void PotionInventoryUI::DrawSprite()
 		if (!spPlayerInventory) { return; }
 
 		std::shared_ptr<KdTexture>spTex;
+		Math::Vector2 texPos = m_SlotTexPos;
+
 
 		if (spPlayerInventory->GetQuickSlotFlg(m_selectPotionID))
 		{
@@ -256,6 +258,7 @@ void PotionInventoryUI::DrawSprite()
 			if (spPlayerInventory->IsQuickSlotFull())
 			{
 				spTex = m_SlotFullTex;
+				texPos.x = m_spContext->m_useTex2DPos.x;
 			}
 			else
 			{
@@ -266,7 +269,7 @@ void PotionInventoryUI::DrawSprite()
 
 		if (spTex)
 		{
-			KdShaderManager::Instance().m_spriteShader.DrawTex(spTex, m_SlotTexPos.x, m_SlotTexPos.y);
+			KdShaderManager::Instance().m_spriteShader.DrawTex(spTex, texPos.x, m_SlotTexPos.y);
 		}
 
 		if (!spPlayerInventory->IsQuickSlotFull() || spPlayerInventory->GetQuickSlotFlg(m_selectPotionID))
