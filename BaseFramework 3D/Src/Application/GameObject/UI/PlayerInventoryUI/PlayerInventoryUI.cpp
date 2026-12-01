@@ -12,14 +12,14 @@
 //---- 武器 ----
 #include"../../Weapon/WeaponBase.h"										//武器の基底クラス
 
-//---- ポーション ----
-#include"../../Potions/PotionsType.h"									//ポーションの種類
-#include"../../Potions/PotionUseController.h"							//ポーションの使用処理
-#include"../../Potions/PotionTexInfo/PotionTexInfo.h"					//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../Consumable/ConsumableType.h"									//消費アイテムの種類
+#include"../../Consumable/ConsumableUseController.h"							//消費アイテムの使用処理
+#include"../../../Info/ItemTexInfo/ItemTexInfo.h"					//アイテムの名前・画像情報
 
 //---- UI ----
-#include"PotionInventory/PotionInventoryUI.h"							//インベントリ画面(ポーションタブ)
-#include"WeponInventory/WeponInventoryUI.h"								//インベントリ画面(武器強化タブ)
+#include"ConsumableInventory/ConsumableInventoryUI.h"							//インベントリ画面(消費アイテムタブ)
+#include"WeaponInventory/WeaponInventoryUI.h"								//インベントリ画面(武器強化タブ)
 #include"PlayerStatus/PlayerStatusInventoryUI.h"						//インベントリ画面(ステータスタブ)
 
 //---- 便利機能 ----
@@ -44,6 +44,7 @@ namespace
 // 基本の処理
 //=============================================
 
+//初期化
 void PlayerInventoryUI::Init()
 {
 	KeyInfo::Instance().SetKeyValid(m_openKey);
@@ -121,10 +122,10 @@ void PlayerInventoryUI::Init()
 		m_spContext->m_useTex2DPos = { x,y };
 	}
 
-	if (!m_spContext->m_spPotionSelectTex)
+	if (!m_spContext->m_spConsumableSelectTex)
 	{
-		m_spContext->m_spPotionSelectTex = std::make_shared<KdTexture>();
-		m_spContext->m_spPotionSelectTex->Load("Asset/Textures/GameUI/Item/Potion/PotionSelect.png");
+		m_spContext->m_spConsumableSelectTex = std::make_shared<KdTexture>();
+		m_spContext->m_spConsumableSelectTex->Load("Asset/Textures/GameUI/Item/Potion/PotionSelect.png");
 	}
 
 	m_layerPriority = 1;
@@ -148,9 +149,9 @@ void PlayerInventoryUI::Init()
 
 		switch (i)
 		{
-		case PlayerInventoryUI::PotionInventory:
+		case PlayerInventoryUI::ConsumableInventory:
 			m_inventoryTypeChange[i].m_spIconTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
-			m_inventoryTypeChange[i].m_ID = PotionInventory;
+			m_inventoryTypeChange[i].m_ID = ConsumableInventory;
 			break;
 		case PlayerInventoryUI::WeaponInventory:
 			m_inventoryTypeChange[i].m_spIconTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Wepon.png");
@@ -177,12 +178,12 @@ void PlayerInventoryUI::Init()
 
 	//////////////////////////////////////////////
 	//各タブ
-	if (!m_spPotionInventoryUI)
+	if (!m_spConsumableInventoryUI)
 	{
-		m_spPotionInventoryUI = std::make_shared<PotionInventoryUI>();
-		m_spPotionInventoryUI->SetContext(m_spContext);
+		m_spConsumableInventoryUI = std::make_shared<ConsumableInventoryUI>();
+		m_spConsumableInventoryUI->SetContext(m_spContext);
 	}
-	m_spPotionInventoryUI->Init();
+	m_spConsumableInventoryUI->Init();
 
 	if (!m_spPlayerStatusInventoryUI)
 	{
@@ -193,17 +194,19 @@ void PlayerInventoryUI::Init()
 
 	if (!m_spWeaponInventoryUI)
 	{
-		m_spWeaponInventoryUI = std::make_shared<WeponInventoryUI>();
+		m_spWeaponInventoryUI = std::make_shared<WeaponInventoryUI>();
 		m_spWeaponInventoryUI->SetContext(m_spContext);
 	}
 	m_spWeaponInventoryUI->Init();
 }
 
+//更新前の処理
 void PlayerInventoryUI::PreUpdate()
 {
 
 }
 
+//更新
 void PlayerInventoryUI::Update()
 {
 	PlayerInventoryOpen();
@@ -239,9 +242,9 @@ void PlayerInventoryUI::Update()
 				std::shared_ptr<PlayerInventory> spPlayerInventory = spPlayer->GetPlayerInventory();
 				if (!spPlayerInventory) { return; }
 
-				for (Inventory potion : spPlayerInventory->GetPotionsInventory())
+				for (Inventory consumable : spPlayerInventory->GetConsumableInventory())
 				{
-					spPlayer->GetPlayerInventory()->AddPotionsInventory(potion.m_ID);
+					spPlayer->GetPlayerInventory()->AddConsumableInventory(consumable.m_ID);
 				}
 				for (Inventory weapon : spPlayerInventory->GetWeaponsStrengtheningInventory())
 				{
@@ -258,6 +261,7 @@ void PlayerInventoryUI::Update()
 	}
 }
 
+//描画前の処理
 void PlayerInventoryUI::PreDraw()
 {
 	InventoryTabBase* tab = GetTab(m_nowInventoryType);
@@ -267,6 +271,7 @@ void PlayerInventoryUI::PreDraw()
 	}
 }
 
+//2Dの描画
 void PlayerInventoryUI::DrawSprite()
 {
 	if (!m_playerInventoryUIFlg) { return; }
@@ -296,7 +301,7 @@ void PlayerInventoryUI::DrawSprite()
 		// 数字が変わるときはちょっと跳ねる(色も変わる)
 		Math::Color numColor = kWhiteColor;
 		float numScale = 2.5f;	// 数字の枠（高さ50）に収まる大きさ（14 × 2.5 = 35）
-		if (m_spContext->m_useEffectTimer > 0.0f && (m_nowInventoryType == PotionInventory || m_nowInventoryType == WeaponInventory))
+		if (m_spContext->m_useEffectTimer > 0.0f && (m_nowInventoryType == ConsumableInventory || m_nowInventoryType == WeaponInventory))
 		{
 			
 			float t = m_spContext->UseEffectT();
@@ -310,7 +315,7 @@ void PlayerInventoryUI::DrawSprite()
 
 				switch (m_nowInventoryType)
 				{
-				case PlayerInventoryUI::PotionInventory:
+				case PlayerInventoryUI::ConsumableInventory:
 					numColor = { 1.0f, 1.0f - 0.6f * t, 1.0f - 0.6f * t, 1.0f };   // 白→赤→白
 					break;
 				case PlayerInventoryUI::WeaponInventory:
@@ -363,7 +368,7 @@ void PlayerInventoryUI::DrawSprite()
 
 		if (i == m_nowInventoryType)
 		{
-			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spContext->m_spPotionSelectTex, m_inventoryTypeChange[i].m_2DPos.x, m_inventoryTypeChange[i].m_2DPos.y);
+			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spContext->m_spConsumableSelectTex, m_inventoryTypeChange[i].m_2DPos.x, m_inventoryTypeChange[i].m_2DPos.y);
 
 		}
 	}
@@ -382,6 +387,7 @@ void PlayerInventoryUI::DrawSprite()
 	}
 }
 
+// 所持金を描く
 void PlayerInventoryUI::DrawMoney()
 {
 	// 金貨
@@ -415,11 +421,13 @@ void PlayerInventoryUI::DrawMoney()
 // 取得
 //=============================================
 
+// InventoryType に対応するタブ
+// _type ... タブの種類
 InventoryTabBase* PlayerInventoryUI::GetTab(InventoryType _type)
 {
 	switch (_type)
 	{
-	case PlayerInventoryUI::PotionInventory:	return m_spPotionInventoryUI.get();
+	case PlayerInventoryUI::ConsumableInventory:	return m_spConsumableInventoryUI.get();
 	case PlayerInventoryUI::WeaponInventory:		return m_spWeaponInventoryUI.get();
 	case PlayerInventoryUI::PlayerStatus:		return m_spPlayerStatusInventoryUI.get();
 	default:									return nullptr;
@@ -430,6 +438,7 @@ InventoryTabBase* PlayerInventoryUI::GetTab(InventoryType _type)
 // その他の処理
 //=============================================
 
+//インベントリの開閉を管理
 void PlayerInventoryUI::PlayerInventoryOpen()
 {
 
@@ -469,7 +478,7 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 		{
 			//開いてたら止まるため
 			spGameScene->SetPoseFlg(m_playerInventoryUIFlg);
-			m_nowInventoryType = PotionInventory;
+			m_nowInventoryType = ConsumableInventory;
 		}
 
 		MouseInfo::Instance().SetMouseFreeFlg(m_playerInventoryUIFlg);
@@ -483,7 +492,7 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 			}
 
 			// アイテムがなければ「選択なし」の表示にする
-			if (!m_spPotionInventoryUI->OnInventoryOpen())
+			if (!m_spConsumableInventoryUI->OnInventoryOpen())
 			{
 				m_spChangeBack2Tex = m_spNotSelect;
 			}
@@ -492,6 +501,7 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 
 }
 
+//どのInventoryにするか
 void PlayerInventoryUI::InventoryTypeChangeUpdate()
 {
 
@@ -526,8 +536,8 @@ void PlayerInventoryUI::InventoryTypeChangeUpdate()
 				// ステータスは選んだときの処理なし（以前と同じ）
 				switch (m_nowInventoryType)
 				{
-				case PlayerInventoryUI::PotionInventory:
-					m_spPotionInventoryUI->OnSelect();
+				case PlayerInventoryUI::ConsumableInventory:
+					m_spConsumableInventoryUI->OnSelect();
 					break;
 				case PlayerInventoryUI::WeaponInventory:
 					m_spWeaponInventoryUI->OnSelect();

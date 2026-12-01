@@ -93,7 +93,7 @@ private:
 		Count,			// 個
 		Gold,			// G
 		Weapon,			// 武器
-		Potion,			// ポーション
+		Consumable,			// 消費アイテム
 
 		TexSize
 	};
@@ -271,8 +271,8 @@ private:
 
 	//マウスと当たってるかを返す
 	// _pos ... 四角の真ん中
-	// _w   ... 四角の横幅
-	// _h   ... 四角の高さ
+	// _w ... 四角の横幅
+	// _h ... 四角の高さ
 	//戻り値 ... 当たっていたらtrue
 	bool MouseHit(Math::Vector2 _pos, float _w, float _h);
 
@@ -281,7 +281,7 @@ private:
 
 	//画像を1枚読み込む(読み込み済みなら何もしない)
 	// _spTex ... 読み込んだ画像を入れる先
-	// _path  ... 画像のパス
+	// _path ... 画像のパス
 	void LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path);
 
 	//選んでいる記録を最初の枠に戻す(最新があれば最新、無ければランキング1位)
@@ -313,39 +313,39 @@ private:
 	float GetTexW(const std::shared_ptr<KdTexture>& _spTex) const;
 
 	//数字を描いたときの横幅を返す
-	// _num       ... 数字
-	// _digit     ... 桁数(足りない分は0で埋める。-1ならそのまま)
+	// _num ... 数字
+	// _digit ... 桁数(足りない分は0で埋める。-1ならそのまま)
 	// _separator ... 3桁区切りにするか
 	//戻り値 ... 横幅
 	float GetNumW(long _num, int _digit = -1, bool _separator = false) const;
 
 	//画像を描く
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
+	// _pos ... _pivotの点の位置
 	// _pivot ... 基準点({0.5,0.5}で真ん中、{0,0.5}で左端)
 	void DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos,
 		const Math::Vector2& _pivot = { 0.5f, 0.5f });
 
 	//大きさを指定して描く(武器アイコン・「:」「/」用)
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
-	// _w     ... 横幅
-	// _h     ... 高さ
+	// _pos ... _pivotの点の位置
+	// _w ... 横幅
+	// _h ... 高さ
 	// _pivot ... 基準点({0.5,0.5}で真ん中)
 	void DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h,
 		const Math::Vector2& _pivot = { 0.5f, 0.5f });
 
 	//画像を左から並べて描く
 	// _spTex ... 描く画像
-	// _x     ... 左端のx
-	// _y     ... 上下中央のy
+	// _x ... 左端のx
+	// _y ... 上下中央のy
 	//戻り値 ... 描いた画像の右端のx
 	float DrawTexL(const std::shared_ptr<KdTexture>& _spTex, float _x, float _y);
 
 	//数字を左から並べて描く
-	// _num   ... 数字
-	// _x     ... 左端のx
-	// _y     ... 上下中央のy
+	// _num ... 数字
+	// _x ... 左端のx
+	// _y ... 上下中央のy
 	// _color ... 色
 	// _digit ... 桁数(足りない分は0で埋める。-1ならそのまま)
 	//戻り値 ... 描いた数字の右端のx
@@ -353,29 +353,29 @@ private:
 
 	//「:」や「/」を数字と同じ大きさで描く
 	// _tex ... RecordsTex::NumColon か RecordsTex::NumSlash
-	// _x   ... 左端のx
-	// _y   ... 上下中央のy
+	// _x ... 左端のx
+	// _y ... 上下中央のy
 	//戻り値 ... 描いた右端のx
 	float DrawNumSymbol(RecordsTex _tex, float _x, float _y);
 
 	//数字と単位を右揃えで描く(「48体」「320 G」など)
-	// _num       ... 数字
-	// _spUnit    ... 単位の画像(nullptrなら数字だけ)
-	// _right     ... 右端のx
-	// _y         ... 上下中央のy
+	// _num ... 数字
+	// _spUnit ... 単位の画像(nullptrなら数字だけ)
+	// _right ... 右端のx
+	// _y ... 上下中央のy
 	// _separator ... 3桁区切りにするか
 	void DrawNumUnitR(long _num, const std::shared_ptr<KdTexture>& _spUnit, float _right, float _y, bool _separator = false);
 
 	//プレイ時間を右揃えで描く(分:秒。「08:54」)
 	// _timeSc ... プレイ時間(秒)
-	// _right  ... 右端のx
-	// _y      ... 上下中央のy
+	// _right ... 右端のx
+	// _y ... 上下中央のy
 	void DrawTimeR(float _timeSc, float _right, float _y);
 
 	//プレイした日時を左から描く(月/日 時:分。「11/20 21:59」)
 	// _playDate ... プレイした日時(time_tの値)
-	// _x        ... 左端のx
-	// _y        ... 上下中央のy
+	// _x ... 左端のx
+	// _y ... 上下中央のy
 	void DrawDateL(long long _playDate, float _x, float _y);
 
 	//記録1件分の枠を描く

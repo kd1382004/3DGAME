@@ -33,8 +33,8 @@ struct CarryInInfo
 	//武器
 	PlayerWeaponInfo m_weapon = PlayerWeaponInfo_Dagger;
 
-	//持っていたポーションの合計
-	int m_potionNum = 0;
+	//持っていた消費アイテムの合計
+	int m_consumableNum = 0;
 
 	//所持金
 	long m_money = 0;

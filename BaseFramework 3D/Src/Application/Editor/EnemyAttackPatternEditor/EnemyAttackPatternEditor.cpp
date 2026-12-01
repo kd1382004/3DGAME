@@ -108,6 +108,7 @@ namespace
 // コンストラクタ・デストラクタ
 //=============================================
 
+//コンストラクタ(フォルダの中の敵の一覧を読み、先頭の敵を読み込む)
 EnemyAttackPatternEditor::EnemyAttackPatternEditor()
 {
 	RefreshEnemyList();
@@ -124,6 +125,8 @@ EnemyAttackPatternEditor::EnemyAttackPatternEditor()
 // 基本の処理
 //=============================================
 
+// 毎フレーム ImGui のフレーム内で呼ぶ
+// _open ... ウィンドウの×ボタンで閉じたときにfalseを入れるフラグ(nullptrなら×ボタンなし)
 void EnemyAttackPatternEditor::Draw(bool* _open)
 {
 	if (!ImGui::Begin("Enemy Attack Pattern Editor", _open))
@@ -178,6 +181,8 @@ void EnemyAttackPatternEditor::Draw(bool* _open)
 // その他の処理
 //=============================================
 
+//今の敵のJSONファイルを読み込む
+//戻り値 ... 読み込めたらtrue
 bool EnemyAttackPatternEditor::Load()
 {
 	if (m_nowEnemyName.empty()) { return false; }
@@ -206,6 +211,8 @@ bool EnemyAttackPatternEditor::Load()
 	return true;
 }
 
+//今の敵のJSONファイルに保存する(エラーがあるときは保存しない)
+//戻り値 ... 保存できたらtrue
 bool EnemyAttackPatternEditor::Save()
 {
 	if (m_nowEnemyName.empty()) { return false; }
@@ -240,6 +247,7 @@ bool EnemyAttackPatternEditor::Save()
 // 基本の処理
 //=============================================
 
+//上の段(敵の切り替え・新規作成・読み込み・保存)
 void EnemyAttackPatternEditor::DrawFileBar()
 {
 	// ---- 敵の切り替え ----
@@ -314,6 +322,7 @@ void EnemyAttackPatternEditor::DrawFileBar()
 	}
 }
 
+//左側のパターン一覧(追加・複製・削除・並べ替え)
 void EnemyAttackPatternEditor::DrawPatternList()
 {
 	nlohmann::json& patterns = GetPatterns();
@@ -391,6 +400,8 @@ void EnemyAttackPatternEditor::DrawPatternList()
 	}
 }
 
+//右側の選んでいるパターンの中身
+// _pattern ... 編集するパターン
 void EnemyAttackPatternEditor::DrawPatternDetail(nlohmann::json& _pattern)
 {
 	ImGui::PushID(m_selectPatternIndex);
@@ -461,6 +472,10 @@ void EnemyAttackPatternEditor::DrawPatternDetail(nlohmann::json& _pattern)
 	ImGui::PopID();
 }
 
+//段1つ分の当たり判定の骨と特別な設定
+// _pattern ... 編集するパターン
+// _stepIndex ... 何段目か
+// _steps ... コンボファイルの段の一覧
 void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex, const std::vector<StepInfo>& _steps)
 {
 	const StepInfo& info = _steps[_stepIndex];
@@ -568,6 +583,8 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	ImGui::PopID();
 }
 
+//段1つ分のイベント(エフェクト・音・画面の揺れ)の一覧
+// _extra ... 段の特別な設定
 void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 {
 	if (!_extra.contains("m_events") || !_extra["m_events"].is_array())
@@ -619,6 +636,7 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 	}
 }
 
+//「この距離とLVならどのパターンがどれくらいの確率で出るか」
 void EnemyAttackPatternEditor::DrawDistanceTest()
 {
 	ImGui::SetNextItemWidth(200.0f);
@@ -661,6 +679,7 @@ void EnemyAttackPatternEditor::DrawDistanceTest()
 // 取得
 //=============================================
 
+//パターンの一覧(なければ空の配列を作って返す)
 nlohmann::json& EnemyAttackPatternEditor::GetPatterns()
 {
 	if (!m_data.is_object()) { m_data = nlohmann::json::object(); }
@@ -671,6 +690,8 @@ nlohmann::json& EnemyAttackPatternEditor::GetPatterns()
 	return m_data["m_patterns"];
 }
 
+//コンボファイルの段の一覧(1回読んだら覚えておく。読めなければ空)
+// _path ... コンボファイルのパス
 const std::vector<EnemyAttackPatternEditor::StepInfo>& EnemyAttackPatternEditor::GetSteps(const std::string& _path)
 {
 	auto it = m_stepCache.find(_path);
@@ -699,6 +720,7 @@ const std::vector<EnemyAttackPatternEditor::StepInfo>& EnemyAttackPatternEditor:
 // その他の処理
 //=============================================
 
+//フォルダにある敵の一覧を読み直す
 void EnemyAttackPatternEditor::RefreshEnemyList()
 {
 	m_enemyNames.clear();
@@ -715,6 +737,7 @@ void EnemyAttackPatternEditor::RefreshEnemyList()
 	std::sort(m_enemyNames.begin(), m_enemyNames.end());
 }
 
+//選べるコンボファイルの一覧を読み直す
 void EnemyAttackPatternEditor::RefreshComboFileList()
 {
 	m_comboFilePaths.clear();
@@ -731,6 +754,9 @@ void EnemyAttackPatternEditor::RefreshComboFileList()
 	std::sort(m_comboFilePaths.begin(), m_comboFilePaths.end());
 }
 
+//当たり判定の骨と特別な設定の数を、段の数に合わせる
+// _pattern ... 合わせるパターン
+// _stepNum ... 段の数
 void EnemyAttackPatternEditor::SyncStepArrays(nlohmann::json& _pattern, int _stepNum)
 {
 	if (!_pattern.contains("m_hitNodes") || !_pattern["m_hitNodes"].is_array())
@@ -758,6 +784,8 @@ void EnemyAttackPatternEditor::SyncStepArrays(nlohmann::json& _pattern, int _ste
 	}
 }
 
+//新しいパターンの初期値
+//戻り値 ... パターン1つ分のjson
 nlohmann::json EnemyAttackPatternEditor::MakeDefaultPattern()
 {
 	nlohmann::json pattern;
@@ -774,6 +802,8 @@ nlohmann::json EnemyAttackPatternEditor::MakeDefaultPattern()
 	return pattern;
 }
 
+//段の特別な設定の初期値(普通の単発と同じ動き)
+//戻り値 ... 段1つ分の特別な設定のjson
 nlohmann::json EnemyAttackPatternEditor::MakeDefaultExtra()
 {
 	nlohmann::json extra;
@@ -792,6 +822,7 @@ nlohmann::json EnemyAttackPatternEditor::MakeDefaultExtra()
 	return extra;
 }
 
+//決まりに合っているか。問題があればメッセージを返す(空ならOK)
 std::vector<std::string> EnemyAttackPatternEditor::Validate()
 {
 	std::vector<std::string> errors;

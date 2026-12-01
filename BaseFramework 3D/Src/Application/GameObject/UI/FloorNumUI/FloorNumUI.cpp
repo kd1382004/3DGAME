@@ -1,7 +1,13 @@
-﻿#include "FloorNumUI.h"
-#include"../../../Info/NumDraw/NumDraw.h"
-#include"../../../Scene/GameScene/GameScene.h"
+﻿//---- 自分のヘッダー ----
+#include "FloorNumUI.h"								//階数の表示
 
+//---- シーン ----
+#include"../../../Scene/GameScene/GameScene.h"		//ゲームシーン
+
+//---- 便利機能 ----
+#include"../../../Info/NumDraw/NumDraw.h"			//数字の描画
+
+//初期化
 void FloorNumUI::Init()
 {
 	//「階層」の文字
@@ -22,6 +28,7 @@ void FloorNumUI::Init()
 	m_layerPriority = 1;
 }
 
+//2Dの描画
 void FloorNumUI::DrawSprite()
 {
 	std::shared_ptr<GameScene> spGameScene = m_wpGameScene.lock();

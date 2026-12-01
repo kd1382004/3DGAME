@@ -40,7 +40,7 @@ public:
 
 	//このフレーム中に有効なKeyが押されたかどうか
 	// _key ... Key番号
-	// _useFlg ...使われてるかどうかを気にする(true)
+	// _useFlg ... 使われてるかどうかを気にする(true)
 	// _flg
 	bool GetValidKeyPush(int _key, bool _useFlg = false, bool _flg = false);
 

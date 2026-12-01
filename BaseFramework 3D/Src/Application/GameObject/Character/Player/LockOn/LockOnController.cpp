@@ -6,6 +6,7 @@
 #include"../../Enemy/EnemyManager.h"
 #include"../../../Camera/CameraBase.h"
 
+//狙える敵か(生きていて、距離が範囲内)
 bool LockOnController::IsValid(const std::shared_ptr<EnemyBase>& _spEnemy, const Math::Vector3& _ownerPos, float _range) const
 {
 	if (!_spEnemy || _spEnemy->GetIsDead()) { return false; }
@@ -15,6 +16,7 @@ bool LockOnController::IsValid(const std::shared_ptr<EnemyBase>& _spEnemy, const
 	return diff.LengthSquared() <= _range * _range;
 }
 
+//カメラの正面からの角度(度)を返す
 float LockOnController::GetAngleFromCamera(const std::shared_ptr<EnemyBase>& _spEnemy, const Math::Vector3& _ownerPos) const
 {
 	std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock();
@@ -34,6 +36,7 @@ float LockOnController::GetAngleFromCamera(const std::shared_ptr<EnemyBase>& _sp
 	return DirectX::XMConvertToDegrees(std::acos(std::clamp(camForward.Dot(toEnemy), -1.0f, 1.0f)));
 }
 
+//一番狙いやすい敵を探す
 std::shared_ptr<EnemyBase> LockOnController::FindBest(const Math::Vector3& _ownerPos) const
 {
 	std::shared_ptr<EnemyManager> spManager = m_wpEnemyManager.lock();
@@ -62,6 +65,8 @@ std::shared_ptr<EnemyBase> LockOnController::FindBest(const Math::Vector3& _owne
 	return spBest;
 }
 
+//毎フレームの更新(死んだ・遠くなった敵を外す)
+// _ownerPos ... プレイヤーの位置
 void LockOnController::Update(const Math::Vector3& _ownerPos)
 {
 	std::shared_ptr<EnemyBase> spTarget = m_wpTarget.lock();
@@ -71,12 +76,17 @@ void LockOnController::Update(const Math::Vector3& _ownerPos)
 	if (!IsValid(spTarget, _ownerPos, kReleaseRange)) { Release(); }
 }
 
+//ロックする・外すを切り替える
+// _ownerPos ... プレイヤーの位置
 void LockOnController::Toggle(const Math::Vector3& _ownerPos)
 {
 	if (IsLockOn()) { Release(); return; }
 	m_wpTarget = FindBest(_ownerPos);
 }
 
+//画面の左右にいる次の敵へ切り替える
+// _ownerPos ... プレイヤーの位置
+// _dir ... 1:右 -1:左
 void LockOnController::Switch(const Math::Vector3& _ownerPos, int _dir)
 {
 	std::shared_ptr<EnemyBase> spNow = m_wpTarget.lock();

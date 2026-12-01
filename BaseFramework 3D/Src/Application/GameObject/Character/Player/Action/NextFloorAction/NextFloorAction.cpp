@@ -15,11 +15,14 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void NextFloorAction::Init()
 {
 	m_nextFloorCount = 0;
 }
 
+//長押しで次の階に行く処理の更新
+// _nextFloorActionFlg ... 次の階に行ける場所にいるか
 void NextFloorAction::Update(bool _nextFloorActionFlg)
 {
 
@@ -75,6 +78,8 @@ void NextFloorAction::Update(bool _nextFloorActionFlg)
 // 設定
 //=============================================
 
+//長押しゲージのUIをセット
+// _spNextFloorGaugeUI ... 長押しゲージのUI
 void NextFloorAction::SetNextFloorGaugeUI(const std::shared_ptr<NextFloorGaugeUI>& _spNextFloorGaugeUI)
 {
 	m_wpNextFloorGaugeUI = _spNextFloorGaugeUI;

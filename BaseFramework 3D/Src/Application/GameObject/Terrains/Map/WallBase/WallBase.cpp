@@ -1,12 +1,14 @@
 ﻿//---- 自分のヘッダー ----
 #include "WallBase.h"		//壁
 
+//初期化
 void WallBase::Init()
 {
 	if (!m_spModel)
 	{
 		m_spModel = std::make_shared<KdModelWork>();
-		m_spModel->SetModelData("Asset/Models/Terrains/Map/Castle/Wall/Base.gltf");
+		//モデルがセットされていないときの予備(普段は MapGenerate がマップの種類に合わせてセットする)
+		m_spModel->SetModelData("Asset/Models/Terrains/Map/Dungeon/Wall/Base.gltf");
 	}
 
 
@@ -20,6 +22,7 @@ void WallBase::Init()
 	MapBase::Init();
 }
 
+//更新
 void WallBase::Update()
 {
 

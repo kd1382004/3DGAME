@@ -12,7 +12,7 @@
 #include"Action/NextFloorAction/NextFloorAction.h"					//次の階へ進む操作
 #include"PlayerInventory/PlayerInventory.h"							//プレイヤーの所持品
 #include"PlayerBuffManager/PlayerBuffManager.h"						//プレイヤーのバフ管理
-#include"PlayreLV/PlayreLV.h"										//プレイヤーのレベル
+#include"PlayerLV/PlayerLV.h"										//プレイヤーのレベル
 #include"PlayerAccessory/PlayerAccessory.h"							//プレイヤーの装着アクセサリー
 
 //---- 武器 ----
@@ -31,8 +31,8 @@
 #include"../../UI/HPBar/HPBar.h"									//HPバー
 #include"../../UI/UIMap/UIMapManager.h"								//ミニマップの管理
 #include"../../UI/UIMap/UIMap_Player/UIMap_Player.h"				//ミニマップのプレイヤーアイコン
-#include"../../UI/StaminaGage/StaminaGage.h"						//スタミナゲージ
-#include"../../UI/SkillGage/SkillGage.h"							//スキルゲージ
+#include"../../UI/StaminaGauge/StaminaGauge.h"						//スタミナゲージ
+#include"../../UI/SkillGauge/SkillGauge.h"							//スキルゲージ
 #include"../../UI/ItemGetUIController/ItemGetUIController.h"		//アイテム入手の表示
 
 //---- 便利機能 ----
@@ -44,6 +44,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ(ループしている音を止める)
 PlayerBase::~PlayerBase()
 {
 	//ループしている心音はここで止めないとシーンが変わっても鳴り続ける
@@ -54,6 +55,7 @@ PlayerBase::~PlayerBase()
 // 基本の処理
 //=============================================
 
+//初期化
 void PlayerBase::Init()
 {
 	m_keyConfigFilePath = "Asset/Data/KeyConfig/KeyConfig.json";
@@ -125,7 +127,7 @@ void PlayerBase::Init()
 
 	if (!m_spPlayerLV)
 	{
-		m_spPlayerLV = std::make_shared<PlayreLV>();
+		m_spPlayerLV = std::make_shared<PlayerLV>();
 	}
 
 	if (!m_pDebugWire)
@@ -166,6 +168,7 @@ void PlayerBase::Init()
 	}
 }
 
+//更新前の処理
 void PlayerBase::PreUpdate()
 {
 	m_oldPlayerAnimeMode = m_nowPlayerAnimeMode;
@@ -189,6 +192,7 @@ void PlayerBase::PreUpdate()
 
 }
 
+//更新
 void PlayerBase::Update()
 {
 
@@ -272,6 +276,7 @@ void PlayerBase::Update()
 	}
 }
 
+//更新後の処理
 void PlayerBase::PostUpdate()
 {
 
@@ -369,6 +374,7 @@ void PlayerBase::PostUpdate()
 	}
 }
 
+//影の描画
 void PlayerBase::GenerateDepthMapFromLight()
 {}
 
@@ -376,16 +382,18 @@ void PlayerBase::GenerateDepthMapFromLight()
 // 取得
 //=============================================
 
-const std::vector<Inventory>& PlayerBase::GetPotionsInventoryList()
+//消費アイテムのインベントリリストを取得
+const std::vector<Inventory>& PlayerBase::GetConsumableInventoryList()
 {
 	if (m_spPlayerInventory)
 	{
-		return m_spPlayerInventory->GetPotionsInventoryList();
+		return m_spPlayerInventory->GetConsumableInventoryList();
 	}
 
 	return std::vector<Inventory>();
 }
 
+//武器強化素材のインベントリリストを取得
 const std::vector<Inventory>& PlayerBase::GetWeaponsStrengtheningInventoryList()
 {
 	if (m_spPlayerInventory)
@@ -396,6 +404,8 @@ const std::vector<Inventory>& PlayerBase::GetWeaponsStrengtheningInventoryList()
 	return std::vector<Inventory>();
 }
 
+//ボーンの位置(ワールド)を返す
+// _boneName ... ボーンの名前
 Math::Vector3 PlayerBase::GetBonePosition(std::string _boneName)
 {
 	if (!m_spCharaModel) return Math::Vector3::Zero;
@@ -407,6 +417,9 @@ Math::Vector3 PlayerBase::GetBonePosition(std::string _boneName)
 	return pos;
 }
 
+//ボーンのワールド行列を返す
+// _boneName ... ボーンの名前
+//戻り値 ... ボーンのワールド行列
 Math::Matrix PlayerBase::GetBoneWorldMatrix(const std::string& _boneName)
 {
 	if (!m_spCharaModel) { return m_mWorld; }
@@ -422,14 +435,18 @@ Math::Matrix PlayerBase::GetBoneWorldMatrix(const std::string& _boneName)
 // 設定
 //=============================================
 
-void PlayerBase::SetPotionsInventoryList(const std::vector<Inventory>& _potions)
+//消費アイテムのインベントリリストを設定
+// _consumable ... 設定する消費アイテムのリスト
+void PlayerBase::SetConsumableInventoryList(const std::vector<Inventory>& _consumable)
 {
 	if (m_spPlayerInventory)
 	{
-		m_spPlayerInventory->SetPotionsInventoryList(_potions);
+		m_spPlayerInventory->SetConsumableInventoryList(_consumable);
 	}
 }
 
+//武器強化素材のインベントリリストを設定
+// _weapons ... 設定する武器強化素材のリスト
 void PlayerBase::SetWeaponsStrengtheningInventoryList(const std::vector<Inventory>& _weapons)
 {
 	if (m_spPlayerInventory)
@@ -438,6 +455,8 @@ void PlayerBase::SetWeaponsStrengtheningInventoryList(const std::vector<Inventor
 	}
 }
 
+//ゲームシーンをセット
+// _spGameScene ... ゲームシーン
 void PlayerBase::SetGameScene(const std::shared_ptr<GameScene>& _spGameScene)
 {
 	m_wpGameScene = _spGameScene;
@@ -449,6 +468,8 @@ void PlayerBase::SetGameScene(const std::shared_ptr<GameScene>& _spGameScene)
 
 }
 
+//次の階に行く長押しゲージのUIをセット
+// _spNextFloorGaugeUI ... 長押しゲージのUI
 void PlayerBase::SetNextFloorGaugeUI(const std::shared_ptr<NextFloorGaugeUI>& _spNextFloorGaugeUI)
 {
 	if (m_spNextFloorAction)
@@ -457,6 +478,8 @@ void PlayerBase::SetNextFloorGaugeUI(const std::shared_ptr<NextFloorGaugeUI>& _s
 	}
 }
 
+//武器を持たせる(コンボも読み込む)
+// _spWeapon ... 持たせる武器
 void PlayerBase::SetWeapon(const std::shared_ptr<WeaponBase>& _spWeapon)
 {
 	m_wpWeapon = _spWeapon;
@@ -468,6 +491,8 @@ void PlayerBase::SetWeapon(const std::shared_ptr<WeaponBase>& _spWeapon)
 	m_attackCombo = _spWeapon->GetComboList();
 }
 
+//座標をセット
+// _pos ... 座標
 void PlayerBase::SetPos(const Math::Vector3& _pos)
 {
 	m_pos = _pos;
@@ -483,6 +508,8 @@ void PlayerBase::SetPos(const Math::Vector3& _pos)
 	}
 }
 
+//UIの管理にプレイヤーのUIを登録する
+// _spUIManager ... UIの管理
 void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 {
 	if (_spUIManager)
@@ -503,7 +530,7 @@ void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 		m_wpUIMap_Player = _spUIManager->GetUIMapManager()->GetUIMap_Player();
 
 
-		std::shared_ptr<StaminaGage>spStaminaGauge = std::make_shared<StaminaGage>();
+		std::shared_ptr<StaminaGauge>spStaminaGauge = std::make_shared<StaminaGauge>();
 		spStaminaGauge->Init();
 		spStaminaGauge->SetSize(2);
 		spStaminaGauge->Set2DPos({ 0,-290 });
@@ -521,6 +548,8 @@ void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 
 }
 
+//エフェクトマネージャー
+// _spEffectManager ... エフェクトマネージャー
 void PlayerBase::SetEffectManager(std::shared_ptr<EffectManager> _spEffectManager)
 {
 
@@ -538,6 +567,9 @@ void PlayerBase::SetEffectManager(std::shared_ptr<EffectManager> _spEffectManage
 
 }
 
+//HPMax増加
+// _flg ... 増加分体力を回復するか
+// _boost ... 増やす量
 void PlayerBase::AddMaxHP(int _boost, bool _flg)
 {
 
@@ -557,6 +589,7 @@ void PlayerBase::AddMaxHP(int _boost, bool _flg)
 	}
 }
 
+//死んだときの処理
 void PlayerBase::SetDead()
 {
 	m_nowPlayerAnimeMode = PlayerAnimeMode::DeathAnime;
@@ -574,6 +607,8 @@ void PlayerBase::SetDead()
 	if (m_spHeartbeatSE) { m_spHeartbeatSE->Stop(); }
 }
 
+//レベルをセット
+// _LV ... レベル
 void PlayerBase::SetLV(int _LV)
 {
 	m_status.m_LV = _LV;
@@ -595,6 +630,7 @@ void PlayerBase::SetLV(int _LV)
 	}
 }
 
+// _gainedExp ... 経験値量
 void PlayerBase::AddExp(int _gainedExp)
 {
 	if (!m_spPlayerLV) { return; }
@@ -602,6 +638,8 @@ void PlayerBase::AddExp(int _gainedExp)
 	m_spPlayerLV->AddExp(_gainedExp, this);
 }
 
+//アクセサリーの管理をセット
+// _spAccessoryManager ... アクセサリーの管理
 void PlayerBase::SetAccessoryManager(std::shared_ptr<AccessoryManager> _spAccessoryManager)
 {
 	m_wpAccessoryManager = _spAccessoryManager;
@@ -615,6 +653,8 @@ void PlayerBase::SetAccessoryManager(std::shared_ptr<AccessoryManager> _spAccess
 	m_spPlayerAccessory->SetFlashlight(spFlashlight);
 }
 
+//武器の種類に合わせて攻撃アニメーションを切り替える
+// _info ... 武器の種類(PlayerWeaponInfo)
 void PlayerBase::SetPlayerWeaponInfo(int _info)
 {
 	{
@@ -638,6 +678,7 @@ void PlayerBase::SetPlayerWeaponInfo(int _info)
 // その他の処理
 //=============================================
 
+//かかっているバフを全部消す
 void PlayerBase::ClearAllBuffs()
 {
 	if (m_spPlayerBuffManager)
@@ -646,6 +687,7 @@ void PlayerBase::ClearAllBuffs()
 	}
 }
 
+// コンボファイルを読み直す（エディターで保存した直後に呼ぶ）
 void PlayerBase::ReloadCombo()
 {
 	std::shared_ptr<WeaponBase> spWeapon = m_wpWeapon.lock();
@@ -661,6 +703,14 @@ void PlayerBase::ReloadCombo()
 	}
 }
 
+//攻撃をくらった処理
+// _damage ... ダメージ量
+// _knockbackDistance ... ふっとばし距離
+// _knockbackDir ... ふっとばし方向
+// _hitStunTime ... のけぞり時間
+// _isCritical ... クリティカルかどうか
+// _ignoreRate ... 防御無視
+// _hitPos ... 当たった位置(無ければnullptr)
 void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	if (m_evasionFlg)
@@ -697,6 +747,8 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 	CameraShake(0.2f, 0.15f);
 }
 
+//HPを回復する
+// _heal ... 回復する量
 void PlayerBase::HPHeal(int _heal)
 {
 	m_status.m_HP.m_nowHP += _heal;
@@ -721,6 +773,7 @@ void PlayerBase::HPHeal(int _heal)
 	}
 }
 
+// インベントリ表示時などのSE全停止処理
 void PlayerBase::StopSound()
 {
 	if (m_spWalkSE) { m_spWalkSE->Stop(); }
@@ -741,6 +794,7 @@ void PlayerBase::StopSound()
 	m_chargeAttackCount = 0;
 }
 
+//鳴り続けている音(心音)の音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void PlayerBase::ApplySoundVolume()
 {
 	//心音は HP が少ないときだけ鳴っている
@@ -756,6 +810,7 @@ void PlayerBase::ApplySoundVolume()
 	m_spHeartbeatSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * rate);
 }
 
+//着地・スタミナ切れ・心音の更新
 void PlayerBase::UpdateStatusSE()
 {
 	//---- 着地 ----
@@ -805,6 +860,7 @@ void PlayerBase::UpdateStatusSE()
 	}
 }
 
+//攻撃力アップEffect
 void PlayerBase::PlayAttackBoostEffect()
 {
 	m_isAttackBoostActive = true;
@@ -816,6 +872,7 @@ void PlayerBase::PlayAttackBoostEffect()
 		"AttackBoost/AttackBoost.efkefc", m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
 }
 
+//攻撃力アップのエフェクトを止める
 void PlayerBase::StopAttackBoostEffect()
 {
 	m_isAttackBoostActive = false;
@@ -827,6 +884,7 @@ void PlayerBase::StopAttackBoostEffect()
 	m_wpAttackBoostEffect.reset();
 }
 
+//スタミナ回復力アップEffect
 void PlayerBase::PlayStaminaRegenBoostEffect()
 {
 	m_isStaminaRegenBoostActive = true;
@@ -838,6 +896,7 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
 }
 
+//スタミナ回復力アップのエフェクトを止める
 void PlayerBase::StopStaminaRegenBoostEffect()
 {
 	m_isStaminaRegenBoostActive = false;
@@ -849,6 +908,7 @@ void PlayerBase::StopStaminaRegenBoostEffect()
 	m_wpStaminaRegenBoostEffect.reset();
 }
 
+//武器の更新
 void PlayerBase::WeaponUpdate()
 {
 
@@ -943,13 +1003,14 @@ void PlayerBase::WeaponUpdate()
 		}
 	}
 
-	std::shared_ptr<SkillGage>spSkillGauge = m_wpSkillGauge.lock();
+	std::shared_ptr<SkillGauge>spSkillGauge = m_wpSkillGauge.lock();
 	if (spSkillGauge)
 	{
 		spSkillGauge->SetGaugePercent(m_normalAttackWaitNow / m_normalAttackWaitMax);
 	}
 }
 
+// _filePath ... ファイルパスを書く
 void PlayerBase::LoadKeyConfig(std::string _filePath)
 {
 	ActionKeyConfig cfg;
@@ -1055,6 +1116,8 @@ void PlayerBase::LoadKeyConfig(std::string _filePath)
 	m_keyConfig = cfg;
 }
 
+//キー設定をファイルに保存する
+// _filePath ... 保存するファイルのパス
 void PlayerBase::SaveKeyConfig(std::string _filePath)
 {
 	nlohmann::json data;
@@ -1076,6 +1139,7 @@ void PlayerBase::SaveKeyConfig(std::string _filePath)
 	ofs << data.dump(4);
 }
 
+//移動
 void PlayerBase::Move()
 {
 	//スタンなら移動できない
@@ -1215,6 +1279,7 @@ void PlayerBase::Move()
 	//////////////////////////////////////////////////////////////
 }
 
+//m_status.moveSpeed.nowSpeedを求める
 void PlayerBase::MoveNowSpeedDecision()
 {
 	if (m_chargeAttackFlg || m_nowPlayerAnimeMode == SwordAttackAnime)
@@ -1278,6 +1343,7 @@ void PlayerBase::MoveNowSpeedDecision()
 	}
 }
 
+//ジャンプ&重力処理
 void PlayerBase::JumpAndGravity()
 {
 
@@ -1326,6 +1392,7 @@ void PlayerBase::JumpAndGravity()
 	//////////////////////////////////////////////////////////////
 }
 
+//アニメーションの状態が変わったらアニメーションを切り替える
 void PlayerBase::PlayerAnimeModeUpdate()
 {
 
@@ -1445,6 +1512,7 @@ void PlayerBase::PlayerAnimeModeUpdate()
 
 }
 
+//回避の更新
 void PlayerBase::EvasionUpdate()
 {
 
@@ -1528,6 +1596,8 @@ void PlayerBase::EvasionUpdate()
 	}
 }
 
+//コンボの段を始める
+// _step ... 始める段の番号
 void PlayerBase::StartComboStep(int _step)
 {
 	if (_step < 0 || _step >= (int)m_attackCombo.size()) { return; }
@@ -1547,7 +1617,6 @@ void PlayerBase::StartComboStep(int _step)
 	{
 		spWeapon->SetComboStep(c);            // ダメージ・ノックバック・ヒットストップ・判定と軌跡のタイミング
 		spWeapon->SetCharacterAttackPower(m_status.m_attack.m_nowAttack);
-		AimToNearestEnemy(spWeapon);          // 段ごとに一番近い敵の方を向き直す
 		spWeapon->SetAngle(m_angle);
 		spWeapon->SetAttackFlg(true);         // 当たった敵のリストもここで空になる
 
@@ -1568,6 +1637,7 @@ void PlayerBase::StartComboStep(int _step)
 	}
 }
 
+//コンボの更新
 void PlayerBase::ComboUpdate()
 {
 	if (m_comboStep < 0 || m_comboStep >= (int)m_attackCombo.size()) { return; }
@@ -1634,11 +1704,7 @@ void PlayerBase::ComboUpdate()
 	}
 }
 
-void PlayerBase::AimToNearestEnemy(const std::shared_ptr<WeaponBase>& _spWeapon)
-{
-
-}
-
+//コンボをやめる
 void PlayerBase::CancelCombo()
 {
 	m_comboStep = -1;
@@ -1653,6 +1719,7 @@ void PlayerBase::CancelCombo()
 	}
 }
 
+//ロックオンの入力
 void PlayerBase::LockOnUpdate()
 {
 	//押した瞬間だけ(第2引数 true)
@@ -1679,6 +1746,7 @@ void PlayerBase::LockOnUpdate()
 	}
 }
 
+//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
 std::optional<Math::Vector3> PlayerBase::GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon)
 {
 	if (std::shared_ptr<EnemyBase> spTarget = m_lockOn.GetTarget())

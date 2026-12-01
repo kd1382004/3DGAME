@@ -44,6 +44,8 @@ namespace
 // コンストラクタ・デストラクタ
 //=============================================
 
+//コンストラクタ(全キャラの Status.json を読み込む)
+// _playerSaveFilePath ... プレイヤーのセーブデータ(PlayerStatusData.json)のパス
 CharaStatusEditor::CharaStatusEditor(const std::string& _playerSaveFilePath)
 	: m_playerSaveFilePath(_playerSaveFilePath)
 {
@@ -63,6 +65,8 @@ CharaStatusEditor::CharaStatusEditor(const std::string& _playerSaveFilePath)
 // 基本の処理
 //=============================================
 
+// 毎フレーム ImGui のフレーム内で呼ぶ
+// _open ... ウィンドウの×ボタンで閉じたときにfalseを入れるフラグ(nullptrなら×ボタンなし)
 void CharaStatusEditor::Draw(bool* _open)
 {
 	if (!ImGui::Begin("Chara Status Editor", _open))
@@ -127,6 +131,8 @@ void CharaStatusEditor::Draw(bool* _open)
 // その他の処理
 //=============================================
 
+//全キャラのファイルを読み込む(未保存の変更は消える)
+//戻り値 ... 全部読み込めたらtrue
 bool CharaStatusEditor::Load()
 {
 	bool allLoaded = true;
@@ -139,6 +145,8 @@ bool CharaStatusEditor::Load()
 	return allLoaded;
 }
 
+//変更したキャラのファイルだけ保存する(赤字のエラーがあるときは保存しない)
+//戻り値 ... 保存できたらtrue
 bool CharaStatusEditor::Save()
 {
 	// 決まりに合わないものが1件でもあれば保存しない
@@ -179,6 +187,8 @@ bool CharaStatusEditor::Save()
 // 基本の処理
 //=============================================
 
+// 1体分の編集画面
+// _chara ... 編集するキャラ
 void CharaStatusEditor::DrawChara(CharaFile& _chara)
 {
 	ImGui::TextDisabled("%s", _chara.m_filePath.c_str());
@@ -315,6 +325,7 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 	}
 }
 
+// 全キャラの値を並べた表(見るだけ)
 void CharaStatusEditor::DrawCompareTable()
 {
 	constexpr ImGuiTableFlags flags =
@@ -398,6 +409,9 @@ const std::vector<CharaStatusEditor::FieldInfo>& CharaStatusEditor::GetFieldList
 	return kFieldList;
 }
 
+// 値を取り出す(無ければ m_fallbackKey の値、それも無ければ0)
+// _data ... キャラのJSON
+// _field ... 取り出す値
 float CharaStatusEditor::GetValue(const nlohmann::json& _data, const FieldInfo& _field) const
 {
 	// ファイルに書いてあればその値
@@ -420,6 +434,7 @@ float CharaStatusEditor::GetValue(const nlohmann::json& _data, const FieldInfo& 
 	return 0.0f;
 }
 
+// 同じグループの、キーが _key の FieldInfo を探す(無ければnullptr)
 const CharaStatusEditor::FieldInfo* CharaStatusEditor::FindField(const char* _group, const char* _key) const
 {
 	for (const FieldInfo& field : GetFieldList())
@@ -432,6 +447,7 @@ const CharaStatusEditor::FieldInfo* CharaStatusEditor::FindField(const char* _gr
 	return nullptr;
 }
 
+// 赤字のエラーが1件でもあるキャラがいるか
 bool CharaStatusEditor::HasError() const
 {
 	for (const CharaFile& chara : m_charaList)
@@ -445,6 +461,10 @@ bool CharaStatusEditor::HasError() const
 // 設定
 //=============================================
 
+// 値を書き込む(整数の値は整数で書く)
+// _data ... キャラのJSON
+// _field ... 書き込む値
+// _value ... 書き込む数
 void CharaStatusEditor::SetValue(nlohmann::json& _data, const FieldInfo& _field, float _value)
 {
 	if (_field.m_isInt)
@@ -461,6 +481,8 @@ void CharaStatusEditor::SetValue(nlohmann::json& _data, const FieldInfo& _field,
 // その他の処理
 //=============================================
 
+// 1体分のファイルを読み込む
+//戻り値 ... 読み込めたらtrue
 bool CharaStatusEditor::LoadChara(CharaFile& _chara)
 {
 	_chara.m_dirty = false;
@@ -484,6 +506,8 @@ bool CharaStatusEditor::LoadChara(CharaFile& _chara)
 	return true;
 }
 
+// 1体分のファイルに保存する
+//戻り値 ... 保存できたらtrue
 bool CharaStatusEditor::SaveChara(CharaFile& _chara)
 {
 	std::ofstream file(_chara.m_filePath);
@@ -494,6 +518,9 @@ bool CharaStatusEditor::SaveChara(CharaFile& _chara)
 	return true;
 }
 
+// プレイヤーのセーブデータを、今の初期ステータスで上書きする
+// _chara ... プレイヤーのキャラ
+//戻り値 ... 書き込めたらtrue
 bool CharaStatusEditor::ResetPlayerSaveData(const CharaFile& _chara)
 {
 	// 書いていない値も、LoadCharaStatus で読んだときと同じ値で全部書き出す
@@ -515,6 +542,8 @@ bool CharaStatusEditor::ResetPlayerSaveData(const CharaFile& _chara)
 	return true;
 }
 
+// 値の決まりに合っているか。問題があればメッセージを返す(空ならOK)
+// _chara ... 調べるキャラ
 std::vector<std::string> CharaStatusEditor::Validate(const CharaFile& _chara) const
 {
 	std::vector<std::string> errors;

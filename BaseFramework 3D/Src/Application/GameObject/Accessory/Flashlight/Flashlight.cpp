@@ -1,6 +1,7 @@
 ﻿//---- 自分のヘッダー ----
 #include "Flashlight.h"		//懐中電灯
 
+//初期化
 void Flashlight::Init()
 {
 	if (!m_spFlashlightModel)
@@ -10,10 +11,12 @@ void Flashlight::Init()
 	}
 }
 
+//更新
 void Flashlight::Update()
 {
 }
 
+//更新後の処理(ライトの位置・向きを決める)
 void Flashlight::PostUpdate()
 {
 	m_localMat =
@@ -69,16 +72,19 @@ void Flashlight::PostUpdate()
 	);
 }
 
+//描画の前処理
 void Flashlight::PreDraw()
 {
 
 }
 
+//影の描画
 void Flashlight::GenerateDepthMapFromLight()
 {
 	// 懐中電灯自身のメッシュはシャドウマップに落とさない（前方を自身の影で遮るのを防ぐ）
 }
 
+//ライトありの描画
 void Flashlight::DrawLit()
 {
 	if (!m_spFlashlightModel) { return; }
@@ -86,12 +92,14 @@ void Flashlight::DrawLit()
 	KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spFlashlightModel, m_mWorld, kWhiteColor, { 1.0f, 1.0f, 1.0f });
 }
 
+//光る部分の描画
 void Flashlight::DrawBright()
 {
 	if (!m_spFlashlightModel) { return; }
 	//KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spFlashlightModel, m_mWorld);
 }
 
+//ライトの設定を変えるImGui
 void Flashlight::DrawImGui()
 {
 	if (ImGui::CollapsingHeader("Flashlight"))

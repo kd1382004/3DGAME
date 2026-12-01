@@ -14,6 +14,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void Dagger_ChargeAttack::Init()
 {
 	if (!m_spPoly)
@@ -31,6 +32,7 @@ void Dagger_ChargeAttack::Init()
 	}
 }
 
+//更新
 void Dagger_ChargeAttack::Update()
 {
 	// ----------------------------------------------------
@@ -203,6 +205,7 @@ void Dagger_ChargeAttack::Update()
 
 }
 
+//エフェクトの描画
 void Dagger_ChargeAttack::DrawEffect()
 {
 	// 残像を描画
@@ -223,6 +226,9 @@ void Dagger_ChargeAttack::DrawEffect()
 // 取得
 //=============================================
 
+//このフレームですでに当たったキャラか
+// _spChara ... 調べるキャラ
+//戻り値 ... 当たっていたらtrue
 bool Dagger_ChargeAttack::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _spChara)
 {
 	for (auto& wp : m_hitCharactersList)
@@ -239,6 +245,7 @@ bool Dagger_ChargeAttack::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _sp
 // その他の処理
 //=============================================
 
+//残像の更新
 void Dagger_ChargeAttack::GhostTrailUpdate()
 {
 

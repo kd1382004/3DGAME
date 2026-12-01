@@ -1,19 +1,22 @@
 ﻿//---- 自分のヘッダー ----
 #include "LootTableManager.h"		//宝箱のドロップテーブル管理
 
-//---- ポーション ----
-#include"../../../../Potions/PotionsType.h"	//ポーションの種類
+//---- 消費アイテム ----
+#include"../../../../Consumable/ConsumableType.h"	//消費アイテムの種類
 
 //=============================================
 // 取得
 //=============================================
 
+// ゲーム中で共有するインスタンス（エディタで保存したときにここを読み直す）
 std::shared_ptr<LootTableManager> LootTableManager::GetShared()
 {
 	static std::shared_ptr<LootTableManager> spInstance = std::make_shared<LootTableManager>();
 	return spInstance;
 }
 
+// テーブルから重みに従って1つ選ぶ。テーブルがなければ type = -1
+// _tableName ... テーブルの名前
 LootItem LootTableManager::GetRandomLoot(const std::string& _tableName) const
 {
 	auto it = m_tables.find(_tableName);
@@ -39,6 +42,8 @@ LootItem LootTableManager::GetRandomLoot(const std::string& _tableName) const
 	return table.m_items.back();
 }
 
+// 1回開けたときに出る個数（dropMin〜dropMax）。テーブルがなければ 0
+// _tableName ... テーブルの名前
 int LootTableManager::GetRandomDropNum(const std::string& _tableName) const
 {
 	auto it = m_tables.find(_tableName);
@@ -51,6 +56,8 @@ int LootTableManager::GetRandomDropNum(const std::string& _tableName) const
 // その他の処理
 //=============================================
 
+//ドロップテーブルを読み込む
+// _path ... jsonのパス
 void LootTableManager::Load(const std::string& _path)
 {
 	m_path = _path;
@@ -95,10 +102,10 @@ void LootTableManager::Load(const std::string& _path)
 				item.m_id = itemData.value("id", 0);
 				item.m_name = itemData.value("name", std::string{});
 
-				// ポーションは名前で番号を探す(消したポーションは出さない)
-				if (item.m_type == ItemType::Potion)
+				// 消費アイテムは名前で番号を探す(消した消費アイテムは出さない)
+				if (item.m_type == ItemType::Consumable)
 				{
-					item.m_id = GetJsonPotionID(itemData);
+					item.m_id = GetJsonConsumableID(itemData);
 					if (item.m_id < 0) { continue; }
 				}
 				item.m_weight = (std::max)(0.0f, itemData.value("weight", 0.0f));
@@ -114,6 +121,8 @@ void LootTableManager::Load(const std::string& _path)
 	}
 }
 
+// 旧形式（rank_weights + slots）の読み込み
+// _j ... 読み込んだjson
 void LootTableManager::LoadOldFormat(const nlohmann::json& _j)
 {
 	std::unordered_map<std::string, float> rankWeights;
@@ -140,10 +149,10 @@ void LootTableManager::LoadOldFormat(const nlohmann::json& _j)
 				item.m_id = itemData.value("id", 0);
 				item.m_name = itemData.value("name", std::string{});
 
-				// ポーションは名前で番号を探す(消したポーションは出さない)
-				if (item.m_type == ItemType::Potion)
+				// 消費アイテムは名前で番号を探す(消した消費アイテムは出さない)
+				if (item.m_type == ItemType::Consumable)
 				{
-					item.m_id = GetJsonPotionID(itemData);
+					item.m_id = GetJsonConsumableID(itemData);
 					if (item.m_id < 0) { continue; }
 				}
 

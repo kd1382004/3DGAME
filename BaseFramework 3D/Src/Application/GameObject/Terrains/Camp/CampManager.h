@@ -91,7 +91,7 @@ public:
 	//---- その他の処理 ----
 
 	//カメラを動かす
-	// _name      ... 行き先のカメラの名前("Explore" など)
+	// _name ... 行き先のカメラの名前("Explore" など)
 	// _immediate ... trueなら瞬間移動
 	void MoveCamera(const std::string& _name, bool _immediate = false);
 
@@ -234,7 +234,7 @@ private:
 
 	//---- 出発演出のメンバ変数 ----
 
-	DepartState   m_departState     = DepartState::None;
+	DepartState   m_departState     = DepartState::None;	//出発演出の今の段階
 	float         m_departTimer     = 0.0f;					//歩き始めてからの秒数
 	float         m_departFadeTimer = 0.0f;					//暗転を始めてからの秒数
 	float         m_departStepTimer = 0.0f;					//次の足音までの秒数

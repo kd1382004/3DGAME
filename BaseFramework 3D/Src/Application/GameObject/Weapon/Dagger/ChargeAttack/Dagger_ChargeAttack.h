@@ -55,9 +55,9 @@ public:
 	//---- 設定 ----
 
 	//Statusセット
-	//_hitNum...何体まで当たっていいか
-	//_maxDistanceM ...　どれだけの距離(メートル)飛んでいいか
-	//_speed ... 速度
+	// _hitNum ... 何体まで当たっていいか
+	// _maxDistanceM ... 　どれだけの距離(メートル)飛んでいいか
+	// _speed ... 速度
 	// _maxDamage ..最大ダメージ
 	// _pos ... 出す座標
 	// _angle ... 進む角度(度)

@@ -199,14 +199,14 @@ public:
 	//---- マップ生成 ----
 
 	//マップ生成
-	//_mapSize			...マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
-	//_roomNum			...部屋の数(区画が足りないときは減る。最低 kMinRoomNum)
-	//_tileSiz			...1タイルのサイズ(正方形)
-	//_type				...マップの種類
-	//_ret				...生成結果を格納する先
-	//_playerSpawnPos	...	プレイヤーのスポーン位置
-	//_basePos	...	マップの基準位置
-	//戻り値...ノード用のマップデータ(歩けるか歩けないか)
+	// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
+	// _roomNum ... 部屋の数(区画が足りないときは減る。最低 kMinRoomNum)
+	// _tileSiz ... 1タイルのサイズ(正方形)
+	// _type ... マップの種類
+	// _ret ... 生成結果を格納する先
+	// _playerSpawnPos ... プレイヤーのスポーン位置
+	// _basePos ... マップの基準位置
+	//戻り値 ... ノード用のマップデータ(歩けるか歩けないか)
 	std::vector<std::vector<bool>> Generate(Math::Vector2 _mapSize, int _roomNum, float _tileSiz, int _type, std::list<std::shared_ptr<MapBase>>* _ret, Math::Vector3* _playerSpawnPos, Math::Vector3* _basePos);
 
 	//ボス部屋のマップ生成
@@ -357,19 +357,24 @@ private:
 	static const int kComplexityDepthMax = 9;
 
 	//浅い階(深さ0) → 深い階(深さ kComplexityDepthMax) の値。間は線形に補間する
-	//輪の割合
+
+	//輪の割合(浅い階・深い階)
 	static constexpr float kLoopRatioShallow = 0.10f;
 	static constexpr float kLoopRatioDeep = 0.50f;
-	//T字路にする確率(%)
+
+	//T字路にする確率(%)(浅い階・深い階)
 	static const int kTJunctionRateShallow = 20;
 	static const int kTJunctionRateDeep = 90;
-	//まっすぐ並んだときの寄り道確率(%)
+
+	//まっすぐ並んだときの寄り道確率(%)(浅い階・深い階)
 	static const int kWiggleBumpRateShallow = 30;
 	static const int kWiggleBumpRateDeep = 95;
-	//寄り道で横にずれる最大マス数
+
+	//寄り道で横にずれる最大マス数(浅い階・深い階)
 	static const int kWiggleBumpMaxShallow = 2;
 	static const int kWiggleBumpMaxDeep = 8;
-	//通路の直線1本の最大マス数(深いほど短くして曲がり角を増やす)
+
+	//通路の直線1本の最大マス数(浅い階・深い階。深いほど短くして曲がり角を増やす)
 	//kWiggleMinRun*2 (=4) より小さくしないこと。坂を置く直線が足りなくなる
 	static const int kWiggleSegMaxShallow = 12;
 	static const int kWiggleSegMaxDeep = 4;
@@ -818,7 +823,7 @@ private:
 	bool IsTIntersection(int _x, int _y, const std::vector<std::vector<FloorInfo>>& _map);
 
 	//トーチを設置していいか
-	//_num...直線方向にnumずつ見る
+	// _num ... 直線方向にnumずつ見る
 	// _x ... マスのx
 	// _y ... マスのy
 	// _map ... マップ
@@ -836,11 +841,11 @@ private:
 	// 
 	//マップの種類ごとのモデルのフォルダ名を返す
 	// _type ... マップの種類
-	//戻り値 ... フォルダ名(例: "Castle")
+	//戻り値 ... フォルダ名(例: "Dungeon")
 	std::string GetMapModelFolder(MapType _type) const;
 
 	//モデルを読み込む(入れ物がなければ作る)
 	// _spModel ... 読み込み先のモデル
-	// _path    ... モデルのパス
+	// _path ... モデルのパス
 	void LoadModel(std::shared_ptr<KdModelWork>& _spModel, const std::string& _path);
 };

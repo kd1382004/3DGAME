@@ -6,7 +6,7 @@
 
 //---- 敵 ----
 #include"EnemyBase.h"									//敵の基底クラス
-#include"Goblin/Enemy_Goblin.h"							//敵(ゴブリン)
+#include"Goblin/Goblin.h"							//敵(ゴブリン)
 #include"Golem/Golem.h"									//敵(ゴーレム)
 #include"Boss/Giant/Giant.h"							//ボス(巨人)
 #include"ScrapBot/ScrapBot.h"						//敵(スクラップボット・工場)
@@ -31,12 +31,14 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void EnemyManager::Init()
 {
 	SetEnemyListPlayer();
 	RegisterSpawnTable();
 }
 
+//更新前の処理
 void EnemyManager::PreUpdate()
 {
 	{
@@ -87,6 +89,7 @@ void EnemyManager::PreUpdate()
 	}
 }
 
+//更新
 void EnemyManager::Update()
 {
 
@@ -102,6 +105,7 @@ void EnemyManager::Update()
 	}
 }
 
+//更新後の処理
 void EnemyManager::PostUpdate()
 {
 	for (const auto& enemy : m_enemyUpdateList)
@@ -110,6 +114,7 @@ void EnemyManager::PostUpdate()
 	}
 }
 
+//描画前の処理
 void EnemyManager::PreDraw()
 {
 	std::shared_ptr<UIManager>spUIManager = m_wpUIManager.lock();
@@ -142,6 +147,7 @@ void EnemyManager::PreDraw()
 
 }
 
+//ライトありの描画
 void EnemyManager::DrawLit()
 {
 	for (const auto& enemy : m_enemyUpdateList)
@@ -150,6 +156,7 @@ void EnemyManager::DrawLit()
 	}
 }
 
+//影の描画
 void EnemyManager::GenerateDepthMapFromLight()
 {
 	for (const auto& enemy : m_enemyUpdateList)
@@ -158,6 +165,7 @@ void EnemyManager::GenerateDepthMapFromLight()
 	}
 }
 
+//デバッグ描画
 void EnemyManager::DrawDebug()
 {
 	for (const auto& enemy : m_enemyUpdateList)
@@ -170,6 +178,8 @@ void EnemyManager::DrawDebug()
 // 設定
 //=============================================
 
+//プレイヤーをセット
+// _spPlayer ... プレイヤー
 void EnemyManager::SetPlayer(std::shared_ptr<PlayerBase> _spPlayer)
 {
 	m_wpPlayer = _spPlayer;
@@ -179,6 +189,8 @@ void EnemyManager::SetPlayer(std::shared_ptr<PlayerBase> _spPlayer)
 	}
 }
 
+//プレイヤーの近くの敵だけを更新するリストに入れる
+// _spMapManager ... マップの管理
 void EnemyManager::SetEnemyUpdateList(std::shared_ptr<MapManager> _spMapManager)
 {
 	if (!_spMapManager) { return; }
@@ -200,6 +212,8 @@ void EnemyManager::SetEnemyUpdateList(std::shared_ptr<MapManager> _spMapManager)
 	}
 }
 
+//全部の敵の視界を表示するかをセット
+// _flg ... 表示するならtrue
 void EnemyManager::SetVisionFlg(bool _flg)
 {
 	for (const auto& enemy : m_enemyList)
@@ -212,6 +226,10 @@ void EnemyManager::SetVisionFlg(bool _flg)
 // その他の処理
 //=============================================
 
+//敵を出す
+// _maptype   ..マップのタイプ
+// _enemyType ... 敵の種類
+// _spawnPos ... 出す位置
 void EnemyManager::SpawnEnemy(MapType _maptype, EnemyType _enemyType, Math::Vector3 _spawnPos)
 {
 	//このマップの登録を探す
@@ -252,6 +270,9 @@ void EnemyManager::SpawnEnemy(MapType _maptype, EnemyType _enemyType, Math::Vect
 
 }
 
+//ボスを出す
+// _maptype   ..マップのタイプ
+// _spawnPos ... 出す位置
 void EnemyManager::SpawnBoss(MapType _maptype, Math::Vector3 _spawnPos)
 {
 	//このマップの登録を探す
@@ -297,6 +318,7 @@ void EnemyManager::SpawnBoss(MapType _maptype, Math::Vector3 _spawnPos)
 // 設定
 //=============================================
 
+//全部の敵にプレイヤーをセットする
 void EnemyManager::SetEnemyListPlayer()
 {
 	for (const auto& enemy : m_enemyList)
@@ -305,6 +327,7 @@ void EnemyManager::SetEnemyListPlayer()
 	}
 }
 
+//マップの種類ごとに出す敵を登録する(初期化で1回呼ぶ)
 void EnemyManager::RegisterSpawnTable()
 {
 	//---- 地下迷宮 ----

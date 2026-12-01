@@ -18,11 +18,13 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void WeaponBase::Init()
 {
 	LoadWeaponStatus(m_weaponStatusFilePath);
 }
 
+//更新
 void WeaponBase::Update()
 {
 	m_mWorld = m_localMat * m_weaponParentMat;
@@ -46,11 +48,13 @@ void WeaponBase::Update()
 	}
 }
 
+//ライトありの描画
 void WeaponBase::DrawLit()
 {
 
 }
 
+//光る部分の描画
 void WeaponBase::DrawBright()
 {
 	if (m_attackFlg && m_tPolyFlg)
@@ -66,6 +70,9 @@ void WeaponBase::DrawBright()
 // 軌跡
 //=============================================
 
+//軌跡を作る(各武器の Init で呼ぶ)
+// _texPath ... 軌跡の画像
+// _length ... 何フレーム分の軌跡を残すか(大きいほど長く尾を引く)
 void WeaponBase::InitTrail(const std::string& _texPath, UINT _length)
 {
 	if (m_spTPoly) { return; }
@@ -78,12 +85,20 @@ void WeaponBase::InitTrail(const std::string& _texPath, UINT _length)
 	m_spTPoly->SetLength(_length);
 }
 
+//軌跡に今の刃の位置を1つ足す(各武器の Update で呼ぶ)
+// _tip ... 刃の先(ワールド)
+// _base ... 刃の根元(鍔・柄。ワールド)
 void WeaponBase::AddTrailPoint(const Math::Vector3& _tip, const Math::Vector3& _base)
 {
 	if (!m_spTPoly) { return; }
 	m_spTPoly->AddPoint(MakeTrailPoint(_tip, _base));
 }
 
+//刃の先から根元までを覆う、軌跡の点の行列を作る
+//KdTrailPolygon(eDefault) は「位置=帯の真ん中」「Right=帯の向きと長さ(中で×0.25)」として使う
+// _tip ... 刃の先
+// _base ... 刃の根元
+//戻り値 ... AddPoint に渡す行列
 Math::Matrix WeaponBase::MakeTrailPoint(const Math::Vector3& _tip, const Math::Vector3& _base) const
 {
 	Math::Matrix mat = Math::Matrix::Identity;
@@ -96,6 +111,7 @@ Math::Matrix WeaponBase::MakeTrailPoint(const Math::Vector3& _tip, const Math::V
 // 取得
 //=============================================
 
+//攻撃力を返す
 float WeaponBase::GetAttack()
 {
 	//武器倍率 × 強化倍率(1段階ごとに +20%)
@@ -106,6 +122,8 @@ float WeaponBase::GetAttack()
 // 設定
 //=============================================
 
+//攻撃判定を出すかをセット
+// _flg ... 出すか
 void WeaponBase::SetAttackFlg(bool _flg)
 {
 	m_attackFlg = _flg;
@@ -117,12 +135,16 @@ void WeaponBase::SetAttackFlg(bool _flg)
 
 }
 
+//当たり判定をするキャラを追加
+// _spCharacter ... 追加するキャラ
 void WeaponBase::AddAttackHitCharacterList(std::shared_ptr<CharacterBase> _spCharacter)
 {
 	//あたり判定リストにいれる
 	m_attackHitCharacterList.push_back(_spCharacter);
 }
 
+//当たり判定をするマップオブジェクトを追加
+// _spObj ... 追加するマップオブジェクト
 void WeaponBase::AddObjList(std::shared_ptr<MapBase> _spObj)
 {
 	m_objList.push_back(_spObj);
@@ -132,6 +154,7 @@ void WeaponBase::AddObjList(std::shared_ptr<MapBase> _spObj)
 // その他の処理
 //=============================================
 
+//武器の当たり判定を作る
 void WeaponBase::CreateWeaponHitCollider()
 {
 
@@ -161,6 +184,7 @@ std::optional<Math::Vector3> WeaponBase::FindAimAssistTarget(const Math::Vector3
 	return result;
 }
 
+// _path のコンボファイルを読んで m_comboList に入れる。失敗したら false（今のコンボはそのまま）
 bool WeaponBase::LoadCombo(const std::string& _path)
 {
 	ComboFileData data;
@@ -181,6 +205,8 @@ bool WeaponBase::LoadCombo(const std::string& _path)
 	return true;
 }
 
+//武器のステータスを読み込む
+// _filePath ... jsonのパス
 void WeaponBase::LoadWeaponStatus(const std::string& _filePath)
 {
 	WeaponStatus ws;
@@ -228,6 +254,8 @@ void WeaponBase::LoadWeaponStatus(const std::string& _filePath)
 	m_baseWeaponStatus = ws;
 }
 
+//武器のステータスを保存する
+// _filePath ... jsonのパス
 void WeaponBase::SaveWeaponStatus(const std::string& _filePath)
 {
 	nlohmann::json data;

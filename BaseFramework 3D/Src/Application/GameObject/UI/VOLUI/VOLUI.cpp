@@ -5,6 +5,7 @@
 #include"../../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 
+//初期化
 void VOLUI::Init()
 {
 	m_volChangeOpenFlg = false;
@@ -78,6 +79,7 @@ void VOLUI::Init()
 	}
 }
 
+//更新
 void VOLUI::Update()
 {
 	POINT mouse = MouseInfo::Instance().m_windowPos;
@@ -146,6 +148,7 @@ void VOLUI::Update()
 	}
 }
 
+//2Dの描画
 void VOLUI::DrawSprite()
 {
 
@@ -197,6 +200,8 @@ void VOLUI::DrawSprite()
 	}
 }
 
+//音量UIの位置をセット
+// _pos ... 位置(画面)
 void VOLUI::SetVolPos(Math::Vector2 _pos)
 {
 	m_volPos = _pos;
@@ -222,6 +227,8 @@ void VOLUI::SetVolPos(Math::Vector2 _pos)
 	}
 }
 
+// 音量 → つまみの中心のy
+// _index ... 音量の項目の番号
 float VOLUI::VolToThumbY(int _index) const
 {
 	const VolInfo& info = m_volInfo[_index];
@@ -230,6 +237,9 @@ float VOLUI::VolToThumbY(int _index) const
 	return bot + (top - bot) * info.m_vol;
 }
 
+// つまみの中心のy → 音量（0〜1）
+// _index ... 音量の項目の番号
+// _y ... つまみの中心のy
 float VOLUI::ThumbYToVol(int _index, float _y) const
 {
 	const VolInfo& info = m_volInfo[_index];
@@ -239,6 +249,7 @@ float VOLUI::ThumbYToVol(int _index, float _y) const
 	return std::clamp((_y - bot) / (top - bot), 0.0f, 1.0f);
 }
 
+// つまみの更新（ドラッグ・バーのクリック・ホイール）
 void VOLUI::VolThumbUpdate()
 {
 	POINT mouse = MouseInfo::Instance().m_windowPos;

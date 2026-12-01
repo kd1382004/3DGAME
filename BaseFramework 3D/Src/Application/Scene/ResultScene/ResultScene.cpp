@@ -29,6 +29,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 ResultScene::~ResultScene()
 {
 	if (m_spPlayerDeadBGM)
@@ -46,11 +47,13 @@ ResultScene::~ResultScene()
 // 基本の処理
 //=============================================
 
+//ImGuiの表示
 void ResultScene::ImGUI()
 {
 
 }
 
+//シーンの初期化
 void ResultScene::Init()
 {
 	//ショップの再入荷
@@ -135,6 +138,7 @@ void ResultScene::Init()
 // その他の処理
 //=============================================
 
+//BGMの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void ResultScene::ApplyBGMVolume()
 {
 	//倍率は鳴らし始めたときと同じ(0.3)
@@ -148,6 +152,7 @@ void ResultScene::ApplyBGMVolume()
 	}
 }
 
+//シーンのイベント(毎フレーム)
 void ResultScene::Event()
 {
 	MouseInfo::Instance().SetMouseFreeFlg(true);

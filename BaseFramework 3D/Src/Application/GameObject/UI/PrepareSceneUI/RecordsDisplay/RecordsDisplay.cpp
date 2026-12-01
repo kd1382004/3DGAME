@@ -18,6 +18,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void RecordsDisplay::Init()
 {
 	LoadTex();
@@ -27,6 +28,7 @@ void RecordsDisplay::Init()
 	ResetSelect();
 }
 
+//更新
 void RecordsDisplay::Update()
 {
 	// 開いているタブでなければ何もしない
@@ -54,6 +56,7 @@ void RecordsDisplay::Update()
 	}
 }
 
+//2Dの描画
 void RecordsDisplay::DrawSprite()
 {
 	// 開いているタブでなければ何もしない
@@ -77,6 +80,9 @@ void RecordsDisplay::DrawSprite()
 // 設定
 //=============================================
 
+//プレイ記録をセット(PrepareScene::Initから呼ばれる)
+//セットしたら、選んでいる記録を最初の枠に戻す
+// _gameRecord ... プレイ記録
 void RecordsDisplay::SetGameRecord(const GameRecord& _gameRecord)
 {
 	m_gameRecord = _gameRecord;
@@ -87,9 +93,14 @@ void RecordsDisplay::SetGameRecord(const GameRecord& _gameRecord)
 // その他の処理
 //=============================================
 
+//マウスと当たってるかを返す
+// _pos ... 四角の真ん中
+// _w ... 四角の横幅
+// _h ... 四角の高さ
+//戻り値 ... 当たっていたらtrue
 bool RecordsDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 {
-	// _pos … 中心座標(画面中央が0,0・上がプラス)
+	// _pos ... 中心座標(画面中央が0,0・上がプラス)
 	float left   = _pos.x - _w / 2.0f;
 	float right  = _pos.x + _w / 2.0f;
 	float top    = _pos.y - _h / 2.0f;
@@ -108,6 +119,7 @@ bool RecordsDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 	return false;
 }
 
+//画像の読み込み
 void RecordsDisplay::LoadTex()
 {
 	for (int i = 0; i < static_cast<int>(RecordsTex::TexSize); i++)
@@ -122,6 +134,9 @@ void RecordsDisplay::LoadTex()
 	}
 }
 
+//画像を1枚読み込む(読み込み済みなら何もしない)
+// _spTex ... 読み込んだ画像を入れる先
+// _path ... 画像のパス
 void RecordsDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path)
 {
 	if (_spTex) { return; }
@@ -133,6 +148,7 @@ void RecordsDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::s
 	}
 }
 
+//選んでいる記録を最初の枠に戻す(最新があれば最新、無ければランキング1位)
 void RecordsDisplay::ResetSelect()
 {
 	m_hoverIndex = -1;
@@ -149,6 +165,9 @@ void RecordsDisplay::ResetSelect()
 	}
 }
 
+//枠の番号の記録を返す
+// _index ... 枠の番号(0が最新のプレイ、1〜3がランキング)
+//戻り値 ... 記録(その枠に記録が無ければnullptr)
 const GameResult* RecordsDisplay::GetCardResult(int _index) const
 {
 	// 0 … 最新のプレイ
@@ -164,6 +183,9 @@ const GameResult* RecordsDisplay::GetCardResult(int _index) const
 	return &m_gameRecord.m_best[bestIndex];
 }
 
+//枠の真ん中の座標を返す
+// _index ... 枠の番号(0が最新のプレイ、1〜3がランキング)
+//戻り値 ... 座標
 Math::Vector2 RecordsDisplay::GetCardPos(int _index) const
 {
 	if (_index == 0) { return m_latestCardPos; }
@@ -171,6 +193,9 @@ Math::Vector2 RecordsDisplay::GetCardPos(int _index) const
 	return { m_rankingCardPos.x, m_rankingCardPos.y - m_rankingSpace * (_index - 1) };
 }
 
+//記録の順位を返す
+// _index ... 枠の番号(0が最新のプレイ、1〜3がランキング)
+//戻り値 ... 順位(1〜3。ランキングに入っていなければ0)
 int RecordsDisplay::GetRank(int _index) const
 {
 	// ランキングの枠なら、そのまま順位
@@ -191,12 +216,20 @@ int RecordsDisplay::GetRank(int _index) const
 	return 0;
 }
 
+//画像の横幅を返す(読み込めていなければ0)
+// _spTex ... 画像
+//戻り値 ... 横幅
 float RecordsDisplay::GetTexW(const std::shared_ptr<KdTexture>& _spTex) const
 {
 	if (!_spTex) { return 0.0f; }
 	return static_cast<float>(_spTex->GetWidth());
 }
 
+//数字を描いたときの横幅を返す
+// _num ... 数字
+// _digit ... 桁数(足りない分は0で埋める。-1ならそのまま)
+// _separator ... 3桁区切りにするか
+//戻り値 ... 横幅
 float RecordsDisplay::GetNumW(long _num, int _digit, bool _separator) const
 {
 	// NumDrawと同じ数え方(桁数 + 3桁区切りのカンマ)
@@ -210,12 +243,22 @@ float RecordsDisplay::GetNumW(long _num, int _digit, bool _separator) const
 	return 9.0f * m_numSize * glyphs;
 }
 
+//画像を描く
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _pivot ... 基準点({0.5,0.5}で真ん中、{0,0.5}で左端)
 void RecordsDisplay::DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
 	DrawTexSize(_spTex, _pos, static_cast<float>(_spTex->GetWidth()), static_cast<float>(_spTex->GetHeight()), _pivot);
 }
 
+//大きさを指定して描く(武器アイコン・「:」「/」用)
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _w ... 横幅
+// _h ... 高さ
+// _pivot ... 基準点({0.5,0.5}で真ん中)
 void RecordsDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
@@ -227,18 +270,35 @@ void RecordsDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const
 		nullptr, &kWhiteColor, _pivot);
 }
 
+//画像を左から並べて描く
+// _spTex ... 描く画像
+// _x ... 左端のx
+// _y ... 上下中央のy
+//戻り値 ... 描いた画像の右端のx
 float RecordsDisplay::DrawTexL(const std::shared_ptr<KdTexture>& _spTex, float _x, float _y)
 {
 	DrawTex(_spTex, { _x, _y }, m_pivotLeft);
 	return _x + GetTexW(_spTex);
 }
 
+//数字を左から並べて描く
+// _num ... 数字
+// _x ... 左端のx
+// _y ... 上下中央のy
+// _color ... 色
+// _digit ... 桁数(足りない分は0で埋める。-1ならそのまま)
+//戻り値 ... 描いた数字の右端のx
 float RecordsDisplay::DrawNumL(long _num, float _x, float _y, const Math::Color& _color, int _digit)
 {
 	NumDraw::GetInstance().Draw(_num, LAligned, { _x, _y }, _color, m_numSize, false, _digit);
 	return _x + GetNumW(_num, _digit);
 }
 
+//「:」や「/」を数字と同じ大きさで描く
+// _tex ... RecordsTex::NumColon か RecordsTex::NumSlash
+// _x ... 左端のx
+// _y ... 上下中央のy
+//戻り値 ... 描いた右端のx
 float RecordsDisplay::DrawNumSymbol(RecordsTex _tex, float _x, float _y)
 {
 	// 数字1文字と同じ大きさ(9×14pxを拡大)
@@ -253,6 +313,12 @@ float RecordsDisplay::DrawNumSymbol(RecordsTex _tex, float _x, float _y)
 	return _x + w;
 }
 
+//数字と単位を右揃えで描く(「48体」「320 G」など)
+// _num ... 数字
+// _spUnit ... 単位の画像(nullptrなら数字だけ)
+// _right ... 右端のx
+// _y ... 上下中央のy
+// _separator ... 3桁区切りにするか
 void RecordsDisplay::DrawNumUnitR(long _num, const std::shared_ptr<KdTexture>& _spUnit, float _right, float _y, bool _separator)
 {
 	// 単位を右端にそろえて、数字はそのすぐ左に右揃え
@@ -266,6 +332,10 @@ void RecordsDisplay::DrawNumUnitR(long _num, const std::shared_ptr<KdTexture>& _
 	NumDraw::GetInstance().Draw(_num, RAligned, { numRight, _y }, m_numColor, m_numSize, _separator);
 }
 
+//プレイ時間を右揃えで描く(分:秒。「08:54」)
+// _timeSc ... プレイ時間(秒)
+// _right ... 右端のx
+// _y ... 上下中央のy
 void RecordsDisplay::DrawTimeR(float _timeSc, float _right, float _y)
 {
 	const int timeSc = static_cast<int>(_timeSc);
@@ -281,6 +351,10 @@ void RecordsDisplay::DrawTimeR(float _timeSc, float _right, float _y)
 	NumDraw::GetInstance().Draw(mine, RAligned, { colonLeft, _y }, m_numColor, m_numSize, false, 2);
 }
 
+//プレイした日時を左から描く(月/日 時:分。「11/20 21:59」)
+// _playDate ... プレイした日時(time_tの値)
+// _x ... 左端のx
+// _y ... 上下中央のy
 void RecordsDisplay::DrawDateL(long long _playDate, float _x, float _y)
 {
 	// 日時が入っていない(前のセーブデータ)ときは出さない
@@ -302,6 +376,8 @@ void RecordsDisplay::DrawDateL(long long _playDate, float _x, float _y)
 	DrawNumL(local.tm_min, x, _y, m_dateColor, 2);
 }
 
+//記録1件分の枠を描く
+// _index ... 枠の番号(0が最新のプレイ、1〜3がランキング)
 void RecordsDisplay::DrawCard(int _index)
 {
 	const GameResult* pResult = GetCardResult(_index);
@@ -384,6 +460,11 @@ void RecordsDisplay::DrawCard(int _index)
 	}
 }
 
+//記録が無い枠の枠組み(背景・点線・順位)を描く
+// _index ... 枠の番号(0が最新のプレイ、1〜3がランキング)
+// _pos ... 枠の中心
+// _left ... 枠の左端
+// _top ... 枠の上端
 void RecordsDisplay::DrawEmptyCard(int _index, const Math::Vector2& _pos, float _left, float _top)
 {
 	//背景
@@ -406,6 +487,7 @@ void RecordsDisplay::DrawEmptyCard(int _index, const Math::Vector2& _pos, float 
 	DrawTex(GetTex(RecordsTex::CardDividerV), { _left + m_cardPad + m_colDivider2X, line2Y + 2.0f });
 }
 
+//記録の詳細を描く(選んでいる記録)
 void RecordsDisplay::DrawDetail()
 {
 	//背景
@@ -486,9 +568,9 @@ void RecordsDisplay::DrawDetail()
 	}
 	y -= rowSpace;
 
-	//ポーション
-	DrawTexL(GetTex(RecordsTex::Potion), textLeft, y);
-	DrawNumUnitR(carryIn.m_potionNum, GetTex(RecordsTex::Count), numRight, y);
+	//消費アイテム
+	DrawTexL(GetTex(RecordsTex::Consumable), textLeft, y);
+	DrawNumUnitR(carryIn.m_consumableNum, GetTex(RecordsTex::Count), numRight, y);
 	y -= rowSpace;
 
 	//所持金

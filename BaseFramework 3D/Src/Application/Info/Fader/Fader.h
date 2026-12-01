@@ -22,7 +22,7 @@ public:
 	//---- コンストラクタ・デストラクタ ----
 
 	//コンストラクタ
-	// _duration  ... フェードにかける時間(秒)
+	// _duration ... フェードにかける時間(秒)
 	// _initState ... 最初の状態
 	Fader(float _duration = 0.5f, FadeState _initState = FadeState::Hidden)
 		: m_state(_initState)

@@ -63,7 +63,7 @@ protected:
 
 	//フェード(ディゾルブ)をかけてモデルを描く
 	//消え終わっていたら何も描かない
-	// _model  ... 描くモデル
+	// _model ... 描くモデル
 	// _isEdge ... ディゾルブの縁を光らせるか(影の描画では false)
 	void DrawModelWithFade(KdModelWork& _model, bool _isEdge = true);
 

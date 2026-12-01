@@ -1,8 +1,8 @@
 ﻿//---- 自分のヘッダー ----
 #include "ItemGetUIController.h"							//アイテム入手の表示
 
-//---- ポーション ----
-#include"../../Potions/PotionTexInfo/PotionTexInfo.h"		//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../../Info/ItemTexInfo/ItemTexInfo.h"		//アイテムの名前・画像情報
 
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"					//数字の画像描画
@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ItemGetUIController::Init()
 {
 	if (!m_spBackTex)
@@ -34,13 +35,14 @@ void ItemGetUIController::Init()
 		m_spBack2Tex->Load("Asset/Textures/GameUI/Item/ItemGetUI/Get.png");
 	}
 
-	if (!m_spPotionTexInfo)
+	if (!m_spConsumableTexInfo)
 	{
-		m_spPotionTexInfo = std::make_shared<PotionTexInfo>();
+		m_spConsumableTexInfo = std::make_shared<ItemTexInfo>();
 	}
 
 }
 
+//更新前の処理
 void ItemGetUIController::PreUpdate()
 {
 	//リストの管理
@@ -60,6 +62,7 @@ void ItemGetUIController::PreUpdate()
 	}
 }
 
+//更新
 void ItemGetUIController::Update()
 {
 	float delta = DeltaTime::Instance().GetGameDeltaTime();
@@ -97,6 +100,7 @@ void ItemGetUIController::Update()
 
 }
 
+//2Dの描画
 void ItemGetUIController::DrawSprite()
 {
 
@@ -141,22 +145,25 @@ void ItemGetUIController::DrawSprite()
 // 設定
 //=============================================
 
+//手に入れたアイテムを表示に追加
+// _item ... 手に入れたアイテム
+// _type ... アイテムの種類
 void ItemGetUIController::AddGetItemList(GetItem _item, ItemType _type)
 {
 
-	if (!m_spPotionTexInfo) { return; }
+	if (!m_spConsumableTexInfo) { return; }
 
 
 	switch (_type)
 	{
-	case Potion:
+	case Consumable:
 
-		_item.m_spIconTex = m_spPotionTexInfo->GetPotionIcon(_item.m_ID);
-		_item.m_spNameTex = m_spPotionTexInfo->GetPotionName(_item.m_ID);
+		_item.m_spIconTex = m_spConsumableTexInfo->GetConsumableIcon(_item.m_ID);
+		_item.m_spNameTex = m_spConsumableTexInfo->GetConsumableNameTex(_item.m_ID);
 		break;
 	case WeaponsStrengthening:
-		_item.m_spIconTex = m_spPotionTexInfo->GetWeaponsStrengtheningItemIcon(_item.m_ID);
-		_item.m_spNameTex = m_spPotionTexInfo->GetWeaponsStrengtheningItemName(_item.m_ID);
+		_item.m_spIconTex = m_spConsumableTexInfo->GetWeaponsStrengtheningItemIcon(_item.m_ID);
+		_item.m_spNameTex = m_spConsumableTexInfo->GetWeaponsStrengtheningItemName(_item.m_ID);
 		break;
 	default:
 		break;

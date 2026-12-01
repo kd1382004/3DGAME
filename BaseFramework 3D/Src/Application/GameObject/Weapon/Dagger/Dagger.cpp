@@ -18,6 +18,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void Dagger::Init()
 {
 	m_weaponStatusFilePath = "Asset/Data/ObjeData/Weapon/Dagger/BaseWeaponStatus.json";
@@ -78,6 +79,7 @@ void Dagger::Init()
 	m_animePercentPolyEnd = 0.35;
 }
 
+//更新
 void Dagger::Update()
 {
 	WeaponBase::Update();
@@ -239,6 +241,7 @@ void Dagger::Update()
 	if (m_tPolyFlg) { AddTrailPoint(currTipPos, currBasePos); }
 }
 
+//ライトありの描画
 void Dagger::DrawLit()
 {
 	if (!m_spWeaponModel) { return; }
@@ -252,6 +255,8 @@ void Dagger::DrawLit()
 // 設定
 //=============================================
 
+//溜めている時間をセット(溜め段階のエフェクトも切り替える)
+// _time ... 溜めている時間
 void Dagger::SetNowChargeTime(float _time)
 {
 	m_chargeTime = _time;
@@ -378,6 +383,8 @@ void Dagger::SetNowChargeTime(float _time)
 	}
 }
 
+//攻撃判定を出すかをセット
+// _flg ... 出すか
 void Dagger::SetAttackFlg(bool _flg)
 {
 	WeaponBase::SetAttackFlg(_flg);
@@ -421,6 +428,7 @@ void Dagger::SetAttackFlg(bool _flg)
 // その他の処理
 //=============================================
 
+//溜め攻撃を出す
 void Dagger::ChargeAttackPlay()
 {
 	if (m_chargeLV > 0 && m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_lv > 0)
@@ -485,6 +493,7 @@ void Dagger::ChargeAttackPlay()
 
 }
 
+//武器の音を止める
 void Dagger::StopWeaponSE()
 {
 	if (m_spChargeSE)
@@ -523,6 +532,9 @@ void Dagger::StopWeaponSE()
 // 取得
 //=============================================
 
+//このフレームですでに当たったキャラか
+// _spChara ... 調べるキャラ
+//戻り値 ... 当たっていたらtrue
 bool Dagger::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _spChara)
 {
 	for (auto& wp : m_hitCharactersList)

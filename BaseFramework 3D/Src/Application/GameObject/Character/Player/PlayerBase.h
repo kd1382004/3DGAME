@@ -22,7 +22,7 @@ class PlayerAccessory;
 //UI
 class UIManager;
 class UIMap_Player;
-class SkillGage;
+class SkillGauge;
 
 //武器
 class WeaponBase;
@@ -32,7 +32,7 @@ class EffectManager;
 class DamageOverlay;
 
 //LV
-class PlayreLV;
+class PlayerLV;
 
 //操作ごとに割り当てるキー
 struct ActionKeyConfig
@@ -67,8 +67,10 @@ struct ActionKeyConfig
 	//ロックオン(する・外す)
 	int m_lockOn = VK_TAB;
 
-	//ロックオンの切り替え(左・右)
+	//ロックオンの切り替え(左)
 	int m_lockOnLeft = 'Q';
+
+	//ロックオンの切り替え(右)
 	int m_lockOnRight = 'E';
 };
 
@@ -106,8 +108,8 @@ public:
 
 	//---- 取得 ----
 
-	//ポーションのインベントリリストを取得
-	const std::vector<Inventory>& GetPotionsInventoryList();
+	//消費アイテムのインベントリリストを取得
+	const std::vector<Inventory>& GetConsumableInventoryList();
 
 	//武器強化素材のインベントリリストを取得
 	const std::vector<Inventory>& GetWeaponsStrengtheningInventoryList();
@@ -150,9 +152,9 @@ public:
 
 	//---- 設定 ----
 
-	//ポーションのインベントリリストを設定
-	// _potions ... 設定するポーションのリスト
-	void SetPotionsInventoryList(const std::vector<Inventory>& _potions);
+	//消費アイテムのインベントリリストを設定
+	// _consumable ... 設定する消費アイテムのリスト
+	void SetConsumableInventoryList(const std::vector<Inventory>& _consumable);
 
 	//武器強化素材のインベントリリストを設定
 	// _weapons ... 設定する武器強化素材のリスト
@@ -202,7 +204,7 @@ public:
 	void SetEffectManager(std::shared_ptr<EffectManager>_spEffectManager);
 
 	//HPMax増加
-	//_flg...増加分体力を回復するか
+	// _flg ... 増加分体力を回復するか
 	// _boost ... 増やす量
 	void AddMaxHP(int _boost, bool _flg = false);
 
@@ -213,7 +215,7 @@ public:
 	// _LV ... レベル
 	void SetLV(int _LV)override;
 
-	//_gainedExp...経験値量
+	// _gainedExp ... 経験値量
 	void AddExp(int _gainedExp);
 
 	//アクセサリーの管理をセット
@@ -233,12 +235,12 @@ public:
 	void ReloadCombo();
 
 	//攻撃をくらった処理
-	//_damage ... ダメージ量
-	//_knockbackDistance ... ふっとばし距離
-	//_knockbackDir ... ふっとばし方向
+	// _damage ... ダメージ量
+	// _knockbackDistance ... ふっとばし距離
+	// _knockbackDir ... ふっとばし方向
 	// _hitStunTime ... のけぞり時間
-	//_isCritical ... クリティカルかどうか
-	//_ignoreRate ... 防御無視
+	// _isCritical ... クリティカルかどうか
+	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置(無ければnullptr)
 	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr)override;
 
@@ -330,7 +332,7 @@ protected:
 	//---- メンバ変数 ----
 
 	//レベルの管理
-	std::shared_ptr<PlayreLV>m_spPlayerLV;
+	std::shared_ptr<PlayerLV>m_spPlayerLV;
 
 	//エフェクトマネージャー
 	std::weak_ptr<EffectManager> m_wpEffectManager;
@@ -392,7 +394,7 @@ protected:
 	std::weak_ptr<UIMap_Player>m_wpUIMap_Player;
 
 	//スキルゲージ
-	std::weak_ptr<SkillGage>m_wpSkillGauge;
+	std::weak_ptr<SkillGauge>m_wpSkillGauge;
 
 	//回避
 	bool m_evasionAnimeFlg = false;
@@ -516,7 +518,7 @@ protected:
 	//武器の更新
 	void WeaponUpdate();
 
-	//_filePath ... ファイルパスを書く
+	// _filePath ... ファイルパスを書く
 	void LoadKeyConfig(std::string _filePath);
 
 	//キー設定をファイルに保存する
@@ -562,6 +564,4 @@ protected:
 
 	//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
 	std::optional<Math::Vector3> GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon);
-
-	void AimToNearestEnemy(const std::shared_ptr<WeaponBase>& _spWeapon);
 };

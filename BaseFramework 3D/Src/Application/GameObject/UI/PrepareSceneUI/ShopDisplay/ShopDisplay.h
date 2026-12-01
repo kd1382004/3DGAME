@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include"../../UIBase.h"
 #include"../../../../Scene/SceneManager.h"
-#include"../../../Potions/PotionsType.h"
+#include"../../../Consumable/ConsumableType.h"
 #include"../../../../Info/NumDraw/NumDraw.h"
 
 class PrepareScene;
@@ -48,15 +48,15 @@ public:
 		return std::vector<bool>(m_weaponOwned, m_weaponOwned + PlayerWeaponInfoSize);
 	}
 
-	//持っているポーションの合計を返す
-	//戻り値 ... ポーションの合計
-	int GetPotionTotal() const
+	//持っている消費アイテムの合計を返す
+	//戻り値 ... 消費アイテムの合計
+	int GetConsumableTotal() const
 	{
-		//全種類のポーションの数を足す
+		//全種類の消費アイテムの数を足す
 		int total = 0;
-		for (int i = 0; i < PotionsTypeMax; i++)
+		for (int i = 0; i < ConsumableTypeMax; i++)
 		{
-			total += m_potionHave[i];
+			total += m_consumableHave[i];
 		}
 		return total;
 	}
@@ -92,7 +92,7 @@ private:
 	//タブ
 	enum class ShopTab
 	{
-		Consumable,	// 消耗品(ポーション)
+		Consumable,	// 消費アイテム
 		Material,	// 素材(強化素材)
 		Weapon,		// 武器
 		TabSize
@@ -248,8 +248,8 @@ private:
 	//買う・売る数(消耗品・素材だけ)
 	int m_count = 1;
 
-	//ポーションの商品
-	ShopItem m_potionItem[PotionsTypeMax];
+	//消費アイテムの商品
+	ShopItem m_consumableItem[ConsumableTypeMax];
 
 	//強化素材の商品
 	ShopItem m_materialItem[MaterialTypeMax];
@@ -257,8 +257,8 @@ private:
 	//武器の商品
 	ShopItem m_weaponItem[PlayerWeaponInfoSize];
 
-	//持っているポーションの数
-	int m_potionHave[PotionsTypeMax] = {};
+	//持っている消費アイテムの数
+	int m_consumableHave[ConsumableTypeMax] = {};
 
 	//持っている強化素材の数(Crystal1, Crystal2)
 	int m_materialHave[MaterialTypeMax] = {};
@@ -295,8 +295,8 @@ private:
 	//ボタンの画像
 	std::shared_ptr<KdTexture> m_spButtonTex[static_cast<int>(ShopButton::ButtonSize)][static_cast<int>(ButtonState::StateSize)];
 
-	//ポーションの画像
-	std::shared_ptr<KdTexture> m_spPotionTex[PotionsTypeMax][static_cast<int>(ItemTex::ItemTexSize)];
+	//消費アイテムの画像
+	std::shared_ptr<KdTexture> m_spConsumableTex[ConsumableTypeMax][static_cast<int>(ItemTex::ItemTexSize)];
 
 	//武器の画像
 	std::shared_ptr<KdTexture> m_spWeaponTex[PlayerWeaponInfoSize][static_cast<int>(ItemTex::ItemTexSize)];
@@ -526,7 +526,7 @@ private:
 
 	//画像を描く
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
+	// _pos ... _pivotの点の位置
 	// _scale ... 元画像に対する倍率
 	// _pivot ... 基準点({0.5,0.5}で真ん中、{0,1}で左上)
 	void DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _scale = 1.0f,
@@ -534,25 +534,25 @@ private:
 
 	//大きさを指定して描く(つまみの中央を伸ばすとき用)
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
-	// _w     ... 横幅
-	// _h     ... 高さ
+	// _pos ... _pivotの点の位置
+	// _w ... 横幅
+	// _h ... 高さ
 	// _pivot ... 基準点({0.5,0.5}で真ん中)
 	void DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h,
 		const Math::Vector2& _pivot = { 0.5f, 0.5f });
 
 	//数字を描く
-	// _num       ... 描く数字
-	// _aligned   ... どちらの端で揃えるか
-	// _pos       ... x は _aligned で揃える側の端、y は数字の上下の真ん中
-	// _size       ... 大きさ
+	// _num ... 描く数字
+	// _aligned ... どちらの端で揃えるか
+	// _pos ... x は _aligned で揃える側の端、y は数字の上下の真ん中
+	// _size ... 大きさ
 	// _separator ... 3桁ごとに「,」を入れるか
-	// _maxW      ... 超えてはいけない横幅(0なら制限なし。超えるときは横を縮める)
+	// _maxW ... 超えてはいけない横幅(0なら制限なし。超えるときは横を縮める)
 	void DrawNum(long _num, Aligned _aligned, const Math::Vector2& _pos, float _size = 2.0f, bool _separator = false, float _maxW = 0.0f);
 
 	//値段の列(ラベル・数字・「G」)を描く
-	// _label   ... ラベルの画像(購入価格・売却価格)
-	// _price   ... 値段
+	// _label ... ラベルの画像(購入価格・売却価格)
+	// _price ... 値段
 	// _centerX ... 列の真ん中のx
 	void DrawPrice(ShopTex _label, long _price, float _centerX);
 
@@ -562,7 +562,7 @@ private:
 
 	//ボタンを描く(押せるか・カーソルが乗っているかで画像を変える)
 	// _button ... ボタンの種類
-	// _pos    ... ボタンの真ん中
+	// _pos ... ボタンの真ん中
 	// _enable ... 押せるか
 	void DrawButton(ShopButton _button, const Math::Vector2& _pos, bool _enable);
 
@@ -599,10 +599,10 @@ private:
 	std::vector<HaveItem> GetHaveList() const;
 
 	//数字を描いたときの横幅を返す(_maxWで縮んだ後の幅)
-	// _num       ... 数字
-	// _size       ... 大きさ
+	// _num ... 数字
+	// _size ... 大きさ
 	// _separator ... 3桁ごとに「,」を入れるか
-	// _maxW      ... 超えてはいけない横幅(0なら制限なし)
+	// _maxW ... 超えてはいけない横幅(0なら制限なし)
 	//戻り値 ... 横幅
 	float GetNumWidth(long _num, float _size = 2.0f, bool _separator = false, float _maxW = 0.0f) const;
 
@@ -627,7 +627,7 @@ private:
 
 	//消耗品・素材の画像を返す(今のタブ)
 	// _index ... 商品の番号
-	// _tex   ... 画像の種類
+	// _tex ... 画像の種類
 	//戻り値 ... 画像
 	const std::shared_ptr<KdTexture>& GetStackTex(int _index, ItemTex _tex) const;
 
@@ -635,8 +635,8 @@ private:
 
 	//マウスと当たってるかを返す
 	// _pos ... 四角の真ん中
-	// _w   ... 四角の横幅
-	// _h   ... 四角の高さ
+	// _w ... 四角の横幅
+	// _h ... 四角の高さ
 	//戻り値 ... 当たっていたらtrue
 	bool MouseHit(const Math::Vector2& _pos, float _w, float _h) const;
 
@@ -645,11 +645,11 @@ private:
 
 	//画像を1枚読み込む(読み込み済みなら何もしない)
 	// _spTex ... 読み込んだ画像を入れる先
-	// _path  ... 画像のパス
+	// _path ... 画像のパス
 	void LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path);
 
 	//JSONファイルを読む(無い・壊れているときは空のオブジェクト)
-	// _path  ... ファイルのパス
+	// _path ... ファイルのパス
 	// _isLog ... ファイルが無いときにログを出すか
 	//戻り値 ... 読んだデータ
 	nlohmann::json ReadJson(const std::string& _path, bool _isLog);
@@ -661,63 +661,63 @@ private:
 
 	//マスターデータから値段を読む
 	// _master ... マスターデータ
-	// _key    ... 配列の名前
-	// _items  ... 値段を入れる商品の配列
-	// _num    ... 商品の種類数
+	// _key ... 配列の名前
+	// _items ... 値段を入れる商品の配列
+	// _num ... 商品の種類数
 	void ReadPrice(const nlohmann::json& _master, const char* _key, ShopItem* _items, int _num);
 
 	//在庫のデータから在庫を読む
 	// _stock ... 在庫のデータ
-	// _key   ... 配列の名前
+	// _key ... 配列の名前
 	// _items ... 在庫を入れる商品の配列
-	// _num   ... 商品の種類数
+	// _num ... 商品の種類数
 	void ReadStock(const nlohmann::json& _stock, const char* _key, ShopItem* _items, int _num);
 
 	//持ち物のデータから持っている数を読む
 	// _inventory ... 持ち物のデータ
-	// _key       ... 配列の名前
-	// _have      ... 持っている数を入れる配列
-	// _num       ... 種類数
+	// _key ... 配列の名前
+	// _have ... 持っている数を入れる配列
+	// _num ... 種類数
 	void ReadHave(const nlohmann::json& _inventory, const char* _key, int* _have, int _num);
 
 	//配列 _key の中で "id" が合う要素の "stock" に在庫を書く
 	//(ファイルに無いidは書かない。順番が違っても id で合わせる)
-	// _data  ... 書き換えるデータ
-	// _key   ... 配列の名前
+	// _data ... 書き換えるデータ
+	// _key ... 配列の名前
 	// _items ... 商品の配列
-	// _num   ... 商品の種類数
+	// _num ... 商品の種類数
 	void WriteStock(nlohmann::json& _data, const char* _key, const ShopItem* _items, int _num);
 
 	//配列 _key の中で "id" が合う要素の "num" に持っている数を書く
 	// _data ... 書き換えるデータ
-	// _key  ... 配列の名前
+	// _key ... 配列の名前
 	// _have ... 持っている数の配列
-	// _num  ... 種類数
+	// _num ... 種類数
 	void WriteHave(nlohmann::json& _data, const char* _key, const int* _have, int _num);
 
 	//配列 _key の中で "id" が合う要素の "owned" に持っているかを書く
-	// _data  ... 書き換えるデータ
-	// _key   ... 配列の名前
+	// _data ... 書き換えるデータ
+	// _key ... 配列の名前
 	// _owned ... 持っているかの配列
-	// _num   ... 種類数
+	// _num ... 種類数
 	void WriteOwned(nlohmann::json& _data, const char* _key, const bool* _owned, int _num);
 
 	//つまみの長さと位置を計算する
 	// _scroll ... 計算するスクロール
-	// _total  ... 並ぶものの数
+	// _total ... 並ぶものの数
 	void ScrollCalc(HScroll& _scroll, int _total);
 
 	//スクロールの更新(ドラッグ・レールのクリック・ホイール)
-	// _scroll   ... 更新するスクロール
-	// _total    ... 並ぶものの数
+	// _scroll ... 更新するスクロール
+	// _total ... 並ぶものの数
 	// _panelPos ... ホイールが効くパネルの真ん中
-	// _panelW   ... ホイールが効くパネルの横幅
-	// _panelH   ... ホイールが効くパネルの高さ
+	// _panelW ... ホイールが効くパネルの横幅
+	// _panelH ... ホイールが効くパネルの高さ
 	void ScrollUpdate(HScroll& _scroll, int _total, const Math::Vector2& _panelPos, float _panelW, float _panelH);
 
 	//スクロールバーを描く
 	// _scroll ... 描くスクロール
-	// _track  ... レールの画像
+	// _track ... レールの画像
 	void ScrollDraw(const HScroll& _scroll, ShopTex _track);
 
 	//買う・売るボタンが押されたかを調べて、押されたら下の関数を呼ぶ(Updateから呼ぶ)

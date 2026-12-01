@@ -8,6 +8,7 @@
 #include"../../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 
+//初期化
 void PrepareButton::Init()
 {
 	ButtonBase::Init();
@@ -32,6 +33,7 @@ void PrepareButton::Init()
 	m_ImGUIName = "PrepareButton";
 }
 
+//更新(押されたら準備シーンへ)
 void PrepareButton::Update()
 {
 

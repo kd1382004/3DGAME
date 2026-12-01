@@ -29,8 +29,8 @@ public:
 	//---- 設定 ----
 
 	//編集する相手をセット(PrepareScene::Init で呼ぶ)
-	// _spScene        ... 準備シーン(タブの切り替えに使う)
-	// _spCampManager  ... キャンプの管理
+	// _spScene ... 準備シーン(タブの切り替えに使う)
+	// _spCampManager ... キャンプの管理
 	void SetTargets(const std::shared_ptr<PrepareScene>& _spScene, const std::shared_ptr<CampManager>& _spCampManager);
 
 	//---- 基本の処理 ----
@@ -141,8 +141,8 @@ private:
 	//マウスの位置からレイ(カメラから奥へ向かう線)を作る
 	// _rayPos ... レイの始まり
 	// _rayDir ... レイの向き
-	// _range  ... レイの長さ
-	//戻り値   ... 作れたらtrue
+	// _range ... レイの長さ
+	//戻り値 ... 作れたらtrue
 	bool MakeMouseRay(Math::Vector3& _rayPos, Math::Vector3& _rayDir, float& _range) const;
 
 	//マウスの下にある置物を探す
@@ -150,7 +150,7 @@ private:
 	std::pair<int, Math::Vector3> PickObject() const;
 
 	//マウスのレイと、高さ _y の水平な面が交わる所
-	// _y   ... 面の高さ
+	// _y ... 面の高さ
 	// _out ... 交わる所
 	//戻り値 ... 交わればtrue
 	bool MouseOnPlaneY(float _y, Math::Vector3& _out) const;

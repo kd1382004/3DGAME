@@ -8,6 +8,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//コンストラクタ
 ComboStepEditor::ComboStepEditor()
 {
 	m_isDirty = false;
@@ -31,6 +32,8 @@ ComboStepEditor::ComboStepEditor()
 // 基本の処理
 //=============================================
 
+// 毎フレーム呼ぶ（画面を描く）
+// _open ... ウィンドウを開いているか
 void ComboStepEditor::Draw(bool* _open)
 {
 	// 表示する名前：未保存なら末尾に「 *」を付ける
@@ -454,6 +457,7 @@ void ComboStepEditor::Draw(bool* _open)
 	m_resetLayout = false;
 }
 
+// 「開く」「名前を付けて保存」「新規」のポップアップ
 void ComboStepEditor::DrawFilePopups()
 {
 	//==============================
@@ -679,6 +683,8 @@ void ComboStepEditor::DrawFilePopups()
 	}
 }
 
+// 詳細の「アニメーション名」を描く（一覧があればコンボボックス、なければ InputText）
+// _step ... 編集する段
 void ComboStepEditor::DrawAnimeNameSelect(ComboStep& _step)
 {
 	// 一覧が空（モデル未設定・読み込み失敗）なら、手で打てるように InputText のまま
@@ -729,6 +735,7 @@ void ComboStepEditor::DrawAnimeNameSelect(ComboStep& _step)
 	}
 }
 
+// プレビューの画面（下の領域の中身）
 void ComboStepEditor::DrawPreview()
 {
 	//==============================
@@ -829,6 +836,7 @@ void ComboStepEditor::DrawPreview()
 	DrawComboTimeline();
 }
 
+// 全段を横に並べたタイムラインを描く
 void ComboStepEditor::DrawComboTimeline()
 {
 	const int num = static_cast<int>(m_steps.size());
@@ -937,6 +945,7 @@ void ComboStepEditor::DrawComboTimeline()
 	ImGui::TextColored(ImVec4(1.00f, 0.40f, 1.00f, 1.0f), U8("│再生位置"));
 }
 
+//モデルを映す専用ウィンドウ
 void ComboStepEditor::DrawPreviewWindow()
 {
 	// 最初だけ画面の右側に出す（あとは動かした位置が imgui.ini に残る）
@@ -1034,6 +1043,8 @@ void ComboStepEditor::DrawPreviewWindow()
 //==============================
 // 連続再生プレビュー（第6章）
 //==============================
+// アニメーションの長さ（フレーム）。見つからなければ 0
+// _name ... アニメーション名
 float ComboStepEditor::GetAnimeLength(const std::string& _name) const
 {
 	for (const AnimeInfo& info : m_animeList)
@@ -1047,6 +1058,7 @@ float ComboStepEditor::GetAnimeLength(const std::string& _name) const
 // 設定
 //=============================================
 
+// 末尾に追加
 void ComboStepEditor::AddStep()
 {
 	PushUndo();
@@ -1062,6 +1074,7 @@ void ComboStepEditor::AddStep()
 // その他の処理
 //=============================================
 
+// _path のファイルを開く（成功したら編集中のデータを入れ替える）
 bool ComboStepEditor::LoadFromFile(const std::string& _path)
 {
 	ComboFileData data;
@@ -1087,6 +1100,7 @@ bool ComboStepEditor::LoadFromFile(const std::string& _path)
 	return true;
 }
 
+// _path に保存する（成功したら m_filePath も _path にする）
 bool ComboStepEditor::SaveToFile(const std::string& _path)
 {
 	ComboFileData data;
@@ -1107,6 +1121,7 @@ bool ComboStepEditor::SaveToFile(const std::string& _path)
 	return true;
 }
 
+// kComboRoot の下の .json を集める（「開く」の一覧用）
 void ComboStepEditor::RefreshFileList()
 {
 	m_fileList.clear();
@@ -1125,6 +1140,8 @@ void ComboStepEditor::RefreshFileList()
 	std::sort(m_fileList.begin(), m_fileList.end());
 }
 
+//指定した状態を履歴に積む
+// _state ... 積む状態
 void ComboStepEditor::PushUndoState(const std::vector<ComboStep>& _state)
 {
 	m_undoStack.push_back(_state);
@@ -1139,6 +1156,8 @@ void ComboStepEditor::PushUndoState(const std::vector<ComboStep>& _state)
 	m_redoStack.clear();
 }
 
+// 検査のエラーがあれば確認してから保存する
+// _path ... 保存するパス
 void ComboStepEditor::RequestSave(const std::string& _path)
 {
 	// 検査のエラーがあれば「それでも保存しますか？」を出す
@@ -1151,6 +1170,7 @@ void ComboStepEditor::RequestSave(const std::string& _path)
 	SaveToFile(_path);
 }
 
+// プレビューの再生（Space キー）
 void ComboStepEditor::TogglePreviewPlay()
 {
 	// 段がない・モデルがないときは再生できない
@@ -1172,17 +1192,20 @@ void ComboStepEditor::TogglePreviewPlay()
 	m_preview.m_playing = true;
 }
 
+// ファイル
 void ComboStepEditor::NewFile()
 {
 	m_requestNewPopup = true;
 }
 
+//ファイルを開く
 void ComboStepEditor::OpenFile()
 {
 	RefreshFileList();
 	m_requestOpenPopup = true;
 }
 
+//上書き保存
 void ComboStepEditor::Save()
 {
 	// 新規（まだファイルがない）なら、名前を付けて保存へ
@@ -1194,6 +1217,7 @@ void ComboStepEditor::Save()
 	RequestSave(m_filePath);
 }
 
+//名前を付けて保存
 void ComboStepEditor::SaveAs()
 {
 	// 今のファイルの「持ち主/武器」を初期値にする
@@ -1206,6 +1230,7 @@ void ComboStepEditor::SaveAs()
 	m_requestSaveAsPopup = true;
 }
 
+// 編集
 void ComboStepEditor::Undo()
 {
 	if (m_undoStack.empty()) { return; }
@@ -1225,6 +1250,7 @@ void ComboStepEditor::Undo()
 	m_isDirty = true;
 }
 
+//やり直す
 void ComboStepEditor::Redo()
 {
 	if (m_redoStack.empty()) { return; }
@@ -1243,6 +1269,7 @@ void ComboStepEditor::Redo()
 	m_isDirty = true;
 }
 
+//comboIndexを上から順に振り直す
 void ComboStepEditor::RenumberComboIndex()
 {
 	for (int i = 0; i < m_steps.size(); i++)
@@ -1253,6 +1280,7 @@ void ComboStepEditor::RenumberComboIndex()
 	m_isDirty = true;
 }
 
+// 選んだ段を複製して、すぐ下に入れる
 void ComboStepEditor::DuplicateStep()
 {
 	if (m_selected < 0 || m_selected >= m_steps.size())
@@ -1271,6 +1299,7 @@ void ComboStepEditor::DuplicateStep()
 	RenumberComboIndex();
 }
 
+// 選んだ段を消す
 void ComboStepEditor::DeleteStep()
 {
 	if (m_selected < 0 || m_selected >= m_steps.size())
@@ -1298,6 +1327,8 @@ void ComboStepEditor::DeleteStep()
 	RenumberComboIndex();
 }
 
+// 選んだ段を上(-1)／下(+1)に動かす
+// _dir ... 動かす向き(-1:上 / +1:下)
 void ComboStepEditor::MoveStep(int _dir)
 {
 
@@ -1323,6 +1354,7 @@ void ComboStepEditor::MoveStep(int _dir)
 	RenumberComboIndex();
 }
 
+//仮データ作成
 void ComboStepEditor::CreateDummyData()
 {
 	//仮データ
@@ -1391,6 +1423,7 @@ void ComboStepEditor::CreateDummyData()
 	}
 }
 
+// m_weaponModelPath の武器をプレビューに持たせる
 void ComboStepEditor::LoadPreviewWeapon()
 {
 	if (!m_spPreviewObj->SetWeaponModel(m_weaponModelPath))
@@ -1399,6 +1432,7 @@ void ComboStepEditor::LoadPreviewWeapon()
 	}
 }
 
+// m_charaModelPath のモデルを読み込んで、アニメーション一覧を作り直す
 void ComboStepEditor::LoadPreviewModel()
 {
 	// 失敗したときに古い一覧が残らないよう、先に空にする
@@ -1448,6 +1482,8 @@ void ComboStepEditor::LoadPreviewModel()
 		static_cast<int>(m_animeList.size()), m_charaModelPath.c_str());
 }
 
+// 毎フレーム進める（ゲームの PlayerBase::ComboUpdate と同じルール）
+// _dt ... 経過時間(秒)
 void ComboStepEditor::UpdatePreview(float _dt)
 {
 	if (!m_preview.m_playing) { return; }
@@ -1530,6 +1566,8 @@ void ComboStepEditor::UpdatePreview(float _dt)
 	}
 }
 
+// 指定した段から再生を始める
+// _stepIdx ... 始める段の番号
 void ComboStepEditor::StartPreviewStep(int _stepIdx)
 {
 	m_preview.m_stepIdx = _stepIdx;
@@ -1539,6 +1577,7 @@ void ComboStepEditor::StartPreviewStep(int _stepIdx)
 	m_preview.m_hitStopDone = false;
 }
 
+// モデルの表示（第6章 6-5）
 void ComboStepEditor::UpdatePreviewObject()
 {
 	if (!m_showPreviewModel || !m_spPreviewModel) { return; }

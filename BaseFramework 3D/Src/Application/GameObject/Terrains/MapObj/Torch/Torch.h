@@ -20,6 +20,7 @@ public:
 	//初期化
 	void Init()override;
 
+	//更新(炎のゆらぎで光の半径を変える)
 	void Update()override;
 
 	//更新後の処理
@@ -84,8 +85,10 @@ private:
 	//光の色
 	Math::Vector3 m_effectLocalColor;
 
-	//光の半径
+	//光の半径(元の大きさ)
 	float m_radius = 0.0f;
+
+	//光の半径(ゆらぎを入れた、今描く大きさ)
 	float m_drawRadius = 0.0f;
 
 	//揺れの時間

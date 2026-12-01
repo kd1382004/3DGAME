@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIMap_Map::Init()
 {
 	if (!m_spMapTex)
@@ -32,6 +33,7 @@ void UIMap_Map::Init()
 	m_rtPack.CreateRenderTarget(1280, 720); // 画面サイズに合わせる
 }
 
+//2Dの描画
 void UIMap_Map::DrawSprite()
 {
 
@@ -51,6 +53,7 @@ void UIMap_Map::DrawSprite()
 	KdShaderManager::Instance().m_spriteShader.DrawTex(m_spMapStairsTex, drawX, drawY, m_spMapStairsTex->GetWidth(), m_spMapStairsTex->GetHeight());
 }
 
+//描画前の処理
 void UIMap_Map::PreDraw()
 {
 	DiscoverTile();
@@ -61,6 +64,10 @@ void UIMap_Map::PreDraw()
 // 設定
 //=============================================
 
+//床のタイルを追加
+// _3DPos ... 床の座標(ワールド)
+// _worldTileSize ... 1タイルの大きさ
+// _roomNum ... 部屋番号
 void UIMap_Map::AddPosList(Math::Vector3 _3DPos, float _worldTileSize, int _roomNum)
 {
 	float tileX = _3DPos.x / _worldTileSize;
@@ -81,6 +88,10 @@ void UIMap_Map::AddPosList(Math::Vector3 _3DPos, float _worldTileSize, int _room
 
 }
 
+//階段のタイルを追加
+// _3DPos ... 階段の座標(ワールド)
+// _worldTileSize ... 1タイルの大きさ
+// _roomNum ... 部屋番号
 void UIMap_Map::AddStairsPos(Math::Vector3 _3DPos, float _worldTileSize, int _roomNum)
 {
 	float tileX = _3DPos.x / _worldTileSize;
@@ -99,6 +110,10 @@ void UIMap_Map::AddStairsPos(Math::Vector3 _3DPos, float _worldTileSize, int _ro
 	m_isStairsMine = true;
 }
 
+// ミニマップの表示モードを設定する
+// true  : 全タイルを常時表示
+// false : プレイヤーが踏破したタイルだけ表示
+// _enable ... 全タイルを常時表示するか
 void UIMap_Map::SetMinimapRevealAll(bool _enable)
 {
 	if (_enable)
@@ -117,6 +132,7 @@ void UIMap_Map::SetMinimapRevealAll(bool _enable)
 // その他の処理
 //=============================================
 
+//タイルの一覧を空にする
 void UIMap_Map::PosListReset()
 {
 	m_posList.clear();
@@ -127,6 +143,7 @@ void UIMap_Map::PosListReset()
 	m_playerRoomNum = kNOTRoom;
 }
 
+//プレイヤーの近くのタイルを踏破したことにする
 void UIMap_Map::DiscoverTile()
 {
 	// プレイヤーがミニマップ上のどのタイルにいるか
@@ -179,6 +196,7 @@ void UIMap_Map::DiscoverTile()
 	}
 }
 
+//タイルをテクスチャに焼き付ける
 void UIMap_Map::BakeTiles()
 {
 	KdRenderTargetChanger changer;

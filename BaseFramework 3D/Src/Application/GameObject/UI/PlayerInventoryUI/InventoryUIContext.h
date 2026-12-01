@@ -1,15 +1,15 @@
 ﻿#pragma once
 
 class PlayerBase;
-class PotionUseController;
-class PotionTexInfo;
+class ConsumableUseController;
+class ItemTexInfo;
 
 
 // アイテム画面の種類（切り替えボタン）
 // 換金品などを増やすときは Num の前に足す
 enum ItemCategory
 {
-	ItemCategory_Consumable,	// 消耗品（ポーション）
+	ItemCategory_Consumable,	// 消費アイテム
 	ItemCategory_Material,		// 素材（武器強化アイテム）
 
 	ItemCategory_Num			// 種類の数（配列のサイズ用）
@@ -31,10 +31,10 @@ struct InventoryUIContext
 {
 	//プレイヤー
 	std::weak_ptr<PlayerBase>			m_wpPlayer;
-	//ポーションを使う指示を出すクラス
-	std::weak_ptr<PotionUseController>	m_wpPotionUseController;
-	//ポーションの画像一覧
-	std::weak_ptr<PotionTexInfo>		m_wpPotionTexInfo;
+	//消費アイテムを使う指示を出すクラス
+	std::weak_ptr<ConsumableUseController>	m_wpConsumableUseController;
+	//消費アイテムの画像一覧
+	std::weak_ptr<ItemTexInfo>		m_wpConsumableTexInfo;
 
 	// 右側の枠に出す名前・説明（各タブが書き換えて、PlayerInventoryUI が描く）
 	std::shared_ptr<KdTexture> m_spSelectNameTex;
@@ -74,7 +74,7 @@ struct InventoryUIContext
 	std::shared_ptr<KdTexture> m_spUseTex;		// 使用ボタン
 	Math::Vector2              m_useTex2DPos;		// 使用ボタンの位置
 
-	std::shared_ptr<KdTexture> m_spPotionSelectTex;	// 選択中の枠
+	std::shared_ptr<KdTexture> m_spConsumableSelectTex;	// 選択中の枠
 };
 
 // アイテムのアイコン情報（アイテム画面と武器強化画面で使う）

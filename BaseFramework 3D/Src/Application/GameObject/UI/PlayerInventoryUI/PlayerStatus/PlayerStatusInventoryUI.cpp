@@ -12,16 +12,17 @@
 //---- 武器 ----
 #include"../../../Weapon/WeaponBase.h"										//武器の基底クラス
 
-//---- ポーション ----
-#include"../../../Potions/PotionsType.h"									//ポーションの種類
-#include"../../../Potions/PotionUseController.h"							//ポーションの使用処理
-#include"../../../Potions/PotionTexInfo/PotionTexInfo.h"					//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../../Consumable/ConsumableType.h"									//消費アイテムの種類
+#include"../../../Consumable/ConsumableUseController.h"							//消費アイテムの使用処理
+#include"../../../../Info/ItemTexInfo/ItemTexInfo.h"					//アイテムの名前・画像情報
 
 //---- 便利機能 ----
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 
+//初期化
 void PlayerStatusInventoryUI::Init()
 {
 	//////////////////////////////////////////////
@@ -84,6 +85,7 @@ void PlayerStatusInventoryUI::Init()
 	}
 }
 
+//= 旧 PlayerStatusUpdate
 void PlayerStatusInventoryUI::Update()
 {
 	m_statusCamAngleY += m_statusCamRotateSpeed * DeltaTime::Instance().GetRealDeltaTime();
@@ -93,6 +95,7 @@ void PlayerStatusInventoryUI::Update()
 	}
 }
 
+//= 旧 PlayerStatusPreDraw
 void PlayerStatusInventoryUI::PreDraw()
 {
 	if (!m_spRtTargetPack) { return; }
@@ -176,6 +179,7 @@ void PlayerStatusInventoryUI::PreDraw()
 
 }
 
+//= 旧 PlayerStatusDraw
 void PlayerStatusInventoryUI::DrawSprite()
 {
 	if (!m_spRtTargetPack) { return; }

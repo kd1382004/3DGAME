@@ -14,6 +14,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void PrepareSceneDisplay::Init()
 {
 	LoadMenuTex();
@@ -69,7 +70,7 @@ void PrepareSceneDisplay::Init()
 	SetTextPos(InfoText::Weapon, textLeft, equipTop - 100.0f);
 	SetTextPos(InfoText::Sword, valueLeft + 34.0f, equipTop - 100.0f);
 	SetTextPos(InfoText::Dagger, valueLeft + 34.0f, equipTop - 100.0f);
-	SetTextPos(InfoText::Potion, textLeft, equipTop - 146.0f);
+	SetTextPos(InfoText::Consumable, textLeft, equipTop - 146.0f);
 	SetTextPos(InfoText::Count, panelLeft + 258.0f, equipTop - 146.0f);
 
 	m_weaponIconPos = m_textPos[static_cast<int>(InfoText::Sword)];
@@ -93,9 +94,10 @@ void PrepareSceneDisplay::Init()
 	m_panelPos[static_cast<int>(InfoPanel::LastRecord)] = { panelLeft, recordTop - 170.0f / 2.0f };
 }
 
+//更新
 void PrepareSceneDisplay::Update()
 {
-	if (m_TabActiveFlg) { return; }
+	if (m_tabActiveFlg) { return; }
 
 
 	for (int i = 0; i < static_cast<int>(PrepareMenu::MenuSize); i++)
@@ -123,9 +125,10 @@ void PrepareSceneDisplay::Update()
 	}
 }
 
+//2Dの描画
 void PrepareSceneDisplay::DrawSprite()
 {
-	if (m_TabActiveFlg) { return; }
+	if (m_tabActiveFlg) { return; }
 	for (int i = 0; i < static_cast<int>(PrepareMenu::MenuSize); i++)
 	{
 		if (!m_spMenuTex[i]) { continue; }
@@ -172,6 +175,8 @@ void PrepareSceneDisplay::DrawSprite()
 // 設定
 //=============================================
 
+//所持金をセット
+// _money ... 所持金
 void PrepareSceneDisplay::SetMoney(long _money)
 {
 	//マイナスにはしない
@@ -182,6 +187,7 @@ void PrepareSceneDisplay::SetMoney(long _money)
 // 基本の処理
 //=============================================
 
+//情報パネルの描画
 void PrepareSceneDisplay::Draw()
 {
 	auto& sprite = KdShaderManager::Instance().m_spriteShader;
@@ -199,7 +205,7 @@ void PrepareSceneDisplay::Draw()
 	DrawInfoText(InfoText::Title);
 	DrawInfoText(InfoText::NowEquip);
 	DrawInfoText(InfoText::Weapon);
-	DrawInfoText(InfoText::Potion);
+	DrawInfoText(InfoText::Consumable);
 	DrawInfoText(InfoText::Count);
 	DrawInfoText(InfoText::Money);
 	DrawInfoText(InfoText::Gold);
@@ -234,8 +240,8 @@ void PrepareSceneDisplay::Draw()
 		DrawInfoText(isLost ? InfoText::Lost : InfoText::Escape);
 	}
 
-	//ポーションの数(「ポーション」の右 〜 「個」の左)
-	DrawInfoNum(m_potionNum, InfoText::Count, false, 72.0f);
+	//消費アイテムの数(「消費アイテム」の右 〜 「個」の左)
+	DrawInfoNum(m_consumableNum, InfoText::Count, false, 72.0f);
 
 	//所持金は3桁区切り(1,250)。パネルの左端 〜 「G」の左
 	DrawInfoNum(m_money, InfoText::Gold, true, 230.0f);
@@ -245,6 +251,7 @@ void PrepareSceneDisplay::Draw()
 // その他の処理
 //=============================================
 
+//メニューボタンの画像の読み込み
 void PrepareSceneDisplay::LoadMenuTex()
 {
 	for (int i = 0; i < static_cast<int>(PrepareMenu::MenuSize); i++)
@@ -272,6 +279,7 @@ void PrepareSceneDisplay::LoadMenuTex()
 	}
 }
 
+//情報パネル・文字の画像の読み込み
 void PrepareSceneDisplay::LoadInfoTex()
 {
 	LoadTexArray(m_spPanelTex, m_panelTexPath, static_cast<int>(InfoPanel::PanelSize));
@@ -279,6 +287,10 @@ void PrepareSceneDisplay::LoadInfoTex()
 	LoadTexArray(m_spWeaponIconTex, m_weaponIconTexPath, PlayerWeaponInfoSize);
 }
 
+//画像をまとめて読み込む(_num枚分)
+// _spTex ... 読み込んだ画像を入れる配列
+// _path ... 画像のパスの配列
+// _num ... 枚数
 void PrepareSceneDisplay::LoadTexArray(std::shared_ptr<KdTexture>* _spTex, const std::string* _path, int _num)
 {
 	for (int i = 0; i < _num; i++)
@@ -293,6 +305,11 @@ void PrepareSceneDisplay::LoadTexArray(std::shared_ptr<KdTexture>* _spTex, const
 	}
 }
 
+//マウスと当たってるかを返す
+// _pos ... 四角の左端・上下中央
+// _w ... 四角の横幅
+// _h ... 四角の高さ
+//戻り値 ... 当たっていたらtrue
 bool PrepareSceneDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 {
 	float left = _pos.x;
@@ -314,11 +331,18 @@ bool PrepareSceneDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 	return false;
 }
 
+//文字の位置をセット(左端・上下中央を基準。画面中央が0,0、上がプラス)
+// _text ... 文字の種類
+// _x ... 左端のx
+// _y ... 上下中央のy
 void PrepareSceneDisplay::SetTextPos(InfoText _text, float _x, float _y)
 {
 	m_textPos[static_cast<int>(_text)] = { _x, _y };
 }
 
+//文字を1つ描く
+// _text ... 文字の種類
+// _offset ... 位置をずらす量
 void PrepareSceneDisplay::DrawInfoText(InfoText _text, Math::Vector2 _offset)
 {
 	int i = static_cast<int>(_text);
@@ -330,6 +354,11 @@ void PrepareSceneDisplay::DrawInfoText(InfoText _text, Math::Vector2 _offset)
 		nullptr, &kWhiteColor, { 0.0f, 0.5f });
 }
 
+//数字を単位の文字のすぐ左に右揃えで描く
+// _num ... 数字
+// _unit ... 単位の文字(この左に描く)
+// _separator ... 3桁区切りにするか
+// _maxW ... 超えてはいけない横幅(項目の文字にかぶらないように。0なら制限なし)
 void PrepareSceneDisplay::DrawInfoNum(long _num, InfoText _unit, bool _separator, float _maxW)
 {
 	const Math::Vector2& unitPos = m_textPos[static_cast<int>(_unit)];
@@ -343,6 +372,7 @@ void PrepareSceneDisplay::DrawInfoNum(long _num, InfoText _unit, bool _separator
 // メニューが押された時の処理
 //=============================================
 
+//本編(EXPLORE) … Gameシーンへ
 void PrepareSceneDisplay::OnExplore()
 {
 	if (auto spScene = m_wpPrepareScene.lock())
@@ -351,6 +381,7 @@ void PrepareSceneDisplay::OnExplore()
 	}
 }
 
+//装備(EQUIP) … 装備画面を開く
 void PrepareSceneDisplay::OnEquip()
 {
 	if (auto spScene = m_wpPrepareScene.lock())
@@ -359,6 +390,7 @@ void PrepareSceneDisplay::OnEquip()
 	}
 }
 
+//ショップ(SHOP) … ショップ画面を開く
 void PrepareSceneDisplay::OnShop()
 {
 	if (auto spScene = m_wpPrepareScene.lock())
@@ -367,6 +399,7 @@ void PrepareSceneDisplay::OnShop()
 	}
 }
 
+//Play履歴(RECORDS) … 履歴画面を開く
 void PrepareSceneDisplay::OnRecords()
 {
 	if (auto spScene = m_wpPrepareScene.lock())
@@ -375,6 +408,10 @@ void PrepareSceneDisplay::OnRecords()
 	}
 }
 
+//メニューボタンが選ばれているかを返す
+//タブを何も開いていないときは、全部選ばれている見た目にする
+// _menu ... メニューの種類
+//戻り値 ... 選ばれていればtrue
 bool PrepareSceneDisplay::IsMenuSelected(PrepareMenu _menu) const
 {
 	auto spScene = m_wpPrepareScene.lock();

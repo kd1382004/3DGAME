@@ -54,9 +54,18 @@ private:
 	//一番狙いやすい敵を探す
 	std::shared_ptr<EnemyBase> FindBest(const Math::Vector3& _ownerPos) const;
 
+	//---- メンバ変数 ----
+
+	//今ロックしている敵
 	std::weak_ptr<EnemyBase>    m_wpTarget;
+
+	//候補の敵を探すための敵の管理
 	std::weak_ptr<EnemyManager> m_wpEnemyManager;
+
+	//角度を測るためのカメラ
 	std::weak_ptr<CameraBase>   m_wpCamera;
+
+	//---- 定数 ----
 
 	//ロックできる距離
 	const float kLockRange = 25.0f;
@@ -65,6 +74,6 @@ private:
 	//カメラの正面から何度までを候補にするか
 	const float kLockAngle = 60.0f;
 	//選ぶときの重み(角度と近さのどちらを重視するか)
-	const float kAngleWeight = 1.0f;
-	const float kDistWeight = 0.5f;
+	const float kAngleWeight = 1.0f;	//角度
+	const float kDistWeight = 0.5f;		//近さ
 };

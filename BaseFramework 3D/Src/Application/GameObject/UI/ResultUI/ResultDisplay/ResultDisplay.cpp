@@ -7,15 +7,16 @@
 //---- UI ----
 #include"ResultDisplayBase.h"												//リザルト画面の基底クラス
 #include"ResultDisplay_Score/ResultDisplay_Score.h"							//リザルト画面(スコア)
-#include"ResultDisplay_PotionInventory/ResultDisplay_PotionInventory.h"		//リザルト画面(ポーション)
+#include"ResultDisplay_ConsumableInventory/ResultDisplay_ConsumableInventory.h"		//リザルト画面(消費アイテム)
 #include"ResultDisplay_PlayerStatus/ResultDisplay_PlayerStatus.h"			//リザルト画面(ステータス)
-#include"ResultDisplay_WeponInventory/ResultDisplay_WeponInventory.h"		//リザルト画面(武器強化)
+#include"ResultDisplay_WeaponInventory/ResultDisplay_WeaponInventory.h"		//リザルト画面(武器強化)
 
 //---- 便利機能 ----
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/VOL/VOLInfo.h"									//音量設定
 
+//初期化
 void ResultDisplay::Init()
 {
 
@@ -45,11 +46,11 @@ void ResultDisplay::Init()
 
 
 
-	m_spResultDisplay_PotionInventory = std::make_shared<ResultDisplay_PotionInventory>();
-	m_spResultDisplay_PotionInventory->Init();
-	m_resultDisplayList.push_back(m_spResultDisplay_PotionInventory);
+	m_spResultDisplay_ConsumableInventory = std::make_shared<ResultDisplay_ConsumableInventory>();
+	m_spResultDisplay_ConsumableInventory->Init();
+	m_resultDisplayList.push_back(m_spResultDisplay_ConsumableInventory);
 
-	m_spResultDisplay_WeaponInventory = std::make_shared<ResultDisplay_WeponInventory>();
+	m_spResultDisplay_WeaponInventory = std::make_shared<ResultDisplay_WeaponInventory>();
 	m_spResultDisplay_WeaponInventory->Init();
 	m_resultDisplayList.push_back(m_spResultDisplay_WeaponInventory);
 
@@ -58,6 +59,7 @@ void ResultDisplay::Init()
 	m_resultDisplayList.push_back(m_spResultDisplay_PlayerStatus);
 }
 
+//更新
 void ResultDisplay::Update()
 {
 
@@ -69,12 +71,14 @@ void ResultDisplay::Update()
 	m_resultDisplayList[m_currentDisplayIndex]->Update();
 }
 
+//描画前の処理
 void ResultDisplay::PreDraw()
 {
 	if (m_currentDisplayIndex < 0 || m_currentDisplayIndex >= m_resultDisplayList.size()) { return; }
 	m_resultDisplayList[m_currentDisplayIndex]->PreDraw();
 }
 
+//2Dの描画
 void ResultDisplay::DrawSprite()
 {
 	if (m_spResultBackTex)
@@ -106,24 +110,30 @@ void ResultDisplay::DrawSprite()
 
 }
 
+//パスをセット(今は何もしない)
+// _path ... パス
 void ResultDisplay::SetPath(std::string _path)
 {
 
 }
 
+//各階の結果をセット
+// _displayFloorInfo ... 全体の結果
 void ResultDisplay::SetDisplayFloorInfo(const DisplayFloorInfo& _displayFloorInfo)
 {
 	m_spResultDisplay_Score->SetDisplayFloorInfo(_displayFloorInfo);
 }
 
+//持ち物の一覧をセット
+// _playerInventoryList ... 持ち物の一覧([0]消費アイテム/[1]武器強化素材)
 void ResultDisplay::SetPlayerInventoryList(std::vector<std::vector<Inventory>> _playerInventoryList)
 {
 	m_playerInventoryList = _playerInventoryList;
 
 
-	if (m_spResultDisplay_PotionInventory)
+	if (m_spResultDisplay_ConsumableInventory)
 	{
-		m_spResultDisplay_PotionInventory->AddPotionTexInfo(_playerInventoryList[0]);
+		m_spResultDisplay_ConsumableInventory->AddConsumableTexInfo(_playerInventoryList[0]);
 	}
 	if (m_spResultDisplay_WeaponInventory)
 	{
@@ -132,6 +142,8 @@ void ResultDisplay::SetPlayerInventoryList(std::vector<std::vector<Inventory>> _
 
 }
 
+//ゲーム終了時のステータスのファイルのパスをセット
+// _path ... ファイルのパス
 void ResultDisplay::SetPlayerStatusGameResultFilePath(std::string _path)
 {
 	if (m_spResultDisplay_PlayerStatus)
@@ -140,6 +152,8 @@ void ResultDisplay::SetPlayerStatusGameResultFilePath(std::string _path)
 	}
 }
 
+//ゲーム終了時の武器をセット
+// _spWeaponBase ... 武器
 void ResultDisplay::SetSpWeaponBase(std::shared_ptr<WeaponBase> _spWeaponBase)
 {
 	if (m_spResultDisplay_WeaponInventory)
@@ -152,6 +166,8 @@ void ResultDisplay::SetSpWeaponBase(std::shared_ptr<WeaponBase> _spWeaponBase)
 	}
 }
 
+//プレイヤーが死んだかをセット
+// _flg ... 死んだか
 void ResultDisplay::SetPlayerDead(bool _flg)
 {
 	m_playerDead = _flg;
@@ -173,6 +189,7 @@ void ResultDisplay::SetPlayerDead(bool _flg)
 	}
 }
 
+//矢印の更新(クリックでページを変える)
 void ResultDisplay::ArrowUpdate()
 {
 	m_arrowAlpha += m_addArrowAlpha * DeltaTime::Instance().GetRealDeltaTime();
@@ -274,6 +291,7 @@ void ResultDisplay::ArrowUpdate()
 
 }
 
+//矢印の描画
 void ResultDisplay::ArrowDrawSprite()
 {
 	if (m_spArrowTex)
@@ -307,6 +325,7 @@ void ResultDisplay::ArrowDrawSprite()
 
 }
 
+//Lost（失敗のハンコ）の更新（タイマーを進める）
 void ResultDisplay::LostUpdate()
 {
 	if (!m_playerDead) { return; }
@@ -351,6 +370,7 @@ void ResultDisplay::LostUpdate()
 	}
 }
 
+//Lost（失敗のハンコ）の描画（大きさ・透明度・光・揺れを計算して描く）
 void ResultDisplay::LostDraw()
 {
 	if (!m_spLostTex) { return; }

@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void MapBase::Init()
 {
 	if (!m_spModel) { return; }
@@ -55,15 +56,18 @@ void MapBase::Init()
 	m_frustumBox = KdCollider::BoxInfo(0, localOBB);
 }
 
+//更新
 void MapBase::Update()
 {
 
 }
 
+//更新後の処理
 void MapBase::PostUpdate()
 {
 }
 
+//ライトありの描画
 void MapBase::DrawLit()
 {
 	if (!m_spModel) { return; }
@@ -96,6 +100,7 @@ void MapBase::DrawLit()
 	}
 }
 
+//影の描画
 void MapBase::GenerateDepthMapFromLight()
 {
 	if (!m_spModel) { return; }
@@ -112,6 +117,7 @@ void MapBase::GenerateDepthMapFromLight()
 	KdShaderManager::Instance().m_StandardShader.SetDissolve(0.0f);
 }
 
+//描画前の処理(視錐台カリングなど)
 void MapBase::PreDraw()
 {
 	//カメラに映ってるかどうか
@@ -129,6 +135,8 @@ void MapBase::PreDraw()
 // 設定
 //=============================================
 
+//回転をセット
+// _rMat ... 回転行列
 void MapBase::SetRotation(Math::Matrix _rMat)
 {
 	Math::Vector3 pos = GetPos();

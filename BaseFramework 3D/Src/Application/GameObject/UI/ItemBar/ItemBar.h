@@ -2,11 +2,11 @@
 #include"../UIBase.h"
 
 class PlayerBase;
-class PotionUseController;
-class PotionTexInfo;
+class ConsumableUseController;
+class ItemTexInfo;
 class PlayerInventoryUI;
 
-//画面下に出す、ポーションを選んで使うバー(モンハンのアイテムバー風)
+//画面下に出す、消費アイテムを選んで使うバー(モンハンのアイテムバー風)
 class ItemBar : public UIBase
 {
 public:
@@ -36,13 +36,13 @@ public:
 	// _spPlayer ... プレイヤー
 	void SetPlayer(std::shared_ptr<PlayerBase> _spPlayer) { m_wpPlayer = _spPlayer; }
 
-	//ポーションを使う指示を出すクラスをセット
-	// _spController ... ポーションを使う指示を出すクラス
-	void SetPotionUseController(std::shared_ptr<PotionUseController> _spController) { m_wpPotionUseController = _spController; }
+	//消費アイテムを使う指示を出すクラスをセット
+	// _spController ... 消費アイテムを使う指示を出すクラス
+	void SetConsumableUseController(std::shared_ptr<ConsumableUseController> _spController) { m_wpConsumableUseController = _spController; }
 
-	//ポーションの画像一覧をセット
-	// _spTexInfo ... ポーションの画像一覧
-	void SetPotionTexInfo(std::shared_ptr<PotionTexInfo> _spTexInfo) { m_wpPotionTexInfo = _spTexInfo; }
+	//消費アイテムの画像一覧をセット
+	// _spTexInfo ... 消費アイテムの画像一覧
+	void SetConsumableTexInfo(std::shared_ptr<ItemTexInfo> _spTexInfo) { m_wpConsumableTexInfo = _spTexInfo; }
 
 	//インベントリのUIをセット(開いている間はバーを止めるため)
 	// _spUI ... インベントリのUI
@@ -66,19 +66,19 @@ private:
 	//プレイヤー
 	std::weak_ptr<PlayerBase>          m_wpPlayer;
 
-	//ポーションを使う指示を出すクラス
-	std::weak_ptr<PotionUseController> m_wpPotionUseController;
+	//消費アイテムを使う指示を出すクラス
+	std::weak_ptr<ConsumableUseController> m_wpConsumableUseController;
 
-	//ポーションの画像一覧
-	std::weak_ptr<PotionTexInfo>       m_wpPotionTexInfo;
+	//消費アイテムの画像一覧
+	std::weak_ptr<ItemTexInfo>       m_wpConsumableTexInfo;
 
 	//インベントリのUI
 	std::weak_ptr<PlayerInventoryUI>   m_wpPlayerInventoryUI;
 
-	//バーに並べるもの(個数1以上のポーションID)
+	//バーに並べるもの(個数1以上の消費アイテムID)
 	std::vector<int> m_itemIDList;
 
-	//選択中のポーションID(一覧が変わっても同じものを選び続けるためIDで持つ)
+	//選択中の消費アイテムID(一覧が変わっても同じものを選び続けるためIDで持つ)
 	int m_selectID = -1;
 
 	//切り替え直後のずれ(±1 → 0 に戻る)
@@ -128,7 +128,7 @@ private:
 	int  GetSelectIndex();
 
 	//アイコン1つ分を描く
-	// _ID ... ポーションの番号
+	// _ID ... 消費アイテムの番号
 	// _x ... 画面上の横位置
 	// _size ... アイコンの大きさ
 	// _alpha ... 不透明度

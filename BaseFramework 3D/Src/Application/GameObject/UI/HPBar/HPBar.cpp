@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void HPBar::Init()
 {
 
@@ -48,11 +49,13 @@ void HPBar::Init()
 	m_HPBarTexPercent = std::clamp(m_HPBarTexPercent, 0.0f, 1.0f);
 }
 
+//更新
 void HPBar::Update()
 {
 
 }
 
+//描画前の処理
 void HPBar::PreDraw()
 {
 
@@ -67,6 +70,7 @@ void HPBar::PreDraw()
 	m_HPBarDelayTex2DPos = { m_HPBarTex2DPos.x + hpBarDelayOffset, m_HPBarTex2DPos.y };
 }
 
+//2Dの描画
 void HPBar::DrawSprite()
 {
 	if (!m_drawFlg) { return; }
@@ -143,6 +147,8 @@ void HPBar::DrawSprite()
 // 設定
 //=============================================
 
+//遅れて減る演出あり
+// _percent ... HPの割合(0〜1)
 void HPBar::SetHPBarTexPercent(float _percent)
 {
 	float percent = std::clamp(_percent, 0.0f, 1.0f);
@@ -168,6 +174,8 @@ void HPBar::SetHPBarTexPercent(float _percent)
 
 }
 
+//遅れて減る演出なし
+// _percent ... HPの割合(0〜1)
 void HPBar::SetHPBarTexPercentNODelayOffset(float _percent)
 {
 	float percent = std::clamp(_percent, 0.0f, 1.0f);
@@ -177,6 +185,8 @@ void HPBar::SetHPBarTexPercentNODelayOffset(float _percent)
 	m_HPBarTexPercent = percent;
 }
 
+//表示するレベルをセット
+// _LV ... レベル
 void HPBar::SetLV(int _LV)
 {
 	m_LV = _LV;
@@ -186,11 +196,13 @@ void HPBar::SetLV(int _LV)
 // その他の処理
 //=============================================
 
+//消すときの処理(今は何もしない)
 void HPBar::Delete()
 {
 	m_isExpired = true;
 }
 
+//遅れて減るバーの描画前の処理
 void HPBar::HPBarDelayPreDraw()
 {
 	if (m_HPBarTexProgress <= 0) { return; }

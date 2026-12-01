@@ -18,6 +18,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 NextStageGate::~NextStageGate()
 {
 	auto spEffect = m_wpWarpGateEffect.lock();
@@ -31,6 +32,7 @@ NextStageGate::~NextStageGate()
 // 基本の処理
 //=============================================
 
+//初期化
 void NextStageGate::Init()
 {
 
@@ -49,6 +51,7 @@ void NextStageGate::Init()
 	WarpGateBase::Init();
 }
 
+//更新(乗ったら次の階へ)
 void NextStageGate::Update()
 {
 	auto spEffect = m_wpWarpGateEffect.lock();

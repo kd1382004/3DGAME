@@ -27,12 +27,13 @@
 //---- UI ----
 #include"../../UI/UIManager.h"								//UIの管理
 #include"../../UI/HPBar/HPBar.h"							//HPバー
-#include"../../UI/AttackGage/AttackGage.h"					//攻撃(溜め)ゲージ
+#include"../../UI/AttackGauge/AttackGauge.h"					//攻撃(溜め)ゲージ
 
 //=============================================
 // 基本の処理
 //=============================================
 
+//初期化
 void EnemyBase::Init()
 {
 	if (!m_spCrowdController)
@@ -79,6 +80,7 @@ void EnemyBase::Init()
 	m_frustumBox = KdCollider::BoxInfo(0, localOBB);
 }
 
+//更新前の処理
 void EnemyBase::PreUpdate()
 {
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
@@ -88,6 +90,7 @@ void EnemyBase::PreUpdate()
 	}
 }
 
+//更新
 void EnemyBase::Update()
 {
 
@@ -95,6 +98,7 @@ void EnemyBase::Update()
 
 }
 
+//更新後の処理
 void EnemyBase::PostUpdate()
 {
 	CharacterBase::PostUpdate();
@@ -115,6 +119,7 @@ void EnemyBase::PostUpdate()
 	//}
 }
 
+//描画前の処理
 void EnemyBase::PreDraw()
 {
 	//カメラに映ってるかどうか
@@ -127,7 +132,7 @@ void EnemyBase::PreDraw()
 		std::shared_ptr<HPBar>spHPBar = m_wpHPBar.lock();
 		if (!spHPBar) { return; }
 
-		std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+		std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 		if (!spAttackGauge) { return; }
 
 		if (m_isDead)
@@ -187,6 +192,8 @@ void EnemyBase::PreDraw()
 // 設定
 //=============================================
 
+//出現位置をセット
+// _pos ... 出現位置
 void EnemyBase::SetSpawnPos(const Math::Vector3& _pos)
 {
 
@@ -210,6 +217,8 @@ void EnemyBase::SetSpawnPos(const Math::Vector3& _pos)
 	m_mWorld.Translation(m_pos);
 }
 
+//UIの管理にHPバーなどを登録する
+// _spUIManager ... UIの管理
 void EnemyBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 {
 	if (_spUIManager)
@@ -222,7 +231,7 @@ void EnemyBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 
 
 
-		std::shared_ptr<AttackGage>spAttackGauge = std::make_shared<AttackGage>();
+		std::shared_ptr<AttackGauge>spAttackGauge = std::make_shared<AttackGauge>();
 		spAttackGauge->Init();
 		m_wpAttackGauge = spAttackGauge;
 		_spUIManager->AddUIObj(spAttackGauge);
@@ -233,6 +242,8 @@ void EnemyBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 	HPPosPostUpdate();
 }
 
+// レベル設定・取得
+// _lv ... レベル
 void EnemyBase::SetLV(int _lv)
 {
 
@@ -252,6 +263,7 @@ void EnemyBase::SetLV(int _lv)
 // その他の処理
 //=============================================
 
+//プレイヤーを探す
 void EnemyBase::SearchPlayer()
 {
 	Math::Vector3 dir = m_mWorld.Backward();
@@ -318,6 +330,7 @@ void EnemyBase::SearchPlayer()
 	}
 }
 
+//プレイヤーを追いかける
 void EnemyBase::PlayerChase()
 {
 	float dist = (m_playerPos - m_pos).Length();
@@ -413,6 +426,14 @@ void EnemyBase::PlayerChase()
 
 }
 
+//攻撃をくらった処理
+// _damage ... ダメージ量
+// _knockbackDistance ... ふっとばし距離
+// _knockbackDir ... ふっとばし方向
+// _hitStunTime ... のけぞり時間
+// _isCritical ... クリティカルかどうか
+// _ignoreRate ... 防御無視
+// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 void EnemyBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	m_playerChaseFlg = true;
@@ -463,6 +484,7 @@ void EnemyBase::OnAttackHit(float _damage, float _knockbackDistance, const Math:
 
 }
 
+//攻撃パターンを読み直す(エディターで保存したときに呼ぶ。パターンを使わない敵は何もしない)
 void EnemyBase::ReloadAttackPatterns()
 {
 	//パターンを使わない敵は何もしない
@@ -481,6 +503,7 @@ void EnemyBase::ReloadAttackPatterns()
 // 基本の処理
 //=============================================
 
+//解放
 void EnemyBase::Release()
 {
 	//パターン攻撃の当たり判定が残っていたら消す
@@ -492,7 +515,7 @@ void EnemyBase::Release()
 		spHPBar->Delete();
 	}
 
-	std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+	std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 	if (spAttackGauge)
 	{
 		spAttackGauge->Delete();
@@ -503,6 +526,7 @@ void EnemyBase::Release()
 // 設定
 //=============================================
 
+//死んだときの処理
 void EnemyBase::SetDead()
 {
 	m_animeChangeFlg = true;
@@ -571,9 +595,11 @@ void EnemyBase::SetDead()
 
 }
 
+//攻撃ゲージの溜まり具合をセット
+// _percent ... 溜まり具合(0〜1)
 void EnemyBase::SetAttackGaugePercent(float _percent)
 {
-	std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+	std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 	if (!spAttackGauge) { return; }
 	spAttackGauge->SetAttackGaugeTexPercent(_percent);
 }
@@ -582,6 +608,7 @@ void EnemyBase::SetAttackGaugePercent(float _percent)
 // その他の処理
 //=============================================
 
+//レベルに合わせてステータスを決める
 void EnemyBase::ApplyLevelStatus()
 {
 	if (m_status.m_LV <= 1) { return; }
@@ -601,6 +628,7 @@ void EnemyBase::ApplyLevelStatus()
 	m_status.m_defense.m_nowDefense = m_status.m_defense.m_baseDefensePower + m_status.m_defense.m_addDefense;
 }
 
+//状態に合わせてアニメーションを変える
 void EnemyBase::EnemyAnimeModeUpdate()
 {
 	if (!m_spAnimator) { return; }
@@ -641,6 +669,7 @@ void EnemyBase::EnemyAnimeModeUpdate()
 	m_spCharaModel->CalcNodeMatrices();
 }
 
+//HPバーの位置を更新する
 void EnemyBase::HPPosPostUpdate()
 {
 
@@ -664,7 +693,7 @@ void EnemyBase::HPPosPostUpdate()
 
 
 	//攻撃ゲージ
-	std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+	std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 	if (spAttackGauge)
 	{
 		set2DPos.y -= 20;
@@ -672,6 +701,11 @@ void EnemyBase::HPPosPostUpdate()
 	}
 }
 
+// 壁などの遮蔽物を考慮した視界スポットライトの有効照射距離を計算
+// _eyePos ... 目の位置
+// _dir ... 見ている向き
+// _maxDist ... 見える最大の距離
+// _halfAngleDeg ... 視界の半分の角度(度)
 float EnemyBase::CalcSightLightDistance(const Math::Vector3& _eyePos, const Math::Vector3& _dir, float _maxDist, float _halfAngleDeg)
 {
 	float hitDist = _maxDist;
@@ -719,6 +753,7 @@ float EnemyBase::CalcSightLightDistance(const Math::Vector3& _eyePos, const Math
 	return std::max(0.1f, hitDist);
 }
 
+//出現位置に戻る
 void EnemyBase::ReturnSpawnPos()
 {
 	// スポーン地点に到達しているか判定
@@ -840,6 +875,9 @@ void EnemyBase::ReturnSpawnPos()
 	}
 }
 
+// 質感（m_material）に合わせた効果音を1回鳴らす
+// _folder ... "Asset/Sound/SE/Hit/" など（中に Flesh.wav / Stone.wav がある）
+// _volRate ... 音量の倍率
 void EnemyBase::PlayMaterialSE(const std::string& _folder, float _volRate)
 {
 	// 質感ごとのファイル名（Flesh.wav / Stone.wav / Metal.wav）
@@ -865,6 +903,8 @@ void EnemyBase::PlayMaterialSE(const std::string& _folder, float _volRate)
 // 攻撃パターン
 //=============================================
 
+//m_patternFilePath のパターン一覧を読んで m_patternList に入れる
+//戻り値 ... 1つでも読めたらtrue
 bool EnemyBase::LoadAttackPatterns()
 {
 	m_patternList.clear();
@@ -968,6 +1008,7 @@ bool EnemyBase::LoadAttackPatterns()
 	return !m_patternList.empty();
 }
 
+//全パターンのクールタイムを減らす(進め方5で使う)
 void EnemyBase::UpdatePatternCooldown()
 {
 
@@ -984,6 +1025,10 @@ void EnemyBase::UpdatePatternCooldown()
 	}
 }
 
+//距離・LV・重み・クールタイムで次のパターンを選ぶ(進め方5で使う)
+// _distance ... プレイヤーとの距離
+// _ignoreCooldown ... trueならクールタイム中のパターンも候補に入れる(普通に選べなかったときの2回目用)
+//戻り値 ... 選んだパターンの番号(選べなければ-1)
 int EnemyBase::SelectPattern(float _distance, bool _ignoreCooldown)
 {
 	std::vector<int> Candidate;
@@ -1046,12 +1091,14 @@ int EnemyBase::SelectPattern(float _distance, bool _ignoreCooldown)
 	return Candidate[Candidate.size() - 1];
 }
 
+//今のパターン(攻撃していなければnullptr)
 const AttackPattern* EnemyBase::GetNowPattern() const
 {
 	if (m_nowPatternIndex < 0 || m_nowPatternIndex >= (int)m_patternList.size()) { return nullptr; }
 	return &m_patternList[m_nowPatternIndex];
 }
 
+//今の段(攻撃していなければnullptr)
 const ComboStep* EnemyBase::GetNowStep() const
 {
 	const AttackPattern* pattern = GetNowPattern();
@@ -1060,6 +1107,7 @@ const ComboStep* EnemyBase::GetNowStep() const
 	return &pattern->m_steps[m_nowStepIndex];
 }
 
+//今の段の特別な設定(攻撃していなければnullptr)
 const AttackStepExtra* EnemyBase::GetNowStepExtra() const
 {
 	const AttackPattern* pattern = GetNowPattern();
@@ -1068,6 +1116,7 @@ const AttackStepExtra* EnemyBase::GetNowStepExtra() const
 	return &pattern->m_stepExtras[m_nowStepIndex];
 }
 
+//今の段の当たり判定を付ける骨の名前(なければ空)
 std::string EnemyBase::GetNowHitNode() const
 {
 	const AttackPattern* pattern = GetNowPattern();
@@ -1076,6 +1125,7 @@ std::string EnemyBase::GetNowHitNode() const
 	return pattern->m_hitNodes[m_nowStepIndex];
 }
 
+//今の段の進行度(0〜1)
 float EnemyBase::GetNowStepProgress() const
 {
 	if (!m_spAnimator) { return 0.0f; }
@@ -1086,6 +1136,7 @@ float EnemyBase::GetNowStepProgress() const
 	return m_spAnimator->GetTime() / length;
 }
 
+//今の段が最後の段か
 bool EnemyBase::IsLastStep() const
 {
 	const AttackPattern* pattern = GetNowPattern();
@@ -1093,6 +1144,9 @@ bool EnemyBase::IsLastStep() const
 	return m_nowStepIndex >= (int)pattern->m_steps.size() - 1;
 }
 
+//段の特別な設定をjsonから作る(書いていない項目は初期値)
+// _j ... 段1つ分のjson
+//戻り値 ... 段の特別な設定
 AttackStepExtra EnemyBase::StepExtraFromJson(const nlohmann::json& _j)
 {
 	AttackStepExtra extra;
@@ -1149,6 +1203,7 @@ AttackStepExtra EnemyBase::StepExtraFromJson(const nlohmann::json& _j)
 	return extra;
 }
 
+//プレイヤーの方をすぐ向く(m_angle と m_moveVec をプレイヤーへの向きにする)
 void EnemyBase::FaceToPlayer()
 {
 	Math::Vector3 dir = m_playerPos - m_pos;
@@ -1167,6 +1222,8 @@ void EnemyBase::FaceToPlayer()
 	m_moveVec = dir;
 }
 
+//今の段の踏み込み(m_stepForward)を進める
+// _progress ... 今の段の進行度(0〜1)
 void EnemyBase::UpdateStepForward(float _progress)
 {
 	const ComboStep* step = GetNowStep();
@@ -1193,6 +1250,8 @@ void EnemyBase::UpdateStepForward(float _progress)
 	m_stepForwardDone = target;
 }
 
+//パターン攻撃の毎フレームの処理(待ち時間・選ぶ・段を進める・攻撃ゲージ)
+//各敵の Update から呼ぶ
 void EnemyBase::UpdatePatternAttack()
 {
 	if (m_isDead) { return; }
@@ -1243,6 +1302,8 @@ void EnemyBase::UpdatePatternAttack()
 	SetAttackGaugePercent(gauge);
 }
 
+//パターンを始める
+// _patternIndex ... m_patternList の番号
 void EnemyBase::StartPattern(int _patternIndex)
 {
 	if (_patternIndex < 0 || _patternIndex >= (int)m_patternList.size()) { return; }
@@ -1258,6 +1319,8 @@ void EnemyBase::StartPattern(int _patternIndex)
 	StartStep(0);
 }
 
+//段を始める(向き直し・アニメの切り替え・当たり判定の作り直し)
+// _stepIndex ... 何段目か(0が1段目)
 void EnemyBase::StartStep(int _stepIndex)
 {
 	FaceToPlayer();
@@ -1311,6 +1374,7 @@ void EnemyBase::StartStep(int _stepIndex)
 	SceneManager::Instance().AddObject(spAttack);
 }
 
+//攻撃中の毎フレームの処理(移動・当たり判定・イベント・次の段へ・終わり)
 void EnemyBase::UpdateStep()
 {
 	const ComboStep* step = GetNowStep();
@@ -1396,6 +1460,7 @@ void EnemyBase::UpdateStep()
 	}
 }
 
+//パターンを終わる(クールタイム・待ち時間を入れて走りに戻す)
 void EnemyBase::EndPattern()
 {
 	//次の待ち時間(パターンが分からなければ今までどおり)
@@ -1430,6 +1495,8 @@ void EnemyBase::EndPattern()
 	m_enemyAnimeMode = EnemyAnimeMode::EnemyAnimeMode_Run;
 }
 
+//パターンをこの場でやめる(当たり判定を消して番号を-1に戻すだけ。アニメも待ち時間も触らない)
+//死んだとき・見失ったとき・解放するときに使う
 void EnemyBase::CancelPattern()
 {
 	//当たり判定が残っていたら消す
@@ -1447,6 +1514,8 @@ void EnemyBase::CancelPattern()
 	//アニメ・待ち時間・クールタイムはここでは触らない(EndPattern との違い)
 }
 
+//今の段の当たり判定の中心(形と動き方で決まる)
+//戻り値 ... 中心の位置
 Math::Vector3 EnemyBase::GetStepHitCenter() const
 {
 	const AttackStepExtra* extra = GetNowStepExtra();
@@ -1481,6 +1550,8 @@ Math::Vector3 EnemyBase::GetStepHitCenter() const
 	return m_pos + forward * extra->m_hitForward;
 }
 
+//今の段のイベント(エフェクト・音・画面の揺れ)を出す
+// _progress ... 今の段の進行度(0〜1)
 void EnemyBase::UpdateStepEvents(float _progress)
 {
 	const AttackStepExtra* extra = GetNowStepExtra();
@@ -1524,6 +1595,7 @@ void EnemyBase::UpdateStepEvents(float _progress)
 	}
 }
 
+//飛びかかり・突進の着地点(m_leapStopDistance があればプレイヤーの手前で止める)
 Math::Vector3 EnemyBase::CalcLeapTargetPos(const AttackStepExtra* _extra) const
 {
 	//止まる距離が無ければ、プレイヤーの位置そのもの(飛びかかり)
@@ -1541,6 +1613,8 @@ Math::Vector3 EnemyBase::CalcLeapTargetPos(const AttackStepExtra* _extra) const
 	return target;
 }
 
+//今の段の飛びかかり(LeapToTarget)を進める
+// _progress ... 今の段の進行度(0〜1)
 void EnemyBase::UpdateStepLeap(float _progress)
 {
 	const AttackStepExtra* extra = GetNowStepExtra();

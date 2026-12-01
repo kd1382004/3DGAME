@@ -9,7 +9,7 @@ class MapManager;
 class PlayerBase;
 class EnemyManager;
 class WeaponBase;
-class PotionUseController;
+class ConsumableUseController;
 class WarpGateManager;
 class MapObjManager;
 class TPSCamera;
@@ -51,9 +51,9 @@ public:
 
 	//---- 取得 ----
 
-	//ポーションを使う処理を取得
-	//戻り値 ... ポーションを使う処理
-	std::shared_ptr<PotionUseController> GetPotionUseController() { return m_spPotionUseController; };
+	//消費アイテムを使う処理を取得
+	//戻り値 ... 消費アイテムを使う処理
+	std::shared_ptr<ConsumableUseController> GetConsumableUseController() { return m_spConsumableUseController; };
 
 	//カメラを取得
 	//戻り値 ... カメラ
@@ -94,16 +94,32 @@ public:
 	//プレイヤーが倒されたときの処理
 	void PlayerDefeat();
 
-	void RequestNextFloor();                 // ゲートから呼ぶ
+	//次の階へ進む演出を始める(次の階へのゲートから呼ぶ)
+	void RequestNextFloor();
+
+	//階の切り替え演出の途中かを返す
+	//戻り値 ... 演出中ならtrue
 	bool IsFloorChanging() const { return m_floorChangeState != FloorChangeState::None; }
 
+	//今ポーズメニューを開いていいか(階の切り替え中などは開かない)
+	//戻り値 ... 開いていいならtrue
 	bool CanOpenPause()override;
 
 	//ポーズメニューを開いたときに呼ばれる(プレイヤーの音とチャージを止める)
 	void OnPauseOpen()override;
+
 private:
 
 	//---- 型 ----
+
+	//階の切り替え演出の段階
+	enum class FloorChangeState
+	{
+		None,			//演出していない
+		FadeToBlack,	//暗転中
+		ShowFloor,		//階層の表示中(この間に次の階を作る)
+		FadeFromBlack,	//明転中
+	};
 
 	//デバッグ用エディタ1つ分(表示名・開いているか・描画処理)
 	struct EditorEntry
@@ -130,8 +146,8 @@ private:
 	//プレイヤーの武器
 	std::shared_ptr<WeaponBase>m_spWeapon;
 
-	//ポーションを使う処理
-	std::shared_ptr<PotionUseController>m_spPotionUseController;
+	//消費アイテムを使う処理
+	std::shared_ptr<ConsumableUseController>m_spConsumableUseController;
 
 	//ワープゲートの管理
 	std::shared_ptr<WarpGateManager>m_spWarpGateManager;
@@ -144,6 +160,9 @@ private:
 
 	//UIの管理
 	std::shared_ptr<UIManager> m_spUIManager;
+
+	//今のマップの種類
+	MapType m_mapType;
 
 	//階層
 	int m_displayFloor = 0;
@@ -187,7 +206,7 @@ private:
 	//プレイした日時(Initで覚える。time_tの値)
 	long long m_playDate = 0;
 
-	//音
+	//---- 音 ----
 
 	//通常の階のBGM
 	std::shared_ptr<KdSoundInstance> m_spGameBGM;
@@ -199,17 +218,30 @@ private:
 	static constexpr float kGameBGMVolRate = 0.4f;	//通常の階
 	static constexpr float kBossBGMVolRate = 0.1f;	//ボスの階(わざと小さめ)
 
-	//工場マップの環境音(機械のうなり・遠くの金属音。ループ)
+	//工場マップの環境音(機械のうなり・遠くの金属音。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spFactoryAmbientSE;
 	static constexpr float kFactoryAmbientVolRate = 0.3f;
 
-	//火山帯マップの環境音(地鳴り・溶岩の泡・岩のはぜる音。ループ)
+	//火山帯マップの環境音(地鳴り・溶岩の泡・岩のはぜる音。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spVolcanoAmbientSE;
 	static constexpr float kVolcanoAmbientVolRate = 0.3f;
 
-	//霊廟マップの環境音(すすり泣く風・遠くの鐘・ささやき・水滴。ループ)
+	//霊廟マップの環境音(すすり泣く風・遠くの鐘・ささやき・水滴。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spMausoleumAmbientSE;
 	static constexpr float kMausoleumAmbientVolRate = 0.3f;
+
+	//---- 階の切り替え演出 ----
+
+	//今の段階
+	FloorChangeState m_floorChangeState = FloorChangeState::None;
+
+	//階層とマップ名を出すUI
+	std::shared_ptr<FloorTitleUI> m_spFloorTitleUI;
+
+	//暗転・明転にかける時間(秒)
+	static constexpr float kFloorFadeTime = 0.5f;
+
+	//---- エディター(ImGui) ----
 
 	//武器用のImGUI
 	// メンバに持つ
@@ -230,8 +262,6 @@ private:
 	//ImGuiで開けるエディタの一覧
 	std::vector<EditorEntry> m_editors;
 
-	MapType m_mapType;
-
 	//---- その他の処理 ----
 
 	//シーンのイベント(毎フレーム)
@@ -240,12 +270,6 @@ private:
 	//敵の攻撃パターンを読み直す(エディターで保存したときに呼ぶ)
 	void ReloadEnemyAttackPatterns();
 
-
-
-	enum class FloorChangeState { None, FadeToBlack, ShowFloor, FadeFromBlack };
-	FloorChangeState m_floorChangeState = FloorChangeState::None;
-	std::shared_ptr<FloorTitleUI> m_spFloorTitleUI;
-	static constexpr float kFloorFadeTime = 0.5f;
-
-	void UpdateFloorChange();                // Event から毎フレーム
+	//階の切り替え演出を進める(Event から毎フレーム呼ぶ)
+	void UpdateFloorChange();
 };

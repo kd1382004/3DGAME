@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ScrapBot::Init()
 {
 	EnemyAmbush::Init();
@@ -87,6 +88,7 @@ void ScrapBot::Init()
 	LoadAttackPatterns();
 }
 
+//更新
 void ScrapBot::Update()
 {
 	if (m_isDead)
@@ -150,12 +152,14 @@ void ScrapBot::Update()
 	}
 }
 
+//更新前の処理
 void ScrapBot::PreUpdate()
 {
 	EnemyBase::PreUpdate();
 	HPPosPostUpdate();
 }
 
+//解放
 void ScrapBot::Release()
 {
 	EnemyBase::Release();
@@ -184,6 +188,7 @@ void ScrapBot::Release()
 // その他の処理
 //=============================================
 
+// 3D足音SE更新
 void ScrapBot::UpdateFootstepSE()
 {
 	if (m_isDead || m_attackFlg)
@@ -246,6 +251,7 @@ void ScrapBot::UpdateFootstepSE()
 	}
 }
 
+//今の状態に合わせてアニメーションを変える
 void ScrapBot::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
@@ -281,6 +287,7 @@ void ScrapBot::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
+//パターンを始めたときの処理(起動音)
 void ScrapBot::OnPatternStart()
 {
 	//攻撃時の叫び声

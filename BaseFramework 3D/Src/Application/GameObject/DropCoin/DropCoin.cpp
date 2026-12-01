@@ -9,6 +9,7 @@
 #include"../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../Info/DeltaTime/DeltaTime.h"							//デルタタイム
 
+//初期化
 void DropCoin::Init()
 {
 	if (!m_spCoinModel)
@@ -20,11 +21,13 @@ void DropCoin::Init()
 	m_dropCoinState = DropCoinState::Pop;
 }
 
+//更新前の処理
 void DropCoin::PreUpdate()
 {
 
 }
 
+//更新
 void DropCoin::Update()
 {
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -57,6 +60,7 @@ void DropCoin::Update()
 	m_mWorld = sMat * rMat * tMat;
 }
 
+//モデルの描画
 void DropCoin::DrawLit()
 {
 	//if (m_spCoinModel)
@@ -65,11 +69,13 @@ void DropCoin::DrawLit()
 	//}
 }
 
+//エフェクトの描画
 void DropCoin::DrawEffect()
 {
 
 }
 
+//光る部分の描画
 void DropCoin::DrawBright()
 {
 	if (m_spCoinModel)
@@ -78,6 +84,7 @@ void DropCoin::DrawBright()
 	}
 }
 
+//飛び散る
 void DropCoin::PopUpdate()
 {
 	float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -108,6 +115,7 @@ void DropCoin::PopUpdate()
 	}
 }
 
+//地面で待つ
 void DropCoin::WaitUpdate()
 {
 	float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -122,6 +130,7 @@ void DropCoin::WaitUpdate()
 	}
 }
 
+//プレイヤーに吸い寄せられる
 void DropCoin::AttractUpdate()
 {
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();
@@ -155,6 +164,7 @@ void DropCoin::AttractUpdate()
 	}
 }
 
+//取得（プレイヤーの所持金に加算して消える）
 void DropCoin::GetCoin()
 {
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();

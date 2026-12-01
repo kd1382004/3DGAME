@@ -4,9 +4,9 @@
 #include"../../../../Scene/SceneManager.h"
 class ResultDisplay_Score;
 class ResultDisplayBase;
-class ResultDisplay_PotionInventory;
+class ResultDisplay_ConsumableInventory;
 class ResultDisplay_PlayerStatus;
-class ResultDisplay_WeponInventory;
+class ResultDisplay_WeaponInventory;
 class WeaponBase;
 
 struct Inventory;
@@ -42,7 +42,7 @@ public:
 
 
 	//持ち物の一覧をセット
-	// _playerInventoryList ... 持ち物の一覧([0]ポーション/[1]武器強化素材)
+	// _playerInventoryList ... 持ち物の一覧([0]消費アイテム/[1]武器強化素材)
 	void SetPlayerInventoryList(std::vector<std::vector<Inventory>> _playerInventoryList);
 
 	//ゲーム終了時のステータスのファイルのパスをセット
@@ -67,10 +67,10 @@ private:
 	//ステータスのページ
 	std::shared_ptr<ResultDisplay_PlayerStatus>m_spResultDisplay_PlayerStatus;
 	//武器強化のページ
-	std::shared_ptr<ResultDisplay_WeponInventory>m_spResultDisplay_WeaponInventory;
+	std::shared_ptr<ResultDisplay_WeaponInventory>m_spResultDisplay_WeaponInventory;
 
-	//ポーションのページ
-	std::shared_ptr<ResultDisplay_PotionInventory>m_spResultDisplay_PotionInventory;
+	//消費アイテムのページ
+	std::shared_ptr<ResultDisplay_ConsumableInventory>m_spResultDisplay_ConsumableInventory;
 
 	//ページの一覧
 	std::vector<std::shared_ptr<ResultDisplayBase>>m_resultDisplayList;

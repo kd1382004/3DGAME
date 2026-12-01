@@ -147,7 +147,7 @@ private:
 	//カーソルが乗っている武器の番号(乗っていなければ-1)
 	int m_hoverIndex = -1;
 
-	//スクロールバーのつまみの左端のX(PotionInventoryUIの縦を横にしたもの)
+	//スクロールバーのつまみの左端のX(ConsumableInventoryUIの縦を横にしたもの)
 	float m_scrollThumbX = 0.0f;
 
 	//つまみの横の長さ
@@ -236,8 +236,8 @@ private:
 
 	//マウスと当たってるかを返す
 	// _pos ... 四角の真ん中
-	// _w   ... 四角の横幅
-	// _h   ... 四角の高さ
+	// _w ... 四角の横幅
+	// _h ... 四角の高さ
 	//戻り値 ... 当たっていたらtrue
 	bool MouseHit(Math::Vector2 _pos, float _w, float _h);
 
@@ -246,7 +246,7 @@ private:
 
 	//画像を1枚読み込む(読み込み済みなら何もしない)
 	// _spTex ... 読み込んだ画像を入れる先
-	// _path  ... 画像のパス
+	// _path ... 画像のパス
 	void LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path);
 
 	//一覧に出す武器の数を返す(= 持っている武器の数)
@@ -270,7 +270,7 @@ private:
 
 	//画像を描く
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
+	// _pos ... _pivotの点の位置
 	// _scale ... 元画像に対する倍率
 	// _pivot ... 基準点({0.5,0.5}で真ん中、{0,1}で左上)
 	void DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _scale = 1.0f,
@@ -278,9 +278,9 @@ private:
 
 	//大きさを指定して描く(つまみの中央を伸ばすとき用)
 	// _spTex ... 描く画像
-	// _pos   ... _pivotの点の位置
-	// _w     ... 横幅
-	// _h     ... 高さ
+	// _pos ... _pivotの点の位置
+	// _w ... 横幅
+	// _h ... 高さ
 	// _pivot ... 基準点({0.5,0.5}で真ん中)
 	void DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h,
 		const Math::Vector2& _pivot = { 0.5f, 0.5f });

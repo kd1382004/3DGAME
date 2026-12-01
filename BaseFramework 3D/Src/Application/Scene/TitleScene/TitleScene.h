@@ -5,7 +5,7 @@
 class TitleSceneEditor;
 class MapManager;
 class TPSCamera;
-class TitelMove;
+class TitleMove;
 class MapObjManager;
 class EnemyManager;
 
@@ -50,7 +50,7 @@ private:
 	std::shared_ptr<TitleSceneEditor>m_spTitleSceneEditor;
 
 	//タイトル画面のカメラの動き
-	std::shared_ptr<TitelMove> m_spTitleMove;
+	std::shared_ptr<TitleMove> m_spTitleMove;
 
 	//マップ上のオブジェクトの管理
 	std::shared_ptr<MapObjManager>m_spMapObjManager;
@@ -87,7 +87,7 @@ private:
 	void ResetGameRecord();
 
 	//確認つきのリセットボタン
-	// _label   ... ボタンの文字
+	// _label ... ボタンの文字
 	// _popupId ... 確認ウィンドウの名前(ボタンごとに別にする)
 	// _message ... 確認ウィンドウに出す文(nullptr なら「本当にリセットしますか？」)
 	//戻り値 ... 「はい」が押されたらtrue
@@ -106,7 +106,7 @@ private:
 
 	//フォルダ _fromDir のプレイヤーデータを _toDir に写す(m_playerDataFileNames のファイルだけ)
 	// _fromDir ... 写す元のフォルダ
-	// _toDir   ... 写す先のフォルダ(無ければ作る)
+	// _toDir ... 写す先のフォルダ(無ければ作る)
 	//戻り値 ... 全部写せたらtrue
 	bool CopyPlayerDataFiles(const std::string& _fromDir, const std::string& _toDir);
 

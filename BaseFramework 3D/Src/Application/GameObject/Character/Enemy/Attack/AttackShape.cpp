@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//更新(予告の表示と、当たったかの判定)
 void AttackShape::Update()
 {
 	//予告(円・箱)
@@ -67,6 +68,7 @@ void AttackShape::Update()
 // その他の処理
 //=============================================
 
+//予告を描く(Circle・Box)
 void AttackShape::DrawWarn()
 {
 	if (m_shape == AttackHitShape::Bone) { return; }

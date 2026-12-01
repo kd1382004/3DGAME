@@ -42,12 +42,12 @@ public:
 	//---- その他の処理 ----
 
 	//攻撃をくらった処理
-	//_damage ... ダメージ量
-	//_knockbackDistance ... ふっとばし距離
-	//_knockbackDir ... ふっとばし方向
+	// _damage ... ダメージ量
+	// _knockbackDistance ... ふっとばし距離
+	// _knockbackDir ... ふっとばし方向
 	// _hitStunTime ... のけぞり時間
-	//_isCritical ... クリティカルかどうか
-	//_ignoreRate ... 防御無視
+	// _isCritical ... クリティカルかどうか
+	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr)override;
 

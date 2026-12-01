@@ -1,6 +1,9 @@
 ﻿//---- 自分のヘッダー ----
 #include "ComboStepValidator.h"		//コンボデータのチェック
 
+// 全部の検査をまとめて行い、問題の一覧を返す（問題なしなら空）
+// _animeNames を渡すと、アニメーション名がモデルにあるかも検査する（nullptr なら飛ばす）
+// _steps ... 検査するコンボ
 std::vector<ComboStepIssue> ComboStepValidator::Validate(
 	const std::vector<ComboStep>& _steps,
 	const std::unordered_set<std::string>* _animeNames)
@@ -16,6 +19,9 @@ std::vector<ComboStepIssue> ComboStepValidator::Validate(
 	return  comboStepIssue;
 }
 
+//comboIndex の連番・重複
+// _steps ... 検査するコンボ
+// _outIssues ... 問題を足す先
 void ComboStepValidator::CheckComboIndex(const std::vector<ComboStep>& _steps, std::vector<ComboStepIssue>& _outIssues)
 {
 	//何段あるかどうか
@@ -69,6 +75,9 @@ void ComboStepValidator::CheckComboIndex(const std::vector<ComboStep>& _steps, s
 	}
 }
 
+//進行度の範囲や順番など
+// _steps ... 検査するコンボ
+// _outIssues ... 問題を足す先
 void ComboStepValidator::CheckTiming(const std::vector<ComboStep>& _steps, std::vector<ComboStepIssue>& _outIssues)
 {
 	//何段あるかどうか
@@ -173,6 +182,10 @@ void ComboStepValidator::CheckTiming(const std::vector<ComboStep>& _steps, std::
 	}
 }
 
+//アニメーション名（空・モデルにない）
+// _steps ... 検査するコンボ
+// _animeNames ... モデルにあるアニメーション名(nullptrなら飛ばす)
+// _outIssues ... 問題を足す先
 void ComboStepValidator::CheckAnimeName(const std::vector<ComboStep>& _steps,
 	const std::unordered_set<std::string>* _animeNames, std::vector<ComboStepIssue>& _outIssues)
 {

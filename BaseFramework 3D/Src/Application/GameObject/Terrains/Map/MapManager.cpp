@@ -51,6 +51,7 @@ struct PathQueueItem
 // 基本の処理
 //=============================================
 
+//初期化
 void MapManager::Init()
 {
 	m_spMapGenerate = std::make_shared<MapGenerate>();
@@ -65,6 +66,7 @@ void MapManager::Init()
 	}
 }
 
+//更新前の処理
 void MapManager::PreUpdate()
 {
 	// Updateの前の更新処理
@@ -85,6 +87,7 @@ void MapManager::PreUpdate()
 	}
 }
 
+//更新
 void MapManager::Update()
 {
 	for (const auto& mapObj : m_updateChunks)
@@ -93,6 +96,7 @@ void MapManager::Update()
 	}
 }
 
+//更新後の処理
 void MapManager::PostUpdate()
 {
 	for (const auto& mapObj : m_updateChunks)
@@ -101,6 +105,7 @@ void MapManager::PostUpdate()
 	}
 }
 
+//ライトありの描画
 void MapManager::DrawLit()
 {
 	for (const auto& mapObj : m_drawChunks)
@@ -121,6 +126,7 @@ void MapManager::DrawLit()
 
 }
 
+//描画前の処理(視錐台カリングなど)
 void MapManager::PreDraw()
 {
 	for (const auto& mapObj : m_drawChunks)
@@ -129,6 +135,7 @@ void MapManager::PreDraw()
 	}
 }
 
+//影の描画
 void MapManager::GenerateDepthMapFromLight()
 {
 	for (const auto& mapObj : m_drawChunks)
@@ -141,6 +148,8 @@ void MapManager::GenerateDepthMapFromLight()
 // 取得
 //=============================================
 
+//座標を渡して更新するかどうかを返す
+// _pos ... 座標
 bool MapManager::GetChunksUpdate(Math::Vector3 _pos)
 {
 	// ワールド座標 → タイル座標へ変換（切り下げ）
@@ -165,6 +174,8 @@ bool MapManager::GetChunksUpdate(Math::Vector3 _pos)
 	return GetChunksUpdate({ static_cast<float>(cx), static_cast<float>(cy) });
 }
 
+//座標を渡して更新するかどうかを返す
+// _pos ... 座標
 bool MapManager::GetChunksUpdate(Math::Vector2 _chunkNum)
 {
 	// チャンク範囲チェック
@@ -196,6 +207,9 @@ bool MapManager::GetChunksUpdate(Math::Vector2 _chunkNum)
 	return false;
 }
 
+//チャンク番号を渡して描画するかどうかを返す
+// _chunkNum ... チャンク番号
+//戻り値 ... 描画するならtrue
 bool MapManager::GetChunksDraw(Math::Vector2 _chunkNum)
 {
 	// チャンク範囲チェック
@@ -228,6 +242,7 @@ bool MapManager::GetChunksDraw(Math::Vector2 _chunkNum)
 	return false;
 }
 
+//マップ上のランダムな座標を返す
 Math::Vector3 MapManager::GetRandomPos()
 {
 	Math::Vector3 retPos = {};
@@ -247,6 +262,8 @@ Math::Vector3 MapManager::GetRandomPos()
 	return retPos;
 }
 
+//描画チャンクの中心の座標を返す
+//戻り値 ... 中心の座標
 Math::Vector3 MapManager::GetChunkCenterPos()
 {
 	// チャンク番号（float なので int にキャスト）
@@ -273,6 +290,8 @@ Math::Vector3 MapManager::GetChunkCenterPos()
 // 設定
 //=============================================
 
+//カメラをセット
+// _spCamera ... カメラ
 void MapManager::SetCamera(const std::shared_ptr<CameraBase>& _spCamera)
 {
 	m_wpCamera = _spCamera;
@@ -286,6 +305,8 @@ void MapManager::SetCamera(const std::shared_ptr<CameraBase>& _spCamera)
 	m_spMapGenerate->SetCamera(_spCamera);
 }
 
+//プレイヤーの座標をセットして、Update以降処理するチャンクを決める
+// _pos ... プレイヤーの座標
 void MapManager::SetPlayerChunk(Math::Vector3 _pos)
 {
 	// ワールド座標 → タイル座標へ変換
@@ -420,6 +441,8 @@ void MapManager::SetPlayerChunk(Math::Vector3 _pos)
 // その他の処理
 //=============================================
 
+// マップと当たり判定させたいオブジェクトを登録
+// _spObj ... 当たり判定させるオブジェクト
 void MapManager::MapHit(const std::shared_ptr<KdGameObject>& _spObj)
 {
 	if (!_spObj) return;
@@ -477,11 +500,17 @@ void MapManager::MapHit(const std::shared_ptr<KdGameObject>& _spObj)
 	}
 }
 
+// マップと当たり判定させたい敵を登録
+// _spObj ... 当たり判定させる敵
 void MapManager::MapHitEnemy(const std::shared_ptr<EnemyBase>& _spObj)
 {
 	MapHit(_spObj);
 }
 
+//マップ生成
+// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
+// _roomNum ... 部屋の最大個数
+// _type ... マップの種類
 void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapType, int _floorDepth)
 {
 	m_chunks.clear();
@@ -800,6 +829,8 @@ void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapT
 
 }
 
+// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
+// _type ... マップの種類
 void MapManager::GenerateBossMap(Math::Vector2 _mapSize, MapType _type)
 {
 	m_chunkNum = { -999,-999 };
@@ -878,6 +909,8 @@ void MapManager::GenerateBossMap(Math::Vector2 _mapSize, MapType _type)
 	}
 }
 
+// ノードからワールド座標に変換
+// _node ... ノード
 Math::Vector3 MapManager::NodeToWorld(const Node* _node) const
 {
 	if (!_node) return Math::Vector3::Zero;
@@ -889,6 +922,8 @@ Math::Vector3 MapManager::NodeToWorld(const Node* _node) const
 	return Math::Vector3(worldX, 0.0f, worldZ);
 }
 
+// ワールド座標からノードに変換
+// _worldPos ... ワールド座標
 Node* MapManager::WorldToNode(const Math::Vector3& _worldPos)
 {
 	float subTileSize = m_mapTileSize;
@@ -912,6 +947,9 @@ Node* MapManager::WorldToNode(const Math::Vector3& _worldPos)
 	return &m_nodes[y][x];
 }
 
+// A* 経路探索
+// _start ... スタートのノード
+// _goal ... ゴールのノード
 std::vector<Node*> MapManager::FindPath(Node* _start, Node* _goal)
 {
 	if (!_start || !_goal || !_start->m_walkable || !_goal->m_walkable) return {};
@@ -1004,6 +1042,8 @@ std::vector<Node*> MapManager::FindPath(Node* _start, Node* _goal)
 // 取得
 //=============================================
 
+// 上下左右を返す
+// _node ... 中心のノード
 std::vector<Node*> MapManager::GetNeighbors(Node* _node)
 {
 	std::vector<Node*> neighbors;
@@ -1045,6 +1085,10 @@ std::vector<Node*> MapManager::GetNeighbors(Node* _node)
 // その他の処理
 //=============================================
 
+// ノード配列初期化
+// _width ... 横のマス数
+// _height ... 縦のマス数
+// _tileSize ... 1マスの大きさ
 void MapManager::CreateNodeGrid(int _width, int _height, float _tileSize)
 {
 	// 1タイルあたり 3x3（中央＋周囲8マス = 全9ノード）に分割
@@ -1074,6 +1118,8 @@ void MapManager::CreateNodeGrid(int _width, int _height, float _tileSize)
 	}
 }
 
+// 歩けるかどうかを設定
+// _mapData ... 歩けるかどうかのマップデータ
 void MapManager::ApplyWalkableFromMap(const std::vector<std::vector<bool>>& _mapData)
 {
 	int height = static_cast<int>(_mapData.size());
@@ -1116,6 +1162,8 @@ void MapManager::ApplyWalkableFromMap(const std::vector<std::vector<bool>>& _map
 	}
 }
 
+// 経路復元
+// _goal ... ゴールのノード
 std::vector<Node*> MapManager::BuildPath(Node* _goal) const
 {
 	std::vector<Node*> path;
@@ -1131,6 +1179,8 @@ std::vector<Node*> MapManager::BuildPath(Node* _goal) const
 	return path;
 }
 
+//マップの種類に合わせたモデルを読み込んでセットする
+// _type ... マップの種類
 void MapManager::LoadModelByMapType(MapType _type)
 {
 	if (m_oldMapType == _type) { return; }

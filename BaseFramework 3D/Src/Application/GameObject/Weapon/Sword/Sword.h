@@ -90,7 +90,7 @@ private:
 	int m_chargeLV = 0;
 
 	//音
-	std::shared_ptr<KdSoundInstance> m_spDaggerSE;
+	std::shared_ptr<KdSoundInstance> m_spSwordSE;
 
 	//溜め攻撃の音
 	std::shared_ptr<KdSoundInstance> m_spChargeSE;

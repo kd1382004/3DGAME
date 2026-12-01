@@ -1,6 +1,7 @@
 ﻿//---- 自分のヘッダー ----
 #include "DamageOverlay.h"		//被ダメージ時の画面演出
 
+//初期化
 void DamageOverlay::Init()
 {
 	if (!m_spDamageOverlayTex)
@@ -10,10 +11,12 @@ void DamageOverlay::Init()
 	}
 }
 
+//更新前の処理
 void DamageOverlay::PreUpdate()
 {
 }
 
+//更新(だんだん薄くする)
 void DamageOverlay::Update()
 {
 	float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -29,6 +32,7 @@ void DamageOverlay::Update()
 	}
 }
 
+//画面の端を赤くする画像を描く
 void DamageOverlay::DrawSprite()
 {
 	if (!m_spDamageOverlayTex) { return; }

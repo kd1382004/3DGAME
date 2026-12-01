@@ -1,6 +1,7 @@
 ﻿//---- 自分のヘッダー ----
 #include "FadeDraw.h"		//画面フェードの描画
 
+//フェードを進める
 void FadeDraw::Update()
 {
 	if (!m_fadeFlg) return;
@@ -37,6 +38,7 @@ void FadeDraw::Update()
 	}
 }
 
+//フェードの画像を画面全体に描く
 void FadeDraw::DrawSprite()
 {
 	if (!m_fadeFlg) return;
@@ -51,6 +53,7 @@ void FadeDraw::DrawSprite()
 	}
 }
 
+//初期化(画像の読み込み)
 void FadeDraw::Init()
 {
 	if (!m_spTex)

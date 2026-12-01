@@ -10,12 +10,13 @@
 
 //---- UI ----
 #include"../../../../UI/HPBar/HPBar.h"						//HPバー
-#include"../../../../UI/AttackGage/AttackGage.h"			//攻撃(溜め)ゲージ
+#include"../../../../UI/AttackGauge/AttackGauge.h"			//攻撃(溜め)ゲージ
 
 //=============================================
 // 基本の処理
 //=============================================
 
+//初期化
 void Titan::Init()
 {
 	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Boss/Titan/Status/Status.json";
@@ -75,6 +76,7 @@ void Titan::Init()
 	LoadAttackPatterns();
 }
 
+//更新前の処理
 void Titan::PreUpdate()
 {
 	EnemyBase::PreUpdate();
@@ -82,6 +84,7 @@ void Titan::PreUpdate()
 
 }
 
+//更新
 void Titan::Update()
 {
 
@@ -148,12 +151,14 @@ void Titan::Update()
 	m_mWorld = rMat * tMat;
 }
 
+//更新後の処理
 void Titan::PostUpdate()
 {
 	CharacterBase::PostUpdate();
 	ChangeAnime();
 }
 
+//描画前の処理
 void Titan::PreDraw()
 {
 	EnemyBase::PreDraw();
@@ -167,7 +172,7 @@ void Titan::PreDraw()
 	}
 
 
-	std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+	std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 	if (spAttackGauge)
 	{
 		Math::Vector2 pos = { 0,250 };
@@ -177,6 +182,7 @@ void Titan::PreDraw()
 	}
 }
 
+//影の描画
 void Titan::GenerateDepthMapFromLight()
 {
 	if (m_spCharaModel)
@@ -185,6 +191,7 @@ void Titan::GenerateDepthMapFromLight()
 	}
 }
 
+//ライトありの描画
 void Titan::DrawLit()
 {
 	if (m_spCharaModel)
@@ -208,6 +215,14 @@ void Titan::DrawLit()
 // その他の処理
 //=============================================
 
+//攻撃をくらった処理
+// _damage ... ダメージ量
+// _knockbackDistance ... ふっとばし距離
+// _knockbackDir ... ふっとばし方向
+// _hitStunTime ... のけぞり時間
+// _isCritical ... クリティカルかどうか
+// _ignoreRate ... 防御無視
+// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 void Titan::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
@@ -217,6 +232,7 @@ void Titan::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vec
 // 基本の処理
 //=============================================
 
+//解放
 void Titan::Release()
 {
 	EnemyBase::Release();
@@ -239,6 +255,7 @@ void Titan::Release()
 // その他の処理
 //=============================================
 
+//今の状態に合わせてアニメーションを変える
 void Titan::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
@@ -271,6 +288,7 @@ void Titan::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
+// 3D足音SE更新
 void Titan::UpdateFootstepSE()
 {
 	if (m_isDead || m_attackFlg || !m_playerChaseFlg)

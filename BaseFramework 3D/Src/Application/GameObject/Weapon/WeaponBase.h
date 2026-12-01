@@ -442,8 +442,8 @@ public:
 	// ・チャージ攻撃はためた段階ぶん長く
 	// ・コンボの最後の段(大技)は 1.6 倍
 	// ・とどめを刺した一撃は 1.8 倍
-	// _chargeLV : チャージの段階（0 = ためていない）
-	// _isKill   : この一撃で敵を倒したか
+	// _chargeLV ... チャージの段階（0 = ためていない）
+	// _isKill ... この一撃で敵を倒したか
 	float CalcHitStopTime(int _chargeLV, bool _isKill) const
 	{
 		float time = GetComboHitStopTime(0.03f);
@@ -476,17 +476,17 @@ protected:
 
 	//軌跡を作る(各武器の Init で呼ぶ)
 	// _texPath ... 軌跡の画像
-	// _length  ... 何フレーム分の軌跡を残すか(大きいほど長く尾を引く)
+	// _length ... 何フレーム分の軌跡を残すか(大きいほど長く尾を引く)
 	void InitTrail(const std::string& _texPath = "Asset/Textures/Weapon/Daerre/jet.png", UINT _length = 20);
 
 	//軌跡に今の刃の位置を1つ足す(各武器の Update で呼ぶ)
-	// _tip  ... 刃の先(ワールド)
+	// _tip ... 刃の先(ワールド)
 	// _base ... 刃の根元(鍔・柄。ワールド)
 	void AddTrailPoint(const Math::Vector3& _tip, const Math::Vector3& _base);
 
 	//刃の先から根元までを覆う、軌跡の点の行列を作る
 	//KdTrailPolygon(eDefault) は「位置=帯の真ん中」「Right=帯の向きと長さ(中で×0.25)」として使う
-	// _tip  ... 刃の先
+	// _tip ... 刃の先
 	// _base ... 刃の根元
 	//戻り値 ... AddPoint に渡す行列
 	Math::Matrix MakeTrailPoint(const Math::Vector3& _tip, const Math::Vector3& _base) const;

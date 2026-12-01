@@ -8,7 +8,7 @@
 #include"../../GameObject/Camera/TPSCamera/TPSCamera.h"				//三人称カメラ
 
 //---- キャラクター ----
-#include"../../GameObject/TitelMove/TitelMove.h"					//タイトル画面で歩き回るキャラ
+#include"../../GameObject/TitleMove/TitleMove.h"					//タイトル画面で歩き回るキャラ
 
 //---- 敵 ----
 #include"../../GameObject/Character/Enemy/EnemyManager.h"			//敵の管理
@@ -47,6 +47,7 @@ namespace { constexpr float kTitleBGMVolRate = 0.5f; }
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 TitleScene::~TitleScene()
 {
 	if (m_spTitleBGM)
@@ -59,6 +60,7 @@ TitleScene::~TitleScene()
 // 基本の処理
 //=============================================
 
+//ImGuiの表示
 void TitleScene::ImGUI()
 {
 	if (ImGui::Begin(U8("TitleSceneEditor"), nullptr, ImGuiWindowFlags_MenuBar))
@@ -142,6 +144,11 @@ void TitleScene::ImGUI()
 
 }
 
+//確認つきのリセットボタン
+// _label ... ボタンの文字
+// _popupId ... 確認ウィンドウの名前(ボタンごとに別にする)
+// _message ... 確認ウィンドウに出す文(nullptr なら「本当にリセットしますか？」)
+//戻り値 ... 「はい」が押されたらtrue
 bool TitleScene::ResetButton(const char* _label, const char* _popupId, const char* _message)
 {
 	if (ImGui::Button(_label))
@@ -169,6 +176,7 @@ bool TitleScene::ResetButton(const char* _label, const char* _popupId, const cha
 	return yesFlg;
 }
 
+//ショップの在庫を最初の数に戻す(ShopMasterData の startStock)
 void TitleScene::ResetShopStock()
 {
 	//マスターを読む
@@ -208,6 +216,8 @@ void TitleScene::ResetShopStock()
 	KdDebugGUI::Instance().AddLog(U8("ショップの在庫をリセットしました\n"));
 }
 
+//プレイヤーのデータを最初の状態に戻す
+//(ステータス・持ち物・所持金・持っている武器・武器の強化・装備中の武器)
 void TitleScene::ResetPlayerData()
 {
 	//---- ステータス:最初のステータス(Status.json)をそのまま写す ----
@@ -250,6 +260,7 @@ void TitleScene::ResetPlayerData()
 	KdDebugGUI::Instance().AddLog(U8("プレイヤーのデータをリセットしました\n"));
 }
 
+//歴代の記録(最新・ベスト3)を消す
 void TitleScene::ResetGameRecord()
 {
 	//最新もベストも無い状態にする
@@ -263,6 +274,10 @@ void TitleScene::ResetGameRecord()
 	KdDebugGUI::Instance().AddLog(U8("歴代の記録を削除しました\n"));
 }
 
+//フォルダ _fromDir のプレイヤーデータを _toDir に写す(m_playerDataFileNames のファイルだけ)
+// _fromDir ... 写す元のフォルダ
+// _toDir ... 写す先のフォルダ(無ければ作る)
+//戻り値 ... 全部写せたらtrue
 bool TitleScene::CopyPlayerDataFiles(const std::string& _fromDir, const std::string& _toDir)
 {
 	std::error_code ec;
@@ -293,6 +308,8 @@ bool TitleScene::CopyPlayerDataFiles(const std::string& _fromDir, const std::str
 	return allOk;
 }
 
+//今のプレイ用データ(PlayerData フォルダ)を、発表用データ(PresentationData フォルダ)に丸ごと写す
+//戻り値 ... 全部写せたらtrue
 bool TitleScene::SavePresentationData()
 {
 	const bool ok = CopyPlayerDataFiles(m_playerDataDir, m_presentationDataDir);
@@ -300,6 +317,9 @@ bool TitleScene::SavePresentationData()
 	return ok;
 }
 
+//発表用データ(PresentationData フォルダ)を、プレイ用データ(PlayerData フォルダ)に丸ごと写す
+//装備中の武器は SceneManager も覚えているので、それも読み直す
+//戻り値 ... 全部写せたらtrue
 bool TitleScene::LoadPresentationData()
 {
 	if (!std::filesystem::exists(m_presentationDataDir))
@@ -329,6 +349,7 @@ bool TitleScene::LoadPresentationData()
 	return ok;
 }
 
+//シーンの初期化
 void TitleScene::Init()
 {
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
@@ -382,9 +403,9 @@ void TitleScene::Init()
 	m_objList.push_back(m_spMapObjManager);
 
 	/////////////////////////////////////////
-	// TitelMove
+	// TitleMove
 	/////////////////////////////////////////
-	m_spTitleMove = std::make_shared<TitelMove>();
+	m_spTitleMove = std::make_shared<TitleMove>();
 	m_objList.push_back(m_spTitleMove);
 
 
@@ -455,6 +476,7 @@ void TitleScene::Init()
 // 設定
 //=============================================
 
+//タイトル画面のオブジェクトを読み込んで並べる
 void TitleScene::SetObjectList()
 {
 	//nlohmann::json root;
@@ -494,6 +516,7 @@ void TitleScene::SetObjectList()
 // その他の処理
 //=============================================
 
+//BGMの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void TitleScene::ApplyBGMVolume()
 {
 	if (m_spTitleBGM)
@@ -502,6 +525,7 @@ void TitleScene::ApplyBGMVolume()
 	}
 }
 
+//シーンのイベント(毎フレーム)
 void TitleScene::Event()
 {
 	//BGM の音量を毎フレーム設定に合わせる

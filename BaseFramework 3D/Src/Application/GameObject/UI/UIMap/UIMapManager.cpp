@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIMapManager::Init()
 {
 	m_basePos = { -600,260 };
@@ -46,6 +47,7 @@ void UIMapManager::Init()
 
 }
 
+//更新前の処理
 void UIMapManager::PreUpdate()
 {
 	auto it = m_UIMap_TreasureChest.begin();
@@ -64,6 +66,7 @@ void UIMapManager::PreUpdate()
 	}
 }
 
+//描画前の処理
 void UIMapManager::PreDraw()
 {
 	if (m_spUIMap_Player)
@@ -78,6 +81,7 @@ void UIMapManager::PreDraw()
 	}
 }
 
+//2Dの描画
 void UIMapManager::DrawSprite()
 {
 	if (m_spUIMap_Map)
@@ -109,6 +113,8 @@ void UIMapManager::DrawSprite()
 // 設定
 //=============================================
 
+//マップの基準位置(ワールド)をセット(子のUIにも渡す)
+// _base3DPos ... 基準位置(ワールド)
 void UIMapManager::SetBase3DPos(Math::Vector3 _base3DPos)
 {
 	m_base3DPos = _base3DPos;
@@ -129,6 +135,8 @@ void UIMapManager::SetBase3DPos(Math::Vector3 _base3DPos)
 	}
 }
 
+//1タイルの大きさをセット(子のUIにも渡す)
+// _size ... 1タイルの大きさ
 void UIMapManager::SetTileSize(float _size)
 {
 	{ m_tileSize = _size; }
@@ -144,6 +152,9 @@ void UIMapManager::SetTileSize(float _size)
 	}
 }
 
+//宝箱のアイコンを追加
+// _spTreasureChest ... 宝箱のアイコン
+// _3DPos ... 宝箱の座標(ワールド)
 void UIMapManager::AddUIMap_TreasureChest(std::shared_ptr<UIMap_TreasureChest> _spTreasureChest,Math::Vector3 _3DPos)
 {
 	_spTreasureChest->Init();
@@ -156,6 +167,8 @@ void UIMapManager::AddUIMap_TreasureChest(std::shared_ptr<UIMap_TreasureChest> _
 	m_UIMap_TreasureChest.push_back(_spTreasureChest);
 }
 
+//ミニマップを全部見えるようにするか
+// _enable ... 全部見えるようにするか
 void UIMapManager::SetMinimapRevealAll(bool _enable)
 {
 	if (m_spUIMap_Map)

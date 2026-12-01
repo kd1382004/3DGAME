@@ -9,6 +9,9 @@
 // 基本の処理
 //=============================================
 
+//敵の移動方向を、ほかの敵とぶつからないように決める
+// _enemy ... 動かす敵
+// _dt ... デルタタイム(秒)
 void EnemyCrowdController::Update(EnemyBase* _enemy, float _dt)
 {
 	Math::Vector3 toPlayer = CalcToPlayer(_enemy);
@@ -30,6 +33,8 @@ void EnemyCrowdController::Update(EnemyBase* _enemy, float _dt)
 // その他の処理
 //=============================================
 
+//プレイヤーへ向かう
+// _enemy ... 計算する敵
 Math::Vector3 EnemyCrowdController::CalcSeparation(EnemyBase* _enemy)
 {
 	Math::Vector3 force = { 0,0,0 };
@@ -54,6 +59,8 @@ Math::Vector3 EnemyCrowdController::CalcSeparation(EnemyBase* _enemy)
 	return force;
 }
 
+//敵同士の押し返し
+// _enemy ... 計算する敵
 Math::Vector3 EnemyCrowdController::CalcAvoidance(EnemyBase* _enemy)
 {
 	Math::Vector3 force = Math::Vector3::Zero;
@@ -108,6 +115,8 @@ Math::Vector3 EnemyCrowdController::CalcAvoidance(EnemyBase* _enemy)
 	return force;
 }
 
+//進行方向の敵からずれる
+// _enemy ... 計算する敵
 Math::Vector3 EnemyCrowdController::CalcToPlayer(EnemyBase* _enemy)
 {
 	Math::Vector3 toPlayer = _enemy->GetPlayerPos() - _enemy->GetPos();

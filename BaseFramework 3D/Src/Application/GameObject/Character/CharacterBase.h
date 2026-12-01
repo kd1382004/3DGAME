@@ -5,7 +5,7 @@ class UIManager;
 class HPBar;
 class HitDamage;
 class AccessoryManager;
-class StaminaGage;
+class StaminaGauge;
 
 
 //体力のステータス
@@ -265,7 +265,7 @@ public:
 
 	//---- その他の処理 ----
 
-	//_filePath ... ファイルパスを書く
+	// _filePath ... ファイルパスを書く
 	void LoadCharaStatus(std::string _filePath);
 
 	//キャラのステータスをファイルに保存する
@@ -283,13 +283,13 @@ public:
 	void CameraShakeAt(const Math::Vector3& _pos, float _time, float _power, float _range);
 
 	//攻撃をくらった処理
-	//_damage ... ダメージ量
-	//_knockbackDistance ... ふっとばし距離
-	//_knockbackDir ... ふっとばし方向
+	// _damage ... ダメージ量
+	// _knockbackDistance ... ふっとばし距離
+	// _knockbackDir ... ふっとばし方向
 	// _hitStunTime ... のけぞり時間
-	//_isCritical ... クリティカルかどうか
-	//_ignoreRate ... 防御無視
-	//_hitPos ... 当たった位置（ダメージ数字を出す場所。nullptr ならキャラの頭の上）
+	// _isCritical ... クリティカルかどうか
+	// _ignoreRate ... 防御無視
+	// _hitPos ... 当たった位置（ダメージ数字を出す場所。nullptr ならキャラの頭の上）
 	virtual void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr);
 
 	//基礎攻撃力アップ
@@ -361,7 +361,7 @@ protected:
 	std::string m_charaDefaultStatusFilePath;
 
 	//スタミナゲージ
-	std::weak_ptr<StaminaGage>m_wpStaminaGauge;
+	std::weak_ptr<StaminaGauge>m_wpStaminaGauge;
 
 	//ステータス
 	Status m_status;
@@ -429,6 +429,8 @@ protected:
 
 	//死んでいるか
 	bool m_isDead = false;
+
+	//アクセサリー(懐中電灯など)の管理
 	std::weak_ptr<AccessoryManager>m_wpAccessoryManager;
 
 	//音
@@ -449,7 +451,7 @@ protected:
 	float DamageCalculationFormula(float _damage, float _ignoreRate);
 
 	//スタミナ減少
-	// _amount...実際に減らす量
+	// _amount ... 実際に減らす量
 	//戻り値 ... _amount分減少できたかどうか
 	bool ConsumeStamina(float _amount);
 

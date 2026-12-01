@@ -3,7 +3,7 @@
 //宝箱から出るアイテムの種類
 enum ItemType
 {
-	Potion,	// 0 : ポーション（PotionsName.json の id）
+	Consumable,	// 0 : 消費アイテム（PotionsName.json の id）
 	Weapon	// 1 : 武器強化素材（WeaponsStrengtheningItemName.json の id）
 };
 

@@ -13,7 +13,7 @@ namespace
 
 	// 明るさ(色に掛ける倍率)
 	// _power ... Blender の Power
-	// 戻り値 ... 明るさ
+	//戻り値 ... 明るさ
 	float PowerToIntensity(float _power)
 	{
 		return std::clamp(_power / 40.0f, 3.0f, 30.0f);
@@ -21,7 +21,7 @@ namespace
 
 	// 光が届く半径
 	// _power ... Blender の Power
-	// 戻り値 ... 半径
+	//戻り値 ... 半径
 	float PowerToRadius(float _power)
 	{
 		return std::clamp(std::sqrt(_power) * 0.35f, 4.0f, 20.0f);

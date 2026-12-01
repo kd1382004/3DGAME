@@ -18,6 +18,8 @@ namespace
 // コンストラクタ・デストラクタ
 //=============================================
 
+//コンストラクタ(編集するJSONを読み込む)
+// _filePath ... 編集するShopMasterData.jsonのパス
 ShopEditor::ShopEditor(const std::string& _filePath)
 	: m_filePath(_filePath)
 {
@@ -28,6 +30,8 @@ ShopEditor::ShopEditor(const std::string& _filePath)
 // 基本の処理
 //=============================================
 
+// 毎フレーム ImGui のフレーム内で呼ぶ
+// _open ... ウィンドウの×ボタンで閉じたときにfalseを入れるフラグ(nullptrなら×ボタンなし)
 void ShopEditor::Draw(bool* _open)
 {
 	if (!ImGui::Begin("Shop Editor", _open))
@@ -108,6 +112,8 @@ void ShopEditor::Draw(bool* _open)
 // その他の処理
 //=============================================
 
+//JSONファイルを読み込む
+//戻り値 ... 読み込めたらtrue
 bool ShopEditor::Load()
 {
 	std::ifstream file(m_filePath);
@@ -130,6 +136,8 @@ bool ShopEditor::Load()
 	return true;
 }
 
+//JSONファイルに保存する(値段の決まりに合っていないときは保存しない)
+//戻り値 ... 保存できたらtrue
 bool ShopEditor::Save()
 {
 	// 決まりに合わないものが1件でもあれば保存しない
@@ -157,6 +165,8 @@ bool ShopEditor::Save()
 // 基本の処理
 //=============================================
 
+// 1つの種類の商品を表で表示
+// _category ... 表示する商品の種類
 void ShopEditor::DrawCategory(const Category& _category)
 {
 	constexpr ImGuiTableFlags flags =
@@ -263,6 +273,9 @@ void ShopEditor::DrawCategory(const Category& _category)
 // 取得
 //=============================================
 
+// 商品のアイコン・名前画像のパス
+// _key ... 商品の種類のキー("consumable"など)
+// _name ... 商品の名前(画像のフォルダ名)
 std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& _name) const
 {
 	const std::string item = "Asset/Textures/GameUI/Item/";
@@ -272,6 +285,10 @@ std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& 
 	return "";
 }
 
+//商品の名前画像のパス
+// _key ... 商品の種類のキー("consumable"など)
+// _name ... 商品の名前(画像のフォルダ名)
+//戻り値 ... 名前画像のパス
 std::string ShopEditor::GetNamePath(const std::string& _key, const std::string& _name) const
 {
 	const std::string item = "Asset/Textures/GameUI/Item/";
@@ -281,6 +298,8 @@ std::string ShopEditor::GetNamePath(const std::string& _key, const std::string& 
 	return "";
 }
 
+// 画像を読み込んで返す(1回読んだら覚えておく)
+// _path ... 画像のパス
 std::shared_ptr<KdTexture> ShopEditor::GetTex(const std::string& _path)
 {
 	if (_path.empty()) { return nullptr; }
@@ -300,6 +319,7 @@ std::shared_ptr<KdTexture> ShopEditor::GetTex(const std::string& _path)
 // その他の処理
 //=============================================
 
+// 値段の決まりにあっているか。問題があればメッセージを返す(空ならOK)
 std::vector<std::string> ShopEditor::Validate() const
 {
 	std::vector<std::string> errors;

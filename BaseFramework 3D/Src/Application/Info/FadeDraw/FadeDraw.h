@@ -35,9 +35,9 @@ public:
 
 	//---- 設定 ----
 
-	//_type  ... フェードの種類
-	//_time  ... ↑を何秒で終わらせるか
-	//_color ...  フェードの色
+	// _type ... フェードの種類
+	// _time ... ↑を何秒で終わらせるか
+	// _color ... フェードの色
 	void SetFadeType(FadeType _type, float _time, Math::Color _color = { 0,0,0 })
 	{
 		m_fadeType = _type;

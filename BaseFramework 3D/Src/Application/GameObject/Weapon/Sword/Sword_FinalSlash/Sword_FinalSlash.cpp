@@ -14,6 +14,7 @@
 // 
 //=============================================
 
+//初期化
 void Sword_FinalSlash::Init()
 {
 	m_state = State::Charge;
@@ -55,6 +56,7 @@ void Sword_FinalSlash::Init()
 	}
 }
 
+//更新
 void Sword_FinalSlash::Update()
 {
 	float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -130,6 +132,7 @@ void Sword_FinalSlash::Update()
 	}
 }
 
+//エフェクトの描画
 void Sword_FinalSlash::DrawEffect()
 {
 	if (!m_spPoly) { return; }
@@ -215,6 +218,7 @@ void Sword_FinalSlash::DrawEffect()
 	}
 }
 
+//光る部分の描画
 void Sword_FinalSlash::DrawBright()
 {
 	if (!m_spPoly) { return; }
@@ -268,6 +272,13 @@ void Sword_FinalSlash::DrawBright()
 	}
 }
 
+// 出すときに Sword から呼ぶ
+// _obb ... 斬撃の跡の判定（ワールド)
+// _damage ... 弾けたときのダメージ
+// _dir ... ノックバックの向き
+// _knockback ... ノックバックの強さ
+// _defenseIgnore ... 防御無視の割合
+// _chargeTime ... 溜めた時間
 void Sword_FinalSlash::SetSlashStatus(const DirectX::BoundingOrientedBox& _obb, float _damage, float _knockback, const Math::Vector3& _dir, float _defenseIgnore, float _chargeTime)
 {
 	m_obb = _obb;					// 斬撃の跡の判定（ワールド）
@@ -291,6 +302,7 @@ void Sword_FinalSlash::SetSlashStatus(const DirectX::BoundingOrientedBox& _obb, 
 
 }
 
+// 弾けたときに敵へダメージを入れる（1回だけ）
 void Sword_FinalSlash::Burst()
 {
 	// 溜めの音を止めて、弾ける音
@@ -353,6 +365,7 @@ void Sword_FinalSlash::Burst()
 // 1本だけのときの値（配列に置き換えたら消す）
 //=============================================
 
+//稲妻の向きと形をランダムに決め直す
 void Sword_FinalSlash::RandomizeBolts()
 {
 	for (int i = 0; i < kBoltNum; i++)
@@ -372,6 +385,8 @@ void Sword_FinalSlash::RandomizeBolts()
 // その他の処理
 //=============================================
 
+//今の段階の描く値を計算する
+//戻り値 ... 描く値
 Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 {
 	DrawParam param;
@@ -474,6 +489,12 @@ Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 	return param;
 }
 
+//板を置く行列を2枚分(十字)作る
+// _widthRate ... 横幅の倍率
+// _lengthRate ... 長さの倍率
+// _rollDeg ... 板を傾ける角度
+// _flip ... 左右反転するか
+//戻り値 ... [0] = 1枚目、[1] = 2枚目
 std::array<Math::Matrix, 2> Sword_FinalSlash::MakeCrossMats(float _widthRate, float _lengthRate, float _rollDeg, bool _flip) const
 {
 	// 大きさ（箱の横幅・長さに合わせる。反転なら横幅をマイナス）

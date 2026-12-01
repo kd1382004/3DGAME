@@ -5,6 +5,7 @@
 // 基本の処理
 //=============================================
 
+//更新(行き先へ少しずつ動かす)
 void PrepareCamera::Update()
 {
 	CameraBase::Update();
@@ -30,6 +31,9 @@ void PrepareCamera::Update()
 // 設定
 //=============================================
 
+//行き先を決める
+// _name ... 行き先のカメラの名前
+// _immediate ... trueなら動かさずに瞬間移動
 void PrepareCamera::MoveTo(const std::string& _name, bool _immediate)
 {
 	if (!m_cams.contains(_name)) { return; }
@@ -51,6 +55,7 @@ void PrepareCamera::MoveTo(const std::string& _name, bool _immediate)
 // その他の処理
 //=============================================
 
+//今の値からカメラの行列を作る
 void PrepareCamera::ApplyNow()
 {
 	if (!m_spCamera) { return; }

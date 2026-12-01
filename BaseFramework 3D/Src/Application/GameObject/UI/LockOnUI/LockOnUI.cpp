@@ -10,6 +10,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void LockOnUI::Init()
 {
 	if (!m_spReticleTex)
@@ -22,12 +23,14 @@ void LockOnUI::Init()
 	m_layerPriority = 3;
 }
 
+//更新(照準を回す)
 void LockOnUI::Update()
 {
 	m_rot += kRotSpeed * DeltaTime::Instance().GetGameDeltaTime();
 	if (m_rot >= 360.0f) { m_rot -= 360.0f; }
 }
 
+//2Dの描画
 void LockOnUI::DrawSprite()
 {
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();

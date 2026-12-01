@@ -20,7 +20,7 @@ struct CampObjectData
 	Math::Vector3 m_scale  = Math::Vector3::One;	// 大きさ
 
 	// ワールド行列を作る(拡大 → X → Y → Z回転 → 移動)
-	// 戻り値 ... ワールド行列
+	//戻り値 ... ワールド行列
 	Math::Matrix MakeWorld() const
 	{
 		return Math::Matrix::CreateScale(m_scale)
@@ -103,13 +103,13 @@ inline nlohmann::json Vec3ToJson(const Math::Vector3& _v)
 // CampLayout.json を読んで、ゲームの座標に直して返す
 // 読めないときは空で返す
 // _filePath ... CampLayout.json のパス
-// 戻り値    ... 配置データ
+//戻り値 ... 配置データ
 CampLayoutData LoadCampLayout(const std::string& _filePath);
 
 // CampLayoutTune.json(エディタで調整した値)があれば上書きする
 // ファイルが無ければ何もしない
 // 出発の行き先が無いときは、Explore カメラの注視点(入口)をプレイヤーの高さにして仮で入れる
-// _layout   ... 上書きする配置データ
+// _layout ... 上書きする配置データ
 // _filePath ... CampLayoutTune.json のパス
 void ApplyCampLayoutTune(CampLayoutData& _layout, const std::string& _filePath);
 
@@ -118,7 +118,7 @@ void ApplyCampLayoutTune(CampLayoutData& _layout, const std::string& _filePath);
 // 置物とライトを CampLayout.json と同じ形(glTFの座標)で保存する
 // ファイルにあるほかの値(Cameras など)はそのまま残す
 // 初めて上書きするときは、元のファイルを .bak として残す
-// _layout   ... 保存する配置データ(m_objects と m_lights を使う)
+// _layout ... 保存する配置データ(m_objects と m_lights を使う)
 // _filePath ... CampLayout.json のパス
-// 戻り値    ... 保存できたらtrue
+//戻り値 ... 保存できたらtrue
 bool SaveCampLayout(const CampLayoutData& _layout, const std::string& _filePath);

@@ -14,11 +14,13 @@ namespace
 // 基本の処理
 //=============================================
 
+//初期化
 void CampObject::Init()
 {
 	// 背景なのでカメラの遮蔽判定などは無し。モデルは SetData で読む
 }
 
+//更新(アニメーションを進める)
 void CampObject::Update()
 {
 	if (!m_spAnimator || !m_spModel) { return; }
@@ -34,6 +36,7 @@ void CampObject::Update()
 	}
 }
 
+//ライトありの描画
 void CampObject::DrawLit()
 {
 	if (!m_drawFlg) { return; }
@@ -41,6 +44,7 @@ void CampObject::DrawLit()
 	KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spModel, m_mWorld, m_highlightFlg ? kHighlightColor : kWhiteColor);
 }
 
+//影の描画
 void CampObject::GenerateDepthMapFromLight()
 {
 	// 影を落とす(落としたくない物は描かない)
@@ -53,6 +57,8 @@ void CampObject::GenerateDepthMapFromLight()
 // 設定
 //=============================================
 
+// データを入れて、モデルと行列を作り直す
+// _data ... 置物のデータ
 void CampObject::SetData(const CampObjectData& _data)
 {
 	m_data = _data;
@@ -71,6 +77,9 @@ void CampObject::SetData(const CampObjectData& _data)
 // その他の処理
 //=============================================
 
+//アニメーションを再生する
+// _name ... アニメーションの名前
+// _loop ... ループさせるならtrue
 void CampObject::PlayAnime(const std::string& _name, bool _loop)
 {
 	if (!m_spModel || !m_spModel->GetData()) { return; }

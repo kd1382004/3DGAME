@@ -140,7 +140,10 @@ private:
 
 	//---- メンバ変数 ----
 
+	//プレイヤーがいる部屋の番号(部屋の外なら kNOTRoom)
 	int m_playerRoomNum = kNOTRoom;
+
+	//プレイヤーがいるタイルの座標
 	int m_playerTileX = 0;
 	int m_playerTileY = 0;
 

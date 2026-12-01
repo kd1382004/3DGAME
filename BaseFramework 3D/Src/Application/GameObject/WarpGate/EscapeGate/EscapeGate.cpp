@@ -18,6 +18,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 EscapeGate::~EscapeGate()
 {
 	auto spEffect = m_wpWarpGateEffect.lock();
@@ -31,6 +32,7 @@ EscapeGate::~EscapeGate()
 // 基本の処理
 //=============================================
 
+//初期化
 void EscapeGate::Init()
 {
 
@@ -49,6 +51,7 @@ void EscapeGate::Init()
 	WarpGateBase::Init();
 }
 
+//更新(乗ったら脱出)
 void EscapeGate::Update()
 {
 	auto spEffect = m_wpWarpGateEffect.lock();

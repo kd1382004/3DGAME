@@ -10,12 +10,13 @@
 
 //---- UI ----
 #include"../../../../UI/HPBar/HPBar.h"						//HPバー
-#include"../../../../UI/AttackGage/AttackGage.h"			//攻撃(溜め)ゲージ
+#include"../../../../UI/AttackGauge/AttackGauge.h"			//攻撃(溜め)ゲージ
 
 //=============================================
 // 基本の処理
 //=============================================
 
+//初期化
 void Giant::Init()
 {
 	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Boss/Giant/Status/Status.json";
@@ -74,6 +75,7 @@ void Giant::Init()
 	LoadAttackPatterns();
 }
 
+//更新前の処理
 void Giant::PreUpdate()
 {
 	EnemyBase::PreUpdate();
@@ -81,6 +83,7 @@ void Giant::PreUpdate()
 
 }
 
+//更新
 void Giant::Update()
 {
 
@@ -148,12 +151,14 @@ void Giant::Update()
 	m_mWorld = rMat * tMat;
 }
 
+//更新後の処理
 void Giant::PostUpdate()
 {
 	CharacterBase::PostUpdate();
 	ChangeAnime();
 }
 
+//描画前の処理
 void Giant::PreDraw()
 {
 	EnemyBase::PreDraw();
@@ -167,7 +172,7 @@ void Giant::PreDraw()
 	}
 
 
-	std::shared_ptr<AttackGage>spAttackGauge = m_wpAttackGauge.lock();
+	std::shared_ptr<AttackGauge>spAttackGauge = m_wpAttackGauge.lock();
 	if (spAttackGauge)
 	{
 		Math::Vector2 pos = { 0,250 };
@@ -177,6 +182,7 @@ void Giant::PreDraw()
 	}
 }
 
+//影の描画
 void Giant::GenerateDepthMapFromLight()
 {
 	if (m_spCharaModel)
@@ -185,6 +191,7 @@ void Giant::GenerateDepthMapFromLight()
 	}
 }
 
+//ライトありの描画
 void Giant::DrawLit()
 {
 	if (m_spCharaModel)
@@ -209,6 +216,14 @@ void Giant::DrawLit()
 // その他の処理
 //=============================================
 
+//攻撃をくらった処理
+// _damage ... ダメージ量
+// _knockbackDistance ... ふっとばし距離
+// _knockbackDir ... ふっとばし方向
+// _hitStunTime ... のけぞり時間
+// _isCritical ... クリティカルかどうか
+// _ignoreRate ... 防御無視
+// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 void Giant::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
@@ -218,6 +233,7 @@ void Giant::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vec
 // 基本の処理
 //=============================================
 
+//解放
 void Giant::Release()
 {
 	EnemyBase::Release();
@@ -240,6 +256,8 @@ void Giant::Release()
 // 取得
 //=============================================
 
+//ノード名を入れる
+// _nodeName ... ノード名
 Math::Matrix Giant::GetBoneWorldMatrix(std::string _nodeName)
 {
 
@@ -259,6 +277,7 @@ Math::Matrix Giant::GetBoneWorldMatrix(std::string _nodeName)
 // その他の処理
 //=============================================
 
+//今の状態に合わせてアニメーションを変える
 void Giant::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
@@ -289,6 +308,7 @@ void Giant::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
+// 3D足音SE更新
 void Giant::UpdateFootstepSE()
 {
 	if (m_isDead || m_attackFlg || !m_playerChaseFlg)

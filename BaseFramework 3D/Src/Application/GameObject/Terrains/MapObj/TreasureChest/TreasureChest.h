@@ -7,7 +7,7 @@ class CameraBase;
 class UIManager;
 class UIMap_TreasureChest;
 class LootTableManager;
-class UIBase2;
+class KeyGuideUI;
 
 //宝箱
 class TreasureChest:public MapObjBase
@@ -67,7 +67,7 @@ public:
 	// _num ... 中身の番号(テーブルの番号)
 	void SetTreasureChestTableNum(int _num) { m_treasureChestTableNum = _num; }
 
-	//UIBase2に入れるテクスチャ
+	//KeyGuideUIに入れるテクスチャ
 	// _spTex ... テクスチャ
 	void SetUITex(std::shared_ptr<KdTexture>_spTex) { m_spUiTex = _spTex; }
 
@@ -96,7 +96,7 @@ private:
 	std::weak_ptr<LootTableManager>m_wpLootTableManager;
 
 	//開けるときのUI
-	std::weak_ptr<UIBase2>m_wpUIBase2;
+	std::weak_ptr<KeyGuideUI>m_wpUIBase2;
 
 	//宝箱のモデル
 	std::shared_ptr<KdModelWork>m_spTreasureChestModel = nullptr;
@@ -122,7 +122,7 @@ private:
 	//ドロップテーブルの名前の頭
 	std::string m_treasureChestGetItemLootPath = "slot";
 
-	//UIBase2に入れるテクスチャ
+	//KeyGuideUIに入れるテクスチャ
 	std::shared_ptr<KdTexture>m_spUiTex;
 
 	//オープン可能範囲

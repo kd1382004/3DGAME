@@ -1041,9 +1041,11 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 	return mapDate;
 }
 
+//マップの種類に合わせたモデルを読み込んでセットする
+// _type ... マップの種類
 void MapGenerate::LoadModelByMapType(MapType _type)
 {
-	//例: "Asset/Models/Terrains/Map/" + "Castle"
+	//例: "Asset/Models/Terrains/Map/" + "Dungeon"
 	const std::string basePath = "Asset/Models/Terrains/Map/" + GetMapModelFolder(_type);
 
 	LoadModel(m_spFloorModel, basePath + "/Floor/Base.gltf");
@@ -1077,6 +1079,8 @@ void MapGenerate::UpdateComplexityByDepth()
 	m_wiggleSegMax = lerpInt(kWiggleSegMaxShallow, kWiggleSegMaxDeep, t);
 }
 
+//部屋のサイズをファイルから読み込む
+// _filePath ... 読み込むファイルのパス
 void MapGenerate::LoadRoomSize(std::string _filePath)
 {
 	std::ifstream ifs(_filePath);
@@ -1100,6 +1104,8 @@ void MapGenerate::LoadRoomSize(std::string _filePath)
 
 }
 
+//部屋のサイズをファイルに保存する
+// _filePath ... 保存するファイルのパス
 void MapGenerate::SaveRoomSize(std::string _filePath)
 {
 	nlohmann::json data;
@@ -1118,6 +1124,13 @@ void MapGenerate::SaveRoomSize(std::string _filePath)
 //===================================================
 // 区画分割(部屋と交差点の配置)
 //===================================================
+//区画分割で、マップに部屋と交差点を置く
+//区画の数を決めて区画に分け、区画ごとに部屋か交差点を1つ置く
+// _mapSize ... マップの大きさ(マス)
+// _roomNum ... 置きたい部屋の数(区画が足りないときは区画数まで減らして書き戻す)
+// _map ... マップ(部屋と交差点のタイルを書き込む)
+// _roomIDVector ... マスごとの部屋ID(部屋のマスに書き込む)
+// _roomID ... 次に使う部屋ID(部屋を置くたびに1進める)
 void MapGenerate::PlaceRoomsByArea(const Math::Vector2& _mapSize, int& _roomNum, std::vector<std::vector<FloorInfo>>& _map, std::vector<std::vector<int>>& _roomIDVector, int& _roomID)
 {
 	//区画の数を決める(区画が足りないときは _roomNum が減る)
@@ -1148,6 +1161,13 @@ void MapGenerate::PlaceRoomsByArea(const Math::Vector2& _mapSize, int& _roomNum,
 	}
 }
 
+//ランダムな位置に部屋を置く(区画分割を使わないやり方)
+//重ならない場所が見つかるまでくり返し、部屋が kMinRoomNum 個に届かなければ全部作り直す
+// _mapSize ... マップの大きさ(マス)
+// _roomNum ... 置きたい部屋の数
+// _map ... マップ(部屋のタイルを書き込む)
+// _roomIDVector ... マスごとの部屋ID(部屋のマスに書き込む)
+// _roomID ... 次に使う部屋ID(部屋を置くたびに1進める)
 void MapGenerate::PlaceRoomsRandom(const Math::Vector2& _mapSize, int& _roomNum, std::vector<std::vector<FloorInfo>>& _map, std::vector<std::vector<int>>& _roomIDVector, int& _roomID)
 {
 	int mapSizX = static_cast<int>(_mapSize.x);
@@ -2316,6 +2336,8 @@ bool MapGenerate::IsNearRoom(int _x, int _y, int _dist) const
 //===================================================
 // 通路の仕上げ
 //===================================================
+// 全部屋が連結になるまで通路を追加する
+// _map ... マップ(通路を書き込む)
 void MapGenerate::ConnectAllRegions(std::vector<std::vector<FloorInfo>>& _map)
 {
 	const int mapH = static_cast<int>(_map.size());
@@ -2395,6 +2417,8 @@ void MapGenerate::ConnectAllRegions(std::vector<std::vector<FloorInfo>>& _map)
 	}
 }
 
+// 広い通路（2x2等の太い通路）をスリム化・クリーンアップする
+// _map ... マップ
 void MapGenerate::CleanupWideCorridors(std::vector<std::vector<FloorInfo>>& _map)
 {
 	int mapH = static_cast<int>(_map.size());
@@ -2446,6 +2470,11 @@ void MapGenerate::CleanupWideCorridors(std::vector<std::vector<FloorInfo>>& _map
 	}
 }
 
+//通路のタイルを消してもいいか
+// _x ... マスのx
+// _y ... マスのy
+// _map ... マップ
+//戻り値 ... 消してもいいならtrue
 bool MapGenerate::CanRemoveCorridorTile(int _x, int _y, std::vector<std::vector<FloorInfo>>& _map)
 {
 	int mapH = static_cast<int>(_map.size());
@@ -2706,6 +2735,8 @@ std::vector<Math::Vector3> MapGenerate::AssignHeightsLinear(const std::vector<Ma
 //===================================================
 // 高さ・坂
 //===================================================
+//坂を置ける場所か調べて置く
+// _map ... マップ
 void MapGenerate::SlopeCheck(std::vector<std::vector<FloorInfo>>* _map)
 {
 	int height = static_cast<int>(_map->size());
@@ -2805,6 +2836,10 @@ void MapGenerate::SlopeCheck(std::vector<std::vector<FloorInfo>>* _map)
 //===================================================
 // できあがりのチェック
 //===================================================
+//マップに異常がないかどうか
+//true...異常なし
+//false...異常あり
+// _map ... 調べるマップ
 bool MapGenerate::MapCheck(std::vector<std::vector<FloorInfo>>& _map)
 {
 	if (_map.empty()) return false;
@@ -2956,6 +2991,13 @@ bool MapGenerate::MapCheck(std::vector<std::vector<FloorInfo>>& _map)
 //===================================================
 // 壁・階段・松明
 //===================================================
+// 指定された隣接マスが「範囲外」または「空き地（None）」で壁が必要かを判定する
+// _nx ... 隣のマスのx
+// _ny ... 隣のマスのy
+// _map ... マップ
+// _heightLevel ... 今の階層
+// _x ... 今のマスのx
+// _y ... 今のマスのy
 bool MapGenerate::IsNeedWall(int _nx, int _ny, const std::vector<std::vector<FloorInfo>>& _map, int _heightLevel, int _x, int _y)
 {
 	// マップ範囲外なら壁を作る
@@ -2969,6 +3011,18 @@ bool MapGenerate::IsNeedWall(int _nx, int _ny, const std::vector<std::vector<Flo
 	return false;
 }
 
+// 壁または階段オブジェクトを生成してリストに追加する
+// _pos ... 置く座標
+// _rotYDegree ... Y軸の回転(度)
+// _isStairs ... 階段にするか
+// _ret ... 追加するリスト
+// _roomID ... 部屋ID
+// _x ... マスのx
+// _y ... マスのy
+// _map ... マップ
+// _chunkNum ... チャンク番号
+// _torchFlg ... 松明を置いたかを入れる先(nullptrなら置かない)
+// _layerNum ... 何段ぶんの高さの壁にするか(1なら今までどおり1段)
 std::shared_ptr<MapBase> MapGenerate::CreateWallOrStairs(const Math::Vector3& _pos, float _rotYDegree, bool _isStairs, std::list<std::shared_ptr<MapBase>>* _ret, int _roomID, int _x, int _y, std::vector<std::vector<FloorInfo>>& _map, Math::Vector2 _chunkNum, bool* _torchFlg, int _layerNum)
 {
 	if (_isStairs)
@@ -3102,6 +3156,12 @@ std::shared_ptr<MapBase> MapGenerate::CreateWallOrStairs(const Math::Vector3& _p
 	}
 }
 
+//松明を置く
+// _rotYDegree ... Y軸の回転(度)
+// _pos ... 置く座標
+// _spObj ... くっつける壁
+// _chunk ... チャンク番号
+//戻り値 ... 置いた松明(置けなかったら nullptr)
 std::shared_ptr<MapObjBase> MapGenerate::SetTorch(float _rotYDegree, Math::Vector3 _pos, std::shared_ptr<KdGameObject> _spObj, Math::Vector2 _chunk)
 {
 	std::shared_ptr<MapObjManager>spMapObjManager = m_wpMapObjManager.lock();
@@ -3166,6 +3226,10 @@ std::shared_ptr<MapObjBase> MapGenerate::SetTorch(float _rotYDegree, Math::Vecto
 	return nullptr;
 }
 
+//角なら設置
+// _x ... マスのx
+// _y ... マスのy
+// _map ... マップ
 bool MapGenerate::IsCornerWall(int _x, int _y, const std::vector<std::vector<FloorInfo>>& _map)
 {
 	int height = static_cast<int>(_map.size());
@@ -3183,6 +3247,10 @@ bool MapGenerate::IsCornerWall(int _x, int _y, const std::vector<std::vector<Flo
 	return (up != down) && (left != right);
 }
 
+//T字路なら設置
+// _x ... マスのx
+// _y ... マスのy
+// _map ... マップ
 bool MapGenerate::IsTIntersection(int _x, int _y, const std::vector<std::vector<FloorInfo>>& _map)
 {
 	int height = static_cast<int>(_map.size());
@@ -3226,6 +3294,11 @@ bool MapGenerate::IsTIntersection(int _x, int _y, const std::vector<std::vector<
 	return false;
 }
 
+//トーチを設置していいか
+// _num ... 直線方向にnumずつ見る
+// _x ... マスのx
+// _y ... マスのy
+// _map ... マップ
 bool MapGenerate::IsSetTorch(int _x, int _y, const std::vector<std::vector<FloorInfo>>& _map, int _num)
 {
 	int height = static_cast<int>(_map.size());
@@ -3263,12 +3336,19 @@ bool MapGenerate::IsSetTorch(int _x, int _y, const std::vector<std::vector<Floor
 	return true;
 }
 
+//
+//マップの種類ごとのモデルのフォルダ名を返す
+// _type ... マップの種類
+//戻り値 ... フォルダ名(例: "Dungeon")
 std::string MapGenerate::GetMapModelFolder(MapType _type) const
 {
 	const char* name = GetMapTypeName(_type);
 	return name ? name : "Dungeon";	//知らない種類のときは地下迷宮
 }
 
+//モデルを読み込む(入れ物がなければ作る)
+// _spModel ... 読み込み先のモデル
+// _path ... モデルのパス
 void MapGenerate::LoadModel(std::shared_ptr<KdModelWork>& _spModel, const std::string& _path)
 {
 	_spModel = std::make_shared<KdModelWork>();

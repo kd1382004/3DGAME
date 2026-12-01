@@ -7,11 +7,13 @@
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 
+//初期化
 void HitDamage::Init()
 {
 
 }
 
+//更新前の処理
 void HitDamage::PreUpdate()
 {
 	auto it = m_hitDamageList.begin();
@@ -30,6 +32,7 @@ void HitDamage::PreUpdate()
 	}
 }
 
+//更新
 void HitDamage::Update()
 {
 	float gdt = DeltaTime::Instance().GetGameDeltaTime();
@@ -88,11 +91,13 @@ void HitDamage::Update()
 	}
 }
 
+//描画前の処理
 void HitDamage::PreDraw()
 {
 
 }
 
+//2Dの描画
 void HitDamage::DrawSprite()
 {
 	for (const auto& damage : m_hitDamageList)

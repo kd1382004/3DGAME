@@ -12,6 +12,7 @@
 #include"../../../../../Info/VOL/VOLInfo.h"										//音量設定
 #include"../../../../../Info/DeltaTime/DeltaTime.h"								//デルタタイム
 
+//初期化
 void TreasureDropItem::Init()
 {
 	if (!m_spDropItemModel)
@@ -23,11 +24,13 @@ void TreasureDropItem::Init()
 	m_dropStateMode = DropState::Pop;
 }
 
+//更新前の処理
 void TreasureDropItem::PreUpdate()
 {
 
 }
 
+//更新
 void TreasureDropItem::Update()
 {
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -59,6 +62,7 @@ void TreasureDropItem::Update()
 	m_mWorld = rMat * tMat;
 }
 
+//エフェクトの描画
 void TreasureDropItem::DrawEffect()
 {
 	if (m_spDropItemModel)
@@ -70,6 +74,7 @@ void TreasureDropItem::DrawEffect()
 	}
 }
 
+//宝箱から飛び出す
 void TreasureDropItem::PopUpdate()
 {
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -105,6 +110,7 @@ void TreasureDropItem::PopUpdate()
 	}
 }
 
+//浮いて止まる
 void TreasureDropItem::FloatUpdate()
 {
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -122,6 +128,7 @@ void TreasureDropItem::FloatUpdate()
 	}
 }
 
+//プレイヤーを追いかける処理
 void TreasureDropItem::AttractUpdate()
 {
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();
@@ -185,6 +192,7 @@ void TreasureDropItem::AttractUpdate()
 	//m_accel += m_addAccel * dt;
 }
 
+//取得
 void TreasureDropItem::GetItem()
 {
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
@@ -211,8 +219,8 @@ void TreasureDropItem::GetItem()
 
 			switch (item.m_type)
 			{
-			case Potion:
-				spPlayer->GetPlayerInventory()->AddPotionsInventory(item.m_id);
+			case Consumable:
+				spPlayer->GetPlayerInventory()->AddConsumableInventory(item.m_id);
 				break;
 			case Weapon:
 				spPlayer->GetPlayerInventory()->AddWeaponsStrengtheningInventory(item.m_id);

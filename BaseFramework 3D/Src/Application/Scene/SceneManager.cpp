@@ -12,13 +12,14 @@
 #include"../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../Info/KeyInfo/KeyInfo.h"			//キー入力
 #include"../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
-#include"../Info/PauseUI/PauseUI.h"
+#include"../GameObject/UI/PauseUI/PauseUI.h"
 
 
 //=============================================
 // 基本の処理
 //=============================================
 
+//今のシーンの更新前の処理
 void SceneManager::PreUpdate()
 {
 	// シーン切替
@@ -36,6 +37,7 @@ void SceneManager::PreUpdate()
 	m_spCurrentScene->PreUpdate();
 }
 
+//今のシーンの更新
 void SceneManager::Update()
 {
 	MouseInfo::Instance().Update();
@@ -68,6 +70,7 @@ void SceneManager::Update()
 	m_spCurrentScene->Update();
 }
 
+//今のシーンの更新後の処理
 void SceneManager::PostUpdate()
 {
 	if (DebugInfo::Instance().GetSceneManagerImGUIFlg())
@@ -79,18 +82,21 @@ void SceneManager::PostUpdate()
 	m_spCurrentScene->PostUpdate();
 }
 
+//今のシーンの描画前の処理
 void SceneManager::PreDraw()
 {
 	if (!m_spCurrentScene) { return; }
 	m_spCurrentScene->PreDraw();
 }
 
+//今のシーンの描画
 void SceneManager::Draw()
 {
 	if (!m_spCurrentScene) { return; }
 	m_spCurrentScene->Draw();
 }
 
+//今のシーンの2D描画
 void SceneManager::DrawSprite()
 {
 
@@ -103,12 +109,14 @@ void SceneManager::DrawSprite()
 	MouseInfo::Instance().DrawSprite();
 }
 
+//今のシーンのデバッグ描画
 void SceneManager::DrawDebug()
 {
 	if (!m_spCurrentScene) { return; }
 	m_spCurrentScene->DrawDebug();
 }
 
+//追加
 void SceneManager::ImGUI()
 {
 	//---- どのシーンでも使うデバッグ設定 ----
@@ -184,6 +192,7 @@ void SceneManager::ImGUI()
 // 取得
 //=============================================
 
+// 現在のシーンのオブジェクトリストを取得
 const std::list<std::shared_ptr<KdGameObject>>& SceneManager::GetObjList()
 {
 	// シーンが無いときは空のリストを返す
@@ -196,6 +205,8 @@ const std::list<std::shared_ptr<KdGameObject>>& SceneManager::GetObjList()
 // 設定
 //=============================================
 
+//今ポーズメニューを開いていいか
+//戻り値 ... 開いていいならtrue
 bool SceneManager::CanOpenPause()
 {
 	//シーンの切り替えを予約している間は開かない
@@ -209,6 +220,7 @@ bool SceneManager::CanOpenPause()
 	return m_spCurrentScene->CanOpenPause();
 }
 
+//ポーズメニューを開いたことを今のシーンに知らせる
 void SceneManager::OnPauseOpen()
 {
 	if (m_spCurrentScene)
@@ -217,6 +229,8 @@ void SceneManager::OnPauseOpen()
 	}
 }
 
+// 現在のシーンにオブジェクトを追加
+// _spObj ... 追加するオブジェクト
 void SceneManager::AddObject(const std::shared_ptr<KdGameObject>& _spObj)
 {
 	if (!m_spCurrentScene) { return; }
@@ -227,6 +241,8 @@ void SceneManager::AddObject(const std::shared_ptr<KdGameObject>& _spObj)
 // その他の処理
 //=============================================
 
+//描画先を変更
+// _spRtPack ... 描画先
 void SceneManager::ChangeRendertarget(std::shared_ptr<KdRenderTargetPack> _spRtPack)
 {
 	if (!_spRtPack) { return; }
@@ -234,11 +250,13 @@ void SceneManager::ChangeRendertarget(std::shared_ptr<KdRenderTargetPack> _spRtP
 	m_rtChanger.ChangeRenderTarget(*_spRtPack);
 }
 
+//描画先を元に戻す
 void SceneManager::UndoRenderTarget()
 {
 	m_rtChanger.UndoRenderTarget();
 }
 
+//初期に戻す
 void SceneManager::UnFogAmbient()
 {
 	KdShaderManager::Instance().WorkAmbientController().SetFogEnable(m_fogFlg, false);
@@ -250,6 +268,8 @@ void SceneManager::UnFogAmbient()
 // 基本の処理
 //=============================================
 
+// マネージャーの初期化
+// インスタンス生成(アプリ起動)時にコンストラクタで自動実行
 void SceneManager::Init()
 {
 	{
@@ -281,6 +301,8 @@ void SceneManager::Init()
 // その他の処理
 //=============================================
 
+// シーン切り替え関数
+// _sceneType ... 切り替えるシーン
 void SceneManager::ChangeScene(SceneType _sceneType)
 {
 	if (m_spCurrentScene)
@@ -338,6 +360,7 @@ void SceneManager::ChangeScene(SceneType _sceneType)
 	m_currentSceneType = _sceneType;
 }
 
+//フォグとアンビエントの設定をファイルに保存する
 void SceneManager::FogAmbientJsonSave()
 {
 	nlohmann::json data;
@@ -353,6 +376,7 @@ void SceneManager::FogAmbientJsonSave()
 	ofs << data.dump(4);
 }
 
+//フォグとアンビエントの設定をファイルから読み込む
 void SceneManager::FogAmbientJsonLoad()
 {
 	std::ifstream ifs(m_fogAmbientJsonFilePath);
@@ -435,6 +459,7 @@ void SceneManager::FogAmbientJsonLoad()
 	KdShaderManager::Instance().WorkAmbientController().SetAmbientLight(m_ambient);
 }
 
+//装備中の武器をファイルに保存する
 void SceneManager::PlayerWeaponJsonSave()
 {
 	nlohmann::json data;
@@ -445,6 +470,7 @@ void SceneManager::PlayerWeaponJsonSave()
 	ofs << data.dump(4);
 }
 
+//装備中の武器をファイルから読み込む(ファイルが無いときはダガーのまま)
 void SceneManager::PlayerWeaponJsonLoad()
 {
 	std::ifstream ifs(m_playerWeaponJsonFilePath);

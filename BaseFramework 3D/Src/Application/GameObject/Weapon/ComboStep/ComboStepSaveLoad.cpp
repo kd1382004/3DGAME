@@ -1,6 +1,8 @@
 ﻿//---- 自分のヘッダー ----
 #include "ComboStepSaveLoad.h"		//コンボの保存・読み込み
 
+// _path のファイルを読んで outData に入れる。失敗したら false（outData は変わらない）
+// _outData ... 読み込んだデータを入れる先
 bool ComboStepSaveLoad::Load(const std::string& _path, ComboFileData& _outData)
 {
 	std::ifstream file(_path);
@@ -57,6 +59,8 @@ bool ComboStepSaveLoad::Load(const std::string& _path, ComboFileData& _outData)
 	return true;
 }
 
+// _data を path に書き出す。失敗したら false
+// _path ... 書き出すファイルのパス
 bool ComboStepSaveLoad::Save(const std::string& _path, const ComboFileData& _data)
 {
 	// 1. comboIndex の順に並べたコピーを作る
@@ -127,6 +131,8 @@ bool ComboStepSaveLoad::Save(const std::string& _path, const ComboFileData& _dat
 	return true;
 }
 
+// 段1つ分の変換
+// _j ... 段1つ分のjson
 ComboStep ComboStepSaveLoad::StepFromJson(const nlohmann::json& _j)
 {
 	ComboStep step;   // ここに入っている値が初期値になる
@@ -162,6 +168,9 @@ ComboStep ComboStepSaveLoad::StepFromJson(const nlohmann::json& _j)
 	return step;
 }
 
+//段1つ分をjsonにする
+// _step ... 段のデータ
+//戻り値 ... 段1つ分のjson
 nlohmann::json ComboStepSaveLoad::StepToJson(const ComboStep& _step)
 {
 

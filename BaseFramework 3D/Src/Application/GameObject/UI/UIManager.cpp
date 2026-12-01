@@ -4,14 +4,14 @@
 //---- プレイヤー ----
 #include"../Character/Player/PlayerBase.h"				//プレイヤー
 
-//---- ポーション ----
-#include"../Potions/PotionTexInfo/PotionTexInfo.h"		//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../Info/ItemTexInfo/ItemTexInfo.h"		//アイテムの名前・画像情報
 
 //---- UI ----
 #include"UIBase.h"										//UIの基底クラス
 #include"NextFloorGaugeUI/NextFloorGaugeUI.h"			//次の階へ進むゲージ
 #include"HPBar/HPBar.h"									//HPバー
-#include"UI2/UIBase2.h"									//キー表示付きUIの基底クラス
+#include"KeyGuideUI/KeyGuideUI.h"									//キー表示付きUIの基底クラス
 #include"UIMap/UIMapManager.h"							//ミニマップの管理
 #include"PlayerInventoryUI/PlayerInventoryUI.h"			//インベントリ画面
 
@@ -19,11 +19,12 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIManager::Init()
 {
 	m_pauseStop = false;
 
-	m_spUIBase2 = std::make_shared<UIBase2>();
+	m_spUIBase2 = std::make_shared<KeyGuideUI>();
 	m_spUIList.push_back(m_spUIBase2);
 
 	if (!m_spTreasureChestUiTex)
@@ -33,6 +34,7 @@ void UIManager::Init()
 	}
 }
 
+//更新前の処理
 void UIManager::PreUpdate()
 {
 	// Updateの前の更新処理
@@ -64,6 +66,7 @@ void UIManager::PreUpdate()
 	}
 }
 
+//更新
 void UIManager::Update()
 {
 	for (auto ui : m_spUIList)
@@ -72,6 +75,7 @@ void UIManager::Update()
 	}
 }
 
+//描画前の処理
 void UIManager::PreDraw()
 {
 	//ソートする(描画優先数字が大きいほど後に)
@@ -93,6 +97,7 @@ void UIManager::PreDraw()
 	}	
 }
 
+//2Dの描画
 void UIManager::DrawSprite()
 {
 	for (auto ui : m_spUIList)
@@ -105,6 +110,8 @@ void UIManager::DrawSprite()
 // 設定
 //=============================================
 
+//プレイヤーをセット
+// _spPlayerBase ... プレイヤー
 void UIManager::SetPlayer(std::shared_ptr<PlayerBase> _spPlayerBase)
 {
 	m_wpPlayerBase = _spPlayerBase;
@@ -123,6 +130,8 @@ void UIManager::SetPlayer(std::shared_ptr<PlayerBase> _spPlayerBase)
 
 }
 
+//ゲームシーンをセット
+// _spGameScene ... ゲームシーン
 void UIManager::SetGameScene(std::shared_ptr<GameScene> _spGameScene)
 {
 	m_wpGameScene = _spGameScene;
@@ -133,17 +142,22 @@ void UIManager::SetGameScene(std::shared_ptr<GameScene> _spGameScene)
 	}
 }
 
+//UIを追加
+// _spUI ... 追加するUI
 void UIManager::AddUIObj(std::shared_ptr<UIBase> _spUI)
 {
 	m_spUIList.push_back(_spUI); 
 	m_needSort = true;
 }
 
-void UIManager::SetPotionUseController(std::shared_ptr<PotionUseController> _spPotionUseController)
+//消費アイテムを使う指示を出すクラスをセット
+// _spConsumableUseController ... 消費アイテムを使う指示を出すクラス
+void UIManager::SetConsumableUseController(std::shared_ptr<ConsumableUseController> _spConsumableUseController)
 {
-	m_spPlayerInventoryUI->SetPotionUseController(_spPotionUseController);
+	m_spPlayerInventoryUI->SetConsumableUseController(_spConsumableUseController);
 }
 
+//マップUIマネージャー
 void UIManager::AddUIMapManager()
 {
 	std::shared_ptr<UIMapManager> spUIMapManager = std::make_shared<UIMapManager>();
@@ -152,22 +166,26 @@ void UIManager::AddUIMapManager()
 	m_spUIList.push_back(spUIMapManager);
 }
 
+//プレイヤーのインベントリ
 void UIManager::AddPlayerInventoryUI()
 {
 	m_spPlayerInventoryUI = std::make_shared<PlayerInventoryUI>();
 	m_spPlayerInventoryUI->Init();
-	m_spPlayerInventoryUI->SetPotionTexInfo(m_spPotionTexInfo);
+	m_spPlayerInventoryUI->SetConsumableTexInfo(m_spConsumableTexInfo);
 	m_spUIList.push_back(m_spPlayerInventoryUI);
 }
 
-void UIManager::SetPotionTexInfo()
+//消費アイテムの画像一覧
+void UIManager::SetConsumableTexInfo()
 {
-	if (!m_spPotionTexInfo)
+	if (!m_spConsumableTexInfo)
 	{
-		m_spPotionTexInfo = std::make_shared<PotionTexInfo>();
+		m_spConsumableTexInfo = std::make_shared<ItemTexInfo>();
 	}
 }
 
+//ミニマップを全部見えるようにするか
+// _enable ... 全部見えるようにするか
 void UIManager::SetMinimapRevealAll(bool _enable)
 {
 	std::shared_ptr<UIMapManager>spUIMap = m_wpUIMapManager.lock();

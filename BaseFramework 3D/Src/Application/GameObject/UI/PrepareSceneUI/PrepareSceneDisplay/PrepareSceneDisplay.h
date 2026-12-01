@@ -51,12 +51,13 @@ public:
 	// _flg ... 表示するか
 	void SetActive(bool _flg) { m_activeFlg = _flg; }
 
-	//Tab選択を表示するかどうか
-	void SetTabActive(bool _flg) { m_TabActiveFlg = _flg; }
+	//別のタブ(ショップなど)を開いているかをセット(開いている間は更新・描画しない)
+	// _flg ... 開いているならtrue
+	void SetTabActive(bool _flg) { m_tabActiveFlg = _flg; }
 
-	//持っているポーションの合計をセット
-	// _num ... ポーションの合計(0未満は0にする)
-	void SetPotionNum(int _num) { m_potionNum = std::max(0, _num); }
+	//持っている消費アイテムの合計をセット
+	// _num ... 消費アイテムの合計(0未満は0にする)
+	void SetConsumableNum(int _num) { m_consumableNum = std::max(0, _num); }
 
 	//所持金をセット
 	// _money ... 所持金
@@ -95,7 +96,7 @@ private:
 		Money,			// 所持金
 		LastRecord,		// 前回の記録
 		Weapon,			// 武器
-		Potion,			// ポーション
+		Consumable,			// 消費アイテム
 		Sword,			// 剣
 		Dagger,			// ダガー
 		Escape,			// 脱出
@@ -114,8 +115,8 @@ private:
 	//表示中かどうか(開いているタブの時だけtrue)
 	bool m_activeFlg = false;
 
-
-	bool m_TabActiveFlg = false;
+	//別のタブを開いているか(開いている間は更新・描画しない)
+	bool m_tabActiveFlg = false;
 
 	//準備シーン(循環参照を防ぐためweak_ptr)
 	std::weak_ptr<PrepareScene> m_wpPrepareScene;
@@ -218,8 +219,8 @@ private:
 	//所持金
 	long m_money = 0;
 
-	//持っているポーションの合計(PrepareScene::OnShopDataChanged から入る)
-	int m_potionNum = 0;
+	//持っている消費アイテムの合計(PrepareScene::OnShopDataChanged から入る)
+	int m_consumableNum = 0;
 
 	//メニュー画像の拡大率(元画像は高さ32px → 96px)
 	const float m_menuScale = 3.0f;
@@ -248,33 +249,33 @@ private:
 
 	//画像をまとめて読み込む(_num枚分)
 	// _spTex ... 読み込んだ画像を入れる配列
-	// _path  ... 画像のパスの配列
-	// _num   ... 枚数
+	// _path ... 画像のパスの配列
+	// _num ... 枚数
 	void LoadTexArray(std::shared_ptr<KdTexture>* _spTex, const std::string* _path, int _num);
 
 	//マウスと当たってるかを返す
 	// _pos ... 四角の左端・上下中央
-	// _w   ... 四角の横幅
-	// _h   ... 四角の高さ
+	// _w ... 四角の横幅
+	// _h ... 四角の高さ
 	//戻り値 ... 当たっていたらtrue
 	bool MouseHit(Math::Vector2 _pos, float _w, float _h);
 
 	//文字の位置をセット(左端・上下中央を基準。画面中央が0,0、上がプラス)
 	// _text ... 文字の種類
-	// _x    ... 左端のx
-	// _y    ... 上下中央のy
+	// _x ... 左端のx
+	// _y ... 上下中央のy
 	void SetTextPos(InfoText _text, float _x, float _y);
 
 	//文字を1つ描く
-	// _text   ... 文字の種類
+	// _text ... 文字の種類
 	// _offset ... 位置をずらす量
 	void DrawInfoText(InfoText _text, Math::Vector2 _offset = {});
 
 	//数字を単位の文字のすぐ左に右揃えで描く
-	// _num       ... 数字
-	// _unit      ... 単位の文字(この左に描く)
+	// _num ... 数字
+	// _unit ... 単位の文字(この左に描く)
 	// _separator ... 3桁区切りにするか
-	// _maxW      ... 超えてはいけない横幅(項目の文字にかぶらないように。0なら制限なし)
+	// _maxW ... 超えてはいけない横幅(項目の文字にかぶらないように。0なら制限なし)
 	void DrawInfoNum(long _num, InfoText _unit, bool _separator = false, float _maxW = 0.0f);
 
 	//---- メニューが押された時の処理 ----

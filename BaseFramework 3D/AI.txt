@@ -11,6 +11,36 @@ shared_ptr / weak_ptr の引数とローカル変数にも sp / wp を付けま�
 変数：m_m_chargeAttackMaxCost → m_chargeAttackMaxCost、m_arrowRHiFlg → m_arrowRHitFlg、dmage → damage
 名前の付け方：MineMapInfo → MiniMapInfo、RoomType_Stars → RoomType_Stairs
 変えていないもの
-クラス名・ファイル名（TitelMove、PlayreLV、WeponInventoryUI、AttackGage など）。変えるとプロジェクトファイルの書き換えが必要になるためです。
 フレームワーク側の名前と main.h / main.cpp（今回の対象外のため）。
 m_isStairsMine：「Mine」が何の意味か判断できなかったので、そのままにしています。
+Asset フォルダの中の名前（Titel / Wepon / AttackGage / ObjeData / Praeyr など）。セーブデータやexe側のAssetにも関係するので、コードの文字列はそのままです。
+JSON のキー（"potions" など）。今までのセーブデータを読めるようにするためです。
+
+2回目の整理（クラス名・ファイル名・フォルダ）
+ポーション以外（地図の巻物など）も入っているので、まとめて「消費アイテム（Consumable）」と呼ぶことにしました。
+  フォルダ GameObject/Potions → GameObject/Consumable
+  PotionsType → ConsumableType（PotionsType_○○ → ConsumableType_○○、PotionsTypeMax → ConsumableTypeMax、kPotionDefs → kConsumableDefs）
+  PotionUseController → ConsumableUseController（PotionUse → ConsumableUse、PlayPotionSE → PlayUseSE）
+  PotionInventoryUI → ConsumableInventoryUI、ResultDisplay_PotionInventory → ResultDisplay_ConsumableInventory
+  変数・関数の Potion / potions も Consumable / consumable に（m_potionsInventory → m_consumableInventory など）
+  1つ1つのポーション（InstantHealPotion など）は本当にポーションなので名前はそのまま
+  GetPotionSTName → GetConsumableName（名前の文字列）、GetPotionName → GetConsumableNameTex（名前の画像）
+PotionTexInfo → ItemTexInfo（消費アイテム・武器強化・素材の画像をまとめて持つので）。場所は Info/ItemTexInfo
+打ち間違いのクラス名・ファイル名・フォルダ名
+  TitelMove → TitleMove、PlayreLV → PlayerLV、WeponInventoryUI → WeaponInventoryUI、ResultDisplay_WeponInventory → ResultDisplay_WeaponInventory
+  AttackGage / StaminaGage / SkillGage → AttackGauge / StaminaGauge / SkillGauge
+  Enemy_Goblin.h/.cpp → Goblin.h/.cpp（中のクラス名は前から Goblin）
+  UIBase2 → KeyGuideUI（「キー表示付きのUI」なので）
+置き場所の変更
+  Info/PauseUI → GameObject/UI/PauseUI
+  GameObject/Weapon/WeaponStrengtheningEditor → Editor/WeaponStrengtheningEditor
+  TreasureChestTableEditor → Editor/TreasureChestTableEditor
+メンバ名のルール違反を修正：m_SlotSetKey → m_slotSetKey、m_SlotRegisterTex → m_spSlotRegisterTex など、m_TabActiveFlg → m_tabActiveFlg
+消したソース（どこからも使われていない・プロジェクトに入っていない）
+  Particle、PlayerState、ButtonManager、TreasureChestManager、FPSCamera、Terrains/Map/FloorBase/WallBase（WallBase/WallBase と重複）
+  AttackBaseUPPotion、StaminaRegenBaseUPPotion（ポーション一覧に無い）
+  Goblin/Attack、Golem/Attack、Giant/Attack の古い攻撃クラス（今は AttackShape + JSON のパターン。同じ名前の AttackBase が2つあった）
+  中身が空の .cpp（DebugInfo.cpp、CampLight.cpp、ResultDisplayBase.cpp）
+  中身が空だった PlayerBase::AimToNearestEnemy
+.cpp の関数の上にも、.h と同じ説明コメントを付けました。
+プロジェクト（vcxproj / filters）のフォルダ分けは、実際のフォルダと同じになるように作り直しました。

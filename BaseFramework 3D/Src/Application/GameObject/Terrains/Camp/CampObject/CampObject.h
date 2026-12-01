@@ -58,7 +58,9 @@ public:
 	// _loop ... ループさせるならtrue
 	void PlayAnime(const std::string& _name, bool _loop);
 
-
+	//アニメーションを1回だけ再生し、終わったら次のアニメーションにつなぐ
+	// _name ... 1回だけ再生するアニメーションの名前
+	// _next ... 終わった後に再生するアニメーションの名前
 	void PlayAnimeOnce(const std::string& _name, const std::string& _next)
 	{
 		PlayAnime(_name, false);

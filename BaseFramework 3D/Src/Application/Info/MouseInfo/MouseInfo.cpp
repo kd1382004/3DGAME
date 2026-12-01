@@ -11,6 +11,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 MouseInfo::~MouseInfo()
 {
 
@@ -20,6 +21,7 @@ MouseInfo::~MouseInfo()
 // 基本の処理
 //=============================================
 
+//マウスの状態を更新する(毎フレーム呼ぶ)
 void MouseInfo::Update()
 {
 	//************************************************
@@ -83,6 +85,7 @@ void MouseInfo::Update()
 	//************************************************
 }
 
+//マウスカーソルを描く
 void MouseInfo::DrawSprite()
 {
 	if (!m_spMousePointer) { return; }
@@ -105,6 +108,7 @@ void MouseInfo::DrawSprite()
 // 取得
 //=============================================
 
+//ウィンドウ上でのマウスの中央
 POINT MouseInfo::GetWindowMousePos()
 {
 
@@ -116,6 +120,7 @@ POINT MouseInfo::GetWindowMousePos()
 	return pos;
 }
 
+//マウスホイール
 int MouseInfo::GetMouseWheelValue() const
 {
 	return Application::Instance().GetMouseWheelValue();
@@ -125,6 +130,8 @@ int MouseInfo::GetMouseWheelValue() const
 // 設定
 //=============================================
 
+//マウスを自由に動かせる状態にするかをセット
+// _free ... 自由に動かせるならtrue(falseで中央に固定)
 void MouseInfo::SetMouseFreeFlg(bool _free)
 {
 	m_mouseFreeFlg = _free;
@@ -136,6 +143,8 @@ void MouseInfo::SetMouseFreeFlg(bool _free)
 	}
 }
 
+//マウスの状態セッター
+// _type ... マウスの状態
 void MouseInfo::SetMouseType(MouseType _type)
 {
 
@@ -157,6 +166,7 @@ void MouseInfo::SetMouseType(MouseType _type)
 	m_mouseType = _type;
 }
 
+//マウスをウィンドウ上の中央にセット
 void MouseInfo::SetMousePosFixMousePos()
 {
 	if (!m_focusWindowFlg)
@@ -177,6 +187,7 @@ void MouseInfo::SetMousePosFixMousePos()
 // その他の処理
 //=============================================
 
+//クリックの音を鳴らす
 void MouseInfo::SEMouseClickPlay()
 {
 	if (m_spClickSE)
@@ -190,6 +201,7 @@ void MouseInfo::SEMouseClickPlay()
 // 基本の処理
 //=============================================
 
+//初期化(画像・音の読み込み)
 void MouseInfo::Init()
 {
 	// ↓ウィンドウ中央座標

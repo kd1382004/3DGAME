@@ -12,7 +12,7 @@
 
 //---- UI ----
 #include"../UI/UIManager.h"						//UIの管理
-#include"../UI/UI2/UIBase2.h"					//キー表示付きUIの基底クラス
+#include"../UI/KeyGuideUI/KeyGuideUI.h"					//キー表示付きUIの基底クラス
 
 //---- 便利機能 ----
 #include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
@@ -22,6 +22,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 WarpGateBase::~WarpGateBase()
 {
 	//ループしている音は止めないと消えたあとも鳴り続ける
@@ -32,6 +33,7 @@ WarpGateBase::~WarpGateBase()
 // 基本の処理
 //=============================================
 
+//初期化
 void WarpGateBase::Init()
 {
 	if (m_spWarpGate && !m_spWarpGateWork)
@@ -46,16 +48,19 @@ void WarpGateBase::Init()
 	}
 }
 
+//更新
 void WarpGateBase::Update()
 {
 }
 
+//描画前の処理
 void WarpGateBase::PreDraw()
 {
 	UpdateMagicCircleAnime();
 	UpdateHumSE();
 }
 
+//ライトありの描画
 void WarpGateBase::DrawLit()
 {
 	if (m_spWarpGateWork)
@@ -76,6 +81,7 @@ void WarpGateBase::DrawLit()
 // その他の処理
 //=============================================
 
+//プレイヤーが乗ってるかどうか
 bool WarpGateBase::PlayerHit()
 {
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
@@ -97,6 +103,7 @@ bool WarpGateBase::PlayerHit()
 	return false;
 }
 
+//魔法陣のパーツを回転させる
 void WarpGateBase::UpdateMagicCircleAnime()
 {
 	if (!m_spWarpGateWork) { return; }
@@ -142,6 +149,7 @@ void WarpGateBase::UpdateMagicCircleAnime()
 	}
 }
 
+//魔法陣のうなり音を鳴らし続ける
 void WarpGateBase::UpdateHumSE()
 {
 	//消える予定なら止める
@@ -163,6 +171,7 @@ void WarpGateBase::UpdateHumSE()
 	ApplySoundVolume();
 }
 
+//鳴っている音の音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void WarpGateBase::ApplySoundVolume()
 {
 	//消える予定なら鳴らさないので触らない
@@ -174,6 +183,8 @@ void WarpGateBase::ApplySoundVolume()
 	}
 }
 
+//操作案内のUIを出す
+// _key ... 案内するキー番号
 void WarpGateBase::ShowGuideUI(int _key)
 {
 	if (!m_spGuideUITex) { return; }

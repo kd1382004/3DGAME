@@ -1,12 +1,14 @@
 ﻿//---- 自分のヘッダー ----
 #include "FloorBase.h"		//床
 
+//初期化
 void FloorBase::Init()
 {
 	if (!m_spModel)
 	{
 		m_spModel = std::make_shared<KdModelWork>();
-		m_spModel->SetModelData("Asset/Models/Terrains/Map/Castle/Floor/Base.gltf");
+		//モデルがセットされていないときの予備(普段は MapGenerate がマップの種類に合わせてセットする)
+		m_spModel->SetModelData("Asset/Models/Terrains/Map/Dungeon/Floor/Base.gltf");
 
 	}
 
@@ -19,6 +21,7 @@ void FloorBase::Init()
 	MapBase::Init();
 }
 
+//更新
 void FloorBase::Update()
 {
 

@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void Torch::Init()
 {
 	if (!m_spTorchModel)
@@ -74,6 +75,7 @@ void Torch::Init()
 	m_radius = 25;
 }
 
+//更新
 void Torch::Update()
 {
 	m_flickerTime += DeltaTime::Instance().GetGameDeltaTime() * m_flickerSpeed;
@@ -87,6 +89,7 @@ void Torch::Update()
 
 }
 
+//更新後の処理
 void Torch::PostUpdate()
 {
 	std::shared_ptr<CameraBase>spCamera = m_wpCamera.lock();
@@ -116,6 +119,7 @@ void Torch::PostUpdate()
 	}
 }
 
+//描画前の処理(視錐台カリングなど)
 void Torch::PreDraw()
 {
 	//カメラに映ってるかどうか
@@ -142,6 +146,7 @@ void Torch::PreDraw()
 	}
 }
 
+//ライトありの描画
 void Torch::DrawLit()
 {
 	if (!m_spTorchModel) { return; }
@@ -150,6 +155,7 @@ void Torch::DrawLit()
 	DrawModelWithFade(*m_spTorchModel);
 }
 
+//影の描画
 void Torch::GenerateDepthMapFromLight()
 {
 	if (!m_spTorchModel) { return; }
@@ -162,12 +168,16 @@ void Torch::GenerateDepthMapFromLight()
 // 設定
 //=============================================
 
+//座標をセット
+// _pos ... 座標
 void Torch::SetPos(const Math::Vector3& _pos)
 {
 	m_pos = _pos;
 	m_mWorld.Translation(_pos);
 }
 
+//回転をセット
+// _rMat ... 回転行列
 void Torch::SetRotation(Math::Matrix _rMat)
 {
 	Math::Vector3 pos = GetPos();
@@ -183,6 +193,7 @@ void Torch::SetRotation(Math::Matrix _rMat)
 // 基本の処理
 //=============================================
 
+//鳴っている音の音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void Torch::ApplySoundVolume()
 {
 	if (m_spFireSE)
@@ -191,6 +202,7 @@ void Torch::ApplySoundVolume()
 	}
 }
 
+//エフェクトを消す
 void Torch::Release()
 {
 	StopFireEffect();
@@ -205,6 +217,8 @@ void Torch::Release()
 // 設定
 //=============================================
 
+//炎の音を鳴らすか切り替える
+// _flg ... 鳴らすか
 void Torch::SetSoundUpdate(bool _flg)
 {
 	// 鳴らすほうは PostUpdate で再生している(更新チャンク内だけ呼ばれる)
@@ -217,6 +231,7 @@ void Torch::SetSoundUpdate(bool _flg)
 	}
 }
 
+//炎のエフェクトを出す(もう出ていたら位置だけ合わせる)
 void Torch::PlayFireEffect()
 {
 	Math::Vector3 worldEffectPos = DirectX::SimpleMath::Vector3::Transform(m_effectLocalPos, m_mWorld);
@@ -235,6 +250,7 @@ void Torch::PlayFireEffect()
 	);
 }
 
+//炎のエフェクトを止める
 void Torch::StopFireEffect()
 {
 	if (auto spEffect = m_wpAuraEffect.lock())

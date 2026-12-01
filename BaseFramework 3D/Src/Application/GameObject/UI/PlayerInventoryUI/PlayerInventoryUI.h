@@ -3,12 +3,12 @@
 #include"InventoryUIContext.h"
 
 class GameScene;
-class PotionUseController;
+class ConsumableUseController;
 class PlayerBase;
-class PotionTexInfo;
+class ItemTexInfo;
 
-class PotionInventoryUI;
-class WeponInventoryUI;
+class ConsumableInventoryUI;
+class WeaponInventoryUI;
 class PlayerStatusInventoryUI;
 
 //インベントリ画面
@@ -53,17 +53,17 @@ public:
 	// _spGameScene ... ゲームシーン
 	void SetGameScene(std::shared_ptr<GameScene> _spGameScene) { m_wpGameScene = _spGameScene; }
 
-	//ポーションを使う指示を出すクラスをセット
-	// _spPotionUseController ... ポーションを使う指示を出すクラス
-	void SetPotionUseController(std::shared_ptr<PotionUseController> _spPotionUseController) { m_spContext->m_wpPotionUseController = _spPotionUseController; }
+	//消費アイテムを使う指示を出すクラスをセット
+	// _spConsumableUseController ... 消費アイテムを使う指示を出すクラス
+	void SetConsumableUseController(std::shared_ptr<ConsumableUseController> _spConsumableUseController) { m_spContext->m_wpConsumableUseController = _spConsumableUseController; }
 
 	//プレイヤーをセット
 	// _spPlayerBase ... プレイヤー
 	void SetPlayerBase(std::shared_ptr<PlayerBase> _spPlayerBase) { m_spContext->m_wpPlayer = _spPlayerBase; }
 
-	//ポーションの画像一覧をセット
-	// _spPotionTexInfo ... ポーションの画像一覧
-	void SetPotionTexInfo(std::shared_ptr<PotionTexInfo> _spPotionTexInfo) { m_spContext->m_wpPotionTexInfo = _spPotionTexInfo; }
+	//消費アイテムの画像一覧をセット
+	// _spConsumableTexInfo ... 消費アイテムの画像一覧
+	void SetConsumableTexInfo(std::shared_ptr<ItemTexInfo> _spConsumableTexInfo) { m_spContext->m_wpConsumableTexInfo = _spConsumableTexInfo; }
 
 private:
 
@@ -72,7 +72,7 @@ private:
 	//どのインベントリを開いてるか
 	enum InventoryType
 	{
-		PotionInventory,
+		ConsumableInventory,
 		WeaponInventory,
 		PlayerStatus,
 		InventoryTypeSize,
@@ -82,7 +82,7 @@ private:
 	struct InventoryTypeChange
 	{
 		//タブの種類
-		InventoryType m_ID = PotionInventory;
+		InventoryType m_ID = ConsumableInventory;
 		//ボタンの位置
 		Math::Vector2 m_2DPos;
 		//マウスが乗っているか
@@ -141,16 +141,16 @@ private:
 	Math::Vector2 m_inventoryTypeSize;
 
 	//今開いているタブ
-	InventoryType m_nowInventoryType = PotionInventory;
+	InventoryType m_nowInventoryType = ConsumableInventory;
 
 	//タブの切り替えボタン
 	InventoryTypeChange m_inventoryTypeChange[InventoryTypeSize];
 
 	//各タブ
-	std::shared_ptr<PotionInventoryUI>			m_spPotionInventoryUI;
+	std::shared_ptr<ConsumableInventoryUI>			m_spConsumableInventoryUI;
 
 	//武器強化のタブ
-	std::shared_ptr<WeponInventoryUI>			m_spWeaponInventoryUI;
+	std::shared_ptr<WeaponInventoryUI>			m_spWeaponInventoryUI;
 
 	//ステータスのタブ
 	std::shared_ptr<PlayerStatusInventoryUI>	m_spPlayerStatusInventoryUI;
@@ -179,6 +179,8 @@ private:
 	//どのInventoryにするか
 	void InventoryTypeChangeUpdate();
 
+	//---- 定数 ----
 
+	//インベントリを開閉するキー
 	int m_openKey = 'B';
 };

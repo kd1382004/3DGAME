@@ -11,6 +11,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 StairsBase::~StairsBase()
 {
 
@@ -40,12 +41,14 @@ StairsBase::~StairsBase()
 // 基本の処理
 //=============================================
 
+//初期化
 void StairsBase::Init()
 {
 	if (!m_spModel)
 	{
 		m_spModel = std::make_shared<KdModelWork>();
-		m_spModel->SetModelData("Asset/Models/Terrains/Map/Castle/Stairs/Stairs.gltf");
+		//モデルがセットされていないときの予備(普段は MapGenerate がマップの種類に合わせてセットする)
+		m_spModel->SetModelData("Asset/Models/Terrains/Map/Dungeon/Stairs/Stairs.gltf");
 	}
 
 	if (!m_pCollider)
@@ -88,6 +91,7 @@ void StairsBase::Init()
 	MapBase::Init();
 }
 
+//更新
 void StairsBase::Update()
 {
 	std::shared_ptr<PlayerBase>spPlayerBase = m_wpPlayerBase.lock();
@@ -117,6 +121,7 @@ void StairsBase::Update()
 	}
 }
 
+//更新後の処理
 void StairsBase::PostUpdate()
 {
 	// 鳴り続ける音の位置と音量（音量の設定が変わっても合わせる）
@@ -149,6 +154,7 @@ void StairsBase::PostUpdate()
 // 取得
 //=============================================
 
+//当たり判定の処理
 void StairsBase::IsHit()
 {
 

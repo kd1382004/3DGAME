@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void PressBot::Init()
 {
 	EnemyAmbush::Init();
@@ -65,6 +66,7 @@ void PressBot::Init()
 	LoadAttackPatterns();
 }
 
+//更新
 void PressBot::Update()
 {
 
@@ -119,6 +121,7 @@ void PressBot::Update()
 	UpdateFootstepSE();
 }
 
+//更新前の処理
 void PressBot::PreUpdate()
 {
 	EnemyBase::PreUpdate();
@@ -127,6 +130,7 @@ void PressBot::PreUpdate()
 	HPPosPostUpdate();
 }
 
+//解放
 void PressBot::Release()
 {
 	//攻撃の当たり判定が残っていたら消す
@@ -140,6 +144,7 @@ void PressBot::Release()
 // その他の処理
 //=============================================
 
+// 3D足音SE更新
 void PressBot::UpdateFootstepSE()
 {
 	// 死んでいる・攻撃中は足音を止める
@@ -171,6 +176,7 @@ void PressBot::UpdateFootstepSE()
 	}
 }
 
+//今の状態に合わせてアニメーションを変える
 void PressBot::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
@@ -207,6 +213,7 @@ void PressBot::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
+//パターンを始めたときの処理(うなり音)
 void PressBot::OnPatternStart()
 {
 	// 攻撃を始めるときのうなり声

@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIMap_EnemyManage::Init()
 {
 	if (!m_spEnemyTex)
@@ -19,6 +20,7 @@ void UIMap_EnemyManage::Init()
 	}
 }
 
+//2Dの描画
 void UIMap_EnemyManage::DrawSprite()
 {
 	if (!m_spEnemyTex) { return; }
@@ -38,6 +40,9 @@ void UIMap_EnemyManage::DrawSprite()
 // 設定
 //=============================================
 
+//敵の位置と向きを一覧に追加
+// _pos ... 敵の座標(ワールド)
+// _angle ... 角度(度)
 void UIMap_EnemyManage::SetEnemyPosAngleList(Math::Vector3 _pos, float _angle)
 {
  	m_posList.push_back({ _pos,_angle });
@@ -47,11 +52,15 @@ void UIMap_EnemyManage::SetEnemyPosAngleList(Math::Vector3 _pos, float _angle)
 // その他の処理
 //=============================================
 
+//敵の位置の一覧を空にする
 void UIMap_EnemyManage::PosListReset()
 {
 	m_posList.clear();
 }
 
+//ワールド座標をミニマップの画面座標にする
+// _pos ... ワールド座標
+//戻り値 ... 画面座標
 Math::Vector2 UIMap_EnemyManage::Change2DPos(Math::Vector3 _pos)
 {
 
@@ -67,6 +76,8 @@ Math::Vector2 UIMap_EnemyManage::Change2DPos(Math::Vector3 _pos)
 	return m_enemy2DPos;
 }
 
+//プレイヤーの近くなら表示するようにする
+// _info ... 調べる敵
 void UIMap_EnemyManage::DiscoverEnemy(List* _info)
 {
 	auto spUIMap_Map = m_wpUIMap_Map.lock();

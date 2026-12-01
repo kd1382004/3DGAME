@@ -5,6 +5,7 @@
 // 基本の処理
 //=============================================
 
+//初期化(音量をファイルから読み込む)
 void VOLInfo::Init()
 {
 	std::ifstream ifs(m_path);
@@ -22,6 +23,7 @@ void VOLInfo::Init()
 // その他の処理
 //=============================================
 
+//音量をファイルに保存する
 void VOLInfo::Save()
 {
 	nlohmann::json jsonData;

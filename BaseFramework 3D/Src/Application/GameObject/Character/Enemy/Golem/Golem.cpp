@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void Golem::Init()
 {
 	EnemyAmbush::Init();
@@ -80,6 +81,7 @@ void Golem::Init()
 	LoadAttackPatterns();
 }
 
+//更新
 void Golem::Update()
 {
 
@@ -134,6 +136,7 @@ void Golem::Update()
 	UpdateFootstepSE();
 }
 
+//更新前の処理
 void Golem::PreUpdate()
 {
 	EnemyBase::PreUpdate();
@@ -142,6 +145,7 @@ void Golem::PreUpdate()
 	HPPosPostUpdate();
 }
 
+//解放
 void Golem::Release()
 {
 	//攻撃の当たり判定が残っていたら消す
@@ -155,6 +159,7 @@ void Golem::Release()
 // その他の処理
 //=============================================
 
+// 3D足音SE更新
 void Golem::UpdateFootstepSE()
 {
 	// 死んでいる・攻撃中は足音を止める
@@ -186,6 +191,7 @@ void Golem::UpdateFootstepSE()
 	}
 }
 
+//今の状態に合わせてアニメーションを変える
 void Golem::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
@@ -222,6 +228,7 @@ void Golem::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
+//パターンを始めたときの処理(うなり声)
 void Golem::OnPatternStart()
 {
 	// 攻撃を始めるときのうなり声

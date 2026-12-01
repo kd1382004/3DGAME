@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include"../UIBase.h"
 
-class PotionTexInfo;
+class ItemTexInfo;
 class PlayerBase;
 
 //バフの表示
@@ -30,9 +30,9 @@ public:
 
 	//---- 設定 ----
 
-	//ポーションの画像一覧をセット
-	// _spPotionTexInfo ... ポーションの画像一覧
-	void SetPotionTexInfo(std::shared_ptr<PotionTexInfo> _spPotionTexInfo) { m_wpPotionTexInfo = _spPotionTexInfo; }
+	//消費アイテムの画像一覧をセット
+	// _spConsumableTexInfo ... 消費アイテムの画像一覧
+	void SetConsumableTexInfo(std::shared_ptr<ItemTexInfo> _spConsumableTexInfo) { m_wpConsumableTexInfo = _spConsumableTexInfo; }
 
 	//プレイヤーをセット
 	// _spPlayer ... プレイヤー
@@ -45,7 +45,7 @@ private:
 	//表示中のバフのアイコン1つ分の情報
 	struct BuffUIInfo {
 
-		//バフ(ポーション)の番号
+		//バフ(消費アイテム)の番号
 		int m_ID = 0;
 		//残り時間の針の角度
 		float m_angle = 0;
@@ -56,8 +56,8 @@ private:
 
 	//---- メンバ変数 ----
 
-	//ポーションの画像一覧
-	std::weak_ptr<PotionTexInfo>m_wpPotionTexInfo;
+	//消費アイテムの画像一覧
+	std::weak_ptr<ItemTexInfo>m_wpConsumableTexInfo;
 
 	//プレイヤー
 	std::weak_ptr<PlayerBase>m_wpPlayer;
@@ -66,7 +66,7 @@ private:
 	Math::Vector2 m_iconSize;
 
 	//表示するバフの一覧
-	std::list<BuffUIInfo> m_potionBuffUIInfoList;
+	std::list<BuffUIInfo> m_consumableBuffUIInfoList;
 
 	//残り時間の針の画像
 	std::shared_ptr<KdTexture>m_spBuffTex;

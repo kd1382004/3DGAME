@@ -19,8 +19,8 @@
 //---- UI ----
 #include"../../../UI/UIMap/UIMap_TreasureChest/UIMap_TreasureChest.h"		//ミニマップの宝箱アイコン
 #include"../../../UI/UIManager.h"											//UIの管理
-#include"../../../UI\UIMap/UIMapManager.h"									//ミニマップの管理
-#include"../../../UI/UI2/UIBase2.h"											//キー表示付きUIの基底クラス
+#include"../../../UI/UIMap/UIMapManager.h"									//ミニマップの管理
+#include"../../../UI/KeyGuideUI/KeyGuideUI.h"											//キー表示付きUIの基底クラス
 
 //---- 便利機能 ----
 #include"../../../../Info/VOL/VOLInfo.h"									//音量設定
@@ -30,6 +30,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 TreasureChest::~TreasureChest()
 {
 	auto spUIMap_TreasureChest = m_wpUIMap_TreasureChest.lock();
@@ -48,6 +49,7 @@ TreasureChest::~TreasureChest()
 // 基本の処理
 //=============================================
 
+//初期化
 void TreasureChest::Init()
 {
 	if (m_wpLootTableManager.expired())
@@ -121,6 +123,7 @@ void TreasureChest::Init()
 
 }
 
+//更新
 void TreasureChest::Update()
 {
 	if (m_open)
@@ -191,7 +194,7 @@ void TreasureChest::Update()
 			int key = spPlayer->GetActionKeyConfig().m_interact;
 
 			auto spUIMapManager = m_wpUIManager.lock();
-			std::shared_ptr<UIBase2>spUI = nullptr;
+			std::shared_ptr<KeyGuideUI>spUI = nullptr;
 			if (spUIMapManager)
 			{
 				spUI = spUIMapManager->GetUIBase2();
@@ -236,6 +239,7 @@ void TreasureChest::Update()
 	}
 }
 
+//更新後の処理
 void TreasureChest::PostUpdate()
 {
 	if (m_open)
@@ -262,6 +266,7 @@ void TreasureChest::PostUpdate()
 	}
 }
 
+//鳴っている音の音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void TreasureChest::ApplySoundVolume()
 {
 	//開いた宝箱はもう鳴らさない
@@ -273,6 +278,7 @@ void TreasureChest::ApplySoundVolume()
 	}
 }
 
+//影の描画
 void TreasureChest::GenerateDepthMapFromLight()
 {
 	if (!m_isInView) { return; }
@@ -283,6 +289,7 @@ void TreasureChest::GenerateDepthMapFromLight()
 	}
 }
 
+//描画前の処理(視錐台カリングなど)
 void TreasureChest::PreDraw()
 {
 	//カメラに映ってるかどうか
@@ -293,6 +300,7 @@ void TreasureChest::PreDraw()
 	}
 }
 
+//ライトありの描画
 void TreasureChest::DrawLit()
 {
 	if (!m_isInView) { return; }
@@ -307,6 +315,8 @@ void TreasureChest::DrawLit()
 // 設定
 //=============================================
 
+//UIの管理をセット
+// _spUIManager ... UIの管理
 void TreasureChest::SetUIManager(std::shared_ptr<UIManager> _spUIManager)
 {
 	if (!_spUIManager) { return; }
@@ -324,6 +334,8 @@ void TreasureChest::SetUIManager(std::shared_ptr<UIManager> _spUIManager)
 
 }
 
+//回転をセット
+// _rMat ... 回転行列
 void TreasureChest::SetRotation(Math::Matrix _rMat)
 {
 	Math::Vector3 pos = GetPos();

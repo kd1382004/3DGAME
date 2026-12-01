@@ -8,6 +8,7 @@
 #include"../../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 
+//初期化
 void GameButton::Init()
 {
 	ButtonBase::Init();
@@ -32,6 +33,7 @@ void GameButton::Init()
 	m_ImGUIName = "GameButtom";
 }
 
+//更新(押されたらゲームシーンへ)
 void GameButton::Update()
 {
 	// 表示しないときは押せない

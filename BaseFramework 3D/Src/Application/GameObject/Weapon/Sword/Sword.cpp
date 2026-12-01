@@ -14,6 +14,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void Sword::Init()
 {
 	m_weaponStatusFilePath = "Asset/Data/ObjeData/Weapon/Sword/BaseWeaponStatus.json";
@@ -50,12 +51,12 @@ void Sword::Init()
 
 	m_chargeTimeMax = 3;
 
-	if (!m_spDaggerSE)
+	if (!m_spSwordSE)
 	{
-		m_spDaggerSE = KdAudioManager::Instance().Play("Asset/Sound/SE/Wepon/Sword/Sword.wav");
-		if (m_spDaggerSE)
+		m_spSwordSE = KdAudioManager::Instance().Play("Asset/Sound/SE/Wepon/Sword/Sword.wav");
+		if (m_spSwordSE)
 		{
-			m_spDaggerSE->Stop();
+			m_spSwordSE->Stop();
 		}
 	}
 	if (!m_spChargeSE)
@@ -79,6 +80,7 @@ void Sword::Init()
 	m_animePercentPolyEnd = 0.5;
 }
 
+//更新
 void Sword::Update()
 {
 	WeaponBase::Update();
@@ -272,6 +274,7 @@ void Sword::Update()
 	if (m_tPolyFlg) { AddTrailPoint(currTipPos, currBasePos); }
 }
 
+//ライトありの描画
 void Sword::DrawLit()
 {
 	if (!m_spWeaponModel) { return; }
@@ -284,6 +287,8 @@ void Sword::DrawLit()
 // 取得
 //=============================================
 
+//今の強化レベルのコンボを返す
+//戻り値 ... コンボの一覧
 const std::vector<ComboStep>& Sword::GetComboList()
 {
 	constexpr int kBaseComboCount = 3;
@@ -325,6 +330,8 @@ const std::vector<ComboStep>& Sword::GetComboList()
 // 設定
 //=============================================
 
+//溜めている時間をセット(溜め段階のエフェクトも切り替える)
+// _time ... 溜めている時間
 void Sword::SetNowChargeTime(float _time)
 {
 	m_chargeTime = _time;
@@ -451,6 +458,8 @@ void Sword::SetNowChargeTime(float _time)
 	}
 }
 
+//攻撃判定を出すかをセット
+// _flg ... 出すか
 void Sword::SetAttackFlg(bool _flg)
 {
 	WeaponBase::SetAttackFlg(_flg);
@@ -477,10 +486,10 @@ void Sword::SetAttackFlg(bool _flg)
 	}
 
 
-	if (m_spDaggerSE && _flg)
+	if (m_spSwordSE && _flg)
 	{
-		m_spDaggerSE->SetVolume(VOLInfo::Instance().GetMSSEVol());
-		m_spDaggerSE->Play();
+		m_spSwordSE->SetVolume(VOLInfo::Instance().GetMSSEVol());
+		m_spSwordSE->Play();
 	}
 
 
@@ -494,6 +503,7 @@ void Sword::SetAttackFlg(bool _flg)
 // その他の処理
 //=============================================
 
+//溜め攻撃を出す
 void Sword::ChargeAttackPlay()
 {
 	if (m_chargeLV > 0 && m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_lv > 0)
@@ -513,6 +523,7 @@ void Sword::ChargeAttackPlay()
 
 }
 
+//武器の音を止める
 void Sword::StopWeaponSE()
 {
 	if (m_spChargeSE)
@@ -520,9 +531,9 @@ void Sword::StopWeaponSE()
 		m_spChargeSE->Stop();
 	}
 
-	if (m_spDaggerSE)
+	if (m_spSwordSE)
 	{
-		m_spDaggerSE->Stop();
+		m_spSwordSE->Stop();
 	}
 
 	//レベル0を止める
@@ -551,6 +562,9 @@ void Sword::StopWeaponSE()
 // 取得
 //=============================================
 
+//このフレームですでに当たったキャラか
+// _spChara ... 調べるキャラ
+//戻り値 ... 当たっていたらtrue
 bool Sword::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _spChara)
 {
 	for (auto& wp : m_hitCharactersList)
@@ -567,6 +581,8 @@ bool Sword::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _spChara)
 // その他の処理
 //=============================================
 
+//溜め斬りの斬撃を出す
+// _lv ... 溜め段階
 void Sword::SpawnFinalSlash(int _lv)
 {
 	//---------- コンボの段数で変わる値 ----------

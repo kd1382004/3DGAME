@@ -16,14 +16,14 @@
 //---- 武器 ----
 #include"../../GameObject/Weapon/Dagger/Dagger.h"																	//短剣
 #include"../../GameObject/Weapon/Sword/Sword.h"																		//剣
-#include"../../GameObject/Weapon/WeaponStrengtheningEditor/WeaponStrengtheningEditor.h"								//武器強化データ編集エディター
+#include"../../Editor/WeaponStrengtheningEditor/WeaponStrengtheningEditor.h"								//武器強化データ編集エディター
 #include"../../GameObject/Weapon/ComboStep/ComboStepEditor.h"														//コンボ編集エディター
 
 //---- アクセサリー ----
 #include"../../GameObject/Accessory/AccessoryManager.h"																//アクセサリーの管理
 
-//---- ポーション ----
-#include"../../GameObject/Potions/PotionUseController.h"															//ポーションの使用処理
+//---- 消費アイテム ----
+#include"../../GameObject/Consumable/ConsumableUseController.h"															//消費アイテムの使用処理
 
 //---- マップ ----
 #include"../../GameObject/Terrains/Map/MapBase.h"																	//マップ部品の基底クラス
@@ -32,7 +32,7 @@
 //---- マップオブジェクト ----
 #include"../../GameObject/Terrains/MapObj/MapObjBase.h"																//マップオブジェクトの基底クラス
 #include"../../GameObject/Terrains/MapObj/MapObjManager.h"															//マップオブジェクトの管理
-#include"../../GameObject/Terrains/MapObj/TreasureChest/TreasureChestTableEditor/TreasureChestTableEditor.h"		//宝箱のドロップテーブル編集エディター
+#include"../../Editor/TreasureChestTableEditor/TreasureChestTableEditor.h"		//宝箱のドロップテーブル編集エディター
 
 //---- ワープゲート ----
 #include"../../GameObject/WarpGate/WarpGateManager.h"																//ワープゲートの管理
@@ -44,7 +44,7 @@
 #include"../../GameObject/UI/UIManager.h"																			//UIの管理
 #include"../../GameObject/UI/BuffUI/BuffUI.h"																		//バフの表示
 #include"../../GameObject/UI/HitDamage/HitDamage.h"																	//ダメージ数字の表示
-#include"../../GameObject/UI/UI2/UIBase2.h"																			//キー表示付きUIの基底クラス
+#include"../../GameObject/UI/KeyGuideUI/KeyGuideUI.h"																			//キー表示付きUIの基底クラス
 #include"../../GameObject/UI/ItemBar/ItemBar.h"																		//アイテムバー
 #include"../../GameObject/UI/LockOnUI/LockOnUI.h"																		//ロックオンの照準
 #include"../../GameObject/UI/FloorTitleUI/FloorTitleUI.h"
@@ -64,6 +64,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 GameScene::~GameScene()
 {
 	if (m_spBossBGM)
@@ -96,6 +97,7 @@ GameScene::~GameScene()
 // 基本の処理
 //=============================================
 
+//ImGuiの表示
 void GameScene::ImGUI()
 {
 	for (auto camera : m_spCharacterStatus)
@@ -150,6 +152,7 @@ void GameScene::ImGUI()
 	}
 }
 
+//シーンの初期化
 void GameScene::Init()
 {
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
@@ -184,16 +187,16 @@ void GameScene::Init()
 
 
 	std::vector<std::vector<Inventory>> inventoryData = LoadInventoryData(m_inventoryFilePath);;
-	m_spPlayer->SetPotionsInventoryList(inventoryData[0]);
+	m_spPlayer->SetConsumableInventoryList(inventoryData[0]);
 	m_spPlayer->SetWeaponsStrengtheningInventoryList(inventoryData[1]);
 	m_spPlayer->GetPlayerInventory()->SetMoney(LoadMoney());	// 所持金
 
 	//出発したときの持ち込みを覚えておく(冒険の記録で使う)
 	m_carryIn.m_weapon = SceneManager::Instance().GetPlayerWeaponInfo();
-	m_carryIn.m_potionNum = 0;
-	for (const auto& potion : inventoryData[0])
+	m_carryIn.m_consumableNum = 0;
+	for (const auto& consumable : inventoryData[0])
 	{
-		m_carryIn.m_potionNum += potion.m_num;
+		m_carryIn.m_consumableNum += consumable.m_num;
 	}
 	m_carryIn.m_money = m_spPlayer->GetPlayerInventory()->GetMoney();
 	m_playDate = static_cast<long long>(std::time(nullptr));
@@ -271,9 +274,9 @@ void GameScene::Init()
 
 
 	/////////////////////////////////////////
-	//ポーション使用コントローラー
+	//消費アイテム使用コントローラー
 	/////////////////////////////////////////	
-	m_spPotionUseController = std::make_shared<PotionUseController>();
+	m_spConsumableUseController = std::make_shared<ConsumableUseController>();
 
 
 	/////////////////////////////////////////
@@ -281,7 +284,7 @@ void GameScene::Init()
 	/////////////////////////////////////////	
 	m_spUIManager = std::make_shared<UIManager>();
 	m_spUIManager->Init();
-	m_spUIManager->SetPotionTexInfo();
+	m_spUIManager->SetConsumableTexInfo();
 	m_spUIManager->AddPlayerInventoryUI();
 	m_spUIManager->AddUIMapManager();
 	m_objList.push_back(m_spUIManager);
@@ -300,12 +303,12 @@ void GameScene::Init()
 	/////////////////////////////////////////
 	m_spUIManager->SetPlayer(m_spPlayer);
 	m_spUIManager->SetGameScene(self);
-	m_spUIManager->SetPotionUseController(m_spPotionUseController);
+	m_spUIManager->SetConsumableUseController(m_spConsumableUseController);
 
 	std::shared_ptr<BuffUI>spBuffUI = std::make_shared<BuffUI>();
 	spBuffUI->Init();
 	spBuffUI->Set2DPos({ -180,-320 });
-	spBuffUI->SetPotionTexInfo(m_spUIManager->GetPotionTexInfo());
+	spBuffUI->SetConsumableTexInfo(m_spUIManager->GetConsumableTexInfo());
 	spBuffUI->SetPlayer(m_spPlayer);
 	m_spUIManager->AddUIObj(spBuffUI);
 
@@ -313,8 +316,8 @@ void GameScene::Init()
 	std::shared_ptr<ItemBar> spItemBar = std::make_shared<ItemBar>();
 	spItemBar->Init();
 	spItemBar->SetPlayer(m_spPlayer);
-	spItemBar->SetPotionUseController(m_spPotionUseController);
-	spItemBar->SetPotionTexInfo(m_spUIManager->GetPotionTexInfo());
+	spItemBar->SetConsumableUseController(m_spConsumableUseController);
+	spItemBar->SetConsumableTexInfo(m_spUIManager->GetConsumableTexInfo());
 	spItemBar->SetPlayerInventoryUI(m_spUIManager->GetPlayerInventoryUI());
 	m_spUIManager->AddUIObj(spItemBar);
 
@@ -323,12 +326,12 @@ void GameScene::Init()
 	spHitDamage->SetCamera(m_spCamera);
 	m_spUIManager->AddUIObj(spHitDamage);
 
-	std::shared_ptr<UIBase2>spUIBase2 = std::make_shared<UIBase2>();
+	std::shared_ptr<KeyGuideUI>spUIBase2 = std::make_shared<KeyGuideUI>();
 	std::shared_ptr<KdTexture>spTex = std::make_shared<KdTexture>();
 	spTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
 	spUIBase2->SetTex(spTex);
 	spUIBase2->Set2DPos({ 580, 300 });
-	spUIBase2->SetDrawKey(VK_TAB);
+	spUIBase2->SetDrawKey('B');
 	spUIBase2->SetDrawKeyPos(DrawKeyPos_Bot);
 	spUIBase2->SetDrawFlg(true);
 	m_spUIManager->AddUIObj(spUIBase2);
@@ -394,9 +397,9 @@ void GameScene::Init()
 
 
 	/////////////////////////////////////////
-	//ポーション使用コントローラーにセット
+	//消費アイテム使用コントローラーにセット
 	/////////////////////////////////////////	
-	m_spPotionUseController->SetPlayer(m_spPlayer);
+	m_spConsumableUseController->SetPlayer(m_spPlayer);
 
 	/////////////////////////////////////////
 	//ワープゲートマネージャーにセット
@@ -503,6 +506,7 @@ void GameScene::Init()
 // 設定
 //=============================================
 
+//ゲーム結果の保存
 void GameScene::SetGameResult()
 {
 	GameResult gameResult;
@@ -529,7 +533,7 @@ void GameScene::SetGameResult()
 		bool saveFlg = !gameResult.m_playerDead;
 
 		//セーブデータに保存
-		SaveInventoryData(saveFlg, m_spPlayer->GetPotionsInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryFilePath, nowMoney);
+		SaveInventoryData(saveFlg, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryFilePath, nowMoney);
 		if (m_spWeapon)
 		{
 			SaveWeaponStrengtheningData(saveFlg, m_weaponStrengtheningFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());
@@ -537,7 +541,7 @@ void GameScene::SetGameResult()
 
 
 		//ゲームResultに保存
-		SaveInventoryData(true, m_spPlayer->GetPotionsInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryGameResultFilePath, nowMoney);
+		SaveInventoryData(true, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryGameResultFilePath, nowMoney);
 		if (m_spWeapon)
 		{
 			SaveWeaponStrengtheningData(true, m_weaponStrengtheningGameResultFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());
@@ -564,11 +568,13 @@ void GameScene::SetGameResult()
 	SceneManager::Instance().SetGameResult(gameResult);
 }
 
+//倒した敵の数を1増やす
 void GameScene::AddEnemyKill()
 {
 	m_displayFloorInfo.m_enemyKillCount++;
 }
 
+//開けた宝箱の数を1増やす
 void GameScene::AddTreasureChestsNum()
 {
 	m_displayFloorInfo.m_treasureChestsNum++;
@@ -765,6 +771,9 @@ void GameScene::GenerateMap()
 	m_spEnemyManager->SetVisionFlg(true);
 }
 
+//ワープゲート(次の階・脱出)を置く
+// _setNextGatePos ... 次の階へのゲートの位置
+// _setEscapeGatePos ... 脱出のゲートの位置
 void GameScene::WarpGateInit(Math::Vector3 _setNextGatePos, Math::Vector3 _setEscapeGatePos)
 {
 	if (!m_spWarpGateManager) { return; }
@@ -772,6 +781,7 @@ void GameScene::WarpGateInit(Math::Vector3 _setNextGatePos, Math::Vector3 _setEs
 	m_spWarpGateManager->WarpGateInit(_setNextGatePos, _setEscapeGatePos);
 }
 
+//リザルトシーンに移行
 void GameScene::ChangeResultScene()
 {
 	SetGameResult();
@@ -779,6 +789,7 @@ void GameScene::ChangeResultScene()
 	SceneManager::Instance().SetNextScene(SceneManager::SceneType::Result);
 }
 
+//プレイヤーが倒されたときの処理
 void GameScene::PlayerDefeat()
 {
 	m_playerDefeatFlg = true;
@@ -786,6 +797,7 @@ void GameScene::PlayerDefeat()
 	FadeDraw::Instance().SetFadeType(FadeOut, 3);	//倒れたら暗転してからリザルトへ
 }
 
+//次の階へ進む演出を始める(次の階へのゲートから呼ぶ)
 void GameScene::RequestNextFloor()
 {
 	if (m_floorChangeState != FloorChangeState::None) { return; }
@@ -793,6 +805,8 @@ void GameScene::RequestNextFloor()
 	m_floorChangeState = FloorChangeState::FadeToBlack;
 }
 
+//今ポーズメニューを開いていいか(階の切り替え中などは開かない)
+//戻り値 ... 開いていいならtrue
 bool GameScene::CanOpenPause()
 {
 	if (!BaseScene::CanOpenPause()) { return false; }	//共通の判定
@@ -801,6 +815,7 @@ bool GameScene::CanOpenPause()
 	return true;
 }
 
+//ポーズメニューを開いたときに呼ばれる(プレイヤーの音とチャージを止める)
 void GameScene::OnPauseOpen()
 {
 	//足音・心音・武器のチャージ音を止めて、チャージも解除する(インベントリを開いたときと同じ)
@@ -810,6 +825,7 @@ void GameScene::OnPauseOpen()
 	}
 }
 
+//BGMの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void GameScene::ApplyBGMVolume()
 {
 	//倍率は鳴らし始めたときと同じ(通常 0.4・ボス 0.1)
@@ -840,6 +856,7 @@ void GameScene::ApplyBGMVolume()
 	if (m_spPlayer) { m_spPlayer->ApplySoundVolume(); }
 }
 
+//シーンのイベント(毎フレーム)
 void GameScene::Event()
 {
 	//BGM の音量を毎フレーム設定に合わせる(ゲーム中に音量を変えてもすぐ反映される)
@@ -987,6 +1004,7 @@ void GameScene::Event()
 	m_displayFloorInfo.m_playTimeSc += dt;
 }
 
+//敵の攻撃パターンを読み直す(エディターで保存したときに呼ぶ)
 void GameScene::ReloadEnemyAttackPatterns()
 {
 	if (!m_spEnemyManager) { return; }
@@ -1001,6 +1019,7 @@ void GameScene::ReloadEnemyAttackPatterns()
 	}
 }
 
+//Event から毎フレーム
 void GameScene::UpdateFloorChange()
 {
 	switch (m_floorChangeState)

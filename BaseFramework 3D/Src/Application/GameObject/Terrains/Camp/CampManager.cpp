@@ -38,7 +38,7 @@ namespace
 
 	//商人の反応ごとのアニメーションの名前(モデルの中の名前と合わせる)
 	// _reaction ... 何が起きたか
-	//戻り値     ... アニメーションの名前
+	//戻り値 ... アニメーションの名前
 	const char* MerchantReactionAnime(MerchantReaction _reaction)
 	{
 		switch (_reaction)
@@ -55,6 +55,7 @@ namespace
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ(焚き火の音とエフェクトを止める)
 CampManager::~CampManager()
 {
 	for (auto& fire : m_campfires) { StopCampfire(fire); }
@@ -70,6 +71,7 @@ CampManager::~CampManager()
 // 基本の処理
 //=============================================
 
+//キャンプを作る(配置データを読み、カメラ・置物・ライト・エフェクトを出す)
 void CampManager::Init()
 {
 	// 背景の配置を読む
@@ -113,6 +115,7 @@ void CampManager::Init()
 		m_layout.m_depart.m_effectPos, m_layout.m_depart.m_effectScale, 1.0f, true);
 }
 
+//更新前の処理(消えたオブジェクトを一覧から外す)
 void CampManager::PreUpdate()
 {
 	// 消えたオブジェクト(エディタで消した置物・ライト)を一覧から外す
@@ -121,51 +124,61 @@ void CampManager::PreUpdate()
 	for (const auto& spObj : m_objList) { spObj->PreUpdate(); }
 }
 
+//更新
 void CampManager::Update()
 {
 	for (const auto& spObj : m_objList) { spObj->Update(); }
 }
 
+//更新後の処理(ライトの登録など)
 void CampManager::PostUpdate()
 {
 	for (const auto& spObj : m_objList) { spObj->PostUpdate(); }
 }
 
+//描画前の処理(カメラをシェーダーに渡す)
 void CampManager::PreDraw()
 {
 	for (const auto& spObj : m_objList) { spObj->PreDraw(); }
 }
 
+//影の描画
 void CampManager::GenerateDepthMapFromLight()
 {
 	for (const auto& spObj : m_objList) { spObj->GenerateDepthMapFromLight(); }
 }
 
+//ライトなしの描画
 void CampManager::DrawUnLit()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawUnLit(); }
 }
 
+//ライトありの描画
 void CampManager::DrawLit()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawLit(); }
 }
 
+//エフェクトの描画
 void CampManager::DrawEffect()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawEffect(); }
 }
 
+//光る部分の描画
 void CampManager::DrawBright()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawBright(); }
 }
 
+//2Dの描画
 void CampManager::DrawSprite()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawSprite(); }
 }
 
+//デバッグ表示(当たり判定など)
 void CampManager::DrawDebug()
 {
 	for (const auto& spObj : m_objList) { spObj->DrawDebug(); }
@@ -175,6 +188,7 @@ void CampManager::DrawDebug()
 // 出発の演出
 //=============================================
 
+//出発の演出を始める(プレイヤーを入口へ向けて走らせる)
 void CampManager::StartDepart()
 {
 	if (m_departState != DepartState::None) { return; }
@@ -200,6 +214,8 @@ void CampManager::StartDepart()
 	}
 }
 
+//出発の演出を進める(毎フレーム)
+//戻り値 ... 真っ暗になってゲームへ移るときtrue
 bool CampManager::UpdateDepart()
 {
 	if (m_departState == DepartState::None) { return false; }
@@ -265,6 +281,8 @@ bool CampManager::UpdateDepart()
 	return false;
 }
 
+//出発の暗転に合わせた音量の倍率(暗転していなければ1、真っ暗で0)
+//戻り値 ... 0〜1
 float CampManager::GetDepartVolumeRate() const
 {
 	if (m_departState != DepartState::Fade) { return 1.0f; }
@@ -279,12 +297,19 @@ float CampManager::GetDepartVolumeRate() const
 // その他の処理
 //=============================================
 
+//カメラを動かす
+// _name ... 行き先のカメラの名前("Explore" など)
+// _immediate ... trueなら瞬間移動
 void CampManager::MoveCamera(const std::string& _name, bool _immediate)
 {
 	if (!m_spCamera) { return; }
 	m_spCamera->MoveTo(_name, _immediate);
 }
 
+//武器立ての武器の表示を更新する
+//持っている武器だけを出し、装備中の武器は(プレイヤーが持っているので)隠す
+// _owned ... 武器の種類ごとに持っているか
+// _equip ... 装備中の武器
 void CampManager::UpdateRackWeapons(const std::vector<bool>& _owned, int _equip)
 {
 	for (int id = 0; id < PlayerWeaponInfoSize; id++)
@@ -298,6 +323,8 @@ void CampManager::UpdateRackWeapons(const std::vector<bool>& _owned, int _equip)
 	}
 }
 
+//焚き火の音の音量を合わせる
+// _rate ... 効果音の音量に掛ける倍率
 void CampManager::ApplyCampfireVolume(float _rate)
 {
 	m_campfireVolRate = _rate;
@@ -312,6 +339,9 @@ void CampManager::ApplyCampfireVolume(float _rate)
 // エディタ用
 //=============================================
 
+//置物を足す(焚き火なら炎と音も出す)
+// _data ... 置物のデータ
+//戻り値 ... 足した置物
 std::shared_ptr<CampObject> CampManager::AddCampObject(const CampObjectData& _data)
 {
 	auto spObj = std::make_shared<CampObject>();
@@ -327,6 +357,8 @@ std::shared_ptr<CampObject> CampManager::AddCampObject(const CampObjectData& _da
 	return spObj;
 }
 
+//置物を消す
+// _spObj ... 消す置物
 void CampManager::RemoveCampObject(const std::shared_ptr<CampObject>& _spObj)
 {
 	if (!_spObj) { return; }
@@ -342,6 +374,8 @@ void CampManager::RemoveCampObject(const std::shared_ptr<CampObject>& _spObj)
 	std::erase(m_campObjects, _spObj);
 }
 
+//置物を動かした後に呼ぶ(焚き火なら炎と音もついてくる)
+// _spObj ... 動かした置物
 void CampManager::OnCampObjectMoved(const std::shared_ptr<CampObject>& _spObj)
 {
 	if (!_spObj) { return; }
@@ -364,6 +398,9 @@ void CampManager::OnCampObjectMoved(const std::shared_ptr<CampObject>& _spObj)
 	}
 }
 
+//ライトを足す
+// _data ... ライトのデータ
+//戻り値 ... 足したライト
 std::shared_ptr<CampLight> CampManager::AddCampLight(const CampLightData& _data)
 {
 	auto spLight = std::make_shared<CampLight>();
@@ -373,6 +410,8 @@ std::shared_ptr<CampLight> CampManager::AddCampLight(const CampLightData& _data)
 	return spLight;
 }
 
+//ライトを消す
+// _spLight ... 消すライト
 void CampManager::RemoveCampLight(const std::shared_ptr<CampLight>& _spLight)
 {
 	if (!_spLight) { return; }
@@ -381,6 +420,8 @@ void CampManager::RemoveCampLight(const std::shared_ptr<CampLight>& _spLight)
 	std::erase(m_campLights, _spLight);
 }
 
+//置物とライトの配置を CampLayout.json に保存する(Blender を使わずに配置を決めるため)
+//戻り値 ... 保存できたらtrue
 bool CampManager::SaveLayout()
 {
 	CampLayoutData save;
@@ -402,6 +443,8 @@ bool CampManager::SaveLayout()
 	return SaveCampLayout(save, m_layoutFilePath);
 }
 
+//商人に、買った・売った・お金が足りないときの動きをさせる(終わったら待機に戻る)
+// _reaction ... 何が起きたか
 void CampManager::PlayMerchantReaction(MerchantReaction _reaction)
 {
 	auto spMerchant = m_wpMerchant.lock();
@@ -414,6 +457,8 @@ void CampManager::PlayMerchantReaction(MerchantReaction _reaction)
 // その他の処理
 //=============================================
 
+//焚き火の炎と音を出す
+// _spObj ... 焚き火の置物
 void CampManager::StartCampfire(const std::shared_ptr<CampObject>& _spObj)
 {
 	Campfire fire;
@@ -430,6 +475,8 @@ void CampManager::StartCampfire(const std::shared_ptr<CampObject>& _spObj)
 	m_campfires.push_back(fire);
 }
 
+//焚き火の炎と音を止める
+// _fire ... 止める焚き火
 void CampManager::StopCampfire(Campfire& _fire)
 {
 	if (_fire.m_spSE) { _fire.m_spSE->Stop(); _fire.m_spSE.reset(); }
@@ -441,6 +488,8 @@ void CampManager::StopCampfire(Campfire& _fire)
 	}
 }
 
+//武器立ての武器・プレイヤーなら覚えておく
+// _spObj ... 置物
 void CampManager::RegisterSpecialObject(const std::shared_ptr<CampObject>& _spObj)
 {
 	const CampObjectData& data = _spObj->WorkData();

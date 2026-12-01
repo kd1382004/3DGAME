@@ -1,6 +1,7 @@
 ﻿//---- 自分のヘッダー ----
 #include "TPSCamera.h"		//三人称カメラ
 
+//初期化
 void TPSCamera::Init()
 {
 	// 親クラスの初期化呼び出し
@@ -17,6 +18,7 @@ void TPSCamera::Init()
 	m_ImGUIName = "TPSCamera";
 }
 
+//更新後の処理(三人称視点の位置を決める)
 void TPSCamera::PostUpdate()
 {
 	CameraBase::PostUpdate();

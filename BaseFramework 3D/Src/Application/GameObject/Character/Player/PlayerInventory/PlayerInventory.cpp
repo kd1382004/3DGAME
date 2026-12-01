@@ -1,8 +1,8 @@
 ﻿//---- 自分のヘッダー ----
 #include "PlayerInventory.h"										//プレイヤーの所持品
 
-//---- ポーション ----
-#include"../../../Potions/PotionsType.h"							//ポーションの種類
+//---- 消費アイテム ----
+#include"../../../Consumable/ConsumableType.h"							//消費アイテムの種類
 
 //---- UI ----
 #include"../../../UI/ItemGetUIController/ItemGetUIController.h"		//アイテム入手の表示
@@ -11,21 +11,22 @@
 // 基本の処理
 //=============================================
 
+//jsonからアイテムの一覧を読み込んで、所持数0で初期化
 void PlayerInventory::Init()
 {
 	{
-		// ポーションの一覧は表(kPotionDefs)から作る
-		std::vector<Inventory> potionInventoryList;
-		for (int id = 0; id < PotionsTypeMax; id++)
+		// 消費アイテムの一覧は表(kConsumableDefs)から作る
+		std::vector<Inventory> consumableInventoryList;
+		for (int id = 0; id < ConsumableTypeMax; id++)
 		{
 			Inventory inv;
 			inv.m_ID = id;
-			inv.m_name = GetPotionSTName(id);
+			inv.m_name = GetConsumableName(id);
 			inv.m_num = 0;
-			potionInventoryList.push_back(inv);
+			consumableInventoryList.push_back(inv);
 		}
 
-		m_potionsInventory = potionInventoryList;
+		m_consumableInventory = consumableInventoryList;
 
 	}
 
@@ -59,12 +60,16 @@ void PlayerInventory::Init()
 // 取得
 //=============================================
 
-int PlayerInventory::GetPotionsInventoryNum(int _potionsType)
+//消費アイテムの数を取得
+// _consumableType ... 数を知りたい消費アイテムの番号
+int PlayerInventory::GetConsumableInventoryNum(int _consumableType)
 {
-	if (_potionsType<0 || _potionsType>m_potionsInventory.size() - 1) { return 0; }
-	return m_potionsInventory[_potionsType].m_num;
+	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return 0; }
+	return m_consumableInventory[_consumableType].m_num;
 }
 
+//武器強化素材の数を取得
+// _weaponsStrengtheningType ... 数を知りたい武器強化素材の番号
 int PlayerInventory::GetWeaponsStrengtheningInventoryNum(int _weaponsStrengtheningType)
 {
 	if (_weaponsStrengtheningType < 0 || _weaponsStrengtheningType >= m_weaponsStrengtheningInventory.size()) { return 0; }
@@ -75,21 +80,27 @@ int PlayerInventory::GetWeaponsStrengtheningInventoryNum(int _weaponsStrengtheni
 // 設定
 //=============================================
 
-bool PlayerInventory::GetQuickSlotFlg(int _potionsType)
+//クイックスロットに設定されてるか
+// _consumableType ... 消費アイテムの番号
+bool PlayerInventory::GetQuickSlotFlg(int _consumableType)
 {
-	if (_potionsType<0 || _potionsType>m_potionsInventory.size() - 1) { return false; }
-	return m_potionsInventory[_potionsType].ItemBarFlg;
+	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return false; }
+	return m_consumableInventory[_consumableType].ItemBarFlg;
 }
 
+//クイックスロットがいっぱいかを返す
+//戻り値 ... いっぱいならtrue
 bool PlayerInventory::IsQuickSlotFull() const
 {
-	return (m_potionsItemBarInventory.size() >= QUICK_SLOT_MAX);
+	return (m_consumableItemBarInventory.size() >= QUICK_SLOT_MAX);
 }
 
-void PlayerInventory::AddPotionsInventory(int _potionsType)
+//消費アイテムがインベントリで増えたとき
+// _consumableType ... 増やす消費アイテムの番号
+void PlayerInventory::AddConsumableInventory(int _consumableType)
 {
-	if (_potionsType<0 || _potionsType>m_potionsInventory.size() - 1) { return; }
-	m_potionsInventory[_potionsType].m_num++;
+	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return; }
+	m_consumableInventory[_consumableType].m_num++;
 
 	//入手アクションを起こす
 	std::shared_ptr<ItemGetUIController>spItemGetUIController = m_wpItemGetUIController.lock();
@@ -97,33 +108,40 @@ void PlayerInventory::AddPotionsInventory(int _potionsType)
 
 	GetItem item;
 	item.m_getNum = 1;
-	item.m_ID = _potionsType;
-	spItemGetUIController->AddGetItemList(item, ItemType::Potion);
+	item.m_ID = _consumableType;
+	spItemGetUIController->AddGetItemList(item, ItemType::Consumable);
 
 
 	RefreshQuickSlot();
 }
 
-void PlayerInventory::AddQuickSlot(int _potionsType, bool _flg)
+//クイックスロットに登録・解除
+// _consumableType ... 登録・解除する番号
+// _flg ... true(登録)・false(解除)
+void PlayerInventory::AddQuickSlot(int _consumableType, bool _flg)
 {
-	if (_potionsType<0 || _potionsType>m_potionsInventory.size() - 1) { return; }
+	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return; }
 
 	//もしも登録なら上限チェック
-	if (_flg == true && m_potionsItemBarInventory.size() >= QUICK_SLOT_MAX)
+	if (_flg == true && m_consumableItemBarInventory.size() >= QUICK_SLOT_MAX)
 	{
 		return;
 	}
 
-	m_potionsInventory[_potionsType].ItemBarFlg = _flg;
+	m_consumableInventory[_consumableType].ItemBarFlg = _flg;
 
 	RefreshQuickSlot();
 }
 
-void PlayerInventory::AddQuickSlot(int _potionsType)
+//クイックスロット登録を反転させる
+// _consumableType ... 登録・解除する番号
+void PlayerInventory::AddQuickSlot(int _consumableType)
 {
-	AddQuickSlot(_potionsType, !m_potionsInventory[_potionsType].ItemBarFlg);
+	AddQuickSlot(_consumableType, !m_consumableInventory[_consumableType].ItemBarFlg);
 }
 
+//武器強化素材がインベントリで増えたとき
+// _weaponsStrengtheningType ... 増やす武器強化素材の番号
 void PlayerInventory::AddWeaponsStrengtheningInventory(int _weaponsStrengtheningType)
 {
 	if (_weaponsStrengtheningType < 0 || _weaponsStrengtheningType >= m_weaponsStrengtheningInventory.size()) { return; }
@@ -140,19 +158,23 @@ void PlayerInventory::AddWeaponsStrengtheningInventory(int _weaponsStrengthening
 	spItemGetUIController->AddGetItemList(item, ItemType::WeaponsStrengthening);
 }
 
-void PlayerInventory::SetPotionsInventoryList(const std::vector<Inventory>& _potions)
+//消費アイテムのインベントリリストを設定
+// _consumable ... 設定する消費アイテムのリスト
+void PlayerInventory::SetConsumableInventoryList(const std::vector<Inventory>& _consumable)
 {
-	for (auto potions : _potions)
+	for (auto consumable : _consumable)
 	{
-		if (potions.m_ID < 0 || potions.m_ID >= m_potionsInventory.size()) { continue; }
-		m_potionsInventory[potions.m_ID].m_num = potions.m_num;
-		m_potionsInventory[potions.m_ID].ItemBarFlg = potions.ItemBarFlg;
+		if (consumable.m_ID < 0 || consumable.m_ID >= m_consumableInventory.size()) { continue; }
+		m_consumableInventory[consumable.m_ID].m_num = consumable.m_num;
+		m_consumableInventory[consumable.m_ID].ItemBarFlg = consumable.ItemBarFlg;
 	}
 
 
 	RefreshQuickSlot();
 }
 
+//武器強化素材のインベントリリストを設定
+// _weapons ... 設定する武器強化素材のリスト
 void PlayerInventory::SetWeaponsStrengtheningInventoryList(const std::vector<Inventory>& _weapons)
 {
 	for (auto weapons : _weapons)
@@ -166,29 +188,35 @@ void PlayerInventory::SetWeaponsStrengtheningInventoryList(const std::vector<Inv
 // その他の処理
 //=============================================
 
-void PlayerInventory::UsePotionsInventory(int _potionsType)
+//消費アイテムが使われたとき
+// _consumableType ... 使う消費アイテムの番号
+void PlayerInventory::UseConsumableInventory(int _consumableType)
 {
-	if (_potionsType<0 || _potionsType>m_potionsInventory.size() - 1) { return; }
-	m_potionsInventory[_potionsType].m_num--;
+	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return; }
+	m_consumableInventory[_consumableType].m_num--;
 
 	RefreshQuickSlot();
 }
 
+//武器強化素材が使われたとき
+// _weaponsStrengtheningType ... 使う武器強化素材の番号
+// _num ... 使う数
 void PlayerInventory::UseWeaponsStrengtheningInventory(int _weaponsStrengtheningType, int _num)
 {
 	if (_weaponsStrengtheningType < 0 || _weaponsStrengtheningType >= m_weaponsStrengtheningInventory.size()) { return; }
 	m_weaponsStrengtheningInventory[_weaponsStrengtheningType].m_num -= _num;
 }
 
+//消費アイテムの数に変化があった時
 void PlayerInventory::RefreshQuickSlot()
 {
-	m_potionsItemBarInventory.clear();
+	m_consumableItemBarInventory.clear();
 
-	for (const auto& list : m_potionsInventory)
+	for (const auto& list : m_consumableInventory)
 	{
 		if (list.ItemBarFlg)
 		{
-			m_potionsItemBarInventory.push_back(list);
+			m_consumableItemBarInventory.push_back(list);
 		}
 	}
 }

@@ -1,7 +1,14 @@
-﻿#include "FloorTitleUI.h"
-#include"../../../Info/DeltaTime/DeltaTime.h"
-#include"../../../Info/NumDraw/NumDraw.h"
-#include"../../Terrains/Map/MapManager.h"
+﻿//---- 自分のヘッダー ----
+#include "FloorTitleUI.h"						//階層タイトルのUI
+
+//---- マップ ----
+#include"../../Terrains/Map/MapManager.h"		//マップの管理(マップの種類)
+
+//---- 便利機能 ----
+#include"../../../Info/DeltaTime/DeltaTime.h"	//経過時間
+#include"../../../Info/NumDraw/NumDraw.h"		//数字の描画
+
+//初期化
 void FloorTitleUI::Init()
 {
 	//黒い板(画面全体を覆う)
@@ -46,6 +53,7 @@ void FloorTitleUI::Init()
 	m_layerPriority = -1;
 }
 
+//更新
 void FloorTitleUI::Update()
 {
 	if (!m_active) { return; }
@@ -57,13 +65,14 @@ void FloorTitleUI::Update()
 	m_alpha = std::clamp(std::min(in, out), 0.0f, 1.0f);
 }
 
+//2Dの描画
 void FloorTitleUI::DrawSprite()
 {
 	if (!m_active) { return; }
+
+	//画面全体を黒くする
 	Math::Color col = { 0,0,0,1 };
 	KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBlackTex, 0, 0, 1280, 720, nullptr, &col);
-
-
 
 	//階層の表示
 	Math::Color numCol = { 1,1,1,m_alpha };

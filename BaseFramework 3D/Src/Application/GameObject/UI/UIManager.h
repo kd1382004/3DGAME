@@ -5,9 +5,9 @@ class PlayerBase;
 class UIMapManager;
 class PlayerInventoryUI;
 class GameScene;
-class PotionUseController;
-class PotionTexInfo;
-class UIBase2;
+class ConsumableUseController;
+class ItemTexInfo;
+class KeyGuideUI;
 
 //UIの管理
 class UIManager :public KdGameObject
@@ -45,9 +45,9 @@ public:
 	//戻り値 ... マップUIの管理(無ければnullptr)
 	std::shared_ptr<UIMapManager> GetUIMapManager() { return  m_wpUIMapManager.lock(); }
 
-	//ポーションの画像一覧を返す
-	//戻り値 ... ポーションの画像一覧
-	std::shared_ptr<PotionTexInfo> GetPotionTexInfo() { return  m_spPotionTexInfo; }
+	//消費アイテムの画像一覧を返す
+	//戻り値 ... 消費アイテムの画像一覧
+	std::shared_ptr<ItemTexInfo> GetConsumableTexInfo() { return  m_spConsumableTexInfo; }
 
 	//プレイヤーのインベントリUIを返す
 	//戻り値 ... インベントリUI
@@ -55,7 +55,7 @@ public:
 
 	//キー表示のUIを返す
 	//戻り値 ... キー表示のUI
-	std::shared_ptr<UIBase2> GetUIBase2() { return  m_spUIBase2; }
+	std::shared_ptr<KeyGuideUI> GetUIBase2() { return  m_spUIBase2; }
 
 	//宝箱用のテクスチャを返す
 	//戻り値 ... 宝箱用のテクスチャ
@@ -75,9 +75,9 @@ public:
 	// _spUI ... 追加するUI
 	void AddUIObj(std::shared_ptr<UIBase> _spUI);
 
-	//ポーションを使う指示を出すクラスをセット
-	// _spPotionUseController ... ポーションを使う指示を出すクラス
-	void SetPotionUseController(std::shared_ptr<PotionUseController> _spPotionUseController);
+	//消費アイテムを使う指示を出すクラスをセット
+	// _spConsumableUseController ... 消費アイテムを使う指示を出すクラス
+	void SetConsumableUseController(std::shared_ptr<ConsumableUseController> _spConsumableUseController);
 
 	//マップUIマネージャー
 	void AddUIMapManager();
@@ -85,8 +85,8 @@ public:
 	//プレイヤーのインベントリ
 	void AddPlayerInventoryUI();
 
-	//ポーションの画像一覧
-	void SetPotionTexInfo();
+	//消費アイテムの画像一覧
+	void SetConsumableTexInfo();
 
 	//ミニマップを全部見えるようにするか
 	// _enable ... 全部見えるようにするか
@@ -108,11 +108,11 @@ private:
 	//プレイヤーのインベントリUI
 	std::shared_ptr<PlayerInventoryUI> m_spPlayerInventoryUI;
 
-	//ポーションの画像一覧
-	std::shared_ptr<PotionTexInfo> m_spPotionTexInfo;
+	//消費アイテムの画像一覧
+	std::shared_ptr<ItemTexInfo> m_spConsumableTexInfo;
 
 	//キー表示のUI
-	std::shared_ptr<UIBase2> m_spUIBase2;
+	std::shared_ptr<KeyGuideUI> m_spUIBase2;
 
 	//UIの一覧
 	std::list<std::shared_ptr<UIBase>> m_spUIList;
@@ -123,5 +123,6 @@ private:
 	//宝箱用テクスチャ
 	std::shared_ptr<KdTexture>m_spTreasureChestUiTex;
 
-	bool m_needSort;
+	//UIを描画優先度で並べ替える必要があるか(追加されたらtrue)
+	bool m_needSort = false;
 };

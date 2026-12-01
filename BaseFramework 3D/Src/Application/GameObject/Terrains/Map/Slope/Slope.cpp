@@ -1,12 +1,14 @@
 ﻿//---- 自分のヘッダー ----
 #include "Slope.h"		//坂
 
+//初期化
 void Slope::Init()
 {
 	if (!m_spModel)
 	{
 		m_spModel = std::make_shared<KdModelWork>();
-		m_spModel->SetModelData("Asset/Models/Terrains/Map/Castle/Slope/Slope.gltf");
+		//モデルがセットされていないときの予備(普段は MapGenerate がマップの種類に合わせてセットする)
+		m_spModel->SetModelData("Asset/Models/Terrains/Map/Dungeon/Slope/Slope.gltf");
 	}
 
 	if (!m_pCollider)
@@ -18,6 +20,7 @@ void Slope::Init()
 	MapBase::Init();
 }
 
+//更新
 void Slope::Update()
 {
 

@@ -6,7 +6,7 @@ class MapManager;
 class GameScene;
 class EnemyCrowdController;
 class EnemyManager;
-class AttackGage;
+class AttackGauge;
 class AttackShape;
 
 
@@ -205,12 +205,12 @@ public:
 	void PlayerChase();
 
 	//攻撃をくらった処理
-	//_damage ... ダメージ量
-	//_knockbackDistance ... ふっとばし距離
-	//_knockbackDir ... ふっとばし方向
+	// _damage ... ダメージ量
+	// _knockbackDistance ... ふっとばし距離
+	// _knockbackDir ... ふっとばし方向
 	// _hitStunTime ... のけぞり時間
-	//_isCritical ... クリティカルかどうか
-	//_ignoreRate ... 防御無視
+	// _isCritical ... クリティカルかどうか
+	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr)override;
 
@@ -318,7 +318,7 @@ protected:
 	std::shared_ptr<EnemyCrowdController> m_spCrowdController;
 
 	//この敵の攻撃ゲージ
-	std::weak_ptr<AttackGage>m_wpAttackGauge;
+	std::weak_ptr<AttackGauge>m_wpAttackGauge;
 
 	//攻撃ゲージの溜まり具合(0〜1)
 	float m_attackGaugePercent = 0.0f;
@@ -378,8 +378,8 @@ protected:
 	void ReturnSpawnPos();
 
 	// 質感（m_material）に合わせた効果音を1回鳴らす
-	// _folder  : "Asset/Sound/SE/Hit/" など（中に Flesh.wav / Stone.wav がある）
-	// _volRate : 音量の倍率
+	// _folder ... "Asset/Sound/SE/Hit/" など（中に Flesh.wav / Stone.wav がある）
+	// _volRate ... 音量の倍率
 	void PlayMaterialSE(const std::string& _folder, float _volRate);
 
 

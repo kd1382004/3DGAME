@@ -8,6 +8,7 @@
 #include"../../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 
+//初期化
 void TitleButton::Init()
 {
 	ButtonBase::Init();
@@ -32,6 +33,7 @@ void TitleButton::Init()
 	m_ImGUIName = "TitleButton";
 }
 
+//更新(押されたらタイトルシーンへ)
 void TitleButton::Update()
 {
 

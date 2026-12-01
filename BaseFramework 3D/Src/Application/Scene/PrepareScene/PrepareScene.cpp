@@ -32,6 +32,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//デストラクタ
 PrepareScene::~PrepareScene()
 {
 	if (m_spPrepareBGM)
@@ -46,6 +47,7 @@ PrepareScene::~PrepareScene()
 // 基本の処理
 //=============================================
 
+//ImGuiの表示
 void PrepareScene::ImGUI()
 {
 	if (ImGui::Begin(U8("PrepareScene")))
@@ -104,6 +106,7 @@ void PrepareScene::ImGUI()
 	}
 }
 
+//シーンの初期化
 void PrepareScene::Init()
 {
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
@@ -194,6 +197,8 @@ void PrepareScene::Init()
 // その他の処理
 //=============================================
 
+//表示するタブを切り替える
+// _tab ... 開くタブ
 void PrepareScene::ChangeTab(PrepareTab _tab)
 {
 	m_currentTab = _tab;
@@ -223,6 +228,8 @@ void PrepareScene::ChangeTab(PrepareTab _tab)
 
 }
 
+// ショップで買った・売ったときに ShopDisplay から呼ぶ
+// ShopDisplay が持っている今の値(お金・武器)を、ほかの画面に配る
 void PrepareScene::OnShopDataChanged()
 {
 	if (!m_spShopDisplay) { return; }
@@ -231,7 +238,7 @@ void PrepareScene::OnShopDataChanged()
 	if (m_spPrepareSceneDisplay)
 	{
 		m_spPrepareSceneDisplay->SetMoney(m_spShopDisplay->GetMoney());
-		m_spPrepareSceneDisplay->SetPotionNum(m_spShopDisplay->GetPotionTotal());
+		m_spPrepareSceneDisplay->SetConsumableNum(m_spShopDisplay->GetConsumableTotal());
 	}
 
 	// 装備画面の武器の一覧を作り直す
@@ -241,12 +248,16 @@ void PrepareScene::OnShopDataChanged()
 	}
 }
 
+// ショップで買った・売った・お金が足りなかったときに ShopDisplay から呼ぶ
+// 屋台の商人に、それに合わせた動きをさせる
+// _reaction ... 何が起きたか
 void PrepareScene::OnMerchantReaction(MerchantReaction _reaction)
 {
 	if (!m_spCampManager) { return; }
 	m_spCampManager->PlayMerchantReaction(_reaction);
 }
 
+//出発の演出を始める(出発ボタンを押したときに呼ぶ)
 void PrepareScene::StartDepart()
 {
 	if (!m_spCampManager || m_spCampManager->IsDeparting()) { return; }
@@ -260,6 +271,7 @@ void PrepareScene::StartDepart()
 	m_spCampManager->StartDepart();
 }
 
+//BGMの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void PrepareScene::ApplyBGMVolume()
 {
 	//出発の暗転中は、暗くなるのに合わせて小さくしていく
@@ -274,6 +286,7 @@ void PrepareScene::ApplyBGMVolume()
 	if (m_spCampManager) { m_spCampManager->ApplyCampfireVolume(departRate); }
 }
 
+//シーンのイベント(毎フレーム)
 void PrepareScene::Event()
 {
 	//BGM の音量を毎フレーム設定に合わせる
@@ -321,16 +334,20 @@ void PrepareScene::Event()
 	}
 }
 
+// タブごとの更新
 void PrepareScene::ShopEvent()
 {
 
 }
 
+//装備のタブを開いているときの処理
 void PrepareScene::EquipEvent()
 {
 
 }
 
+//武器立ての武器の表示を更新する
+//持っている武器だけを出し、装備中の武器は(プレイヤーが持っているので)隠す
 void PrepareScene::UpdateRackWeapons()
 {
 	if (!m_spShopDisplay || !m_spCampManager) { return; }
@@ -338,6 +355,9 @@ void PrepareScene::UpdateRackWeapons()
 	m_spCampManager->UpdateRackWeapons(m_spShopDisplay->GetOwnedWeapons(), SceneManager::Instance().GetPlayerWeaponInfo());
 }
 
+//配置エディタを開いている間はUIを隠す(マウスで置物を選ぶとき、ボタンを押してしまわないように)
+//シーンの一覧から外すので、描画も更新(クリック)もされなくなる
+// _hide ... 隠すならtrue
 void PrepareScene::SetUIHiddenForEditor(bool _hide)
 {
 	if (m_uiHiddenForEditorFlg == _hide) { return; }
@@ -366,6 +386,8 @@ void PrepareScene::SetUIHiddenForEditor(bool _hide)
 	}
 }
 
+//今ポーズメニューを開いていいか
+//戻り値 ... 開いていいならtrue
 bool PrepareScene::CanOpenPause()
 {
 	//共通の判定(インベントリ中・暗転中)
@@ -377,6 +399,7 @@ bool PrepareScene::CanOpenPause()
 	return true;
 }
 
+// 決定した装備をSceneManagerへ反映(Gameシーンへ持ち越す)
 void PrepareScene::ApplyEquip()
 {
 	SceneManager::Instance().SetPlayerWeaponInfo(m_selectWeapon);

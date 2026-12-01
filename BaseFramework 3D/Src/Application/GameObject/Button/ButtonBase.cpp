@@ -9,12 +9,14 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ButtonBase::Init()
 {
 	m_gameObjectClass = KdGameObject::GameObjectClass::GameObjectClass_Button;
 	m_choseFlg = false;
 }
 
+//更新
 void ButtonBase::Update()
 {
 
@@ -52,6 +54,7 @@ void ButtonBase::Update()
 	/////////////////////////////////////////////////////////
 }
 
+//ボタンを描く
 void ButtonBase::DrawSprite()
 {
 	// 表示しないときは描かない
@@ -65,6 +68,8 @@ void ButtonBase::DrawSprite()
 // 設定
 //=============================================
 
+//座標をセット
+// _pos ... 座標(x,yだけ使う)
 void ButtonBase::SetPos(const Math::Vector3& _pos)
 {
 	m_pos.x = _pos.x;
@@ -75,6 +80,8 @@ void ButtonBase::SetPos(const Math::Vector3& _pos)
 // その他の処理
 //=============================================
 
+//キー操作で選ばれているかをセット(選ばれていると大きくなる)
+// _choseFlg ... 選ばれているならtrue
 void ButtonBase::KeyChosen(bool _choseFlg)
 {
 	if (_choseFlg)
@@ -93,6 +100,7 @@ void ButtonBase::KeyChosen(bool _choseFlg)
 // 基本の処理
 //=============================================
 
+//位置・大きさを変えるImGui
 void ButtonBase::ImGUI()
 {
 
@@ -158,6 +166,7 @@ void ButtonBase::ImGUI()
 // その他の処理
 //=============================================
 
+//不透明度を変えて点滅させる
 void ButtonBase::AlphaFlashing()
 {
 	m_alpha += m_alphaAdd;
@@ -175,6 +184,7 @@ void ButtonBase::AlphaFlashing()
 
 }
 
+//Mouseと当たっているかどうか
 void ButtonBase::MouseChosen()
 {
 
@@ -199,6 +209,7 @@ void ButtonBase::MouseChosen()
 
 }
 
+//ファイルから位置・大きさを読み込む
 void ButtonBase::DataLoad()
 {
 

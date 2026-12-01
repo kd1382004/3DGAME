@@ -8,6 +8,12 @@
 // 基本の処理
 //=============================================
 
+//2D描画
+// _key ... Key番号
+// _2DPos ... 2D座標
+// _size ... サイズ
+// _alpha ... 不透明度
+// _pivot ... ピボット
 void KeyInfo::Draw2Dkey(int _key, Math::Vector2 _2DPos, Math::Vector2 _size, float _alpha, Math::Vector2 _pivot)
 {
 	if (!m_spKeyTexture) { return; }
@@ -50,6 +56,10 @@ void KeyInfo::Draw2Dkey(int _key, Math::Vector2 _2DPos, Math::Vector2 _size, flo
 // 取得
 //=============================================
 
+//このフレーム中に有効なKeyが押されたかどうか
+// _key ... Key番号
+// _useFlg ... 使われてるかどうかを気にする(true)
+// _flg
 bool KeyInfo::GetValidKeyPush(int _key, bool _useFlg, bool _flg)
 {
 	bool flg = false;
@@ -101,6 +111,10 @@ bool KeyInfo::GetValidKeyPush(int _key, bool _useFlg, bool _flg)
 	return  flg;
 }
 
+//このフレーム中に有効なKeyが押されたかどうか
+// _key ... Key番号
+// _useFlg ... 使われてるかどうかを気にする(true)
+// _flg
 bool KeyInfo::GetValidKeyPush(Key* _key, bool _useFlg, bool _flg)
 {
 	bool flg = false;
@@ -152,6 +166,8 @@ bool KeyInfo::GetValidKeyPush(Key* _key, bool _useFlg, bool _flg)
 // 設定
 //=============================================
 
+//keyを使用できるかどうかの設定
+// _key ... キー番号('A'、VK_LEFTなど)
 void KeyInfo::SetKeyValid(int _key)
 {
 	if (_key >= 'A' && _key <= 'Z')//アルファベット
@@ -199,11 +215,13 @@ void KeyInfo::SetKeyValid(int _key)
 // その他の処理
 //=============================================
 
+//全部のキーを使えない状態に戻す
 void KeyInfo::KeyvalidReset()
 {
 
 }
 
+//キーの状態を更新する(毎フレーム呼ぶ)
 void KeyInfo::UpdateKey()
 {
 	//アルファベット
@@ -349,6 +367,7 @@ void KeyInfo::UpdateKey()
 // 基本の処理
 //=============================================
 
+//初期化(画像の読み込み)
 void KeyInfo::Init()
 {
 	if (!m_spKeyTexture)
@@ -376,6 +395,9 @@ void KeyInfo::Init()
 // 取得
 //=============================================
 
+//キー画像の中で、そのキーが描かれている範囲を返す
+// _key ... キー番号
+//戻り値 ... 画像の切り取り範囲
 Math::Rectangle KeyInfo::GetKeySrcRect(int _key)
 {
 	Math::Rectangle srcRect;

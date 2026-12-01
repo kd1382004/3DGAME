@@ -4,6 +4,7 @@
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 
+//初期化
 void CameraBase::Init()
 {
 	if (!m_spCamera)
@@ -14,6 +15,7 @@ void CameraBase::Init()
 	m_gameObjectClass = KdGameObject::GameObjectClass::GameObjectClass_Camera;
 }
 
+//更新
 void CameraBase::Update()
 {
 	if (m_isEvasionCam)
@@ -24,11 +26,13 @@ void CameraBase::Update()
 
 }
 
+//更新後の処理
 void CameraBase::PostUpdate()
 {
 	ShakeUpdate();
 }
 
+//描画前の処理(カメラをセット)
 void CameraBase::PreDraw()
 {
 	if (!m_spCamera) { return; }
@@ -51,6 +55,8 @@ void CameraBase::PreDraw()
 	m_spCamera->SetToShader();
 }
 
+//追いかける相手をセット
+// _spTarget ... 追いかける相手(プレイヤーなど)
 void CameraBase::SetTarget(const std::shared_ptr<KdGameObject>& _spTarget)
 {
 	if (!_spTarget) { return; }
@@ -58,6 +64,8 @@ void CameraBase::SetTarget(const std::shared_ptr<KdGameObject>& _spTarget)
 	m_wpTarget = _spTarget;
 }
 
+//自分追加
+//ターゲットとカメラの間にオブジェクトがあるかどうか
 void CameraBase::ResolveCameraOcclusion()
 {
 	// あたり判定オブジェクトから期限切れの要素を削除
@@ -137,6 +145,8 @@ void CameraBase::ResolveCameraOcclusion()
 	}
 }
 
+//回避成功したら呼ぶ
+// _time ... 　近づけてから戻るまでの時間
 void CameraBase::SetEvasionCamera(float _time)
 {
 	m_evasionCamTime = _time;
@@ -144,6 +154,10 @@ void CameraBase::SetEvasionCamera(float _time)
 	m_evasionCamTimer = 0;
 }
 
+// 目標のYaw角度(度数法)に向けて制限付きで回転させる
+// _maxSpeedDegPerSec ... 1秒あたりの最大回転角度
+//向き切ったかどうかを返す
+// _targetYawDeg ... 目標のYaw角度(度)
 bool CameraBase::RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec)
 {
 	bool isRotateFinished = false;
@@ -181,6 +195,9 @@ bool CameraBase::RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec)
 	return isRotateFinished;
 }
 
+// カメラを揺らす
+// _time ... 揺らす秒数（この時間でだんだん弱まって止まる）
+// _power ... 揺らす強さ（揺れ幅。目安は 0.05〜0.3 くらい）
 void CameraBase::Shake(float _time, float _power)
 {
 	// 今の揺れより弱いなら、上書きしない
@@ -191,6 +208,7 @@ void CameraBase::Shake(float _time, float _power)
 	m_shakeTime = _time;
 }
 
+//回避成功のカメラの更新
 void CameraBase::EvasionCamera()
 {
 	m_evasionCamTimer += DeltaTime::Instance().GetRealDeltaTime();
@@ -237,6 +255,7 @@ void CameraBase::EvasionCamera()
 
 }
 
+//マウスでカメラを回転させる
 void CameraBase::UpdateRotateByMouse()
 {
 	if (MouseInfo::Instance().GetMouseFreeFlg()) { return; }
@@ -261,6 +280,7 @@ void CameraBase::UpdateRotateByMouse()
 	m_degAng.x = std::clamp(m_degAng.x, -45.f, 45.f);
 }
 
+//カメラの揺れの更新
 void CameraBase::ShakeUpdate()
 {
 	// 揺れていないときは、ずらさない
@@ -300,6 +320,7 @@ void CameraBase::ShakeUpdate()
 	m_shakeOffset.z = 0.0f;
 }
 
+//ロック中なら、左右の角度を敵の方へ回す
 void CameraBase::UpdateRotateByLockOn()
 {
 	std::shared_ptr<KdGameObject> spLockOn = m_wpLockOnTarget.lock();

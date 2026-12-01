@@ -64,6 +64,9 @@ namespace
 // 設定
 //=============================================
 
+//編集する相手をセット(PrepareScene::Init で呼ぶ)
+// _spScene ... 準備シーン(タブの切り替えに使う)
+// _spCampManager ... キャンプの管理
 void PrepareLayoutEditor::SetTargets(const std::shared_ptr<PrepareScene>& _spScene, const std::shared_ptr<CampManager>& _spCampManager)
 {
 	m_wpScene       = _spScene;
@@ -76,6 +79,8 @@ void PrepareLayoutEditor::SetTargets(const std::shared_ptr<PrepareScene>& _spSce
 // 基本の処理
 //=============================================
 
+// 毎フレーム ImGui のフレーム内で呼ぶ
+// _open ... ウィンドウの×ボタンで閉じたときにfalseを入れるフラグ
 void PrepareLayoutEditor::Draw(bool* _open)
 {
 	// 画面の上でのマウス操作(ウィンドウを畳んでいても使えるように先にやる)
@@ -146,6 +151,8 @@ void PrepareLayoutEditor::Draw(bool* _open)
 // その他の処理
 //=============================================
 
+//カメラとライトの明るさと出発を CampLayoutTune.json に保存する
+//戻り値 ... 保存できたらtrue
 bool PrepareLayoutEditor::SaveTune()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -201,6 +208,8 @@ bool PrepareLayoutEditor::SaveTune()
 	return true;
 }
 
+//置物とライトの配置を CampLayout.json に保存する
+//戻り値 ... 保存できたらtrue
 bool PrepareLayoutEditor::SaveLayout()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -234,6 +243,7 @@ bool PrepareLayoutEditor::SaveLayout()
 // 基本の処理
 //=============================================
 
+//カメラの欄
 void PrepareLayoutEditor::CameraImGui()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -284,6 +294,7 @@ void PrepareLayoutEditor::CameraImGui()
 	}
 }
 
+//置物の欄
 void PrepareLayoutEditor::ObjectImGui()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -475,6 +486,7 @@ void PrepareLayoutEditor::ObjectImGui()
 	ImGui::EndChild();
 }
 
+//ライトの欄
 void PrepareLayoutEditor::LightImGui()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -546,6 +558,7 @@ void PrepareLayoutEditor::LightImGui()
 	}
 }
 
+//出発の欄
 void PrepareLayoutEditor::DepartImGui()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -658,6 +671,7 @@ void PrepareLayoutEditor::DepartImGui()
 // その他の処理
 //=============================================
 
+//エディタを閉じたときに呼ぶ(選んでいる印を消して、ドラッグをやめる)
 void PrepareLayoutEditor::OnClose()
 {
 	m_draggingFlg = false;
@@ -667,6 +681,7 @@ void PrepareLayoutEditor::OnClose()
 	m_wpHighlight.reset();
 }
 
+//マウスで置物を選ぶ・動かす(画面の上でのクリック・ドラッグ・ホイール)
 void PrepareLayoutEditor::UpdateMouse()
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -792,6 +807,7 @@ void PrepareLayoutEditor::UpdateMouse()
 	}
 }
 
+//選んでいる置物だけ色を変えて描くようにする
 void PrepareLayoutEditor::UpdateHighlight()
 {
 	std::shared_ptr<CampObject> spNow;
@@ -809,6 +825,11 @@ void PrepareLayoutEditor::UpdateHighlight()
 	m_wpHighlight = spNow;
 }
 
+//マウスの位置からレイ(カメラから奥へ向かう線)を作る
+// _rayPos ... レイの始まり
+// _rayDir ... レイの向き
+// _range ... レイの長さ
+//戻り値 ... 作れたらtrue
 bool PrepareLayoutEditor::MakeMouseRay(Math::Vector3& _rayPos, Math::Vector3& _rayDir, float& _range) const
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -824,6 +845,8 @@ bool PrepareLayoutEditor::MakeMouseRay(Math::Vector3& _rayPos, Math::Vector3& _r
 	return true;
 }
 
+//マウスの下にある置物を探す
+//戻り値 ... 見つかった置物の番号と、当たった位置(無ければ番号 -1)
 std::pair<int, Math::Vector3> PrepareLayoutEditor::PickObject() const
 {
 	std::pair<int, Math::Vector3> result = { -1, Math::Vector3::Zero };
@@ -865,6 +888,10 @@ std::pair<int, Math::Vector3> PrepareLayoutEditor::PickObject() const
 	return result;
 }
 
+//マウスのレイと、高さ _y の水平な面が交わる所
+// _y ... 面の高さ
+// _out ... 交わる所
+//戻り値 ... 交わればtrue
 bool PrepareLayoutEditor::MouseOnPlaneY(float _y, Math::Vector3& _out) const
 {
 	Math::Vector3 rayPos, rayDir;
@@ -881,6 +908,7 @@ bool PrepareLayoutEditor::MouseOnPlaneY(float _y, Math::Vector3& _out) const
 	return true;
 }
 
+//選べるモデルの一覧を作り直す
 void PrepareLayoutEditor::RefreshModelPaths()
 {
 	std::vector<std::string> paths;
@@ -914,6 +942,8 @@ void PrepareLayoutEditor::RefreshModelPaths()
 	m_modelPaths = std::move(paths);
 }
 
+//今のカメラが見ている地面の位置(置物を追加する位置)
+//戻り値 ... 注視点の高さを0にした位置
 Math::Vector3 PrepareLayoutEditor::GetCameraGroundPos() const
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -930,6 +960,9 @@ Math::Vector3 PrepareLayoutEditor::GetCameraGroundPos() const
 	return pos;
 }
 
+//ほかの置物と重ならない名前を作る("Barrel" → "Barrel_2" など)
+// _base ... 元の名前
+//戻り値 ... 使われていない名前
 std::string PrepareLayoutEditor::MakeUniqueObjectName(const std::string& _base) const
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -953,6 +986,9 @@ std::string PrepareLayoutEditor::MakeUniqueObjectName(const std::string& _base) 
 	}
 }
 
+//ほかのライトと重ならない名前を作る
+// _base ... 元の名前
+//戻り値 ... 使われていない名前
 std::string PrepareLayoutEditor::MakeUniqueLightName(const std::string& _base) const
 {
 	auto spCamp = m_wpCampManager.lock();
@@ -974,6 +1010,8 @@ std::string PrepareLayoutEditor::MakeUniqueLightName(const std::string& _base) c
 	}
 }
 
+//選んでいる置物を作り直す(モデルや種類を変えたとき。焚き火の炎も付け直す)
+// _spObj ... 作り直す置物
 void PrepareLayoutEditor::RebuildObject(const std::shared_ptr<CampObject>& _spObj)
 {
 	auto spCamp = m_wpCampManager.lock();

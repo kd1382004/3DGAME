@@ -14,6 +14,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ShopDisplay::Init()
 {
 	LoadTex();
@@ -43,6 +44,7 @@ void ShopDisplay::Init()
 	m_haveScroll.m_visibleNum = m_haveVisibleNum;
 }
 
+//更新
 void ShopDisplay::Update()
 {
 	// 開いているタブでなければ何もしない
@@ -128,6 +130,7 @@ void ShopDisplay::Update()
 	BuySellUpdate();
 }
 
+//2Dの描画
 void ShopDisplay::DrawSprite()
 {
 	// 開いているタブでなければ何もしない
@@ -148,6 +151,7 @@ void ShopDisplay::DrawSprite()
 // その他の処理
 //=============================================
 
+//ショップ・持ち物のデータを読み直す
 void ShopDisplay::LoadShopData()
 {
 	const nlohmann::json master = ReadJson(m_shopMasterPath, true);
@@ -155,17 +159,17 @@ void ShopDisplay::LoadShopData()
 	const nlohmann::json inventory = ReadJson(m_inventoryPath, true);
 
 	//値段(マスター)
-	ReadPrice(master, "potions", m_potionItem, PotionsTypeMax);
+	ReadPrice(master, "potions", m_consumableItem, ConsumableTypeMax);
 	ReadPrice(master, "materials", m_materialItem, MaterialTypeMax);
 	ReadPrice(master, "weapons", m_weaponItem, PlayerWeaponInfoSize);
 
 	//在庫
-	ReadStock(stock, "potions", m_potionItem, PotionsTypeMax);
+	ReadStock(stock, "potions", m_consumableItem, ConsumableTypeMax);
 	ReadStock(stock, "materials", m_materialItem, MaterialTypeMax);
 	ReadStock(stock, "weapons", m_weaponItem, PlayerWeaponInfoSize);
 
 	//持ち物
-	ReadHave(inventory, "potions", m_potionHave, PotionsTypeMax);
+	ReadHave(inventory, "potions", m_consumableHave, ConsumableTypeMax);
 	ReadHave(inventory, "weaponStrengtheningMaterials", m_materialHave, MaterialTypeMax);
 
 	//武器(無ければダガー(最初の武器)だけ持っている)
@@ -192,12 +196,23 @@ void ShopDisplay::LoadShopData()
 // 描画
 //=============================================
 
+//画像を描く
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _scale ... 元画像に対する倍率
+// _pivot ... 基準点({0.5,0.5}で真ん中、{0,1}で左上)
 void ShopDisplay::DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _scale, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
 	DrawTexSize(_spTex, _pos, _spTex->GetWidth() * _scale, _spTex->GetHeight() * _scale, _pivot);
 }
 
+//大きさを指定して描く(つまみの中央を伸ばすとき用)
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _w ... 横幅
+// _h ... 高さ
+// _pivot ... 基準点({0.5,0.5}で真ん中)
 void ShopDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
@@ -209,6 +224,13 @@ void ShopDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Ma
 		nullptr, &kWhiteColor, _pivot);
 }
 
+//数字を描く
+// _num ... 描く数字
+// _aligned ... どちらの端で揃えるか
+// _pos ... x は _aligned で揃える側の端、y は数字の上下の真ん中
+// _size ... 大きさ
+// _separator ... 3桁ごとに「,」を入れるか
+// _maxW ... 超えてはいけない横幅(0なら制限なし。超えるときは横を縮める)
 void ShopDisplay::DrawNum(long _num, Aligned _aligned, const Math::Vector2& _pos, float _size, bool _separator, float _maxW)
 {
 	NumDraw::GetInstance().Draw(_num, _aligned, _pos, Math::Color(1, 1, 1, 1), _size, _separator, -1, { _maxW, 0.0f });
@@ -217,6 +239,10 @@ void ShopDisplay::DrawNum(long _num, Aligned _aligned, const Math::Vector2& _pos
 	KdShaderManager::Instance().m_spriteShader.Begin(false);
 }
 
+//値段の列(ラベル・数字・「G」)を描く
+// _label ... ラベルの画像(購入価格・売却価格)
+// _price ... 値段
+// _centerX ... 列の真ん中のx
 void ShopDisplay::DrawPrice(ShopTex _label, long _price, float _centerX)
 {
 	//ラベル(購入価格・売却価格)
@@ -229,6 +255,8 @@ void ShopDisplay::DrawPrice(ShopTex _label, long _price, float _centerX)
 	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { _centerX + m_priceGoldOffsetX, m_priceNumY - 1.0f });
 }
 
+//右の欄の1行目の右側に「在庫 〇」を描く
+// _stock ... 在庫の数
 void ShopDisplay::DrawStock(int _stock)
 {
 	// 「在庫」と、その右に数(右端を買う・売るボタンの右端にそろえる)
@@ -236,6 +264,10 @@ void ShopDisplay::DrawStock(int _stock)
 	DrawNum(std::max(0, _stock), RAligned, { m_stockNumRightX, GetInfoRowY(0) }, 2.0f, false, m_stockNumMaxW);
 }
 
+//ボタンを描く(押せるか・カーソルが乗っているかで画像を変える)
+// _button ... ボタンの種類
+// _pos ... ボタンの真ん中
+// _enable ... 押せるか
 void ShopDisplay::DrawButton(ShopButton _button, const Math::Vector2& _pos, bool _enable)
 {
 	float w = m_buttonW;
@@ -256,6 +288,9 @@ void ShopDisplay::DrawButton(ShopButton _button, const Math::Vector2& _pos, bool
 	DrawTex(m_spButtonTex[static_cast<int>(_button)][static_cast<int>(state)], _pos);
 }
 
+//一覧の枠の下に、値段 + G(半分の大きさ)を枠の真ん中にそろえて描く
+// _price ... 値段
+// _slotX ... 枠の真ん中のx
 void ShopDisplay::DrawListPrice(int _price, float _slotX)
 {
 	const float numW = GetNumWidth(_price, 2.0f, false, m_listPriceMaxW);
@@ -264,11 +299,15 @@ void ShopDisplay::DrawListPrice(int _price, float _slotX)
 	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { left + numW + 12.0f, m_slotPriceY + 2.0f }, 0.5f);
 }
 
+//右の欄の項目(「所持」など)を描く
+// _tex ... 項目の画像
+// _row ... 1行目から何行下か
 void ShopDisplay::DrawInfoLabel(ShopTex _tex, int _row)
 {
 	DrawTex(m_spTex[static_cast<int>(_tex)], { m_infoLabelX, GetInfoRowY(_row) });
 }
 
+//見出し・所持金・タブの描画
 void ShopDisplay::DrawHeader()
 {
 	DrawTex(m_spTex[static_cast<int>(ShopTex::Title)], m_titlePos);
@@ -288,6 +327,7 @@ void ShopDisplay::DrawHeader()
 	}
 }
 
+//商品一覧の描画
 void ShopDisplay::DrawList()
 {
 	DrawTex(m_spTex[static_cast<int>(ShopTex::ListPanel)], m_listPos);
@@ -344,6 +384,7 @@ void ShopDisplay::DrawList()
 	ScrollDraw(m_listScroll, ShopTex::ListTrack);
 }
 
+//商品詳細の描画
 void ShopDisplay::DrawDetail()
 {
 	DrawTex(m_spTex[static_cast<int>(ShopTex::DetailPanel)], m_detailPos);
@@ -431,6 +472,7 @@ void ShopDisplay::DrawDetail()
 	}
 }
 
+//持ち物の描画
 void ShopDisplay::DrawInventory()
 {
 	DrawTex(m_spTex[static_cast<int>(ShopTex::InventoryPanel)], m_havePos);
@@ -462,26 +504,30 @@ void ShopDisplay::DrawInventory()
 // 取得
 //=============================================
 
+//一覧に並ぶ商品の数を返す
+//戻り値 ... 商品の数
 int ShopDisplay::GetListNum() const
 {
 	switch (m_tab)
 	{
-	case ShopTab::Consumable: return PotionsTypeMax;
+	case ShopTab::Consumable: return ConsumableTypeMax;
 	case ShopTab::Material:   return MaterialTypeMax;
 	case ShopTab::Weapon:     return PlayerWeaponInfoSize;
 	default:                  return 0;
 	}
 }
 
+//持ち物の欄に並ぶものを返す
+//戻り値 ... 持ち物の一覧
 std::vector<ShopDisplay::HaveItem> ShopDisplay::GetHaveList() const
 {
 	std::vector<HaveItem> list;
 	switch (m_tab)
 	{
 	case ShopTab::Consumable:
-		for (int i = 0; i < PotionsTypeMax; i++)
+		for (int i = 0; i < ConsumableTypeMax; i++)
 		{
-			if (m_potionHave[i] > 0) { list.push_back({ m_spPotionTex[i][static_cast<int>(ItemTex::Icon)], m_potionHave[i] }); }
+			if (m_consumableHave[i] > 0) { list.push_back({ m_spConsumableTex[i][static_cast<int>(ItemTex::Icon)], m_consumableHave[i] }); }
 		}
 		break;
 	case ShopTab::Weapon:
@@ -502,6 +548,12 @@ std::vector<ShopDisplay::HaveItem> ShopDisplay::GetHaveList() const
 	return list;
 }
 
+//数字を描いたときの横幅を返す(_maxWで縮んだ後の幅)
+// _num ... 数字
+// _size ... 大きさ
+// _separator ... 3桁ごとに「,」を入れるか
+// _maxW ... 超えてはいけない横幅(0なら制限なし)
+//戻り値 ... 横幅
 float ShopDisplay::GetNumWidth(long _num, float _size, bool _separator, float _maxW) const
 {
 	// 桁数(3桁区切りのカンマも1文字分)
@@ -513,26 +565,41 @@ float ShopDisplay::GetNumWidth(long _num, float _size, bool _separator, float _m
 	return (_maxW > 0.0f && w > _maxW) ? _maxW : w;
 }
 
+//消耗品・素材の商品を返す(今のタブ)
+// _index ... 商品の番号
+//戻り値 ... 商品
 const ShopDisplay::ShopItem& ShopDisplay::GetStackItem(int _index) const
 {
-	return (m_tab == ShopTab::Material) ? m_materialItem[_index] : m_potionItem[_index];
+	return (m_tab == ShopTab::Material) ? m_materialItem[_index] : m_consumableItem[_index];
 }
 
+//消耗品・素材の持っている数を返す(今のタブ)
+// _index ... 商品の番号
+//戻り値 ... 持っている数
 int ShopDisplay::GetStackHave(int _index) const
 {
-	return (m_tab == ShopTab::Material) ? m_materialHave[_index] : m_potionHave[_index];
+	return (m_tab == ShopTab::Material) ? m_materialHave[_index] : m_consumableHave[_index];
 }
 
+//消耗品・素材の画像を返す(今のタブ)
+// _index ... 商品の番号
+// _tex ... 画像の種類
+//戻り値 ... 画像
 const std::shared_ptr<KdTexture>& ShopDisplay::GetStackTex(int _index, ItemTex _tex) const
 {
 	return (m_tab == ShopTab::Material) ? m_spMaterialTex[_index][static_cast<int>(_tex)]
-		: m_spPotionTex[_index][static_cast<int>(_tex)];
+		: m_spConsumableTex[_index][static_cast<int>(_tex)];
 }
 
 //=============================================
 // その他の処理
 //=============================================
 
+//マウスと当たってるかを返す
+// _pos ... 四角の真ん中
+// _w ... 四角の横幅
+// _h ... 四角の高さ
+//戻り値 ... 当たっていたらtrue
 bool ShopDisplay::MouseHit(const Math::Vector2& _pos, float _w, float _h) const
 {
 	// マウスもフレームワークと同じ座標(画面の真ん中が0,0・上がプラス)
@@ -543,6 +610,7 @@ bool ShopDisplay::MouseHit(const Math::Vector2& _pos, float _w, float _h) const
 	return (std::abs(mx - _pos.x) <= _w / 2.0f && std::abs(my - _pos.y) <= _h / 2.0f);
 }
 
+//画像を全部読み込む
 void ShopDisplay::LoadTex()
 {
 	const std::string shop = "Asset/Textures/GameUI/Prepare/Shop/";
@@ -590,13 +658,13 @@ void ShopDisplay::LoadTex()
 		}
 	}
 
-	// ポーション(アイコン・名前・説明)
-	for (int i = 0; i < PotionsTypeMax; i++)
+	// 消費アイテム(アイコン・名前・説明)
+	for (int i = 0; i < ConsumableTypeMax; i++)
 	{
-		const std::string dir = item + "Potion/" + GetPotionSTName(i) + "/";
-		LoadOneTex(m_spPotionTex[i][static_cast<int>(ItemTex::Icon)], dir + "Icon.png");
-		LoadOneTex(m_spPotionTex[i][static_cast<int>(ItemTex::Name)], dir + "SelectNameBase.png");
-		LoadOneTex(m_spPotionTex[i][static_cast<int>(ItemTex::Explanation)], dir + "SelectExplanationBase.png");
+		const std::string dir = item + "Potion/" + GetConsumableName(i) + "/";
+		LoadOneTex(m_spConsumableTex[i][static_cast<int>(ItemTex::Icon)], dir + "Icon.png");
+		LoadOneTex(m_spConsumableTex[i][static_cast<int>(ItemTex::Name)], dir + "SelectNameBase.png");
+		LoadOneTex(m_spConsumableTex[i][static_cast<int>(ItemTex::Explanation)], dir + "SelectExplanationBase.png");
 	}
 
 	// 武器(アイコン・名前・説明)
@@ -617,6 +685,9 @@ void ShopDisplay::LoadTex()
 	}
 }
 
+//画像を1枚読み込む(読み込み済みなら何もしない)
+// _spTex ... 読み込んだ画像を入れる先
+// _path ... 画像のパス
 void ShopDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path)
 {
 	if (_spTex) { return; }
@@ -628,6 +699,10 @@ void ShopDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::stri
 	}
 }
 
+//JSONファイルを読む(無い・壊れているときは空のオブジェクト)
+// _path ... ファイルのパス
+// _isLog ... ファイルが無いときにログを出すか
+//戻り値 ... 読んだデータ
 nlohmann::json ShopDisplay::ReadJson(const std::string& _path, bool _isLog)
 {
 	std::ifstream file(_path);
@@ -646,6 +721,9 @@ nlohmann::json ShopDisplay::ReadJson(const std::string& _path, bool _isLog)
 	return data;
 }
 
+//JSONファイルに書く
+// _path ... ファイルのパス
+// _data ... 書くデータ
 void ShopDisplay::WriteJson(const std::string& _path, const nlohmann::json& _data)
 {
 	std::ofstream file(_path);
@@ -659,31 +737,46 @@ void ShopDisplay::WriteJson(const std::string& _path, const nlohmann::json& _dat
 	file << _data.dump(4);
 }
 
+//マスターデータから値段を読む
+// _master ... マスターデータ
+// _key ... 配列の名前
+// _items ... 値段を入れる商品の配列
+// _num ... 商品の種類数
 void ShopDisplay::ReadPrice(const nlohmann::json& _master, const char* _key, ShopItem* _items, int _num)
 {
 	if (!_master.contains(_key)) { return; }
 
 	for (const auto& item : _master[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		_items[id].m_buyPrice = item.value("buyPrice", 0);
 		_items[id].m_sellPrice = item.value("sellPrice", 0);
 	}
 }
 
+//在庫のデータから在庫を読む
+// _stock ... 在庫のデータ
+// _key ... 配列の名前
+// _items ... 在庫を入れる商品の配列
+// _num ... 商品の種類数
 void ShopDisplay::ReadStock(const nlohmann::json& _stock, const char* _key, ShopItem* _items, int _num)
 {
 	if (!_stock.contains(_key)) { return; }
 
 	for (const auto& item : _stock[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		_items[id].m_stock = item.value("stock", 0);
 	}
 }
 
+//持ち物のデータから持っている数を読む
+// _inventory ... 持ち物のデータ
+// _key ... 配列の名前
+// _have ... 持っている数を入れる配列
+// _num ... 種類数
 void ShopDisplay::ReadHave(const nlohmann::json& _inventory, const char* _key, int* _have, int _num)
 {
 	for (int i = 0; i < _num; i++)
@@ -695,21 +788,27 @@ void ShopDisplay::ReadHave(const nlohmann::json& _inventory, const char* _key, i
 
 	for (const auto& item : _inventory[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		_have[id] = item.value("num", 0);
 	}
 }
 
+//配列 _key の中で "id" が合う要素の "stock" に在庫を書く
+//(ファイルに無いidは書かない。順番が違っても id で合わせる)
+// _data ... 書き換えるデータ
+// _key ... 配列の名前
+// _items ... 商品の配列
+// _num ... 商品の種類数
 void ShopDisplay::WriteStock(nlohmann::json& _data, const char* _key, const ShopItem* _items, int _num)
 {
-	// ポーションは表(kPotionDefs)から作り直す(増やした・消したポーションも正しく保存される)
+	// 消費アイテムは表(kConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
 	if (std::string(_key) == "potions")
 	{
 		_data[_key] = nlohmann::json::array();
 		for (int id = 0; id < _num; id++)
 		{
-			_data[_key].push_back({ {"id", id}, {"name", GetPotionSTName(id)}, {"stock", _items[id].m_stock} });
+			_data[_key].push_back({ {"id", id}, {"name", GetConsumableName(id)}, {"stock", _items[id].m_stock} });
 		}
 		return;
 	}
@@ -718,15 +817,20 @@ void ShopDisplay::WriteStock(nlohmann::json& _data, const char* _key, const Shop
 
 	for (auto& item : _data[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		item["stock"] = _items[id].m_stock;
 	}
 }
 
+//配列 _key の中で "id" が合う要素の "num" に持っている数を書く
+// _data ... 書き換えるデータ
+// _key ... 配列の名前
+// _have ... 持っている数の配列
+// _num ... 種類数
 void ShopDisplay::WriteHave(nlohmann::json& _data, const char* _key, const int* _have, int _num)
 {
-	// ポーションは表(kPotionDefs)から作り直す(増やした・消したポーションも正しく保存される)
+	// 消費アイテムは表(kConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
 	if (std::string(_key) == "potions")
 	{
 		// 元のデータにある "ItemBarFlg" を引き継ぐ(無ければ初期値 true)
@@ -735,7 +839,7 @@ void ShopDisplay::WriteHave(nlohmann::json& _data, const char* _key, const int* 
 		{
 			for (const auto& item : _data[_key])
 			{
-				int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+				int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 				if (id < 0 || id >= _num) { continue; }
 				itemBarFlgs[id] = item.value("ItemBarFlg", true);
 			}
@@ -747,7 +851,7 @@ void ShopDisplay::WriteHave(nlohmann::json& _data, const char* _key, const int* 
 			const bool itemBarFlg = itemBarFlgs[id];
 			_data[_key].push_back({
 				{"id", id},
-				{"name", GetPotionSTName(id)},
+				{"name", GetConsumableName(id)},
 				{"num", _have[id]},
 				{"ItemBarFlg", itemBarFlg}
 				});
@@ -759,24 +863,32 @@ void ShopDisplay::WriteHave(nlohmann::json& _data, const char* _key, const int* 
 
 	for (auto& item : _data[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		item["num"] = _have[id];
 	}
 }
 
+//配列 _key の中で "id" が合う要素の "owned" に持っているかを書く
+// _data ... 書き換えるデータ
+// _key ... 配列の名前
+// _owned ... 持っているかの配列
+// _num ... 種類数
 void ShopDisplay::WriteOwned(nlohmann::json& _data, const char* _key, const bool* _owned, int _num)
 {
 	if (!_data.contains(_key) || !_data[_key].is_array()) { return; }
 
 	for (auto& item : _data[_key])
 	{
-		int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+		int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 		if (id < 0 || id >= _num) { continue; }
 		item["owned"] = _owned[id];
 	}
 }
 
+//つまみの長さと位置を計算する
+// _scroll ... 計算するスクロール
+// _total ... 並ぶものの数
 void ShopDisplay::ScrollCalc(HScroll& _scroll, int _total)
 {
 	const int   maxIndex = std::max(0, _total - _scroll.m_visibleNum);
@@ -802,6 +914,12 @@ void ShopDisplay::ScrollCalc(HScroll& _scroll, int _total)
 	_scroll.m_thumbX = innerX + (innerW - _scroll.m_thumbW) * ratio;
 }
 
+//スクロールの更新(ドラッグ・レールのクリック・ホイール)
+// _scroll ... 更新するスクロール
+// _total ... 並ぶものの数
+// _panelPos ... ホイールが効くパネルの真ん中
+// _panelW ... ホイールが効くパネルの横幅
+// _panelH ... ホイールが効くパネルの高さ
 void ShopDisplay::ScrollUpdate(HScroll& _scroll, int _total, const Math::Vector2& _panelPos, float _panelW, float _panelH)
 {
 	const int maxIndex = std::max(0, _total - _scroll.m_visibleNum);
@@ -887,6 +1005,9 @@ void ShopDisplay::ScrollUpdate(HScroll& _scroll, int _total, const Math::Vector2
 	_scroll.m_index = std::clamp(_scroll.m_index, 0, maxIndex);
 }
 
+//スクロールバーを描く
+// _scroll ... 描くスクロール
+// _track ... レールの画像
 void ShopDisplay::ScrollDraw(const HScroll& _scroll, ShopTex _track)
 {
 	// 左端を基準に、横に並べて描く
@@ -917,6 +1038,7 @@ void ShopDisplay::ScrollDraw(const HScroll& _scroll, ShopTex _track)
 	DrawTex(spG, { _scroll.m_thumbX + _scroll.m_thumbW / 2.0f, y });
 }
 
+//買う・売るボタンが押されたかを調べて、押されたら下の関数を呼ぶ(Updateから呼ぶ)
 void ShopDisplay::BuySellUpdate()
 {
 	if (m_selectIndex >= GetListNum()) { return; }
@@ -996,6 +1118,11 @@ void ShopDisplay::BuySellUpdate()
 	}
 }
 
+//消耗品・素材を買う(今のタブ)
+//在庫が足りない・お金が足りないときは何もしないで false
+// _index ... 商品の番号
+// _count ... 買う数
+//戻り値 ... 買えたらtrue
 bool ShopDisplay::BuyStackItem(int _index, int _count)
 {
 	//---------- 今のタブの配列を決める ----------
@@ -1011,9 +1138,9 @@ bool ShopDisplay::BuyStackItem(int _index, int _count)
 
 	if (m_tab == ShopTab::Consumable)
 	{
-		items = m_potionItem;
-		have = m_potionHave;
-		num = PotionsTypeMax;
+		items = m_consumableItem;
+		have = m_consumableHave;
+		num = ConsumableTypeMax;
 	}
 	else if (m_tab == ShopTab::Material)
 	{
@@ -1058,6 +1185,11 @@ bool ShopDisplay::BuyStackItem(int _index, int _count)
 	return true;
 }
 
+//消耗品・素材を売る(今のタブ)
+//持っている数が足りないときは何もしないで false
+// _index ... 商品の番号
+// _count ... 売る数
+//戻り値 ... 売れたらtrue
 bool ShopDisplay::SellStackItem(int _index, int _count)
 {
 	//---------- 今のタブの配列を決める ----------
@@ -1073,9 +1205,9 @@ bool ShopDisplay::SellStackItem(int _index, int _count)
 
 	if (m_tab == ShopTab::Consumable)
 	{
-		items = m_potionItem;
-		have = m_potionHave;
-		num = PotionsTypeMax;
+		items = m_consumableItem;
+		have = m_consumableHave;
+		num = ConsumableTypeMax;
 	}
 	else if (m_tab == ShopTab::Material)
 	{
@@ -1117,6 +1249,10 @@ bool ShopDisplay::SellStackItem(int _index, int _count)
 	return true;
 }
 
+//武器を買う
+//持っている・在庫がない・お金が足りないときは何もしないで false
+// _id ... PlayerWeaponInfo
+//戻り値 ... 買えたらtrue
 bool ShopDisplay::BuyWeapon(int _id)
 {
 	//---------- 買えるか調べる ----------
@@ -1149,18 +1285,20 @@ bool ShopDisplay::BuyWeapon(int _id)
 	return true;
 }
 
+//今の在庫・持ち物・お金をJSONに保存する(買った・売った後に呼ぶ)
+//ShopStockData.json と PlayerInventoryData.json を書き換える
 void ShopDisplay::SaveShopData()
 {
 	//お店の在庫(ShopStockData.json)
 	nlohmann::json stock = ReadJson(m_shopStockPath, false);
-	WriteStock(stock, "potions", m_potionItem, PotionsTypeMax);
+	WriteStock(stock, "potions", m_consumableItem, ConsumableTypeMax);
 	WriteStock(stock, "materials", m_materialItem, MaterialTypeMax);
 	WriteStock(stock, "weapons", m_weaponItem, PlayerWeaponInfoSize);
 	WriteJson(m_shopStockPath, stock);
 
 	//持ち物とお金(PlayerInventoryData.json)
 	nlohmann::json inventory = ReadJson(m_inventoryPath, false);
-	WriteHave(inventory, "potions", m_potionHave, PotionsTypeMax);
+	WriteHave(inventory, "potions", m_consumableHave, ConsumableTypeMax);
 	WriteHave(inventory, "weaponStrengtheningMaterials", m_materialHave, MaterialTypeMax);
 	WriteOwned(inventory, "weapons", m_weaponOwned, PlayerWeaponInfoSize);
 	inventory["money"] = m_money;

@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include"../UIBase.h"
 
-class PotionTexInfo;
+class ItemTexInfo;
 
 //画面に出す「アイテム入手」の表示1つ分の情報
 struct GetItem
@@ -43,7 +43,7 @@ struct GetItem
 //入手したアイテムの種類
 enum ItemType
 {
-	Potion,
+	Consumable,
 	WeaponsStrengthening
 };
 
@@ -106,6 +106,6 @@ private:
 	//アルファ
 	float m_alpha = 0.0f;
 
-	//ポーションの画像一覧
-	std::shared_ptr<PotionTexInfo>m_spPotionTexInfo;
+	//消費アイテムの画像一覧
+	std::shared_ptr<ItemTexInfo>m_spConsumableTexInfo;
 };

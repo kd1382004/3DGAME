@@ -8,7 +8,7 @@
 #include"../UI/HPBar/HPBar.h"					//HPバー
 #include"../UI/UIManager.h"						//UIの管理
 #include"../UI/HitDamage/HitDamage.h"			//ダメージ数字の表示
-#include"../UI/StaminaGage/StaminaGage.h"		//スタミナゲージ
+#include"../UI/StaminaGauge/StaminaGauge.h"		//スタミナゲージ
 
 //---- 便利機能 ----
 #include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
@@ -17,21 +17,25 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void CharacterBase::Init()
 {
 
 }
 
+//更新
 void CharacterBase::Update()
 {
 	UpdateKnockback();
 }
 
+//更新後の処理
 void CharacterBase::PostUpdate()
 {
 	CollisionUpdate();
 }
 
+//影の描画
 void CharacterBase::GenerateDepthMapFromLight()
 {
 
@@ -42,6 +46,7 @@ void CharacterBase::GenerateDepthMapFromLight()
 	}
 }
 
+//ライトありの描画
 void CharacterBase::DrawLit()
 {
 	if (!m_isInView) { return; }
@@ -57,6 +62,7 @@ void CharacterBase::DrawLit()
 	}
 }
 
+//ステータスを編集するImGui
 void CharacterBase::ImGUI()
 {
 	std::string windowName = m_statusEditorName + " : Status";
@@ -118,21 +124,26 @@ void CharacterBase::ImGUI()
 // 設定
 //=============================================
 
+//UIの管理にHPバーなどを登録する
+// _spUIManager ... UIの管理
 void CharacterBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 {
 
 }
 
+//死んだときの処理
 void CharacterBase::SetDead()
 {
 
 }
 
+// スタミナ量増加（最大スタミナ永続増加）
+// _boost ... 増やす量
 void CharacterBase::AddMaxStamina(float _boost)
 {
 	m_status.m_stamina.m_staminaMax += _boost;
 
-	std::shared_ptr<StaminaGage>spStaminaGauge = m_wpStaminaGauge.lock();
+	std::shared_ptr<StaminaGauge>spStaminaGauge = m_wpStaminaGauge.lock();
 	if (spStaminaGauge)
 	{
 		spStaminaGauge->SetStaminaBarTexPercent(m_status.m_stamina.m_staminaNow / m_status.m_stamina.m_staminaMax);
@@ -144,6 +155,7 @@ void CharacterBase::AddMaxStamina(float _boost)
 // その他の処理
 //=============================================
 
+// _filePath ... ファイルパスを書く
 void CharacterBase::LoadCharaStatus(std::string _filePath)
 {
 	Status status;
@@ -236,6 +248,8 @@ void CharacterBase::LoadCharaStatus(std::string _filePath)
 	m_status.m_LV = std::max(1, m_status.m_LV);
 }
 
+//キャラのステータスをファイルに保存する
+// _filePath ... 保存するファイルのパス
 void CharacterBase::SaveCharaStatus(std::string _filePath)
 {
 	nlohmann::json data;
@@ -279,6 +293,9 @@ void CharacterBase::SaveCharaStatus(std::string _filePath)
 	ofs << data.dump(4);
 }
 
+// カメラを揺らす（カメラが無ければ何もしない）
+// _time ... 揺らす秒数
+// _power ... 揺らす強さ
 void CharacterBase::CameraShake(float _time, float _power)
 {
 	std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock();
@@ -287,6 +304,9 @@ void CharacterBase::CameraShake(float _time, float _power)
 	spCamera->Shake(_time, _power);
 }
 
+// _pos で起きた揺れ。カメラから遠いほど弱くなり、_range より遠いと揺らさない
+// _time ... 揺らす秒数
+// _power ... 揺らす強さ
 void CharacterBase::CameraShakeAt(const Math::Vector3& _pos, float _time, float _power, float _range)
 {
 	std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock();
@@ -301,6 +321,14 @@ void CharacterBase::CameraShakeAt(const Math::Vector3& _pos, float _time, float 
 	spCamera->Shake(_time, _power * rate);
 }
 
+//攻撃をくらった処理
+// _damage ... ダメージ量
+// _knockbackDistance ... ふっとばし距離
+// _knockbackDir ... ふっとばし方向
+// _hitStunTime ... のけぞり時間
+// _isCritical ... クリティカルかどうか
+// _ignoreRate ... 防御無視
+// _hitPos ... 当たった位置（ダメージ数字を出す場所。nullptr ならキャラの頭の上）
 void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	if (m_isDead) { return; }
@@ -359,10 +387,12 @@ void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const M
 	}
 }
 
+// スタミナ即座に回復
+// _amount ... 回復する量
 void CharacterBase::StaminaHeal(float _amount)
 {
 	m_status.m_stamina.m_staminaNow = std::min(m_status.m_stamina.m_staminaMax, m_status.m_stamina.m_staminaNow + _amount);
-	std::shared_ptr<StaminaGage>spStaminaGauge = m_wpStaminaGauge.lock();
+	std::shared_ptr<StaminaGauge>spStaminaGauge = m_wpStaminaGauge.lock();
 	if (spStaminaGauge)
 	{
 		spStaminaGauge->SetStaminaBarTexPercent(m_status.m_stamina.m_staminaNow / m_status.m_stamina.m_staminaMax);
@@ -372,6 +402,7 @@ void CharacterBase::StaminaHeal(float _amount)
 
 }
 
+//重力をかける
 void CharacterBase::ApplyGravity()
 {
 	float deltaTime = DeltaTime::Instance().GetGameDeltaTime();
@@ -380,6 +411,10 @@ void CharacterBase::ApplyGravity()
 	m_gravity += m_gravityPower * deltaTime;
 }
 
+//ダメージ計算式
+//ダメージ量を返す
+// _damage ... 元のダメージ量
+// _ignoreRate ... 防御無視の割合
 float CharacterBase::DamageCalculationFormula(float _damage, float _ignoreRate)
 {
 	//100超えないようにクランプ
@@ -392,6 +427,9 @@ float CharacterBase::DamageCalculationFormula(float _damage, float _ignoreRate)
 	return returnDamage;
 }
 
+//スタミナ減少
+// _amount ... 実際に減らす量
+//戻り値 ... _amount分減少できたかどうか
 bool CharacterBase::ConsumeStamina(float _amount)
 {
 
@@ -405,6 +443,7 @@ bool CharacterBase::ConsumeStamina(float _amount)
 	return true;
 }
 
+//スタミナの減少・回復を管理する
 void CharacterBase::StaminaManager()
 {
 
@@ -440,7 +479,7 @@ void CharacterBase::StaminaManager()
 
 
 
-	std::shared_ptr<StaminaGage>spStaminaGauge = m_wpStaminaGauge.lock();
+	std::shared_ptr<StaminaGauge>spStaminaGauge = m_wpStaminaGauge.lock();
 	if (spStaminaGauge)
 	{
 		spStaminaGauge->SetMaxStamina(m_status.m_stamina.m_staminaMax);
@@ -448,6 +487,7 @@ void CharacterBase::StaminaManager()
 	}
 }
 
+//移動方向に向きを合わせる
 void CharacterBase::AngleUpdate()
 {
 	if (m_moveVec.Length() == 0) { return; }
@@ -477,11 +517,13 @@ void CharacterBase::AngleUpdate()
 	}
 }
 
+//ステータスエディターに表示する
 void CharacterBase::StatusEditor()
 {
 
 }
 
+//ふっとばしの更新
 void CharacterBase::UpdateKnockback()
 {
 	if (!m_isKnockbackFlg) { return; }
@@ -518,6 +560,9 @@ void CharacterBase::UpdateKnockback()
 
 }
 
+//スイープ判定
+//当たったかどうかを返す(座標の補正もおこなっている)
+// _nextPos ... 次に移動する座標
 bool CharacterBase::RaycastFromTo(Math::Vector3 _nextPos)
 {
 	Math::Vector3 moveVec = _nextPos - m_pos;
@@ -664,6 +709,7 @@ bool CharacterBase::RaycastFromTo(Math::Vector3 _nextPos)
 // 基本の処理
 //=============================================
 
+// 解放処理
 void CharacterBase::Release()
 {
 	m_spCharaModel = nullptr;
@@ -673,6 +719,7 @@ void CharacterBase::Release()
 // その他の処理
 //=============================================
 
+// 衝突判定とそれに伴う座標の更新
 void CharacterBase::CollisionUpdate()
 {
 

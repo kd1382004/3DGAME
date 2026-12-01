@@ -19,7 +19,7 @@ namespace SEPlayer
 
 	//3D(その場所から聞こえる)で鳴らす
 	// _path ... wav ファイルのパス
-	// _pos  ... 鳴らす位置
+	// _pos ... 鳴らす位置
 	// _rate ... 音量の倍率(設定の SE 音量 × この値)
 	// _loop ... ループするなら true
 	inline std::shared_ptr<KdSoundInstance3D> Play3D(std::string_view _path, const Math::Vector3& _pos, float _rate = 1.0f, bool _loop = false)

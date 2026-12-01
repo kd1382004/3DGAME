@@ -11,6 +11,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void EnemyAmbush::Init()
 {
 	m_wanderRadius = 15;
@@ -18,6 +19,7 @@ void EnemyAmbush::Init()
 	m_isMovingToTarget = false;
 }
 
+//更新
 void EnemyAmbush::Update()
 {
 	//重力
@@ -93,6 +95,7 @@ void EnemyAmbush::Update()
 // その他の処理
 //=============================================
 
+//徘徊
 void EnemyAmbush::Wander()
 {
 	if (!m_isMovingToTarget)

@@ -6,6 +6,15 @@
 #include <vector>			//可変長配列(std::vector)
 #include <cmath>			//数学関数
 
+//数字を画像で描く
+// _num ... 表示したい数字(整数)
+// _aligned ... どちらに揃えるか(LAligned:左揃え / RAligned:右揃え / CAligned:中央揃え)
+// _pos ... _alignedで揃えた側の端の座標(上下は真ん中)
+// _color ... 色
+// _size ... 大きさの倍率(元の画像は1文字9×14)
+// _separator ... 3桁ごとにカンマを入れるか
+// _digit ... 表示する桁数(足りない分は0で埋める。-1ならそのままの桁)
+// _maxSize ... 超えてはいけない大きさ(横・縦。0なら制限なし。超えるときは倍率を下げて収める)
 void NumDraw::Draw(long _num, Aligned _aligned, Math::Vector2 _pos, Math::Color _color, float _size, bool _separator, int _digit, Math::Vector2 _maxSize)
 {
 	if (!m_spTex) return;
@@ -99,6 +108,7 @@ void NumDraw::Draw(long _num, Aligned _aligned, Math::Vector2 _pos, Math::Color 
 	KdShaderManager::Instance().m_spriteShader.End();
 }
 
+//初期化(数字の画像の読み込み)
 void NumDraw::Init()
 {
 	m_spTex = std::make_shared<KdTexture>();
@@ -111,6 +121,7 @@ void NumDraw::Init()
 	}
 }
 
+//解放
 void NumDraw::Release()
 {
 

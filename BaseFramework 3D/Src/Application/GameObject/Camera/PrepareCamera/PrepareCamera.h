@@ -24,7 +24,7 @@ public:
 	void SetCameraData(const std::map<std::string, CampCameraData>& _cams) { m_cams = _cams; }
 
 	//行き先を決める
-	// _name      ... 行き先のカメラの名前
+	// _name ... 行き先のカメラの名前
 	// _immediate ... trueなら動かさずに瞬間移動
 	void MoveTo(const std::string& _name, bool _immediate = false);
 

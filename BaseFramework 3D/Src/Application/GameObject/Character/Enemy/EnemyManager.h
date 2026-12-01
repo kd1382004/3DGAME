@@ -176,7 +176,7 @@ protected:
 
 	//出現テーブルに敵を1種類登録する
 	// T          ... 作る敵のクラス(EnemyBaseを継承したもの)
-	// _mapType   ... どのマップで出すか
+	// _mapType ... どのマップで出すか
 	// _enemyType ... どの出方の敵か
 	template<class T>
 	void RegisterEnemy(MapType _mapType, EnemyType _enemyType)

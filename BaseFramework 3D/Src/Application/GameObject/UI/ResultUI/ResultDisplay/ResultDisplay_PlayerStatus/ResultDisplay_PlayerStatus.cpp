@@ -17,6 +17,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ResultDisplay_PlayerStatus::Init()
 {
 	Math::Vector2 iconBasePos = { -170, 80 };
@@ -96,6 +97,7 @@ void ResultDisplay_PlayerStatus::Init()
 	}
 }
 
+//更新
 void ResultDisplay_PlayerStatus::Update()
 {
 	if (m_spPlayerModel && m_spAnimator)
@@ -133,6 +135,7 @@ void ResultDisplay_PlayerStatus::Update()
 	}
 }
 
+//描画前の処理
 void ResultDisplay_PlayerStatus::PreDraw()
 {
 	if (!m_spRtTargetPack) { return; }
@@ -178,6 +181,7 @@ void ResultDisplay_PlayerStatus::PreDraw()
 
 }
 
+//2Dの描画
 void ResultDisplay_PlayerStatus::DrawSprite()
 {
 	if (m_spStatusTitleTex)
@@ -233,6 +237,8 @@ void ResultDisplay_PlayerStatus::DrawSprite()
 // 設定
 //=============================================
 
+//ゲーム終了時のステータスのファイルのパスをセット(プレイヤーを読み込む)
+// _path ... ファイルのパス
 void ResultDisplay_PlayerStatus::SetPlayerStatusGameResultFilePath(std::string _path)
 {
 	m_spResultPlayer = std::make_shared<PlayerBase>();
@@ -242,6 +248,8 @@ void ResultDisplay_PlayerStatus::SetPlayerStatusGameResultFilePath(std::string _
 	RefreshStatusNum();
 }
 
+//ゲーム終了時の武器（攻撃力の計算に使う）
+// _spWeapon ... 武器
 void ResultDisplay_PlayerStatus::SetSpWeaponBase(std::shared_ptr<WeaponBase> _spWeapon)
 {
 	m_spWeapon = _spWeapon;
@@ -253,6 +261,7 @@ void ResultDisplay_PlayerStatus::SetSpWeaponBase(std::shared_ptr<WeaponBase> _sp
 // その他の処理
 //=============================================
 
+//インベントリ(PlayerInventoryUI)と同じ計算で数値を更新する
 void ResultDisplay_PlayerStatus::RefreshStatusNum()
 {
 	//PlayerInventoryUI::PlayerStatusPreDraw と同じ計算

@@ -36,31 +36,31 @@ public:
 
 	//---- 取得 ----
 
-	//ポーションのインベントリを返す
-	//戻り値 ... ポーションのインベントリ(コピー)
-	std::vector<Inventory> GetPotionsInventory() { return m_potionsInventory; }
+	//消費アイテムのインベントリを返す
+	//戻り値 ... 消費アイテムのインベントリ(コピー)
+	std::vector<Inventory> GetConsumableInventory() { return m_consumableInventory; }
 
 	//武器強化素材のインベントリを返す
 	//戻り値 ... 武器強化素材のインベントリ(コピー)
 	std::vector<Inventory> GetWeaponsStrengtheningInventory() { return m_weaponsStrengtheningInventory; }
 	
 	//クイックインベントリー
-	std::vector<Inventory> GetPpotionsItemBarInventory() { return m_potionsItemBarInventory; }
+	std::vector<Inventory> GetPconsumableItemBarInventory() { return m_consumableItemBarInventory; }
 
 
-	//ポーションの数を取得
-	// _potionsType ... 数を知りたいポーションの番号
-	int GetPotionsInventoryNum(int _potionsType);
+	//消費アイテムの数を取得
+	// _consumableType ... 数を知りたい消費アイテムの番号
+	int GetConsumableInventoryNum(int _consumableType);
 
 	//武器強化素材の数を取得
 	// _weaponsStrengtheningType ... 数を知りたい武器強化素材の番号
 	int GetWeaponsStrengtheningInventoryNum(int _weaponsStrengtheningType);
 
-	//ポーションのインベントリリストを取得
-	const std::vector<Inventory>& GetPotionsInventoryList() { return m_potionsInventory; }
+	//消費アイテムのインベントリリストを取得
+	const std::vector<Inventory>& GetConsumableInventoryList() { return m_consumableInventory; }
 
 	//クイックインベントリーリストを取得
-	const std::vector<Inventory>& GetPpotionsItemBarInventoryList() { return m_potionsItemBarInventory; }
+	const std::vector<Inventory>& GetConsumableItemBarInventoryList() { return m_consumableItemBarInventory; }
 
 	//武器強化素材のインベントリリストを取得
 	const std::vector<Inventory>& GetWeaponsStrengtheningInventoryList() { return m_weaponsStrengtheningInventory; }
@@ -69,28 +69,33 @@ public:
 	long GetMoney() const { return m_money; }
 
 	//クイックスロットに設定されてるか
-	// _potionsType ... ポーションの番号
-	bool GetQuickSlotFlg(int _potionsType);
+	// _consumableType ... 消費アイテムの番号
+	bool GetQuickSlotFlg(int _consumableType);
 
+	//クイックスロットに入れられる最大数を返す
 	const int GetQUICK_SLOT_MAX() { return QUICK_SLOT_MAX; }
 
-	const int GetPpotionsItemBarInventoryListSiz() { return m_potionsItemBarInventory.size(); }
-bool IsQuickSlotFull() const;
+	//クイックスロットに入っている消費アイテムの数を返す
+	const int GetConsumableItemBarInventoryListSize() { return m_consumableItemBarInventory.size(); }
+
+	//クイックスロットがいっぱいかを返す
+	//戻り値 ... いっぱいならtrue
+	bool IsQuickSlotFull() const;
 
 	//---- 設定 ----
 
-	//ポーションがインベントリで増えたとき
-	// _potionsType ... 増やすポーションの番号
-	void AddPotionsInventory(int _potionsType);
+	//消費アイテムがインベントリで増えたとき
+	// _consumableType ... 増やす消費アイテムの番号
+	void AddConsumableInventory(int _consumableType);
 
 	//クイックスロットに登録・解除
-	//_potionsType ... 登録・解除する番号
-	//_flg ... true(登録)・false(解除)
-	void AddQuickSlot(int _potionsType,bool _flg);
+	// _consumableType ... 登録・解除する番号
+	// _flg ... true(登録)・false(解除)
+	void AddQuickSlot(int _consumableType,bool _flg);
 
 	//クイックスロット登録を反転させる
-	//_potionsType ... 登録・解除する番号
-	void AddQuickSlot(int _potionsType);
+	// _consumableType ... 登録・解除する番号
+	void AddQuickSlot(int _consumableType);
 
 	//武器強化素材がインベントリで増えたとき
 	// _weaponsStrengtheningType ... 増やす武器強化素材の番号
@@ -100,9 +105,9 @@ bool IsQuickSlotFull() const;
 	// _spItemGetUIController ... アイテム取得UIの管理
 	void SetItemGetUIController(std::shared_ptr<ItemGetUIController>_spItemGetUIController) { m_wpItemGetUIController = _spItemGetUIController; }
 
-	//ポーションのインベントリリストを設定
-	// _potions ... 設定するポーションのリスト
-	void SetPotionsInventoryList(const std::vector<Inventory>& _potions);
+	//消費アイテムのインベントリリストを設定
+	// _consumable ... 設定する消費アイテムのリスト
+	void SetConsumableInventoryList(const std::vector<Inventory>& _consumable);
 
 	//武器強化素材のインベントリリストを設定
 	// _weapons ... 設定する武器強化素材のリスト
@@ -118,9 +123,9 @@ bool IsQuickSlotFull() const;
 
 	//---- その他の処理 ----
 
-	//ポーションが使われたとき
-	// _potionsType ... 使うポーションの番号
-	void UsePotionsInventory(int _potionsType);
+	//消費アイテムが使われたとき
+	// _consumableType ... 使う消費アイテムの番号
+	void UseConsumableInventory(int _consumableType);
 
 	//武器強化素材が使われたとき
 	// _weaponsStrengtheningType ... 使う武器強化素材の番号
@@ -139,14 +144,16 @@ bool IsQuickSlotFull() const;
 
 private:
 
-	//ポーションの数に変化があった時
+	//消費アイテムの数に変化があった時
 	void RefreshQuickSlot();
 
 	//---- メンバ変数 ----
 
-	//各番号のポーションがどれだけあるか
-	std::vector<Inventory>m_potionsInventory;
-	std::vector<Inventory>m_potionsItemBarInventory;
+	//各番号の消費アイテムがどれだけあるか
+	std::vector<Inventory>m_consumableInventory;
+
+	//クイックスロット(画面下のアイテムバー)に入っている消費アイテム
+	std::vector<Inventory>m_consumableItemBarInventory;
 
 	//武器強化素材がどれだけあるか
 	std::vector<Inventory>m_weaponsStrengtheningInventory;

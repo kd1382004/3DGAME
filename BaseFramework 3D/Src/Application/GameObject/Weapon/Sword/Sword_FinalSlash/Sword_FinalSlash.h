@@ -29,9 +29,9 @@ public:
 	void DrawBright()override;
 
 	// 出すときに Sword から呼ぶ
-	// _obb    : 斬撃の跡の判定（ワールド)
-	// _damage : 弾けたときのダメージ
-	// _dir    : ノックバックの向き
+	// _obb ... 斬撃の跡の判定（ワールド)
+	// _damage ... 弾けたときのダメージ
+	// _dir ... ノックバックの向き
 	// _knockback ... ノックバックの強さ
 	// _defenseIgnore ... 防御無視の割合
 	// _chargeTime ... 溜めた時間
@@ -314,10 +314,10 @@ private:
 	DrawParam CalcDrawParam() const;
 
 	//板を置く行列を2枚分(十字)作る
-	// _widthRate  ... 横幅の倍率
+	// _widthRate ... 横幅の倍率
 	// _lengthRate ... 長さの倍率
-	// _rollDeg    ... 板を傾ける角度
-	// _flip       ... 左右反転するか
+	// _rollDeg ... 板を傾ける角度
+	// _flip ... 左右反転するか
 	//戻り値 ... [0] = 1枚目、[1] = 2枚目
 	std::array<Math::Matrix, 2> MakeCrossMats(float _widthRate, float _lengthRate = 1.0f, float _rollDeg = 0.0f, bool _flip = false) const;
 

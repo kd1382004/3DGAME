@@ -13,11 +13,13 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void WarpGateManager::Init()
 {
 
 }
 
+//更新前の処理
 void WarpGateManager::PreUpdate()
 {
 	// Updateの前の更新処理
@@ -38,6 +40,7 @@ void WarpGateManager::PreUpdate()
 	}
 }
 
+//更新
 void WarpGateManager::Update()
 {
 	for (auto warp : m_warpGateList)
@@ -46,6 +49,7 @@ void WarpGateManager::Update()
 	}
 }
 
+//全ワープゲートの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void WarpGateManager::ApplySoundVolume()
 {
 	for (auto warp : m_warpGateList)
@@ -54,6 +58,7 @@ void WarpGateManager::ApplySoundVolume()
 	}
 }
 
+//描画前の処理
 void WarpGateManager::PreDraw()
 {
 	for (auto warp : m_warpGateList)
@@ -62,6 +67,7 @@ void WarpGateManager::PreDraw()
 	}
 }
 
+//ライトありの描画
 void WarpGateManager::DrawLit()
 {
 	for (auto warp : m_warpGateList)
@@ -74,6 +80,9 @@ void WarpGateManager::DrawLit()
 // その他の処理
 //=============================================
 
+//ワープゲート(次の階・脱出)を置く
+// _setNextGatePos ... 次の階へのゲートの位置
+// _setEscapeGatePos ... 脱出のゲートの位置
 void WarpGateManager::WarpGateInit(Math::Vector3 _setNextGatePos, Math::Vector3 _setEscapeGatePos)
 {
 	auto spSelf = std::static_pointer_cast<WarpGateManager>(shared_from_this());
@@ -97,6 +106,7 @@ void WarpGateManager::WarpGateInit(Math::Vector3 _setNextGatePos, Math::Vector3 
 	m_warpGateList.push_back(spNextStageGate);
 }
 
+//ワープゲートを全部消す
 void WarpGateManager::WarpGateReset()
 {
 	for (auto obj : m_warpGateList)

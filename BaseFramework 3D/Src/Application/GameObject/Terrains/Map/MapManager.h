@@ -216,13 +216,13 @@ public:
 	void MapHitEnemy(const std::shared_ptr<EnemyBase>& _spObj);
 
 	//マップ生成
-	//_mapSize			...マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
-	//_roomNum			...部屋の最大個数
-	//_type				...マップの種類
-	void GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _type, int _floorDepth = 0); // _floorDepth: 階層の深さ(0=1階層目、奥ほど通路が複雑になる)
+	// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
+	// _roomNum ... 部屋の最大個数
+	// _type ... マップの種類
+	void GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _type, int _floorDepth = 0); // _floorDepth ... 階層の深さ(0=1階層目、奥ほど通路が複雑になる)
 
-	//_mapSize			...マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
-	//_type				...マップの種類
+	// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
+	// _type ... マップの種類
 	void GenerateBossMap(Math::Vector2 _mapSize, MapType _type);
 
 	// ノードからワールド座標に変換
@@ -360,6 +360,7 @@ private:
 	// _type ... マップの種類
 	void LoadModelByMapType(MapType _type);
 
+	//前回モデルを読み込んだマップの種類(同じなら読み込み直さない)
 	MapType m_oldMapType = MapType::Maptype_Siz;
 };
 

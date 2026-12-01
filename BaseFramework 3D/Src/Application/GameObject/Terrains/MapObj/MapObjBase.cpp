@@ -5,6 +5,10 @@
 #include"../../../Scene/SceneManager.h"		//シーンの管理
 
 
+//フェード(ディゾルブ)をかけてモデルを描く
+//消え終わっていたら何も描かない
+// _model ... 描くモデル
+// _isEdge ... ディゾルブの縁を光らせるか(影の描画では false)
 void MapObjBase::DrawModelWithFade(KdModelWork& _model, bool _isEdge)
 {
 

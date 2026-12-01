@@ -7,11 +7,14 @@
 //---- アクセサリー ----
 #include"../../../Accessory/Flashlight/Flashlight.h"		//懐中電灯
 
+//初期化
 void PlayerAccessory::Init()
 {
 
 }
 
+//懐中電灯をプレイヤーの腰に合わせて動かす
+// _player ... プレイヤー
 void PlayerAccessory::Update(PlayerBase * _player)
 {
 	std::shared_ptr<Flashlight> spFlashlight = m_wpFlashlight.lock();

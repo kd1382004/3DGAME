@@ -14,6 +14,7 @@
 // コンストラクタ・デストラクタ
 //=============================================
 
+//コンストラクタ
 TitleSceneEditor::TitleSceneEditor()
 {
 	m_factory.RegisterCreateFunction("GameButton", []() {
@@ -23,6 +24,7 @@ TitleSceneEditor::TitleSceneEditor()
 		});
 }
 
+//デストラクタ
 TitleSceneEditor::~TitleSceneEditor()
 {
 
@@ -32,6 +34,7 @@ TitleSceneEditor::~TitleSceneEditor()
 // 基本の処理
 //=============================================
 
+//タイトルシーンのオブジェクトを編集するImGuiを表示する
 void TitleSceneEditor::ImGui()
 {
 	std::list< std::shared_ptr<KdGameObject>>objeClassCamera;
@@ -101,6 +104,8 @@ void TitleSceneEditor::ImGui()
 // その他の処理
 //=============================================
 
+//カメラを編集するImGui
+// _obj ... カメラのオブジェクトのリスト
 void TitleSceneEditor::CameraImGUI(std::list<std::shared_ptr<KdGameObject>>_obj)
 {
 	if (ImGui::TreeNode(U8("カメラクラス")))
@@ -126,6 +131,8 @@ void TitleSceneEditor::CameraImGUI(std::list<std::shared_ptr<KdGameObject>>_obj)
 	}
 }
 
+//ボタンを編集するImGui
+// _obj ... ボタンのオブジェクトのリスト
 void TitleSceneEditor::ButtonImGUI(std::list<std::shared_ptr<KdGameObject>> _obj)
 {
 	if (ImGui::TreeNode(U8("ボタンクラス")))
@@ -162,6 +169,8 @@ void TitleSceneEditor::ButtonImGUI(std::list<std::shared_ptr<KdGameObject>> _obj
 	}
 }
 
+//地形を編集するImGui
+// _obj ... 地形のオブジェクトのリスト
 void TitleSceneEditor::TerrainsImGUI(std::list<std::shared_ptr<KdGameObject>> _obj)
 {
 	if (ImGui::TreeNode(U8("地形クラス")))

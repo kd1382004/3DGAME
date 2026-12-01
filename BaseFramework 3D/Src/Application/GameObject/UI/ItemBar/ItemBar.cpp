@@ -5,9 +5,9 @@
 #include"../../Character/Player/PlayerBase.h"							//プレイヤー
 #include"../../Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
 
-//---- ポーション ----
-#include"../../Potions/PotionUseController.h"							//ポーションの使用処理
-#include"../../Potions/PotionTexInfo/PotionTexInfo.h"					//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../Consumable/ConsumableUseController.h"							//消費アイテムの使用処理
+#include"../../../Info/ItemTexInfo/ItemTexInfo.h"					//アイテムの名前・画像情報
 
 //---- UI ----
 #include"../PlayerInventoryUI/PlayerInventoryUI.h"						//インベントリ画面
@@ -22,6 +22,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ItemBar::Init()
 {
 	// 使うキーを有効にする
@@ -40,6 +41,7 @@ void ItemBar::Init()
 	if (!m_spSelectTex) { m_spSelectTex = LoadTex("Asset/Textures/GameUI/ItemBar/ItemBarSelect.png"); }
 }
 
+//更新(一覧を作る・入力・使用・演出)
 void ItemBar::Update()
 {
 	MakeItemList();
@@ -53,6 +55,7 @@ void ItemBar::Update()
 	EffectUpdate();
 }
 
+//2Dの描画
 void ItemBar::DrawSprite()
 {
 	// はねる演出の倍率(0 → 1.15 → 1)
@@ -140,7 +143,7 @@ void ItemBar::DrawSprite()
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();
 	if (spPlayer && spPlayer->GetPlayerInventory())
 	{
-		const int count = spPlayer->GetPlayerInventory()->GetPotionsInventoryNum(m_selectID);
+		const int count = spPlayer->GetPlayerInventory()->GetConsumableInventoryNum(m_selectID);
 		// 数字の大きさはアイコンに合わせる(元の数字は1文字9×14。アイコン32なら1倍)
 		const float numSize = std::max(1.0f, std::round(m_selectSize / 32.0f));
 		NumDraw::GetInstance().Draw(count, RAligned,
@@ -149,10 +152,10 @@ void ItemBar::DrawSprite()
 	}
 
 	// 名前(バーの上)
-	std::shared_ptr<PotionTexInfo> spTexInfo = m_wpPotionTexInfo.lock();
+	std::shared_ptr<ItemTexInfo> spTexInfo = m_wpConsumableTexInfo.lock();
 	if (spTexInfo)
 	{
-		std::shared_ptr<KdTexture> spNameTex = spTexInfo->GetPotionName(m_selectID);
+		std::shared_ptr<KdTexture> spNameTex = spTexInfo->GetConsumableNameTex(m_selectID);
 		if (spNameTex)
 		{
 			// 名前画像(200×53)はバーより大きいので、アイコンの大きさに合わせて縮める
@@ -172,6 +175,7 @@ void ItemBar::DrawSprite()
 // その他の処理
 //=============================================
 
+//バーに並べるものの一覧を作る(毎フレーム)
 void ItemBar::MakeItemList()
 {
 	// 作り直す前に、今何番目を選んでいるか覚えておく
@@ -185,11 +189,11 @@ void ItemBar::MakeItemList()
 	std::shared_ptr<PlayerInventory> spInventory = spPlayer->GetPlayerInventory();
 	if (!spInventory) { m_selectID = -1; return; }
 
-	for (const Inventory& potion : spInventory->GetPpotionsItemBarInventoryList())
+	for (const Inventory& consumable : spInventory->GetConsumableItemBarInventoryList())
 	{
-		if (potion.m_num > 0)
+		if (consumable.m_num > 0)
 		{
-			m_itemIDList.push_back(potion.m_ID);
+			m_itemIDList.push_back(consumable.m_ID);
 		}
 	}
 
@@ -211,6 +215,7 @@ void ItemBar::MakeItemList()
 	m_selectID = m_itemIDList[index];
 }
 
+//ホイールで選ぶ
 void ItemBar::SelectUpdate()
 {
 	const int num = (int)m_itemIDList.size();
@@ -243,6 +248,7 @@ void ItemBar::SelectUpdate()
 	MouseInfo::Instance().SEMouseClickPlay();
 }
 
+//キーで使う
 void ItemBar::UseUpdate()
 {
 	// 押した瞬間だけ(長押しで連続して使わない)
@@ -256,20 +262,21 @@ void ItemBar::UseUpdate()
 	std::shared_ptr<PlayerInventory> spInventory = spPlayer->GetPlayerInventory();
 	if (!spInventory) { return; }
 
-	// UsePotionsInventoryは個数を見ずに減らすので、先に確認する
-	if (spInventory->GetPotionsInventoryNum(m_selectID) <= 0) { return; }
+	// UseConsumableInventoryは個数を見ずに減らすので、先に確認する
+	if (spInventory->GetConsumableInventoryNum(m_selectID) <= 0) { return; }
 
-	std::shared_ptr<PotionUseController> spController = m_wpPotionUseController.lock();
+	std::shared_ptr<ConsumableUseController> spController = m_wpConsumableUseController.lock();
 	if (!spController) { return; }
 
-	// インベントリ画面(PotionInventoryUI::PotionUse)と同じ流れ
+	// インベントリ画面(ConsumableInventoryUI::ConsumableUse)と同じ流れ
 	spController->SetPlayer(spPlayer);
-	spController->PotionUse(m_selectID);
-	spInventory->UsePotionsInventory(m_selectID);
+	spController->ConsumableUse(m_selectID);
+	spInventory->UseConsumableInventory(m_selectID);
 
 	m_popTimer = kPopTime;
 }
 
+//演出の更新
 void ItemBar::EffectUpdate()
 {
 	const float dt = DeltaTime::Instance().GetRealDeltaTime();
@@ -286,6 +293,8 @@ void ItemBar::EffectUpdate()
 	}
 }
 
+//入力を受け付けない状態か(インベントリを開いている・倒れている)
+//戻り値 ... 受け付けないならtrue
 bool ItemBar::IsInputBlocked()
 {
 	std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock();
@@ -301,6 +310,8 @@ bool ItemBar::IsInputBlocked()
 	return false;
 }
 
+//選択中のものが一覧の何番目か
+//戻り値 ... 何番目か(見つからなければ-1)
 int ItemBar::GetSelectIndex()
 {
 	for (int i = 0; i < (int)m_itemIDList.size(); i++)
@@ -310,6 +321,12 @@ int ItemBar::GetSelectIndex()
 	return -1;
 }
 
+//アイコン1つ分を描く
+// _ID ... 消費アイテムの番号
+// _x ... 画面上の横位置
+// _size ... アイコンの大きさ
+// _alpha ... 不透明度
+// _select ... 中央(選択中)か。中央は小さい枠を描かない
 void ItemBar::DrawSlot(int _ID, float _x, float _size, float _alpha, bool _select)
 {
 	const Math::Color color = { 1, 1, 1, _alpha };
@@ -323,10 +340,10 @@ void ItemBar::DrawSlot(int _ID, float _x, float _size, float _alpha, bool _selec
 	}
 
 	// アイコン(左右は少し暗く)
-	std::shared_ptr<PotionTexInfo> spTexInfo = m_wpPotionTexInfo.lock();
+	std::shared_ptr<ItemTexInfo> spTexInfo = m_wpConsumableTexInfo.lock();
 	if (!spTexInfo) { return; }
 
-	std::shared_ptr<KdTexture> spIcon = spTexInfo->GetPotionIcon(_ID);
+	std::shared_ptr<KdTexture> spIcon = spTexInfo->GetConsumableIcon(_ID);
 	if (!spIcon) { return; }
 
 	const float bright = _select ? 1.0f : 0.75f;
@@ -335,6 +352,9 @@ void ItemBar::DrawSlot(int _ID, float _x, float _size, float _alpha, bool _selec
 		(int)_size, (int)_size, nullptr, &iconColor);
 }
 
+//画像を読み込む(ファイルがなければnullptr)
+// _path ... 画像のパス
+//戻り値 ... 読み込んだ画像
 std::shared_ptr<KdTexture> ItemBar::LoadTex(const std::string& _path)
 {
 	// ファイルがなければ読み込まない(画像を作る前でも動くように)

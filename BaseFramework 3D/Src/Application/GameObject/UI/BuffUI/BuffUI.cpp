@@ -5,9 +5,10 @@
 #include"../../Character/Player/PlayerBase.h"								//プレイヤー
 #include"../../Character/Player/PlayerBuffManager/PlayerBuffManager.h"		//プレイヤーのバフ管理
 
-//---- ポーション ----
-#include"../../Potions/PotionTexInfo/PotionTexInfo.h"						//アイテムの名前・画像情報
+//---- 消費アイテム ----
+#include"../../../Info/ItemTexInfo/ItemTexInfo.h"						//アイテムの名前・画像情報
 
+//初期化
 void BuffUI::Init()
 {
 	if (!m_spBuffTex)
@@ -20,9 +21,10 @@ void BuffUI::Init()
 	}
 }
 
+//描画前の処理
 void BuffUI::PreDraw()
 {
-	m_potionBuffUIInfoList.clear();
+	m_consumableBuffUIInfoList.clear();
 
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
 	if (!spPlayer) { return; }
@@ -41,22 +43,23 @@ void BuffUI::PreDraw()
 		buffUI.m_pos = m_2DPos;
 		buffUI.m_pos.x += m_iconSize.x * i;
 
-		m_potionBuffUIInfoList.push_back(buffUI);
+		m_consumableBuffUIInfoList.push_back(buffUI);
 		i++;
 	}
 
 }
 
+//2Dの描画
 void BuffUI::DrawSprite()
 {
 
-	std::shared_ptr<PotionTexInfo>spPotionTexInfo = m_wpPotionTexInfo.lock();
-	if (!spPotionTexInfo) { return; }
+	std::shared_ptr<ItemTexInfo>spConsumableTexInfo = m_wpConsumableTexInfo.lock();
+	if (!spConsumableTexInfo) { return; }
 
-	for (auto buffIcon : m_potionBuffUIInfoList)
+	for (auto buffIcon : m_consumableBuffUIInfoList)
 	{
 		Math::Vector2 iconPiv = { 0.5f, 0.5f };
-		KdShaderManager::Instance().m_spriteShader.DrawTex(spPotionTexInfo->GetPotionIcon(buffIcon.m_ID), buffIcon.m_pos.x, buffIcon.m_pos.y, m_iconSize.x, m_iconSize.y, nullptr, nullptr, iconPiv);
+		KdShaderManager::Instance().m_spriteShader.DrawTex(spConsumableTexInfo->GetConsumableIcon(buffIcon.m_ID), buffIcon.m_pos.x, buffIcon.m_pos.y, m_iconSize.x, m_iconSize.y, nullptr, nullptr, iconPiv);
 
 		Math::Vector2 needlePiv = { 0.5f, 0.0f };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBuffTex, buffIcon.m_pos.x, buffIcon.m_pos.y, nullptr, nullptr, needlePiv, buffIcon.m_angle);

@@ -4,6 +4,7 @@
 //---- 便利機能 ----
 #include"../../../Info/KeyInfo/KeyInfo.h"		//キー入力
 
+//初期化
 void NextFloorGaugeUI::Init()
 {
 	if (!m_spGaugeTexture)
@@ -21,6 +22,7 @@ void NextFloorGaugeUI::Init()
 	}
 }
 
+//更新
 void NextFloorGaugeUI::Update()
 {
 	if (KeyInfo::Instance().GetValidKeyPush(m_actionKey))
@@ -47,6 +49,7 @@ void NextFloorGaugeUI::Update()
 
 }
 
+//2Dの描画
 void NextFloorGaugeUI::DrawSprite()
 {
 	if (!m_spGaugeTexture) { return; }

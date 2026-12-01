@@ -12,6 +12,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void ResultDisplay_Score::Init()
 {
 	if (!m_spBackTex)
@@ -66,6 +67,7 @@ void ResultDisplay_Score::Init()
 	}
 }
 
+//更新
 void ResultDisplay_Score::Update()
 {
 	//結果が入って画面に出たら、1回だけ「ジャーン」と鳴らす
@@ -76,9 +78,11 @@ void ResultDisplay_Score::Update()
 	}
 }
 
+//描画前の処理
 void ResultDisplay_Score::PreDraw()
 {}
 
+//2Dの描画
 void ResultDisplay_Score::DrawSprite()
 {
 	// 総スコアを描画する(結果がまだ入っていなければ何もしない)
@@ -173,6 +177,8 @@ void ResultDisplay_Score::DrawSprite()
 // 設定
 //=============================================
 
+//全体の結果をセット
+// _displayFloorInfo ... 全体の結果
 void ResultDisplay_Score::SetDisplayFloorInfo(const DisplayFloorInfo& _displayFloorInfo)
 {
 	m_displayFloorInfo = _displayFloorInfo;

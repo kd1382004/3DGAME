@@ -13,6 +13,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void EquipDisplay::Init()
 {
 	LoadTex();
@@ -32,6 +33,7 @@ void EquipDisplay::Init()
 	ScrollBarCalcThumb();
 }
 
+//更新
 void EquipDisplay::Update()
 {
 	// 開いているタブでなければ何もしない
@@ -70,6 +72,7 @@ void EquipDisplay::Update()
 	}
 }
 
+//2Dの描画
 void EquipDisplay::DrawSprite()
 {
 	// 開いているタブでなければ何もしない
@@ -86,6 +89,8 @@ void EquipDisplay::DrawSprite()
 // 設定
 //=============================================
 
+//持っている武器をセット(PrepareScene::Initから、Initより前に呼ぶ)
+// _owned ... _owned[PlayerWeaponInfo] = その武器を持っているか
 void EquipDisplay::SetOwnedWeapons(const std::vector<bool>& _owned)
 {
 	m_ownedList.clear();
@@ -113,9 +118,14 @@ void EquipDisplay::SetOwnedWeapons(const std::vector<bool>& _owned)
 // その他の処理
 //=============================================
 
+//マウスと当たってるかを返す
+// _pos ... 四角の真ん中
+// _w ... 四角の横幅
+// _h ... 四角の高さ
+//戻り値 ... 当たっていたらtrue
 bool EquipDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 {
-	// _pos … 中心座標(画面中央が0,0・上がプラス)
+	// _pos ... 中心座標(画面中央が0,0・上がプラス)
 	float left   = _pos.x - _w / 2.0f;
 	float right  = _pos.x + _w / 2.0f;
 	float top    = _pos.y - _h / 2.0f;
@@ -134,6 +144,7 @@ bool EquipDisplay::MouseHit(Math::Vector2 _pos, float _w, float _h)
 	return false;
 }
 
+//画像の読み込み
 void EquipDisplay::LoadTex()
 {
 	for (int i = 0; i < static_cast<int>(EquipTex::TexSize); i++)
@@ -150,6 +161,9 @@ void EquipDisplay::LoadTex()
 	}
 }
 
+//画像を1枚読み込む(読み込み済みなら何もしない)
+// _spTex ... 読み込んだ画像を入れる先
+// _path ... 画像のパス
 void EquipDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::string& _path)
 {
 	if (_spTex) { return; }
@@ -161,6 +175,7 @@ void EquipDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::str
 	}
 }
 
+//スクロールバーの更新(ドラッグ・レールのクリック・ホイールでスクロール位置を変える)
 void EquipDisplay::ScrollBarUpdate()
 {
 	//---------- スクロールできるか ----------
@@ -288,6 +303,7 @@ void EquipDisplay::ScrollBarUpdate()
 	m_scrollIndex = std::clamp(m_scrollIndex, 0, maxIndex);
 }
 
+//つまみの長さと位置を計算する
 void EquipDisplay::ScrollBarCalcThumb()
 {
 	const int   weaponNum = GetWeaponNum();
@@ -317,22 +333,38 @@ void EquipDisplay::ScrollBarCalcThumb()
 	m_scrollThumbX = innerX + (innerW - m_scrollThumbW) * ratio;
 }
 
+//一番右までスクロールしたときの番号を返す
+//戻り値 ... 番号
 int EquipDisplay::GetMaxScrollIndex() const
 {
 	return std::max(0, GetWeaponNum() - m_visibleNum);
 }
 
+//一覧の見えている枠の真ん中の座標を返す
+// _slot ... 見えている枠の番号
+//戻り値 ... 座標
 Math::Vector2 EquipDisplay::GetSlotPos(int _slot) const
 {
 	return { m_slotPos.x + m_slotSpace * _slot, m_slotPos.y };
 }
 
+//画像を描く
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _scale ... 元画像に対する倍率
+// _pivot ... 基準点({0.5,0.5}で真ん中、{0,1}で左上)
 void EquipDisplay::DrawTex(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _scale, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
 	DrawTexSize(_spTex, _pos, _spTex->GetWidth() * _scale, _spTex->GetHeight() * _scale, _pivot);
 }
 
+//大きさを指定して描く(つまみの中央を伸ばすとき用)
+// _spTex ... 描く画像
+// _pos ... _pivotの点の位置
+// _w ... 横幅
+// _h ... 高さ
+// _pivot ... 基準点({0.5,0.5}で真ん中)
 void EquipDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const Math::Vector2& _pos, float _w, float _h, const Math::Vector2& _pivot)
 {
 	if (!_spTex) { return; }
@@ -344,6 +376,7 @@ void EquipDisplay::DrawTexSize(const std::shared_ptr<KdTexture>& _spTex, const M
 		nullptr, &kWhiteColor, _pivot);
 }
 
+//武器一覧の描画
 void EquipDisplay::DrawList()
 {
 	DrawTex(m_spTex[static_cast<int>(EquipTex::ListPanel)], m_listPos);
@@ -375,9 +408,10 @@ void EquipDisplay::DrawList()
 	}
 }
 
+//スクロールバーの描画
 void EquipDisplay::DrawScrollBar()
 {
-	// ドット絵がにじまないよう、ポイントフィルタで描く(PotionInventoryUIと同じ)
+	// ドット絵がにじまないよう、ポイントフィルタで描く(ConsumableInventoryUIと同じ)
 	KdShaderManager::Instance().m_spriteShader.Begin(false);
 
 	// レール(左端を基準に描く)
@@ -416,6 +450,7 @@ void EquipDisplay::DrawScrollBar()
 	KdShaderManager::Instance().m_spriteShader.End();
 }
 
+//武器詳細の描画
 void EquipDisplay::DrawDetail()
 {
 	DrawTex(m_spTex[static_cast<int>(EquipTex::DetailPanel)], m_detailPos);

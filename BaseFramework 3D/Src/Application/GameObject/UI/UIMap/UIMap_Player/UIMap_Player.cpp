@@ -5,6 +5,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIMap_Player::Init()
 {
 	if (!m_spPlayerTex)
@@ -16,11 +17,13 @@ void UIMap_Player::Init()
 	}
 }
 
+//描画前の処理
 void UIMap_Player::PreDraw()
 {
 	Change2DPos();
 }
 
+//2Dの描画
 void UIMap_Player::DrawSprite()
 {
 	if (!m_spPlayerTex) { return; }
@@ -32,6 +35,8 @@ void UIMap_Player::DrawSprite()
 // 取得
 //=============================================
 
+//ミニマップ上のプレイヤーの位置を返す
+//戻り値 ... 画面座標
 Math::Vector2 UIMap_Player::GetPos()
 {
 	return { m_basePos.x + m_player2DPos.x * m_size, m_basePos.y + m_player2DPos.y * m_size };
@@ -41,6 +46,7 @@ Math::Vector2 UIMap_Player::GetPos()
 // その他の処理
 //=============================================
 
+//プレイヤーの座標を画面座標にする
 void UIMap_Player::Change2DPos()
 {
 	float tileX = (m_player3DPos.x - m_base3DPos.x) / m_tileSize;

@@ -11,9 +11,11 @@
 // 基本の処理
 //=============================================
 
+// 生成される全てに共通するパラメータに対する初期化のみ
 void MapObjManager::Init()
 {}
 
+//更新前の処理
 void MapObjManager::PreUpdate()
 {
 	{
@@ -72,6 +74,7 @@ void MapObjManager::PreUpdate()
 	}
 }
 
+//更新
 void MapObjManager::Update()
 {
 	for (auto& obj : m_mapObjUpdateList)
@@ -80,6 +83,7 @@ void MapObjManager::Update()
 	}
 }
 
+//更新後の処理
 void MapObjManager::PostUpdate()
 {
 	for (auto& obj : m_mapObjUpdateList)
@@ -88,6 +92,7 @@ void MapObjManager::PostUpdate()
 	}
 }
 
+//更新範囲内のマップオブジェクトの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void MapObjManager::ApplySoundVolume()
 {
 	for (auto& obj : m_mapObjUpdateList)
@@ -96,6 +101,7 @@ void MapObjManager::ApplySoundVolume()
 	}
 }
 
+// それぞれの状況で描画する関数
 void MapObjManager::GenerateDepthMapFromLight()
 {
 	for (auto& obj : m_mapObjDrawList)
@@ -106,6 +112,7 @@ void MapObjManager::GenerateDepthMapFromLight()
 	}
 }
 
+//描画前の処理(視錐台カリングなど)
 void MapObjManager::PreDraw()
 {
 	float deltaTime = DeltaTime::Instance().GetRealDeltaTime();
@@ -121,6 +128,7 @@ void MapObjManager::PreDraw()
 	}
 }
 
+//ライトありの描画
 void MapObjManager::DrawLit()
 {
 	for (auto& obj : m_mapObjDrawList)
@@ -131,6 +139,7 @@ void MapObjManager::DrawLit()
 	}
 }
 
+//エフェクトの描画
 void MapObjManager::DrawEffect()
 {
 	for (auto& obj : m_mapObjUpdateList)
@@ -139,6 +148,7 @@ void MapObjManager::DrawEffect()
 	}
 }
 
+//デバッグ描画
 void MapObjManager::DrawDebug()
 {
 	for (auto& obj : m_mapObjUpdateList)
@@ -151,6 +161,8 @@ void MapObjManager::DrawDebug()
 // 設定
 //=============================================
 
+//マップオブジェクトを追加
+// _spObj ... 追加するオブジェクト
 void MapObjManager::AddMapObj(std::shared_ptr<MapObjBase> _spObj)
 {
 	
@@ -159,6 +171,8 @@ void MapObjManager::AddMapObj(std::shared_ptr<MapObjBase> _spObj)
 	
 }
 
+//更新するチャンクにあるオブジェクトを更新リストに入れる
+// _spMapManager ... マップの管理
 void MapObjManager::SetMapObjUpdateList(std::shared_ptr<MapManager> _spMapManager)
 {
 	if (!_spMapManager) { return; }
@@ -235,6 +249,8 @@ void MapObjManager::SetMapObjUpdateList(std::shared_ptr<MapManager> _spMapManage
 // その他の処理
 //=============================================
 
+//全部のマップオブジェクトにカメラをセット
+// _spCameraBase ... カメラ
 void MapObjManager::ObjSetCamera(std::shared_ptr<CameraBase> _spCameraBase)
 {
 	for (auto& obj : m_mapObjList)
@@ -243,6 +259,8 @@ void MapObjManager::ObjSetCamera(std::shared_ptr<CameraBase> _spCameraBase)
 	}
 }
 
+// マップオブジェクトと当たり判定させたい対象を登録
+// _spObj ... 当たり判定させる対象
 void MapObjManager::MapObjHit(const std::shared_ptr<KdGameObject>& _spObj)
 {
 	if (!_spObj) { return; }

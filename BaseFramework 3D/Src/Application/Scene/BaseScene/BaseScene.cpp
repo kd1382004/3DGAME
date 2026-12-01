@@ -4,8 +4,8 @@
 //---- シーン ----
 #include"../SceneManager.h"															//シーンの管理
 
-//---- ポーション ----
-#include"../../GameObject/Potions/PotionsType.h"										//ポーションの種類
+//---- 消費アイテム ----
+#include"../../GameObject/Consumable/ConsumableType.h"										//消費アイテムの種類
 
 //---- プレイヤー ----
 #include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
@@ -15,11 +15,12 @@
 
 //---- 便利機能 ----
 #include"../../Info/FadeDraw/FadeDraw.h"											//画面フェードの描画
-#include"../../Info/PauseUI/PauseUI.h"
+#include"../../GameObject/UI/PauseUI/PauseUI.h"
 //=============================================
 // 基本の処理
 //=============================================
 
+//全オブジェクトの更新前の処理
 void BaseScene::PreUpdate()
 {
 	// Updateの前の更新処理
@@ -50,6 +51,7 @@ void BaseScene::PreUpdate()
 	}
 }
 
+//全オブジェクトの更新
 void BaseScene::Update()
 {
 	// シーン毎のイベント処理
@@ -88,6 +90,7 @@ void BaseScene::Update()
 		KdEffekseerManager::GetInstance().Update();
 	}
 }
+//全オブジェクトの更新後の処理
 void BaseScene::PostUpdate()
 {
 
@@ -98,6 +101,7 @@ void BaseScene::PostUpdate()
 
 }
 
+//全オブジェクトの描画前の処理
 void BaseScene::PreDraw()
 {
 	for (auto& obj : m_objList)
@@ -106,6 +110,7 @@ void BaseScene::PreDraw()
 	}
 }
 
+//全オブジェクトの描画
 void BaseScene::Draw()
 {
 	// ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -186,6 +191,7 @@ void BaseScene::Draw()
 	KdShaderManager::Instance().m_postProcessShader.EndBright();
 }
 
+//全オブジェクトの2D描画
 void BaseScene::DrawSprite()
 {
 	// ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -203,6 +209,7 @@ void BaseScene::DrawSprite()
 	FadeDraw::Instance().DrawSprite();
 }
 
+//全オブジェクトのデバッグ描画
 void BaseScene::DrawDebug()
 {
 	// ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
@@ -217,16 +224,21 @@ void BaseScene::DrawDebug()
 	KdShaderManager::Instance().m_StandardShader.EndUnLit();
 }
 
+//追加
+//ImGUIをいじるならこの中で
 void BaseScene::ImGUI()
 {
 
 }
 
+//シーンの初期化
 void BaseScene::Init()
 {
 	// 各シーンで必要な内容を実装(オーバーライド)する
 }
 
+//今ポーズメニューを開いていいか
+//戻り値 ... 開いていいならtrue
 bool BaseScene::CanOpenPause()
 {
 	//インベントリなどで止まっている間は開かない
@@ -242,6 +254,9 @@ bool BaseScene::CanOpenPause()
 // 取得
 //=============================================
 
+//武器の種類から、JSONのキーを返す
+// _weaponType ... 武器の種類(PlayerWeaponInfo)
+//戻り値 ... JSONのキー("dagger"など)
 std::string BaseScene::GetWeaponKey(int _weaponType)
 {
 	switch (_weaponType)
@@ -256,12 +271,19 @@ std::string BaseScene::GetWeaponKey(int _weaponType)
 // その他の処理
 //=============================================
 
+// 継承先シーンで必要ならオーバーライドする
 void BaseScene::Event()
 {
 	// 各シーンで必要な内容を実装(オーバーライド)する
 }
 
-void BaseScene::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _inventoryPotionsList, const std::vector<Inventory>& _inventoryWeaponsList, std::string _filePath, long _money)
+//Inventoryの情報
+// _isSave ... セーブするか(true)・リセットするか(false)
+// _money ... 所持金(PlayerInventoryの値)。-1のときは元のファイルの値を引き継ぐ
+// _inventoryConsumableList ... 持っている消費アイテムのリスト
+// _inventoryWeaponsList ... 持っている強化素材のリスト
+// _filePath ... 保存するファイルのパス
+void BaseScene::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _inventoryConsumableList, const std::vector<Inventory>& _inventoryWeaponsList, std::string _filePath, long _money)
 {
 	nlohmann::json data;
 
@@ -269,19 +291,19 @@ void BaseScene::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _i
 	data["potions"] = nlohmann::json::array();
 	data["weaponStrengtheningMaterials"] = nlohmann::json::array();
 
-	for (const Inventory& potion : _inventoryPotionsList)
+	for (const Inventory& consumable : _inventoryConsumableList)
 	{
 		int num = 0;
 		if (_isSave)
 		{
-			num = potion.m_num;
+			num = consumable.m_num;
 		}
 
 		data["potions"].push_back({
-			{"id", potion.m_ID},
+			{"id", consumable.m_ID},
 			{"num", num},
-			{"name", potion.m_name},
-			{"ItemBarFlg", potion.ItemBarFlg}
+			{"name", consumable.m_name},
+			{"ItemBarFlg", consumable.ItemBarFlg}
 			});
 	}
 
@@ -340,6 +362,8 @@ void BaseScene::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _i
 
 }
 
+//ロード
+// _filePath ... 読み込むファイルのパス
 std::vector<std::vector<Inventory>> BaseScene::LoadInventoryData(std::string _filePath)
 {
 	std::ifstream file(_filePath);
@@ -348,12 +372,16 @@ std::vector<std::vector<Inventory>> BaseScene::LoadInventoryData(std::string _fi
 
 	nlohmann::json data = nlohmann::json::parse(file);
 
-	std::vector<Inventory> potions = ReadInventoryList(data, "potions");
+	std::vector<Inventory> consumable = ReadInventoryList(data, "potions");
 	std::vector<Inventory> materials = ReadInventoryList(data, "weaponStrengtheningMaterials");
 
-	return { potions, materials };
+	return { consumable, materials };
 }
 
+//JSONから持ち物のリストを読み込む
+// _data ... 読み込んだJSON
+// _key ... 読むリストのキー("consumable"など)
+//戻り値 ... 持ち物のリスト
 std::vector<Inventory> BaseScene::ReadInventoryList(const nlohmann::json& _data, const std::string& _key)
 {
 	std::vector<Inventory> list;
@@ -366,12 +394,12 @@ std::vector<Inventory> BaseScene::ReadInventoryList(const nlohmann::json& _data,
 	for (const nlohmann::json& itemData : _data[_key])
 	{
 		Inventory item;
-		item.m_ID = GetJsonItemID(itemData, _key);	// ポーションは名前で探す
+		item.m_ID = GetJsonItemID(itemData, _key);	// 消費アイテムは名前で探す
 		item.m_num = itemData.value("num", 0);
 		item.m_name = itemData.value("name", std::string{});
 		item.ItemBarFlg = itemData.value("ItemBarFlg", true);
 
-		// 消したポーションなど、今の表に無いものは読み飛ばす
+		// 消した消費アイテムなど、今の表に無いものは読み飛ばす
 		if (item.m_ID < 0) { continue; }
 
 		list.push_back(item);
@@ -380,6 +408,8 @@ std::vector<Inventory> BaseScene::ReadInventoryList(const nlohmann::json& _data,
 	return list;
 }
 
+//武器の所持情報(PlayerInventoryData.json の "weapons")
+//戻り値・引数の[PlayerWeaponInfo] = その武器を持っているか
 std::vector<bool> BaseScene::LoadOwnedWeapons()
 {
 	// ファイルや項目が無いときは、ダガー(最初の武器)だけ持っている状態にする
@@ -403,9 +433,11 @@ std::vector<bool> BaseScene::LoadOwnedWeapons()
 	return owned;
 }
 
+//武器の所持情報を保存する
+// _owned ... [PlayerWeaponInfo] = その武器を持っているか
 void BaseScene::SaveOwnedWeapons(const std::vector<bool>& _owned)
 {
-	// ポーションなど他の項目は消さずに、"weapons" だけを書き換える
+	// 消費アイテムなど他の項目は消さずに、"weapons" だけを書き換える
 	nlohmann::json data = nlohmann::json::object();
 	{
 		std::ifstream file(m_inventoryFilePath);
@@ -434,6 +466,10 @@ void BaseScene::SaveOwnedWeapons(const std::vector<bool>& _owned)
 	file << data.dump(4);
 }
 
+//所持金(PlayerInventoryData.json の "money")
+//ダンジョンの中では PlayerInventory が持つ。これはプレイヤーがいないシーン(準備画面など)と、
+//ゲーム開始時の読み込みで使う
+//力尽きたとき(SaveInventoryData で _isSave が false)は 0 になる
 long BaseScene::LoadMoney()
 {
 	std::ifstream file(m_inventoryFilePath);
@@ -445,9 +481,11 @@ long BaseScene::LoadMoney()
 	return data.value("money", 0L);
 }
 
+//所持金を保存する
+// _money ... 所持金
 void BaseScene::SaveMoney(long _money)
 {
-	// ポーションなど他の項目は消さずに、"money" だけを書き換える
+	// 消費アイテムなど他の項目は消さずに、"money" だけを書き換える
 	nlohmann::json data = nlohmann::json::object();
 	{
 		std::ifstream file(m_inventoryFilePath);
@@ -465,6 +503,10 @@ void BaseScene::SaveMoney(long _money)
 	file << data.dump(4);
 }
 
+//武器の強化情報の保存
+// _isSave ... セーブするか(true)・リセットするか(false)
+// _filePath ... 保存するファイルのパス
+// _weaponStrengtheningList ... 武器の強化情報のリスト
 void BaseScene::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList)
 {
 	// 他の武器のデータを残すために1度開く（ファイルがなくても続行する）
@@ -535,6 +577,8 @@ void BaseScene::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath,
 	file << data.dump(4);
 }
 
+//ロード
+// _filePath ... 読み込むファイルのパス
 std::vector<WeaponsStrengtheningInfo> BaseScene::LoadWeaponStrengtheningData(std::string _filePath)
 {
 	std::ifstream file(_filePath);
@@ -547,6 +591,10 @@ std::vector<WeaponsStrengtheningInfo> BaseScene::LoadWeaponStrengtheningData(std
 
 }
 
+//JSONから武器の強化情報のリストを読み込む
+// _data ... 読み込んだJSON
+// _key ... 読む武器のキー("dagger"など)
+//戻り値 ... 武器の強化情報のリスト
 std::vector<WeaponsStrengtheningInfo> BaseScene::ReadWeaponStrengtheningList(const nlohmann::json& _data, const std::string& _key)
 {
 	std::vector<WeaponsStrengtheningInfo> list;
@@ -586,6 +634,8 @@ std::vector<WeaponsStrengtheningInfo> BaseScene::ReadWeaponStrengtheningList(con
 	return list;
 }
 
+//マスタ（MsWeaponsStrengtheningInfo.json）を土台に、セーブの進行状況を重ねて返す
+// _saveFilePath ... セーブデータのファイルのパス
 std::vector<WeaponsStrengtheningInfo> BaseScene::LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath)
 {
 	const std::vector<WeaponsStrengtheningInfo> save = LoadWeaponStrengtheningData(_saveFilePath);   // セーブデータ
@@ -613,6 +663,8 @@ std::vector<WeaponsStrengtheningInfo> BaseScene::LoadMergedWeaponStrengtheningDa
 	return now;
 }
 
+// 今回の結果を記録に反映して保存(最新を上書き・ベスト3を更新)
+// _result ... 今回のプレイの結果
 void BaseScene::SaveGameRecord(const GameResult& _result)
 {
 	// 1階にも入っていない結果(プレイしていない)は保存しない
@@ -643,6 +695,7 @@ void BaseScene::SaveGameRecord(const GameResult& _result)
 	ofs << data.dump(4);
 }
 
+// 記録を読み込む
 GameRecord BaseScene::LoadGameRecord()
 {
 	GameRecord record;
@@ -678,6 +731,9 @@ GameRecord BaseScene::LoadGameRecord()
 	return record;
 }
 
+//ショップの再入荷
+//在庫が0の商品だけ、ShopMasterData.json の startStock まで戻して保存する
+//ダンジョンから帰ってきたとき(ResultScene::Init)に呼ぶ
 void BaseScene::RestockShop()
 {
 	//---------- 2つのJSONを読む ----------
@@ -694,7 +750,7 @@ void BaseScene::RestockShop()
 	nlohmann::json       stock = readJson(m_shopStockFilePath);	// 今の在庫
 
 	//---------- 配列1つ分を再入荷する ----------
-	// _key … "potions" / "materials" / "weapons"
+	// _key ... "consumable" / "materials" / "weapons"
 	auto restock = [&](const char* _key)
 		{
 			if (!master.contains(_key) || !stock.contains(_key)) { return; }
@@ -705,7 +761,7 @@ void BaseScene::RestockShop()
 				if (item.value("stock", 0) > 0) { continue; }
 
 				// マスターから、同じidの最初の在庫数を探す
-				const int id = GetJsonItemID(item, _key);	// ポーションは名前で探す
+				const int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
 				if (id < 0) { continue; }
 				for (const auto& masterItem : master[_key])
 				{
@@ -732,6 +788,7 @@ void BaseScene::RestockShop()
 // 取得
 //=============================================
 
+// _aが_bより上の順位か(到達階 → 脱出 → 時間の短さ)
 bool BaseScene::IsBetterResult(const GameResult& _a, const GameResult& _b)
 {
 	const DisplayFloorInfo& a = _a.m_displayFloorInfo;
@@ -749,6 +806,9 @@ bool BaseScene::IsBetterResult(const GameResult& _a, const GameResult& _b)
 // その他の処理
 //=============================================
 
+//ゲーム結果をJSONにする
+// _result ... ゲーム結果
+//戻り値 ... JSON
 nlohmann::json BaseScene::GameResultToJson(const GameResult& _result)
 {
 	nlohmann::json data;
@@ -765,13 +825,16 @@ nlohmann::json BaseScene::GameResultToJson(const GameResult& _result)
 	// 出発したときの持ち込み
 	nlohmann::json carryIn;
 	carryIn["Weapon"] = static_cast<int>(_result.m_carryIn.m_weapon);
-	carryIn["PotionNum"] = _result.m_carryIn.m_potionNum;
+	carryIn["PotionNum"] = _result.m_carryIn.m_consumableNum;
 	carryIn["Money"] = _result.m_carryIn.m_money;
 	data["CarryIn"] = carryIn;
 
 	return data;
 }
 
+//JSONからゲーム結果を作る
+// _data ... 読み込んだJSON
+//戻り値 ... ゲーム結果
 GameResult BaseScene::JsonToGameResult(const nlohmann::json& _data)
 {
 	GameResult result;
@@ -801,7 +864,7 @@ GameResult BaseScene::JsonToGameResult(const nlohmann::json& _data)
 		if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
 		result.m_carryIn.m_weapon = static_cast<PlayerWeaponInfo>(weapon);
 
-		result.m_carryIn.m_potionNum = carryIn.value("PotionNum", 0);
+		result.m_carryIn.m_consumableNum = carryIn.value("PotionNum", 0);
 		result.m_carryIn.m_money = carryIn.value("Money", 0L);
 	}
 

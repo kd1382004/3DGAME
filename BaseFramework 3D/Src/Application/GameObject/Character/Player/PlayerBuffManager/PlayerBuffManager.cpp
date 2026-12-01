@@ -4,8 +4,8 @@
 //---- プレイヤー ----
 #include"../PlayerBase.h"						//プレイヤー
 
-//---- ポーション ----
-#include"../../../Potions/PotionsType.h"		//ポーションの種類
+//---- 消費アイテム ----
+#include"../../../Consumable/ConsumableType.h"		//消費アイテムの種類
 
 //---- 便利機能 ----
 #include"../../../../Info/SE/SEPlayer.h"		//効果音
@@ -14,6 +14,7 @@
 // 基本の処理
 //=============================================
 
+//バフの残り時間を減らし、時間切れのバフを終わらせる
 void PlayerBuffManager::Update()
 {
 	float deltaTime = DeltaTime::Instance().GetGameDeltaTime();
@@ -50,6 +51,8 @@ void PlayerBuffManager::Update()
 // 設定
 //=============================================
 
+//バフを追加してプレイヤーに効果をかける
+// _statusBuff ... 追加するバフ
 void PlayerBuffManager::AddStatusBuff(StatusBuff _statusBuff)
 {
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
@@ -78,13 +81,13 @@ void PlayerBuffManager::AddStatusBuff(StatusBuff _statusBuff)
 		m_statusBuffList.push_back(_statusBuff);
 
 		// 攻撃力アップ中は体にエフェクトを出す
-		if (_statusBuff.m_ID == PotionsType_AttackBoostPotion)
+		if (_statusBuff.m_ID == ConsumableType_AttackBoostPotion)
 		{
 			spPlayer->PlayAttackBoostEffect();
 		}
 
 		// スタミナ回復力アップ中は体にエフェクトを出す
-		if (_statusBuff.m_ID == PotionsType_StaminaRegenBoost)
+		if (_statusBuff.m_ID == ConsumableType_StaminaRegenBoost)
 		{
 			spPlayer->PlayStaminaRegenBoostEffect();
 		}
@@ -96,6 +99,8 @@ void PlayerBuffManager::AddStatusBuff(StatusBuff _statusBuff)
 // その他の処理
 //=============================================
 
+//バフの効果を終わらせる(上げた分を元に戻す)
+// _statusBuff ... 終わらせるバフ
 void PlayerBuffManager::BuffFinish(const StatusBuff& _statusBuff)
 {
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
@@ -108,19 +113,20 @@ void PlayerBuffManager::BuffFinish(const StatusBuff& _statusBuff)
 
 
 		// 攻撃力アップが切れたらエフェクトを消す
-		if (_statusBuff.m_ID == PotionsType_AttackBoostPotion)
+		if (_statusBuff.m_ID == ConsumableType_AttackBoostPotion)
 		{
 			spPlayer->StopAttackBoostEffect();
 		}
 
 		// スタミナ回復力アップが切れたらエフェクトを消す
-		if (_statusBuff.m_ID == PotionsType_StaminaRegenBoost)
+		if (_statusBuff.m_ID == ConsumableType_StaminaRegenBoost)
 		{
 			spPlayer->StopStaminaRegenBoostEffect();
 		}
 	}
 }
 
+//全部のバフを終わらせて消す
 void PlayerBuffManager::ClearAllBuffs()
 {
 	auto it = m_statusBuffList.begin();

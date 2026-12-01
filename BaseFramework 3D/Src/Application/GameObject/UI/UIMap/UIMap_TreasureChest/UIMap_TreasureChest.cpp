@@ -8,6 +8,7 @@
 // 基本の処理
 //=============================================
 
+//初期化
 void UIMap_TreasureChest::Init()
 {
 	if (!m_spTreasureChestTex)
@@ -19,6 +20,7 @@ void UIMap_TreasureChest::Init()
 
 }
 
+//2Dの描画
 void UIMap_TreasureChest::DrawSprite()
 {
 
@@ -38,6 +40,9 @@ void UIMap_TreasureChest::DrawSprite()
 // 設定
 //=============================================
 
+//宝箱の座標をセット
+// _3DPos ... 宝箱の座標(ワールド)
+// _worldTileSize ... 1タイルの大きさ
 void UIMap_TreasureChest::SetPos(Math::Vector3 _3DPos, float _worldTileSize)
 {
 	Math::Vector3 base = m_base3DPos;
@@ -58,6 +63,8 @@ void UIMap_TreasureChest::SetPos(Math::Vector3 _3DPos, float _worldTileSize)
 // その他の処理
 //=============================================
 
+//プレイヤーの近くなら表示するようにする
+// _info ... 調べる宝箱
 void UIMap_TreasureChest::DiscoverTile(List* _info)
 {
 	auto spUIMap_Map = m_wpUIMap_Map.lock();
