@@ -138,11 +138,33 @@ void EnemyBase::PreDraw()
 		}
 
 
+		//プレイヤーがロックオン中かどうか
+		bool isLockOn = false;		//誰かをロックしている
+		bool isLockTarget = false;	//ロックされているのが自分
+		if (std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock())
+		{
+			std::shared_ptr<EnemyBase> spLockTarget = spPlayer->WorkLockOn().GetTarget();
+			if (spLockTarget)
+			{
+				isLockOn = true;
+				isLockTarget = (spLockTarget.get() == this);
+			}
+		}
+
+		//ロックオン中は、ロックした敵の情報だけ見せる
+		if (isLockOn && !isLockTarget)
+		{
+			spHPBar->SetDrawFlg(false);
+			spAttackGauge->SetDrawFlg(false);
+			return;
+		}
+
 		if (m_isInView)
 		{
 			Math::Vector3 dist = m_playerPos - m_pos;
 
-			if (dist.Length() < 20)
+			//ロックした敵は少し遠く(ロックできる距離)でも見せる
+			if (dist.Length() < 20 || isLockTarget)
 			{
 				spHPBar->SetDrawFlg(true);
 				spAttackGauge->SetDrawFlg(true);

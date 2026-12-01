@@ -46,6 +46,7 @@
 #include"../../GameObject/UI/HitDamage/HitDamage.h"																	//ダメージ数字の表示
 #include"../../GameObject/UI/UI2/UIBase2.h"																			//キー表示付きUIの基底クラス
 #include"../../GameObject/UI/ItemBar/ItemBar.h"																		//アイテムバー
+#include"../../GameObject/UI/LockOnUI/LockOnUI.h"																		//ロックオンの照準
 #include"../../GameObject/UI/FloorTitleUI/FloorTitleUI.h"
 #include"../../GameObject/UI/FloorNumUI/FloorNumUI.h"
 
@@ -342,6 +343,13 @@ void GameScene::Init()
 	spFloorNumUI->SetGameScene(self);
 	m_spUIManager->AddUIObj(spFloorNumUI);
 
+	//ロックオン中の敵の頭の上に出す照準
+	std::shared_ptr<LockOnUI> spLockOnUI = std::make_shared<LockOnUI>();
+	spLockOnUI->Init();
+	spLockOnUI->SetPlayer(m_spPlayer);
+	spLockOnUI->SetCamera(m_spCamera);
+	m_spUIManager->AddUIObj(spLockOnUI);
+
 	/////////////////////////////////////////
 	//プレイヤーにセット
 	/////////////////////////////////////////
@@ -364,6 +372,10 @@ void GameScene::Init()
 	m_spEnemyManager->SetGameScene(self);
 	m_spEnemyManager->SetHitDamage(spHitDamage);
 	m_spEnemyManager->SetEnemyManager(m_spEnemyManager);
+
+	//ロックオンに敵リストとカメラを渡す(これがないと敵を探せない)
+	m_spPlayer->WorkLockOn().SetEnemyManager(m_spEnemyManager);
+	m_spPlayer->WorkLockOn().SetCamera(m_spCamera);
 
 	/////////////////////////////////////////
 	//カメラにセット

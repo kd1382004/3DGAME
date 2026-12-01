@@ -61,7 +61,7 @@ void PlayerBase::Init()
 
 	m_statusEditorName = "player";
 
-	//LoadKeyConfig(m_keyConfigFilePath);
+	LoadKeyConfig(m_keyConfigFilePath);
 	SaveKeyConfig(m_keyConfigFilePath);
 
 
