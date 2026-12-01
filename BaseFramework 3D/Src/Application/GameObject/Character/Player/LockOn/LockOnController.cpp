@@ -1,0 +1,114 @@
+﻿//---- 自分のヘッダー ----
+#include "LockOnController.h"
+
+//---- 使うもの ----
+#include"../../Enemy/EnemyBase.h"
+#include"../../Enemy/EnemyManager.h"
+#include"../../../Camera/CameraBase.h"
+
+bool LockOnController::IsValid(const std::shared_ptr<EnemyBase>& _spEnemy, const Math::Vector3& _ownerPos, float _range) const
+{
+	if (!_spEnemy || _spEnemy->GetIsDead()) { return false; }
+
+	Math::Vector3 diff = _spEnemy->GetPos() - _ownerPos;
+	diff.y = 0.0f;
+	return diff.LengthSquared() <= _range * _range;
+}
+
+float LockOnController::GetAngleFromCamera(const std::shared_ptr<EnemyBase>& _spEnemy, const Math::Vector3& _ownerPos) const
+{
+	std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock();
+	if (!spCamera) { return 0.0f; }
+
+	//カメラの正面(水平)
+	Math::Vector3 camForward = spCamera->GetRotationYMatrix().Backward();
+	camForward.y = 0.0f;
+	camForward.Normalize();
+
+	//プレイヤーから敵への向き(水平)
+	Math::Vector3 toEnemy = _spEnemy->GetPos() - _ownerPos;
+	toEnemy.y = 0.0f;
+	if (toEnemy.LengthSquared() < 0.0001f) { return 0.0f; }
+	toEnemy.Normalize();
+
+	return DirectX::XMConvertToDegrees(std::acos(std::clamp(camForward.Dot(toEnemy), -1.0f, 1.0f)));
+}
+
+std::shared_ptr<EnemyBase> LockOnController::FindBest(const Math::Vector3& _ownerPos) const
+{
+	std::shared_ptr<EnemyManager> spManager = m_wpEnemyManager.lock();
+	if (!spManager) { return nullptr; }
+
+	std::shared_ptr<EnemyBase> spBest;
+	float bestScore = FLT_MAX;
+
+	for (const auto& spEnemy : spManager->GetEnemyUpdateList())
+	{
+		if (!IsValid(spEnemy, _ownerPos, kLockRange)) { continue; }
+
+		float angle = GetAngleFromCamera(spEnemy, _ownerPos);
+		if (angle > kLockAngle) { continue; }
+
+		float dist = Math::Vector3::Distance(spEnemy->GetPos(), _ownerPos);
+
+		//角度と距離を合わせた点数(小さいほど狙いやすい)
+		float score = (angle / kLockAngle) * kAngleWeight + (dist / kLockRange) * kDistWeight;
+		if (score < bestScore)
+		{
+			bestScore = score;
+			spBest = spEnemy;
+		}
+	}
+	return spBest;
+}
+
+void LockOnController::Update(const Math::Vector3& _ownerPos)
+{
+	std::shared_ptr<EnemyBase> spTarget = m_wpTarget.lock();
+	if (!spTarget) { return; }
+
+	//死んだ・遠くなったら外す
+	if (!IsValid(spTarget, _ownerPos, kReleaseRange)) { Release(); }
+}
+
+void LockOnController::Toggle(const Math::Vector3& _ownerPos)
+{
+	if (IsLockOn()) { Release(); return; }
+	m_wpTarget = FindBest(_ownerPos);
+}
+
+void LockOnController::Switch(const Math::Vector3& _ownerPos, int _dir)
+{
+	std::shared_ptr<EnemyBase> spNow = m_wpTarget.lock();
+	std::shared_ptr<EnemyManager> spManager = m_wpEnemyManager.lock();
+	std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock();
+	if (!spNow || !spManager || !spCamera) { return; }
+
+	//カメラの右方向(水平)
+	Math::Vector3 camRight = spCamera->GetRotationYMatrix().Right();
+	camRight.y = 0.0f;
+	camRight.Normalize();
+
+	std::shared_ptr<EnemyBase> spNext;
+	float nearest = FLT_MAX;
+
+	for (const auto& spEnemy : spManager->GetEnemyUpdateList())
+	{
+		if (spEnemy == spNow) { continue; }
+		if (!IsValid(spEnemy, _ownerPos, kLockRange)) { continue; }
+		if (GetAngleFromCamera(spEnemy, _ownerPos) > kLockAngle) { continue; }
+
+		//今の敵から見て、右(プラス)か左(マイナス)にどれだけ離れているか
+		float side = (spEnemy->GetPos() - spNow->GetPos()).Dot(camRight) * _dir;
+		if (side <= 0.0f) { continue; }
+
+		if (side < nearest)
+		{
+			nearest = side;
+			spNext = spEnemy;
+		}
+	}
+
+	//その方向に敵がいなければ今のまま
+	if (spNext) { m_wpTarget = spNext; }
+}

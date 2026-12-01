@@ -149,6 +149,10 @@ public:
 	//戻り値 ... レベル
 	int GetLV() const { return  m_status.m_LV; }
 
+	//ロックオンの照準を出す高さ(足元から)
+	//戻り値 ... 高さ
+	virtual float GetLockOnHeight() const { return 2.0f; }
+
 	//---- 設定 ----
 
 	//出現位置をセット

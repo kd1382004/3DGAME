@@ -125,7 +125,7 @@
             ],
             "m_maxDistance": 4.0,
             "m_minDistance": 0.0,
-            "m_minLV": 3,
+            "m_minLV": 1,
             "m_name": "SwipeLR",
             "m_stepExtras": [
                 {
@@ -176,7 +176,7 @@
             ],
             "m_maxDistance": 3.5,
             "m_minDistance": 0.0,
-            "m_minLV": 3,
+            "m_minLV": 1,
             "m_name": "Stomp",
             "m_stepExtras": [
                 {
@@ -227,7 +227,7 @@
             ],
             "m_maxDistance": 4.5,
             "m_minDistance": 0.0,
-            "m_minLV": 5,
+            "m_minLV": 1,
             "m_name": "SwipeSmash",
             "m_stepExtras": [
                 {

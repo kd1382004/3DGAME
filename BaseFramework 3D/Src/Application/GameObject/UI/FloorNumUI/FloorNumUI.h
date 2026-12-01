@@ -26,7 +26,7 @@ private:
 	std::shared_ptr<KdTexture> m_spUnderlineTex;
 
 	//表示位置(数字の右端)
-	const Math::Vector2 kPos = { -590.0f, 315.0f };
+	const Math::Vector2 kPos = { -590.0f, 300.0f };
 
 	//数字の大きさ(元の画像は1文字 9×14)
 	const float kNumSize = 2.0f;

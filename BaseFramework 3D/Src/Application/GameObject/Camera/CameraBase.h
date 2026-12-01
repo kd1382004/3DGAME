@@ -76,7 +76,7 @@ public:
 	//カメラに映る範囲(視錐台)をワールド座標で取得
 	//戻り値 ... 視錐台
 	DirectX::BoundingFrustum GetBoundingFrustum()
-	{	
+	{
 		// プロジェクション行列からフラスタムを作成
 		DirectX::BoundingFrustum localFrustum;
 		DirectX::BoundingFrustum::CreateFromMatrix(localFrustum, m_spCamera->GetProjMatrix());
@@ -84,7 +84,7 @@ public:
 		// View の逆行列でワールド空間へ
 		DirectX::XMMATRIX invView = DirectX::XMMatrixInverse(nullptr, m_spCamera->GetCameraViewMatrix());
 		localFrustum.Transform(m_worldFrustum, invView);
-		
+
 		return m_worldFrustum;
 	}
 
@@ -114,6 +114,13 @@ public:
 		if (auto spTarget = m_wpTarget.lock()) { return spTarget->GetPos(); }
 		return GetPos();
 	}
+
+
+
+	//ロックオンの相手をセット(外すときは nullptr)
+	// _spTarget ... 狙っている敵
+	void SetLockOnTarget(const std::shared_ptr<KdGameObject>& _spTarget) { m_wpLockOnTarget = _spTarget; }
+
 protected:
 
 
@@ -191,4 +198,17 @@ protected:
 
 	// 揺れで今ずらしている量（x：右方向、y：上方向）
 	Math::Vector3 m_shakeOffset = Math::Vector3::Zero;
+
+
+
+	//---------- ロックオン ----------
+
+	//ロックオンの相手
+	std::weak_ptr<KdGameObject> m_wpLockOnTarget;
+
+	//ロック中にカメラが敵へ向く速さ(1秒あたりの最大角度)
+	float m_lockOnTurnSpeed = 360.0f;
+
+	//ロック中なら、左右の角度を敵の方へ回す
+	void UpdateRotateByLockOn();
 };

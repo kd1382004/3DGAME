@@ -13,7 +13,7 @@
 
 void UIMapManager::Init()
 {
-	m_basePos = { -600,280 };
+	m_basePos = { -600,260 };
 
 
 	if (!m_spUIMap_Map)

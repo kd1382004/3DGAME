@@ -1,0 +1,41 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Goblin/goblin-FINAL.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Attack.004",
+			"cancelPoint": 0.84,
+			"comboIndex": 0,
+			"damageRate": 0.9,
+			"evasionCancel": 0.736,
+			"hitEnd": 0.736,
+			"hitStart": 0.648,
+			"hitStopTime": 0.05,
+			"knockbackRate": 1.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.2,
+			"trailEnd": 0.736,
+			"trailStart": 0.648
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Attack.002",
+			"cancelPoint": 9.9,
+			"comboIndex": 1,
+			"damageRate": 0.9,
+			"evasionCancel": 0.652,
+			"hitEnd": 0.652,
+			"hitStart": 0.541,
+			"hitStopTime": 0.05,
+			"knockbackRate": 1.0,
+			"speed": 1.4,
+			"staminaCost": 0.0,
+			"stepForward": 0.3,
+			"trailEnd": 0.652,
+			"trailStart": 0.541
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

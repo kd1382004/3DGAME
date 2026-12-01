@@ -39,6 +39,7 @@
 #include"../../../Info/KeyInfo/KeyInfo.h"							//キー入力
 #include"../../../Info/SE/SEPlayer.h"								//効果音
 
+#include"../Enemy/EnemyBase.h"
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -73,7 +74,9 @@ void PlayerBase::Init()
 	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_evasion);
 	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_interact);
 	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_attack);
-
+	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_lockOn);
+	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_lockOnLeft);
+	KeyInfo::Instance().SetKeyValid(m_keyConfig.m_lockOnRight);
 
 	m_pos = {};
 
@@ -178,11 +181,11 @@ void PlayerBase::PreUpdate()
 
 	m_isDetectedByEnemyNum = 0;
 
-	//デバック
-	if (GetAsyncKeyState('2') & 0x8000)
-	{
-		SetDead();
-	}
+	////デバック
+	//if (GetAsyncKeyState('2') & 0x8000)
+	//{
+	//	SetDead();
+	//}
 
 }
 
@@ -218,6 +221,7 @@ void PlayerBase::Update()
 		m_spPlayerBuffManager->Update();
 	}
 
+	LockOnUpdate();
 
 	//////////////////////////////////////////////////////////////]
 
@@ -899,7 +903,7 @@ void PlayerBase::WeaponUpdate()
 
 
 				// キャラの向きを一番近い敵の方向に補正
-				if (auto target = spWeapon->FindAimAssistTarget(m_pos))
+				if (auto target = GetAttackTargetPos(spWeapon))
 				{
 					Math::Vector3 dir = *target - GetPos();
 					dir.y = 0.0f;
@@ -1028,6 +1032,24 @@ void PlayerBase::LoadKeyConfig(std::string _filePath)
 		cfg.m_interact = ans;
 	}
 
+	ans = getInt("lockOn");
+	if (ans != -999)
+	{
+		cfg.m_lockOn = ans;
+	}
+
+	ans = getInt("lockOnLeft");
+	if (ans != -999)
+	{
+		cfg.m_lockOnLeft = ans;
+	}
+
+	ans = getInt("lockOnRight");
+	if (ans != -999)
+	{
+		cfg.m_lockOnRight = ans;
+	}
+
 	m_keyConfig = cfg;
 }
 
@@ -1044,6 +1066,9 @@ void PlayerBase::SaveKeyConfig(std::string _filePath)
 	data["evasion"] = m_keyConfig.m_evasion;
 	data["attack"] = m_keyConfig.m_attack;
 	data["interact"] = m_keyConfig.m_interact;
+	data["lockOn"] = m_keyConfig.m_lockOn;
+	data["lockOnLeft"] = m_keyConfig.m_lockOnLeft;
+	data["lockOnRight"] = m_keyConfig.m_lockOnRight;
 
 	std::ofstream ofs(_filePath);
 	ofs << data.dump(4);
@@ -1267,7 +1292,7 @@ void PlayerBase::JumpAndGravity()
 	{
 		m_jumpFlg = true;
 	}
-	m_jumpFlg = true;
+	/*m_jumpFlg = true;*/
 	//////////////////////////////////////////////////////////////
 	//ジャンプ処理
 	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_jump, true, true))
@@ -1525,8 +1550,8 @@ void PlayerBase::StartComboStep(int _step)
 		spWeapon->SetAttackFlg(true);         // 当たった敵のリストもここで空になる
 
 
-		// キャラの向きを一番近い敵の方向に補正
-		if (auto target = spWeapon->FindAimAssistTarget(m_pos))
+		// キャラの向きを敵の方向に補正(ロック中はその敵、そうでなければ一番近い敵)
+		if (auto target = GetAttackTargetPos(spWeapon))
 		{
 			Math::Vector3 dir = *target - GetPos();
 			dir.y = 0.0f;
@@ -1624,4 +1649,39 @@ void PlayerBase::CancelCombo()
 		spWeapon->SetAttackFlg(false);   // 当たり判定と軌跡を止める
 		spWeapon->ClearComboStep();      // 武器の値をコンボ以外の攻撃用に戻す
 	}
+}
+
+void PlayerBase::LockOnUpdate()
+{
+	//押した瞬間だけ(第2引数 true)
+	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_lockOn, true))
+	{
+		m_lockOn.Toggle(m_pos);
+	}
+	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_lockOnLeft, true))
+	{
+		m_lockOn.Switch(m_pos, -1);
+	}
+	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_lockOnRight, true))
+	{
+		m_lockOn.Switch(m_pos, 1);
+	}
+
+	//死んだ・遠くなった敵を外す
+	m_lockOn.Update(m_pos);
+
+	//カメラに今の相手を渡す(いなければ nullptr)
+	if (std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock())
+	{
+		spCamera->SetLockOnTarget(m_lockOn.GetTarget());
+	}
+}
+
+std::optional<Math::Vector3> PlayerBase::GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon)
+{
+	if (std::shared_ptr<EnemyBase> spTarget = m_lockOn.GetTarget())
+	{
+		return spTarget->GetPos();
+	}
+	return _spWeapon->FindAimAssistTarget(m_pos);
 }

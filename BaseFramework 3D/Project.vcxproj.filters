@@ -484,8 +484,14 @@
     <Filter Include="Src\Application\Info\PauseUI">
       <UniqueIdentifier>{15ad51cb-522e-4147-b3f4-3288c5741d57}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\UI\LockOnUI">
+      <UniqueIdentifier>{abbcd21d-fac5-499a-bd32-f2dc91b057a1}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\GameObject\UI\FloorNumUI">
       <UniqueIdentifier>{25ebc874-f579-4069-a7f9-c4da0ba7b28c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Player\LockOn">
+      <UniqueIdentifier>{6b8da87b-9a6b-4f2e-b20a-bb7880b48bcf}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
   <ItemGroup>
@@ -1083,6 +1089,9 @@
     <ClInclude Include="Src\Application\Info\PauseUI\PauseUI.h">
       <Filter>Src\Application\Info\PauseUI</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\LockOnUI\LockOnUI.h">
+      <Filter>Src\Application\GameObject\UI\LockOnUI</Filter>
+    </ClInclude>
     <ClInclude Include="Src\Application\GameObject\UI\FloorNumUI\FloorNumUI.h">
       <Filter>Src\Application\GameObject\UI\FloorNumUI</Filter>
     </ClInclude>
@@ -1091,6 +1100,9 @@
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\Terrains\Camp\CampManager.h">
       <Filter>Src\Application\GameObject\Terrains\Camp</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\Character\Player\LockOn\LockOnController.h">
+      <Filter>Src\Application\GameObject\Character\Player\LockOn</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1643,11 +1655,17 @@
     <ClCompile Include="Src\Application\Info\PauseUI\PauseUI.cpp">
       <Filter>Src\Application\Info\PauseUI</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\LockOnUI\LockOnUI.cpp">
+      <Filter>Src\Application\GameObject\UI\LockOnUI</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Application\GameObject\UI\FloorNumUI\FloorNumUI.cpp">
       <Filter>Src\Application\GameObject\UI\FloorNumUI</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Terrains\Camp\CampManager.cpp">
       <Filter>Src\Application\GameObject\Terrains\Camp</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Character\Player\LockOn\LockOnController.cpp">
+      <Filter>Src\Application\GameObject\Character\Player\LockOn</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

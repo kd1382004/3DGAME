@@ -29,10 +29,17 @@ void TPSCamera::PostUpdate()
 		targetMat = Math::Matrix::CreateTranslation(spTarget->GetPos());
 	}
 
-	m_mLocalPos = Math::Matrix::CreateTranslation(m_cameraPos);
-
 	// カメラの回転
+	float yawBeforeMouse = m_degAng.y;
 	UpdateRotateByMouse();
+
+	//ロック中は、マウスの左右を取り消して敵の方へ回す(上下はマウスのまま)
+	if (!m_wpLockOnTarget.expired())
+	{
+		m_degAng.y = yawBeforeMouse;
+		UpdateRotateByLockOn();
+	}
+
 	m_mRotation = GetRotationMatrix();
 	m_mWorld = m_mLocalPos * m_mRotation * targetMat;
 

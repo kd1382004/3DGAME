@@ -28,7 +28,7 @@ void ItemBar::Init()
 	KeyInfo::Instance().SetKeyValid(kUseKey);
 
 	// バーの中心位置
-	m_2DPos = { 500, -300 };
+	m_2DPos = { 500, -280 };
 
 	// 描画優先度(小さいほど手前)
 	// 他のUI(INT_MAX)より手前、インベントリ(1)より奥

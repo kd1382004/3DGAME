@@ -88,13 +88,13 @@ private:
 	float m_popTimer = 0.0f;
 
 	//アイコン同士の間隔
-	const float m_slotSpacing = 36.0f;
+	const float m_slotSpacing = 39.0f;
 
 	//中央のアイコンの大きさ
-	const float m_selectSize = 42.0f;
+	const float m_selectSize = 45.0f;
 
 	//左右のアイコンの大きさ
-	const float m_slotSize = 28.0f;
+	const float m_slotSize = 31.0f;
 
 	//バー全体の帯の画像
 	std::shared_ptr<KdTexture> m_spBackTex;

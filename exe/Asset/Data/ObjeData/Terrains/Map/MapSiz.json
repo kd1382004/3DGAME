@@ -1,0 +1,6 @@
+{
+    "room": {
+        "sizeMax": 7,
+        "sizeMin": 5
+    }
+}

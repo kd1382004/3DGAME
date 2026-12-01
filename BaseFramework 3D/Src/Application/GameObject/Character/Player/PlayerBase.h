@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include"../CharacterBase.h"
 #include"../../Weapon/ComboStep/ComboStep.h"
+#include"LockOn/LockOnController.h"		//ロックオン
 
 class CameraBase;
 class GameScene;
@@ -62,6 +63,14 @@ struct ActionKeyConfig
 
 	//インタラクト
 	int m_interact = 'E';
+
+
+	//ロックオン(する・外す)
+	int m_lockOn = 'Q';
+
+	//ロックオンの切り替え(左・右)
+	int m_lockOnLeft = 'Z';
+	int m_lockOnRight = 'C';
 };
 
 struct Inventory;
@@ -255,6 +264,8 @@ public:
 
 	//スタミナ回復力アップのエフェクトを止める
 	void StopStaminaRegenBoostEffect();
+
+	LockOnController& WorkLockOn() { return m_lockOn; }
 
 protected:
 
@@ -535,10 +546,23 @@ protected:
 	//コンボの更新
 	void ComboUpdate();
 
-	//一番近い敵の方を向く
+	//攻撃する相手の方を向く(ロック中はその敵、そうでなければ一番近い敵)
 	// _spWeapon ... 持っている武器
-	void AimToNearestEnemy(const std::shared_ptr<WeaponBase>& _spWeapon);
+	void AimToAttackTarget(const std::shared_ptr<WeaponBase>& _spWeapon);
 
 	//コンボをやめる
 	void CancelCombo();
+
+
+
+	//ロックオンの管理
+	LockOnController m_lockOn;
+
+	//ロックオンの入力
+	void LockOnUpdate();
+
+	//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
+	std::optional<Math::Vector3> GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon);
+
+	void AimToNearestEnemy(const std::shared_ptr<WeaponBase>& _spWeapon);
 };

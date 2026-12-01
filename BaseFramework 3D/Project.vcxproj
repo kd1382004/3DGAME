@@ -314,6 +314,7 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\BoneBehemoth\BoneBehemoth.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Boss\LichKing\LichKing.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Player\Action\NextFloorAction\NextFloorAction.h" />
+    <ClInclude Include="Src\Application\GameObject\Character\Player\LockOn\LockOnController.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Player\PlayerAccessory\PlayerAccessory.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Player\PlayerBase.h" />
     <ClInclude Include="Src\Application\GameObject\Character\Player\PlayerBuffManager\PlayerBuffManager.h" />
@@ -358,6 +359,7 @@
     <ClInclude Include="Src\Application\GameObject\UI\BuffUI\BuffUI.h" />
     <ClInclude Include="Src\Application\GameObject\UI\DrawTex\DrawTex.h" />
     <ClInclude Include="Src\Application\GameObject\UI\FloorNumUI\FloorNumUI.h" />
+    <ClInclude Include="Src\Application\GameObject\UI\LockOnUI\LockOnUI.h" />
     <ClInclude Include="Src\Application\GameObject\UI\FloorTitleUI\FloorTitleUI.h" />
     <ClInclude Include="Src\Application\GameObject\UI\HitDamage\HitDamage.h" />
     <ClInclude Include="Src\Application\GameObject\UI\HPBar\HPBar.h" />
@@ -510,6 +512,7 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\BoneBehemoth\BoneBehemoth.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Boss\LichKing\LichKing.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\Action\NextFloorAction\NextFloorAction.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Character\Player\LockOn\LockOnController.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\PlayerAccessory\PlayerAccessory.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\PlayerBase.cpp" />
     <ClCompile Include="Src\Application\GameObject\Character\Player\PlayerBuffManager\PlayerBuffManager.cpp" />
@@ -552,6 +555,7 @@
     <ClCompile Include="Src\Application\GameObject\UI\BuffUI\BuffUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\DrawTex\DrawTex.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\FloorNumUI\FloorNumUI.cpp" />
+    <ClCompile Include="Src\Application\GameObject\UI\LockOnUI\LockOnUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\FloorTitleUI\FloorTitleUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\HitDamage\HitDamage.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\HPBar\HPBar.cpp" />

@@ -299,3 +299,21 @@ void CameraBase::ShakeUpdate()
 	m_shakeOffset.y = dist(randEngine) * nowPower * 0.7f;	// 縦揺れは少し弱く
 	m_shakeOffset.z = 0.0f;
 }
+
+void CameraBase::UpdateRotateByLockOn()
+{
+	std::shared_ptr<KdGameObject> spLockOn = m_wpLockOnTarget.lock();
+	if (!spLockOn) { return; }
+
+	//追いかけている相手(プレイヤー)から敵への向き(水平)
+	Math::Vector3 toEnemy = spLockOn->GetPos() - GetTargetPos();
+	toEnemy.y = 0.0f;
+	if (toEnemy.LengthSquared() < 0.0001f) { return; }
+
+	//目標の左右の角度(度)。プレイヤーの m_angle と同じ atan2(x, z)
+	float targetYaw = DirectX::XMConvertToDegrees(std::atan2(toEnemy.x, toEnemy.z));
+	if (targetYaw < 0.0f) { targetYaw += 360.0f; }
+
+	//今ある関数で、最短の向きに少しずつ回す
+	RotateTowardsY(targetYaw, m_lockOnTurnSpeed);
+}

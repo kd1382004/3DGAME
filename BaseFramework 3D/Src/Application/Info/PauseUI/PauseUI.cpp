@@ -38,7 +38,7 @@ void PauseUI::DrawSprite()
 	//後ろを暗くする
 	if (m_spBlackTex)
 	{
-		Math::Color color = { 0, 0, 0, 0.6f };
+		Math::Color color = { 0, 0, 0, 0.8f };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBlackTex, 0, 0, 1280, 720, nullptr, &color);
 	}
 

@@ -17,7 +17,7 @@ void ItemGetUIController::Init()
 	{
 		m_spBackTex = std::make_shared<KdTexture>();
 		m_spBackTex->Load("Asset/Textures/GameUI/Item/ItemGetUI/ItemGetUI.png");
-		m_basePos = { -640,-50 };
+		m_basePos = { -600,-200 };
 
 		m_basePos.x += m_spBackTex->GetWidth() / 2;
 

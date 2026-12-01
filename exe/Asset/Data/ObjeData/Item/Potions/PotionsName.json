@@ -1,0 +1,28 @@
+{
+	"inventory": [
+		{
+			"id": 0,
+			"name": "InstantHealPotion"
+		},
+		{
+			"id": 1,
+			"name": "AttackBoostPotion"
+		},
+		{
+			"id": 2,
+			"name": "InstantStaminaHealPotion"
+		},
+		{
+			"id": 3,
+			"name": "StaminaMaxUPPotion"
+		},
+		{
+			"id": 4,
+			"name": "StaminaRegenBoostPotion"
+		},
+		{
+			"id": 5,
+			"name": "MapScroll"
+		}
+	]
+}

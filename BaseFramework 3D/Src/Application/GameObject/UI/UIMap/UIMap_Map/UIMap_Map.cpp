@@ -37,7 +37,8 @@ void UIMap_Map::DrawSprite()
 
 	if (!m_spMapTex) { return; }
 
-	KdShaderManager::Instance().m_spriteShader.DrawTex(m_rtPack.m_RTTexture, 0, 0, 1280, 720);
+	Math::Color col = { 1,1,1,0.6 };
+	KdShaderManager::Instance().m_spriteShader.DrawTex(m_rtPack.m_RTTexture, 0, 0, 1280, 720,nullptr, &col);
 
 	if (!m_spMapStairsTex) { return; }
 	if (!m_stairsMiniMapInfo.m_drawFlg) { return; }

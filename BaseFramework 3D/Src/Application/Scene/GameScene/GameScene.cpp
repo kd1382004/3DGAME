@@ -48,6 +48,7 @@
 #include"../../GameObject/UI/ItemBar/ItemBar.h"																		//アイテムバー
 #include"../../GameObject/UI/FloorTitleUI/FloorTitleUI.h"
 #include"../../GameObject/UI/FloorNumUI/FloorNumUI.h"
+#include"../../GameObject/UI/LockOnUI/LockOnUI.h"																	//ロックオンの照準
 
 //---- エディター ----
 #include"../../Editor/CharaStatusEditor/CharaStatusEditor.h"														//キャラステータス編集エディター
@@ -110,13 +111,21 @@ void GameScene::ImGUI()
 	{
 		if (ImGui::Button(U8("次の階")))
 		{
-			GenerateMap();
+			RequestNextFloor();
 		}
+
+		if (ImGui::Button(U8("マップの種類を強制変更変更")))
+		{
+			// 次のエリア開始階へ移動
+			int area = (m_displayFloor - 1) / m_bossInterval;
+			area++;
+			m_displayFloor = m_bossInterval * area;
+			RequestNextFloor();
+		}
+
 		ImGui::TreePop();
 	}
 
-
-	//武器のMasterデータ
 	// ImGui の更新処理の中で毎フレーム呼ぶ
 	if (ImGui::TreeNode(U8("エディター")))
 	{
@@ -321,7 +330,7 @@ void GameScene::Init()
 	std::shared_ptr<KdTexture>spTex = std::make_shared<KdTexture>();
 	spTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
 	spUIBase2->SetTex(spTex);
-	spUIBase2->Set2DPos({ 580, 320 });
+	spUIBase2->Set2DPos({ 580, 300 });
 	spUIBase2->SetDrawKey(VK_TAB);
 	spUIBase2->SetDrawKeyPos(DrawKeyPos_Bot);
 	spUIBase2->SetDrawFlg(true);
@@ -334,8 +343,15 @@ void GameScene::Init()
 
 	std::shared_ptr<FloorNumUI> spFloorNumUI = std::make_shared<FloorNumUI>();
 	spFloorNumUI->Init();
-	spFloorNumUI->SetGameScene(self); 
+	spFloorNumUI->SetGameScene(self);
 	m_spUIManager->AddUIObj(spFloorNumUI);
+
+	//ロックオンの照準
+	std::shared_ptr<LockOnUI> spLockOnUI = std::make_shared<LockOnUI>();
+	spLockOnUI->Init();
+	spLockOnUI->SetPlayer(m_spPlayer);
+	spLockOnUI->SetCamera(m_spCamera);
+	m_spUIManager->AddUIObj(spLockOnUI);
 
 	/////////////////////////////////////////
 	//プレイヤーにセット
@@ -348,6 +364,10 @@ void GameScene::Init()
 	m_spPlayer->SetHitDamage(spHitDamage);
 	m_spPlayer->SetAccessoryManager(spAccessoryManager);
 	m_spPlayer->GetPlayerBuffManager()->SetPlayer(m_spPlayer);
+
+	//ロックオン
+	m_spPlayer->WorkLockOn().SetEnemyManager(m_spEnemyManager);
+	m_spPlayer->WorkLockOn().SetCamera(m_spCamera);
 
 	/////////////////////////////////////////
 	//敵にセット
@@ -477,7 +497,7 @@ void GameScene::Init()
 	m_editors.clear();
 	m_editors.push_back({ U8("武器強化"), false, [this](bool* _open) { m_spWSEditor->Draw(_open); } });
 	m_editors.push_back({ U8("宝箱のドロップテーブル"), false, [this](bool* _open) { m_spTCTableEditor->Draw(_open); } });
-	m_editors.push_back({ U8("武器のコンボ"), false, [this](bool* _open) { m_spComboStepEditor->Draw(_open); } });
+	m_editors.push_back({ U8("キャラのコンボ"), false, [this](bool* _open) { m_spComboStepEditor->Draw(_open); } });
 	m_editors.push_back({ U8("キャラの初期ステータス"), false, [this](bool* _open) { m_spCharaStatusEditor->Draw(_open); } });
 	m_editors.push_back({ U8("敵の攻撃パターン"), false, [this](bool* _open) { m_spEnemyAttackPatternEditor->Draw(_open); } });
 }
@@ -571,6 +591,10 @@ void GameScene::GenerateMap()
 	if (!m_spCamera) { return; }
 	if (!m_spUIManager) { return; }
 
+	//前の階の敵を狙ったままにしない
+	m_spPlayer->WorkLockOn().Release();
+	m_spCamera->SetLockOnTarget(nullptr);
+
 	//全effect停止
 	KdEffekseerManager::GetInstance().StopAllEffect();
 
@@ -609,7 +633,6 @@ void GameScene::GenerateMap()
 		{
 			m_mapType = static_cast<MapType>(KdRandom::GetInt(0, static_cast<int>(MapType::Maptype_Siz) - 1));
 		}
-		
 	}
 
 	m_spEnemyManager->EnemyListReset();

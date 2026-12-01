@@ -29,7 +29,8 @@ void UIMap_EnemyManage::DrawSprite()
 
 		if (!posL.m_drawFlg) { continue; }
 		Math::Vector2 pos = Change2DPos(posL.m_pos);
-		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spEnemyTex, m_basePos.x + pos.x * m_size, m_basePos.y + pos.y * m_size, nullptr, nullptr, { 0.5,0.5 }, posL.m_angle);
+		Math::Color col = { 1,1,1,0.6 };
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spEnemyTex, m_basePos.x + pos.x * m_size, m_basePos.y + pos.y * m_size, nullptr, &col, { 0.5,0.5 }, posL.m_angle);
 	}
 }
 

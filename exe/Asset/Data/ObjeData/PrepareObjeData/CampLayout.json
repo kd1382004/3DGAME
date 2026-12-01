@@ -1,0 +1,1276 @@
+{
+    "Cameras": {
+        "Equip": {
+            "FovY": 37.3,
+            "Pos": [
+                0.6,
+                2.8,
+                5.2
+            ],
+            "Target": [
+                -2.8468,
+                1.1578,
+                -4.0425
+            ]
+        },
+        "Explore": {
+            "FovY": 42.55,
+            "Pos": [
+                1.6,
+                2.8,
+                3.8
+            ],
+            "Target": [
+                2.7967,
+                2.4993,
+                -6.1236
+            ]
+        },
+        "Records": {
+            "FovY": 35.12,
+            "Pos": [
+                -1.8,
+                2.5,
+                3.4
+            ],
+            "Target": [
+                5.3172,
+                -0.73,
+                -2.8381
+            ]
+        },
+        "Shop": {
+            "FovY": 37.3,
+            "Pos": [
+                -0.2,
+                3.0,
+                4.8
+            ],
+            "Target": [
+                7.946,
+                1.5543,
+                -0.8172
+            ]
+        }
+    },
+    "Lights": [
+        {
+            "Color": [
+                0.4000000059604645,
+                0.6499999761581421,
+                1.0
+            ],
+            "Intensity": 12.5,
+            "Name": "Light_Gate.001",
+            "Pos": [
+                0.0,
+                2.200000047683716,
+                -15.0
+            ],
+            "Power": 500.0,
+            "Radius": 7.826237678527832
+        },
+        {
+            "Color": [
+                1.0,
+                0.5,
+                0.18000000715255737
+            ],
+            "Intensity": 30.0,
+            "Name": "Light_Campfire.001",
+            "Pos": [
+                0.0,
+                1.399999976158142,
+                -1.0
+            ],
+            "Power": 2200.0,
+            "Radius": 16.416454315185547
+        },
+        {
+            "Color": [
+                1.0,
+                0.699999988079071,
+                0.4000000059604645
+            ],
+            "Intensity": 5.0,
+            "Name": "Light_Tent.001",
+            "Pos": [
+                -3.4000000953674316,
+                2.5999999046325684,
+                -3.5999999046325684
+            ],
+            "Power": 200.0,
+            "Radius": 4.949747562408447
+        },
+        {
+            "Color": [
+                1.0,
+                0.699999988079071,
+                0.4000000059604645
+            ],
+            "Intensity": 15.0,
+            "Name": "Light_Stall.001",
+            "Pos": [
+                4.300000190734863,
+                2.4000000953674316,
+                -3.5999999046325684
+            ],
+            "Power": 600.0,
+            "Radius": 8.573214530944824
+        },
+        {
+            "Color": [
+                1.0,
+                0.550000011920929,
+                0.20000000298023224
+            ],
+            "Intensity": 15.0,
+            "Name": "Light_Torch_-1.001",
+            "Pos": [
+                -3.9000000953674316,
+                4.0,
+                -7.900000095367432
+            ],
+            "Power": 600.0,
+            "Radius": 8.573214530944824
+        },
+        {
+            "Color": [
+                1.0,
+                0.550000011920929,
+                0.20000000298023224
+            ],
+            "Intensity": 15.0,
+            "Name": "Light_Torch_1.001",
+            "Pos": [
+                3.9000000953674316,
+                4.0,
+                -7.900000095367432
+            ],
+            "Power": 600.0,
+            "Radius": 8.573214530944824
+        }
+    ],
+    "Objects": [
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/GroundDirt/GroundDirt.gltf",
+            "Name": "GroundDirt.001",
+            "Pos": [
+                0.0,
+                0.0,
+                -2.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_L",
+            "Pos": [
+                -8.399999618530273,
+                0.0,
+                -12.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffB/CliffB.gltf",
+            "Name": "Cliff_R",
+            "Pos": [
+                8.0,
+                0.0,
+                -12.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffB/CliffB.gltf",
+            "Name": "Cliff_LL",
+            "Pos": [
+                -17.0,
+                0.0,
+                -12.800000190734863
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_RR",
+            "Pos": [
+                17.5,
+                0.0,
+                -12.800000190734863
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_Top",
+            "Pos": [
+                0.0,
+                5.599999904632568,
+                -12.199999809265137
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                0.75,
+                0.75,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffB/CliffB.gltf",
+            "Name": "Cliff_SideL_0",
+            "Pos": [
+                -20.5,
+                0.0,
+                -5.0
+            ],
+            "Rot": [
+                0.0,
+                90.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_SideL_1",
+            "Pos": [
+                -21.0,
+                0.0,
+                4.5
+            ],
+            "Rot": [
+                0.0,
+                84.0,
+                0.0
+            ],
+            "Scale": [
+                1.0499999523162842,
+                1.0499999523162842,
+                1.0499999523162842
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffB/CliffB.gltf",
+            "Name": "Cliff_SideL_2",
+            "Pos": [
+                -20.5,
+                0.0,
+                13.5
+            ],
+            "Rot": [
+                0.0,
+                97.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_SideR_0",
+            "Pos": [
+                20.5,
+                0.0,
+                -5.0
+            ],
+            "Rot": [
+                0.0,
+                -90.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffB/CliffB.gltf",
+            "Name": "Cliff_SideR_1",
+            "Pos": [
+                21.0,
+                0.0,
+                4.5
+            ],
+            "Rot": [
+                0.0,
+                -95.0,
+                0.0
+            ],
+            "Scale": [
+                1.0499999523162842,
+                1.0499999523162842,
+                1.0499999523162842
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
+            "Name": "Cliff_SideR_2",
+            "Pos": [
+                20.5,
+                0.0,
+                13.5
+            ],
+            "Rot": [
+                0.0,
+                -83.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/BoulderB/BoulderB.gltf",
+            "Name": "Rock_GateR",
+            "Pos": [
+                3.9000000953674316,
+                0.0,
+                -9.600000381469727
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/BoulderA/BoulderA.gltf",
+            "Name": "Rock_0",
+            "Pos": [
+                -6.199999809265137,
+                0.0,
+                -8.199999809265137
+            ],
+            "Rot": [
+                0.0,
+                20.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/BoulderB/BoulderB.gltf",
+            "Name": "Rock_1",
+            "Pos": [
+                6.599999904632568,
+                0.0,
+                -8.600000381469727
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/BoulderA/BoulderA.gltf",
+            "Name": "Rock_2",
+            "Pos": [
+                -10.5,
+                0.0,
+                -6.0
+            ],
+            "Rot": [
+                0.0,
+                -30.0,
+                0.0
+            ],
+            "Scale": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/BoulderB/BoulderB.gltf",
+            "Name": "Rock_3",
+            "Pos": [
+                10.600000381469727,
+                0.0,
+                -5.599999904632568
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                0.800000011920929,
+                0.800000011920929,
+                0.800000011920929
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_0",
+            "Pos": [
+                -11.5,
+                0.0,
+                -6.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_1",
+            "Pos": [
+                -12.096717834472656,
+                0.0,
+                -3.047483444213867
+            ],
+            "Rot": [
+                0.0,
+                47.0,
+                0.0
+            ],
+            "Scale": [
+                0.9375,
+                0.9375,
+                0.9375
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_2",
+            "Pos": [
+                -12.0,
+                0.0,
+                4.0
+            ],
+            "Rot": [
+                -0.0,
+                94.0,
+                -0.0
+            ],
+            "Scale": [
+                0.875,
+                0.875,
+                0.875
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_3",
+            "Pos": [
+                -15.0,
+                0.0,
+                7.0
+            ],
+            "Rot": [
+                -0.0,
+                141.0,
+                -0.0
+            ],
+            "Scale": [
+                1.0625,
+                1.0625,
+                1.0625
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_4",
+            "Pos": [
+                11.5,
+                0.0,
+                -6.5
+            ],
+            "Rot": [
+                -0.0,
+                -172.0,
+                -0.0
+            ],
+            "Scale": [
+                0.9375,
+                0.9375,
+                0.9375
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_5",
+            "Pos": [
+                13.5,
+                0.0,
+                -1.5
+            ],
+            "Rot": [
+                -0.0,
+                -125.0,
+                -0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_6",
+            "Pos": [
+                12.0,
+                0.0,
+                3.5
+            ],
+            "Rot": [
+                0.0,
+                -78.0,
+                0.0
+            ],
+            "Scale": [
+                0.875,
+                0.875,
+                0.875
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/PineTree/PineTree.gltf",
+            "Name": "Tree_7",
+            "Pos": [
+                15.0,
+                0.0,
+                7.0
+            ],
+            "Rot": [
+                0.0,
+                -31.0,
+                0.0
+            ],
+            "Scale": [
+                1.0625,
+                1.0625,
+                1.0625
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_0",
+            "Pos": [
+                -9.5,
+                0.0,
+                -3.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_1",
+            "Pos": [
+                9.800000190734863,
+                0.0,
+                -2.5
+            ],
+            "Rot": [
+                0.0,
+                61.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_2",
+            "Pos": [
+                -3.799999952316284,
+                0.0,
+                -7.400000095367432
+            ],
+            "Rot": [
+                -0.0,
+                122.0,
+                -0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_3",
+            "Pos": [
+                3.5999999046325684,
+                0.0,
+                -7.800000190734863
+            ],
+            "Rot": [
+                -0.0,
+                -177.0,
+                -0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_4",
+            "Pos": [
+                -12.0,
+                0.0,
+                1.0
+            ],
+            "Rot": [
+                -0.0,
+                -116.0,
+                -0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Bush/Bush.gltf",
+            "Name": "Bush_5",
+            "Pos": [
+                12.5,
+                0.0,
+                2.0
+            ],
+            "Rot": [
+                0.0,
+                -55.0,
+                0.0
+            ],
+            "Scale": [
+                1.100000023841858,
+                1.100000023841858,
+                1.100000023841858
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/DungeonGate/DungeonGate.gltf",
+            "Name": "DungeonGate.003",
+            "Pos": [
+                0.0,
+                0.0,
+                -9.0
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Campfire",
+            "Model": "Asset/Models/Terrains/Camp/Campfire/Campfire.gltf",
+            "Name": "Campfire.003",
+            "Pos": [
+                -0.017400000244379044,
+                0.035999998450279236,
+                -0.9835000038146973
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/LogSeat/LogSeat.gltf",
+            "Name": "LogSeat.005",
+            "Pos": [
+                -2.200000047683716,
+                0.009999999776482582,
+                -1.2000000476837158
+            ],
+            "Rot": [
+                -0.0,
+                90.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/LogSeat/LogSeat.gltf",
+            "Name": "LogSeat.007",
+            "Pos": [
+                0.20000000298023224,
+                0.009999999776482582,
+                1.399999976158142
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Stump/Stump.gltf",
+            "Name": "Stump.003",
+            "Pos": [
+                2.0,
+                0.12950000166893005,
+                -2.4000000953674316
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Journal/Journal.gltf",
+            "Name": "Journal.003",
+            "Pos": [
+                1.8889000415802002,
+                0.699999988079071,
+                -2.387200117111206
+            ],
+            "Rot": [
+                0.0,
+                -20.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Tent/Tent.gltf",
+            "Name": "Tent.003",
+            "Pos": [
+                -5.986999988555908,
+                0.21400000154972076,
+                -4.138000011444092
+            ],
+            "Rot": [
+                -0.0,
+                90.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/WeaponRack/WeaponRack.gltf",
+            "Name": "WeaponRack.003",
+            "Pos": [
+                -5.19303035736084,
+                0.04859999939799309,
+                -0.16304540634155273
+            ],
+            "Rot": [
+                0.0,
+                50.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Weapon/Sword/Warrior_Sword.gltf",
+            "Name": "RackSword.001",
+            "Pos": [
+                -4.707845687866211,
+                1.75600004196167,
+                -0.6435854434967041
+            ],
+            "Rot": [
+                -185.0,
+                47.0,
+                0.0
+            ],
+            "Scale": [
+                0.535099983215332,
+                0.535099983215332,
+                0.535099983215332
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Weapon/Dagger/Rogue_Dagger.gltf",
+            "Name": "RackDagger.001",
+            "Pos": [
+                -4.091000080108643,
+                1.125,
+                2.009999990463257
+            ],
+            "Rot": [
+                -90.5,
+                96.5,
+                5.0
+            ],
+            "Scale": [
+                0.5681999921798706,
+                0.5681999921798706,
+                0.5681999921798706
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Crate/Crate.gltf",
+            "Name": "Crate.006",
+            "Pos": [
+                -4.652225494384766,
+                0.04500000178813934,
+                2.2873597145080566
+            ],
+            "Rot": [
+                0.0,
+                30.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/MarketStall/MarketStall.gltf",
+            "Name": "MarketStall.003",
+            "Pos": [
+                8.211158752441406,
+                0.0,
+                -3.6187617778778076
+            ],
+            "Rot": [
+                -0.0,
+                -90.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/ShopSign/ShopSign.gltf",
+            "Name": "ShopSign",
+            "Pos": [
+                5.901983737945557,
+                0.0,
+                -6.964258193969727
+            ],
+            "Rot": [
+                0.0,
+                -49.5,
+                0.0
+            ],
+            "Scale": [
+                1.3300000429153442,
+                1.3300000429153442,
+                1.3300000429153442
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/ShopBoard/ShopBoard.gltf",
+            "Name": "ShopBoard",
+            "Pos": [
+                7.697000026702881,
+                0.0,
+                -1.23970627784729
+            ],
+            "Rot": [
+                -0.0,
+                -91.5,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Barrel/Barrel.gltf",
+            "Name": "Barrel.005",
+            "Pos": [
+                8.15617561340332,
+                0.0,
+                -6.682703971862793
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Barrel/Barrel.gltf",
+            "Name": "Barrel.007",
+            "Pos": [
+                9.705292701721191,
+                0.0,
+                -6.386476993560791
+            ],
+            "Rot": [
+                0.0,
+                30.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Crate/Crate.gltf",
+            "Name": "Crate.008",
+            "Pos": [
+                9.171045303344727,
+                0.04500000178813934,
+                -1.0936886072158813
+            ],
+            "Rot": [
+                0.0,
+                -10.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Crate/Crate.gltf",
+            "Name": "Crate_Top.001",
+            "Pos": [
+                9.81985092163086,
+                1.0449999570846558,
+                -1.1702075004577637
+            ],
+            "Rot": [
+                0.0,
+                20.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Sack/Sack.gltf",
+            "Name": "Sack.007",
+            "Pos": [
+                6.871456623077393,
+                0.0,
+                -6.867529392242432
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Sack/Sack.gltf",
+            "Name": "Sack.009",
+            "Pos": [
+                6.409052848815918,
+                0.0,
+                -5.458168983459473
+            ],
+            "Rot": [
+                0.0,
+                40.0,
+                0.0
+            ],
+            "Scale": [
+                1.0,
+                1.0,
+                1.0
+            ]
+        },
+        {
+            "Kind": "Prop",
+            "Model": "Asset/Models/Terrains/Camp/Sack/Sack.gltf",
+            "Name": "Sack.011",
+            "Pos": [
+                8.033802032470703,
+                1.2057641744613647,
+                -4.60621452331543
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                0.6100000143051147,
+                0.6100000143051147,
+                0.6100000143051147
+            ]
+        },
+        {
+            "Kind": "Player",
+            "Model": "Asset/Models/Character/Player/Rogue.gltf",
+            "Name": "Player.001",
+            "Pos": [
+                0.1770000010728836,
+                -0.004999999888241291,
+                -6.423999786376953
+            ],
+            "Rot": [
+                0.0,
+                -0.0,
+                0.0
+            ],
+            "Scale": [
+                0.755299985408783,
+                0.755299985408783,
+                0.755299985408783
+            ]
+        },
+        {
+            "Kind": "Merchant",
+            "Model": "Asset/Models/Terrains/Camp/NPC/Merchant/Merchant.gltf",
+            "Name": "Merchant",
+            "Pos": [
+                10.911452293395996,
+                0.0,
+                -3.8398146629333496
+            ],
+            "Rot": [
+                -0.0,
+                90.0,
+                0.0
+            ],
+            "Scale": [
+                0.6899999976158142,
+                0.6899999976158142,
+                0.6899999976158142
+            ]
+        },
+        {
+            "Kind": "Torch",
+            "Model": "Asset/Models/Terrains/MapObj/Torch/Torch.gltf",
+            "Name": "Torch_-1.001",
+            "Pos": [
+                -3.9000000953674316,
+                2.9688000679016113,
+                -8.239399909973145
+            ],
+            "Rot": [
+                -0.0,
+                -180.0,
+                -0.0
+            ],
+            "Scale": [
+                0.31290000677108765,
+                0.31290000677108765,
+                0.31290000677108765
+            ]
+        },
+        {
+            "Kind": "Torch",
+            "Model": "Asset/Models/Terrains/MapObj/Torch/Torch.gltf",
+            "Name": "Torch_1.001",
+            "Pos": [
+                3.9000000953674316,
+                2.9688000679016113,
+                -8.239399909973145
+            ],
+            "Rot": [
+                -0.0,
+                -180.0,
+                -0.0
+            ],
+            "Scale": [
+                0.31290000677108765,
+                0.31290000677108765,
+                0.31290000677108765
+            ]
+        }
+    ]
+}
