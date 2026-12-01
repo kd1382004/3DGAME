@@ -33,6 +33,12 @@ protected:
 	//使うモデルのパス(同じ骨・アニメーションで見た目だけ違う敵を作るときに、子クラスで上書きする)
 	virtual std::string GetModelPath() const { return "Asset/Models/Character/Enemy/Factory/PressBot/PressBot.gltf"; }
 
+	//効果音のパス(火山・霊廟の敵は子クラスで自分の音に上書きする)
+	//歩き
+	virtual std::string GetWalkSEPath() const { return "Asset/Sound/SE/Enemy/Robot/PressBot/Walk.wav"; }
+	//攻撃時の鳴き声
+	virtual std::string GetCrySEPath() const { return "Asset/Sound/SE/Enemy/Robot/PressBot/Cry.wav"; }
+
 private:
 
 	//---- 型 ----

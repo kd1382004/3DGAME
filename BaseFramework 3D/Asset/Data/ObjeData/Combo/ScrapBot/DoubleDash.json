@@ -1,0 +1,41 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Factory/ScrapBot/ScrapBot.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "DashSlash",
+			"cancelPoint": 0.7,
+			"comboIndex": 0,
+			"damageRate": 0.9,
+			"evasionCancel": 0.606,
+			"hitEnd": 0.606,
+			"hitStart": 0.25,
+			"hitStopTime": 0.06,
+			"knockbackRate": 2.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.606,
+			"trailStart": 0.25
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "DashSlash",
+			"cancelPoint": 9.9,
+			"comboIndex": 1,
+			"damageRate": 0.9,
+			"evasionCancel": 0.606,
+			"hitEnd": 0.606,
+			"hitStart": 0.25,
+			"hitStopTime": 0.06,
+			"knockbackRate": 2.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.606,
+			"trailStart": 0.25
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

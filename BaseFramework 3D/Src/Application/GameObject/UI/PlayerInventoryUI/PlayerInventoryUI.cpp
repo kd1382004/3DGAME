@@ -46,7 +46,7 @@ namespace
 
 void PlayerInventoryUI::Init()
 {
-	KeyInfo::Instance().SetKeyValid(VK_TAB);
+	KeyInfo::Instance().SetKeyValid(m_openKey);
 
 	// 所持金の画像
 	if (!m_spCoinTex)
@@ -444,7 +444,7 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 	}
 
 
-	if (KeyInfo::Instance().GetValidKeyPush(VK_TAB, true))
+	if (KeyInfo::Instance().GetValidKeyPush(m_openKey, true))
 	{
 		m_playerInventoryUIFlg = !m_playerInventoryUIFlg;
 

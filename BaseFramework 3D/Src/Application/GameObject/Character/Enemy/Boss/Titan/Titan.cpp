@@ -50,7 +50,7 @@ void Titan::Init()
 		//効果音は専用のものがまだないので、ジャイアントのものを仮で使う
 		if (!m_spRun3DSE)
 		{
-			m_spRun3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Robot/Titan/Walk.wav", m_pos, false);
+			m_spRun3DSE = KdAudioManager::Instance().Play3D(GetWalkSEPath(), m_pos, false);
 			if (m_spRun3DSE)
 			{
 				m_spRun3DSE->Stop();
@@ -59,7 +59,7 @@ void Titan::Init()
 		}
 		if (!m_spCrying3DSE)
 		{
-			m_spCrying3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Robot/Titan/Cry.wav", m_pos, false);
+			m_spCrying3DSE = KdAudioManager::Instance().Play3D(GetCrySEPath(), m_pos, false);
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();

@@ -27,4 +27,10 @@ protected:
 
 	//使うモデルのパス
 	std::string GetModelPath() const override { return "Asset/Models/Character/Enemy/Volcano/CinderImp/CinderImp.gltf"; }
+
+	//専用の効果音
+	std::string GetWalkSEPath() const override { return "Asset/Sound/SE/Enemy/Volcano/CinderImp/Walk.wav"; }
+	std::string GetRunSEPath() const override { return "Asset/Sound/SE/Enemy/Volcano/CinderImp/Run.wav"; }
+	std::string GetCrySEPath() const override { return "Asset/Sound/SE/Enemy/Volcano/CinderImp/Cry.wav"; }
+	float GetRunSEPitch() const override { return 1.0f; }
 };

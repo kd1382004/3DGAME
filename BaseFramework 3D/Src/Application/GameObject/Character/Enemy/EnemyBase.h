@@ -56,6 +56,7 @@ struct AttackStepExtra
 	float                    m_aimLockEnd = 0.3f;				// この進行度まで着地点をプレイヤーに合わせる
 	float                    m_moveStart = 0.0f;				// 動き始める進行度
 	float                    m_moveEnd = 0.3f;					// 動き終わる進行度
+	float                    m_leapStopDistance = 0.0f;			// LeapToTarget で、プレイヤーの手前この距離(m)で止まる(突進用。0ならプレイヤーの位置まで)
 	bool                     m_cancelRootMotion = false;		// アニメ自体の前後の動きを打ち消すか
 	AttackHitShape           m_hitShape = AttackHitShape::Bone;	// 当たり判定の形
 	float                    m_hitRadius = 1.0f;				// Bone・Circle の半径
@@ -387,6 +388,9 @@ protected:
 	//m_patternFilePath のパターン一覧を読んで m_patternList に入れる
 	//戻り値 ... 1つでも読めたらtrue
 	bool LoadAttackPatterns();
+
+	//飛びかかり・突進の着地点(m_leapStopDistance があればプレイヤーの手前で止める)
+	Math::Vector3 CalcLeapTargetPos(const AttackStepExtra* _extra) const;
 
 	//全パターンのクールタイムを減らす(進め方5で使う)
 	void UpdatePatternCooldown();

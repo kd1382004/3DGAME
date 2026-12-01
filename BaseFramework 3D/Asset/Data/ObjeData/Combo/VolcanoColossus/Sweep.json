@@ -1,0 +1,24 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Volcano/VolcanoColossus/VolcanoColossus.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Sweep",
+			"cancelPoint": 9.9,
+			"comboIndex": 0,
+			"damageRate": 1.2,
+			"evasionCancel": 0.554,
+			"hitEnd": 0.554,
+			"hitStart": 0.464,
+			"hitStopTime": 0.06,
+			"knockbackRate": 5.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.554,
+			"trailStart": 0.464
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

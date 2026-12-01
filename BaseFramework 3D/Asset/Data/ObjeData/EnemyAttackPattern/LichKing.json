@@ -1,0 +1,592 @@
+{
+    "m_patterns": [
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/PillarNear.json",
+            "m_cooldown": 2,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 9,
+            "m_minDistance": 4,
+            "m_minLV": 1,
+            "m_name": "PillarNear",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 6.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                }
+            ],
+            "m_waitAfter": 1.8,
+            "m_weight": 3
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/PillarFar.json",
+            "m_cooldown": 2,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 16,
+            "m_minDistance": 9,
+            "m_minLV": 1,
+            "m_name": "PillarFar",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 11.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                }
+            ],
+            "m_waitAfter": 1.8,
+            "m_weight": 4
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/PillarTriple.json",
+            "m_cooldown": 9,
+            "m_hitNodes": [
+                "",
+                "",
+                ""
+            ],
+            "m_maxDistance": 18,
+            "m_minDistance": 5,
+            "m_minLV": 2,
+            "m_name": "PillarTriple",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 6.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 10.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 14.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                }
+            ],
+            "m_waitAfter": 2.5,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/Nova.json",
+            "m_cooldown": 3,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 6,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Nova",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.574,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Nova.efkefc"
+                        },
+                        {
+                            "p": 0.574,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Nova.wav"
+                        },
+                        {
+                            "p": 0.574,
+                            "type": "CameraShake",
+                            "power": 0.7,
+                            "time": 0.4
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 6.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.391
+                }
+            ],
+            "m_waitAfter": 1.5,
+            "m_weight": 5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/Scythe.json",
+            "m_cooldown": 2,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 6,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Scythe",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [],
+                    "m_hitBoxSize": [
+                        5.0,
+                        2.5,
+                        3.0
+                    ],
+                    "m_hitForward": 3.5,
+                    "m_hitRadius": 1.0,
+                    "m_hitShape": "Box",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.3
+                }
+            ],
+            "m_waitAfter": 1.8,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/SoulDive.json",
+            "m_cooldown": 8,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 40,
+            "m_minDistance": 14,
+            "m_minLV": 1,
+            "m_name": "SoulDive",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.406,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.516,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Nova.efkefc"
+                        },
+                        {
+                            "p": 0.516,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Nova.wav"
+                        },
+                        {
+                            "p": 0.516,
+                            "type": "CameraShake",
+                            "power": 0.9,
+                            "time": 0.5
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 5.0,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.516,
+                    "m_moveStart": 0.437,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.406
+                }
+            ],
+            "m_waitAfter": 2.5,
+            "m_weight": 3
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/DiveNova.json",
+            "m_cooldown": 14,
+            "m_hitNodes": [
+                "",
+                ""
+            ],
+            "m_maxDistance": 40,
+            "m_minDistance": 10,
+            "m_minLV": 3,
+            "m_name": "DiveNova",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.406,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.516,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Nova.efkefc"
+                        },
+                        {
+                            "p": 0.516,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Nova.wav"
+                        },
+                        {
+                            "p": 0.516,
+                            "type": "CameraShake",
+                            "power": 0.9,
+                            "time": 0.5
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 5.0,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.516,
+                    "m_moveStart": 0.437,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.406
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.574,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Nova.efkefc"
+                        },
+                        {
+                            "p": 0.574,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Nova.wav"
+                        },
+                        {
+                            "p": 0.574,
+                            "type": "CameraShake",
+                            "power": 0.7,
+                            "time": 0.4
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 6.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.391
+                }
+            ],
+            "m_waitAfter": 3.0,
+            "m_weight": 1.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/LichKing/Awaken.json",
+            "m_cooldown": 20,
+            "m_hitNodes": [
+                "",
+                "",
+                ""
+            ],
+            "m_maxDistance": 20,
+            "m_minDistance": 0,
+            "m_minLV": 4,
+            "m_name": "Awaken",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.0,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cry.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 0.0,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 8.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.286,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Cast.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Lich/Lich_Pillar.efkefc"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/LichKing/Pillar.wav"
+                        },
+                        {
+                            "p": 0.536,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 12.0,
+                    "m_hitRadius": 3.2,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.286
+                }
+            ],
+            "m_waitAfter": 3.0,
+            "m_weight": 1
+        }
+    ],
+    "version": 1
+}

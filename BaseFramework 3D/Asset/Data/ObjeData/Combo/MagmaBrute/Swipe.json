@@ -1,0 +1,24 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Volcano/MagmaBrute/MagmaBrute.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "SwipeR",
+			"cancelPoint": 9.9,
+			"comboIndex": 0,
+			"damageRate": 1.0,
+			"evasionCancel": 0.556,
+			"hitEnd": 0.556,
+			"hitStart": 0.444,
+			"hitStopTime": 0.06,
+			"knockbackRate": 2.5,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.556,
+			"trailStart": 0.444
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

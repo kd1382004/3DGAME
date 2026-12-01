@@ -33,6 +33,16 @@ protected:
 	//使うモデルのパス(同じ骨・アニメーションで見た目だけ違う敵を作るときに、子クラスで上書きする)
 	virtual std::string GetModelPath() const { return "Asset/Models/Character/Enemy/Factory/ScrapBot/ScrapBot.gltf"; }
 
+	//効果音のパス(火山・霊廟の敵は子クラスで自分の音に上書きする)
+	//歩き
+	virtual std::string GetWalkSEPath() const { return "Asset/Sound/SE/Enemy/Robot/ScrapBot/Walk.wav"; }
+	//走り
+	virtual std::string GetRunSEPath() const { return "Asset/Sound/SE/Enemy/Robot/ScrapBot/Run.wav"; }
+	//攻撃時の鳴き声
+	virtual std::string GetCrySEPath() const { return "Asset/Sound/SE/Enemy/Robot/ScrapBot/Cry.wav"; }
+	//走る音の高さ(ロボットは歩く音を低くして使う)
+	virtual float GetRunSEPitch() const { return 0.4f; }
+
 private:
 
 	//---- 型 ----

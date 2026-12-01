@@ -440,8 +440,8 @@ public:
 	// 当たったときのヒットストップの長さ（強弱をつける）
 	// ・元はコンボの段の時間（データの hitStopTime）
 	// ・チャージ攻撃はためた段階ぶん長く
-	// ・コンボの最後の段は 1.4 倍
-	// ・とどめを刺した一撃は 2 倍
+	// ・コンボの最後の段(大技)は 1.6 倍
+	// ・とどめを刺した一撃は 1.8 倍
 	// _chargeLV : チャージの段階（0 = ためていない）
 	// _isKill   : この一撃で敵を倒したか
 	float CalcHitStopTime(int _chargeLV, bool _isKill) const
@@ -449,22 +449,22 @@ public:
 		float time = GetComboHitStopTime(0.03f);
 
 		// チャージ攻撃
-		time += _chargeLV * 0.015f;
+		time += _chargeLV * 0.05f;
 
 		// コンボの最後の段（次の段の受付がない段 = acceptStart が 9.9 のまま）
 		if (m_hasComboStep && m_comboStepNow.m_acceptStart >= 9.0f)
 		{
-			time *= 1.4f;
+			time *= 1.6f;
 		}
 
 		// とどめの一撃
 		if (_isKill)
 		{
-			time *= 2.0f;
+			time *= 1.8f;
 		}
 
 		// 長すぎると操作が重く感じるので上限
-		return std::min(time, 0.15f);
+		return std::min(time, 0.3f);
 	}
 
 	// _path のコンボファイルを読んで m_comboList に入れる。失敗したら false（今のコンボはそのまま）

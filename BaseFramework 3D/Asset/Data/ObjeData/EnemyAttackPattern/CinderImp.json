@@ -1,0 +1,383 @@
+{
+    "m_patterns": [
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/Pounce.json",
+            "m_cooldown": 2.5,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 10,
+            "m_minDistance": 3.5,
+            "m_minLV": 1,
+            "m_name": "Pounce",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.312,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.512,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Ember_Burst.efkefc"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Pounce.wav"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.8,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.512,
+                    "m_moveStart": 0.312,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.312
+                }
+            ],
+            "m_waitAfter": 0.6,
+            "m_weight": 3
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/Claw.json",
+            "m_cooldown": 0,
+            "m_hitNodes": [
+                "hand.R"
+            ],
+            "m_maxDistance": 2.8,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Claw",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.36,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.1,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 0.5,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/ClawLR.json",
+            "m_cooldown": 2,
+            "m_hitNodes": [
+                "hand.R",
+                "hand.L"
+            ],
+            "m_maxDistance": 2.8,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "ClawLR",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.36,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.1,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.36,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.1,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 0.6,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/Feint.json",
+            "m_cooldown": 5,
+            "m_hitNodes": [
+                "hand.R"
+            ],
+            "m_maxDistance": 3.5,
+            "m_minDistance": 0,
+            "m_minLV": 2,
+            "m_name": "Feint",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.6,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.3,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 0.8,
+            "m_weight": 1.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/PounceClaw.json",
+            "m_cooldown": 7,
+            "m_hitNodes": [
+                "",
+                "hand.R",
+                "hand.L"
+            ],
+            "m_maxDistance": 10,
+            "m_minDistance": 3.5,
+            "m_minLV": 3,
+            "m_name": "PounceClaw",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.312,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.512,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Ember_Burst.efkefc"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Pounce.wav"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.8,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.512,
+                    "m_moveStart": 0.312,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.312
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.36,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.1,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.36,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.1,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.0,
+            "m_weight": 1.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/CinderImp/DoublePounce.json",
+            "m_cooldown": 10,
+            "m_hitNodes": [
+                "",
+                ""
+            ],
+            "m_maxDistance": 12,
+            "m_minDistance": 4,
+            "m_minLV": 4,
+            "m_name": "DoublePounce",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.312,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.512,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Ember_Burst.efkefc"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Pounce.wav"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.8,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.512,
+                    "m_moveStart": 0.312,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.312
+                },
+                {
+                    "m_aimLockEnd": 0.312,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.512,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Ember_Burst.efkefc"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Pounce.wav"
+                        },
+                        {
+                            "p": 0.512,
+                            "type": "CameraShake",
+                            "power": 0.5,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.8,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.512,
+                    "m_moveStart": 0.312,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.312
+                }
+            ],
+            "m_waitAfter": 1.2,
+            "m_weight": 1
+        }
+    ],
+    "version": 1
+}

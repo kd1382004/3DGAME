@@ -1,0 +1,482 @@
+{
+    "m_patterns": [
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/FlameRing.json",
+            "m_cooldown": 5,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 7,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "FlameRing",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Cry.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Colossus_FlameRing.efkefc"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/FlameRing.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "CameraShake",
+                            "power": 0.9,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 8.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.294
+                }
+            ],
+            "m_waitAfter": 2.5,
+            "m_weight": 4
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/Sweep.json",
+            "m_cooldown": 3,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 9,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Sweep",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.464,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Punch.wav"
+                        },
+                        {
+                            "p": 0.464,
+                            "type": "CameraShake",
+                            "power": 0.4,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        8.0,
+                        3.0,
+                        4.0
+                    ],
+                    "m_hitForward": 4.5,
+                    "m_hitRadius": 1.0,
+                    "m_hitShape": "Box",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.304
+                }
+            ],
+            "m_waitAfter": 2.0,
+            "m_weight": 3
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/PunchR.json",
+            "m_cooldown": 0,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 10,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "PunchR",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.475,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Punch.wav"
+                        },
+                        {
+                            "p": 0.475,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Giant/Giant_Punch.efkefc"
+                        },
+                        {
+                            "p": 0.475,
+                            "type": "CameraShake",
+                            "power": 0.4,
+                            "time": 0.35
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        3.0,
+                        2.6,
+                        5.0
+                    ],
+                    "m_hitForward": 5.0,
+                    "m_hitRadius": 1.0,
+                    "m_hitShape": "Box",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 2.0,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/LeapSlam.json",
+            "m_cooldown": 4,
+            "m_hitNodes": [
+                ""
+            ],
+            "m_maxDistance": 40,
+            "m_minDistance": 9,
+            "m_minLV": 1,
+            "m_name": "LeapSlam",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.289,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.526,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Magma_Eruption.efkefc"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Slam.wav"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "CameraShake",
+                            "power": 1.0,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 6.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.526,
+                    "m_moveStart": 0.289,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.289
+                }
+            ],
+            "m_waitAfter": 3.0,
+            "m_weight": 5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/LeapRoar.json",
+            "m_cooldown": 10,
+            "m_hitNodes": [
+                "",
+                ""
+            ],
+            "m_maxDistance": 40,
+            "m_minDistance": 9,
+            "m_minLV": 2,
+            "m_name": "LeapRoar",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.289,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.526,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Magma_Eruption.efkefc"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Slam.wav"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "CameraShake",
+                            "power": 1.0,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 6.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.526,
+                    "m_moveStart": 0.289,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.289
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 0.0,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 2.0,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/SweepRing.json",
+            "m_cooldown": 9,
+            "m_hitNodes": [
+                "",
+                ""
+            ],
+            "m_maxDistance": 8,
+            "m_minDistance": 0,
+            "m_minLV": 2,
+            "m_name": "SweepRing",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.464,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Punch.wav"
+                        },
+                        {
+                            "p": 0.464,
+                            "type": "CameraShake",
+                            "power": 0.4,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        8.0,
+                        3.0,
+                        4.0
+                    ],
+                    "m_hitForward": 4.5,
+                    "m_hitRadius": 1.0,
+                    "m_hitShape": "Box",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.304
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Cry.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Colossus_FlameRing.efkefc"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/FlameRing.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "CameraShake",
+                            "power": 0.9,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 8.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.294
+                }
+            ],
+            "m_waitAfter": 3.0,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/VolcanoColossus/Fury.json",
+            "m_cooldown": 15,
+            "m_hitNodes": [
+                "",
+                "",
+                ""
+            ],
+            "m_maxDistance": 40,
+            "m_minDistance": 6,
+            "m_minLV": 4,
+            "m_name": "Fury",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.289,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.526,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Magma_Eruption.efkefc"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Slam.wav"
+                        },
+                        {
+                            "p": 0.526,
+                            "type": "CameraShake",
+                            "power": 1.0,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 6.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.526,
+                    "m_moveStart": 0.289,
+                    "m_moveType": "LeapToTarget",
+                    "m_specialType": "",
+                    "m_warnStart": 0.289
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Cry.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Effect",
+                            "name": "EnemyAttack/Volcano/Colossus_FlameRing.efkefc"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/FlameRing.wav"
+                        },
+                        {
+                            "p": 0.559,
+                            "type": "CameraShake",
+                            "power": 0.9,
+                            "time": 0.6
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 8.5,
+                    "m_hitShape": "Circle",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.294
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.464,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Volcano/VolcanoColossus/Punch.wav"
+                        },
+                        {
+                            "p": 0.464,
+                            "type": "CameraShake",
+                            "power": 0.4,
+                            "time": 0.3
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        8.0,
+                        3.0,
+                        4.0
+                    ],
+                    "m_hitForward": 4.5,
+                    "m_hitRadius": 1.0,
+                    "m_hitShape": "Box",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.304
+                }
+            ],
+            "m_waitAfter": 4.0,
+            "m_weight": 1.5
+        }
+    ],
+    "version": 1
+}

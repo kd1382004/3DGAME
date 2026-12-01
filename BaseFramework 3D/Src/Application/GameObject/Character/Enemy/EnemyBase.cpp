@@ -1084,6 +1084,7 @@ AttackStepExtra EnemyBase::StepExtraFromJson(const nlohmann::json& _j)
 	extra.m_aimLockEnd = _j.value("m_aimLockEnd", extra.m_aimLockEnd);
 	extra.m_moveStart = _j.value("m_moveStart", extra.m_moveStart);
 	extra.m_moveEnd = _j.value("m_moveEnd", extra.m_moveEnd);
+	extra.m_leapStopDistance = _j.value("m_leapStopDistance", extra.m_leapStopDistance);
 	extra.m_cancelRootMotion = _j.value("m_cancelRootMotion", extra.m_cancelRootMotion);
 
 	// 当たり判定の形
@@ -1258,7 +1259,9 @@ void EnemyBase::StartStep(int _stepIndex)
 	//段のアニメに切り替える
 	if (m_spAnimator && m_spCharaModel)
 	{
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(step->m_animeName), 0.1f, false);
+		//連続攻撃で同じアニメが続くときも、必ず最初から再生し直す
+		//(やり直さないと前の段の途中から続きになり、進行度が最初から終盤になる。突進なら一瞬で着地点へ飛んで見える)
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(step->m_animeName), 0.1f, false, true);
 	}
 
 	//イベントを「まだ出していない」に戻す
@@ -1266,7 +1269,7 @@ void EnemyBase::StartStep(int _stepIndex)
 
 	//飛びかかりの始まりと着地点
 	m_leapStartPos = m_pos;
-	m_leapTargetPos = m_playerPos;
+	m_leapTargetPos = CalcLeapTargetPos(extra);
 
 	//前の段の当たり判定が残っていたら消して、新しく作る
 	//(段ごとに作り直すと「もう当てた」がリセットされて、連撃が全部当たる)
@@ -1499,6 +1502,23 @@ void EnemyBase::UpdateStepEvents(float _progress)
 	}
 }
 
+Math::Vector3 EnemyBase::CalcLeapTargetPos(const AttackStepExtra* _extra) const
+{
+	//止まる距離が無ければ、プレイヤーの位置そのもの(飛びかかり)
+	if (!_extra || _extra->m_leapStopDistance <= 0.0f) { return m_playerPos; }
+
+	//突進：跳んだ位置からプレイヤーへの向きで、プレイヤーの手前 m_leapStopDistance で止まる
+	Math::Vector3 dir = m_playerPos - m_leapStartPos;
+	dir.y = 0;
+	const float length = dir.Length();
+	if (length <= _extra->m_leapStopDistance) { return m_leapStartPos; }
+
+	dir /= length;
+	Math::Vector3 target = m_playerPos - dir * _extra->m_leapStopDistance;
+	target.y = m_playerPos.y;
+	return target;
+}
+
 void EnemyBase::UpdateStepLeap(float _progress)
 {
 	const AttackStepExtra* extra = GetNowStepExtra();
@@ -1507,7 +1527,7 @@ void EnemyBase::UpdateStepLeap(float _progress)
 	//m_aimLockEnd までは、着地点をプレイヤーに合わせ続ける
 	if (_progress < extra->m_aimLockEnd)
 	{
-		m_leapTargetPos = m_playerPos;
+		m_leapTargetPos = CalcLeapTargetPos(extra);
 	}
 
 	//m_moveStart〜m_moveEnd の間に、跳んだ位置から着地点へ動く(高さは重力に任せる)

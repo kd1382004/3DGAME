@@ -52,8 +52,8 @@ void PressBot::Init()
 					_spSE->SetCurveDistanceScaler(25.0f);
 				}
 			};
-		loadSE(m_spWalk3DSE, "Asset/Sound/SE/Enemy/Robot/PressBot/Walk.wav");
-		loadSE(m_spCrying3DSE, "Asset/Sound/SE/Enemy/Robot/PressBot/Cry.wav");
+		loadSE(m_spWalk3DSE, GetWalkSEPath());
+		loadSE(m_spCrying3DSE, GetCrySEPath());
 	}
 
 	m_playerChaseDir = 3;

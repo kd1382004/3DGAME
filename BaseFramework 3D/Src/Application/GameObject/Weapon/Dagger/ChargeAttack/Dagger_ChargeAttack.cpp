@@ -116,6 +116,9 @@ void Dagger_ChargeAttack::Update()
 				results.empty() ? nullptr : &results.front().m_hitPos	// 当たった位置
 			);
 
+			// 溜め攻撃(大技)なので大きく止める(何体に当たっても長い方が残る)
+			DeltaTime::Instance().HitStop(0.15f);
+
 			// 当たったら弱く揺らす（何体に当たっても、強い揺れは上書きしない）
 			if (std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock())
 			{

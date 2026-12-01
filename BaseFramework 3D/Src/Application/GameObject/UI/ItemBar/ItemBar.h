@@ -56,7 +56,7 @@ private:
 	static constexpr int kSideNum = 1;
 
 	//使うキー
-	static constexpr int kUseKey = 'F';
+	static constexpr int kUseKey = 'R';
 
 	//使ったときにはねる時間(秒)
 	static constexpr float kPopTime = 0.25f;

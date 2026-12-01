@@ -331,7 +331,7 @@ void GameScene::Init()
 	spTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
 	spUIBase2->SetTex(spTex);
 	spUIBase2->Set2DPos({ 580, 300 });
-	spUIBase2->SetDrawKey(VK_TAB);
+	spUIBase2->SetDrawKey('B');
 	spUIBase2->SetDrawKeyPos(DrawKeyPos_Bot);
 	spUIBase2->SetDrawFlg(true);
 	m_spUIManager->AddUIObj(spUIBase2);

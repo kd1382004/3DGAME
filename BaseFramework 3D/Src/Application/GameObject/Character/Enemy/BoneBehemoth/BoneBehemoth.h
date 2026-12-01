@@ -27,4 +27,8 @@ protected:
 
 	//使うモデルのパス
 	std::string GetModelPath() const override { return "Asset/Models/Character/Enemy/Mausoleum/BoneBehemoth/BoneBehemoth.gltf"; }
+
+	//専用の効果音
+	std::string GetWalkSEPath() const override { return "Asset/Sound/SE/Enemy/Mausoleum/BoneBehemoth/Walk.wav"; }
+	std::string GetCrySEPath() const override { return "Asset/Sound/SE/Enemy/Mausoleum/BoneBehemoth/Cry.wav"; }
 };

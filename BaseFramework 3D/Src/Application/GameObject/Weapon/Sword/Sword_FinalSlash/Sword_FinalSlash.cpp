@@ -337,7 +337,8 @@ void Sword_FinalSlash::Burst()
 
 	if (hitFlg)
 	{
-		DeltaTime::Instance().HitStop(0.06);
+		//必殺技なので大きく止める
+		DeltaTime::Instance().HitStop(0.25);
 	}
 
 	// 弾けた瞬間に画面を大きく揺らす（当たらなくても揺らす）

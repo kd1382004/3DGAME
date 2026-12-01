@@ -58,6 +58,12 @@ protected:
 	//使うモデルのパス(同じ骨・アニメーションで見た目だけ違う敵を作るときに、子クラスで上書きする)
 	virtual std::string GetModelPath() const { return "Asset/Models/Character/Enemy/Factory/Titan/Titan.gltf"; }
 
+	//効果音のパス(火山・霊廟の敵は子クラスで自分の音に上書きする)
+	//足音
+	virtual std::string GetWalkSEPath() const { return "Asset/Sound/SE/Enemy/Robot/Titan/Walk.wav"; }
+	//鳴き声
+	virtual std::string GetCrySEPath() const { return "Asset/Sound/SE/Enemy/Robot/Titan/Cry.wav"; }
+
 private:
 
 	//---- 型 ----

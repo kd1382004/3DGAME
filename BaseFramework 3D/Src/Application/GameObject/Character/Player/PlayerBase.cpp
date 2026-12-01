@@ -61,7 +61,7 @@ void PlayerBase::Init()
 
 	m_statusEditorName = "player";
 
-	LoadKeyConfig(m_keyConfigFilePath);
+	//LoadKeyConfig(m_keyConfigFilePath);
 	SaveKeyConfig(m_keyConfigFilePath);
 
 
@@ -315,7 +315,8 @@ void PlayerBase::PostUpdate()
 		Math::Vector3 pos = m_pos + Math::Vector3{ 0, 0.5f, 0 };
 
 		auto spEffect = m_wpAttackBoostEffect.lock();
-		if (!spEffect || !spEffect->IsPlaying())
+		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
+		if (!spEffect)
 		{
 			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
 			m_wpAttackBoostEffect = KdEffekseerManager::GetInstance().Play(
@@ -331,7 +332,8 @@ void PlayerBase::PostUpdate()
 		Math::Vector3 pos = m_pos + Math::Vector3{ 0, 0.5f, 0 };
 
 		auto spEffect = m_wpStaminaRegenBoostEffect.lock();
-		if (!spEffect || !spEffect->IsPlaying())
+		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
+		if (!spEffect)
 		{
 			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
 			m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
@@ -808,7 +810,7 @@ void PlayerBase::PlayAttackBoostEffect()
 	m_isAttackBoostActive = true;
 
 	auto spEffect = m_wpAttackBoostEffect.lock();
-	if (spEffect && spEffect->IsPlaying()) { return; }   // 再生中ならそのまま
+	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpAttackBoostEffect = KdEffekseerManager::GetInstance().Play(
 		"AttackBoost/AttackBoost.efkefc", m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
@@ -830,7 +832,7 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 	m_isStaminaRegenBoostActive = true;
 
 	auto spEffect = m_wpStaminaRegenBoostEffect.lock();
-	if (spEffect && spEffect->IsPlaying()) { return; }   // 再生中ならそのまま
+	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
 		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);

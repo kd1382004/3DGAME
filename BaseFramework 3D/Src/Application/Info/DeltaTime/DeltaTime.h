@@ -28,6 +28,14 @@ public:
 			m_hitStopTimer -= m_realDeltaTime;
 			m_gameDeltaTime = 0.0f;
 		}
+		else if (m_hitRecoverTimer > 0.0f)
+		{
+			// 止まった後、いきなり元の速さに戻さず、遅い速さから少しずつ戻す
+			m_hitRecoverTimer -= m_realDeltaTime;
+			const float rate = 1.0f - std::max(m_hitRecoverTimer, 0.0f) / m_hitRecoverLength;	// 0→1
+			const float speed = kHitRecoverStartSpeed + (1.0f - kHitRecoverStartSpeed) * rate * rate;
+			m_gameDeltaTime = m_realDeltaTime * m_timeScale * speed;
+		}
 		else
 		{
 			m_gameDeltaTime = m_realDeltaTime * m_timeScale;
@@ -68,6 +76,14 @@ public:
 	{
 		// 今のヒットストップより短いなら上書きしない（とどめの長い止まりを、次の弱い当たりで縮めない）
 		m_hitStopTimer = std::max(m_hitStopTimer, _duration);
+
+		// 止まった後の戻り(止めた長さに合わせる。長く止めたほど、ゆっくり戻す)
+		const float recover = std::min(_duration * kHitRecoverRate, kHitRecoverMax);
+		if (recover > m_hitRecoverLength || m_hitRecoverTimer <= 0.0f)
+		{
+			m_hitRecoverLength = recover;
+		}
+		m_hitRecoverTimer = m_hitRecoverLength;
 	}
 
 	//---- シングルトン ----
@@ -94,6 +110,17 @@ private:
 
 	//ヒットストップの残り時間(秒)
 	float m_hitStopTimer = 0.0f;
+
+	//ヒットストップの後、元の速さへ戻るまでの残り時間と長さ(秒)
+	float m_hitRecoverTimer = 0.0f;
+	float m_hitRecoverLength = 0.0f;
+
+	//戻り始めの速さ(0.3なら3割の速さから戻る)
+	static constexpr float kHitRecoverStartSpeed = 0.3f;
+	//止めた長さの何倍かけて戻すか
+	static constexpr float kHitRecoverRate = 0.8f;
+	//戻りにかける時間の上限(秒)
+	static constexpr float kHitRecoverMax = 0.12f;
 	float m_maxDelta = 0.033f; // 最大33ms
 
 	//実際のデルタタイム(秒)

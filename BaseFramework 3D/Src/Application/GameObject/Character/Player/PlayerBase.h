@@ -62,15 +62,14 @@ struct ActionKeyConfig
 	int m_attack = VK_LBUTTON;
 
 	//インタラクト
-	int m_interact = 'E';
-
+	int m_interact = 'F';
 
 	//ロックオン(する・外す)
-	int m_lockOn = 'Q';
+	int m_lockOn = VK_TAB;
 
 	//ロックオンの切り替え(左・右)
-	int m_lockOnLeft = 'Z';
-	int m_lockOnRight = 'C';
+	int m_lockOnLeft = 'Q';
+	int m_lockOnRight = 'E';
 };
 
 struct Inventory;

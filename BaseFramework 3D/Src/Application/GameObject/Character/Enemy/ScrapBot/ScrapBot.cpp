@@ -50,7 +50,7 @@ void ScrapBot::Init()
 
 		if (!m_spWalk3DSE)
 		{
-			m_spWalk3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Robot/ScrapBot/Walk.wav", m_pos, false);
+			m_spWalk3DSE = KdAudioManager::Instance().Play3D(GetWalkSEPath(), m_pos, false);
 			if (m_spWalk3DSE)
 			{
 				m_spWalk3DSE->Stop();
@@ -60,18 +60,18 @@ void ScrapBot::Init()
 		if (!m_spDash3DSE)
 		{
 			// 走る音（ゴブリンの足音のピッチを上げて走る音にする）
-			m_spDash3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Robot/ScrapBot/Run.wav", m_pos, false);
+			m_spDash3DSE = KdAudioManager::Instance().Play3D(GetRunSEPath(), m_pos, false);
 			if (m_spDash3DSE)
 			{
 				m_spDash3DSE->Stop();
-				m_spDash3DSE->SetPitch(0.4f);
+				m_spDash3DSE->SetPitch(GetRunSEPitch());
 				m_spDash3DSE->SetCurveDistanceScaler(20.0f);
 			}
 		}
 		if (!m_spCrying3DSE)
 		{
 			// 攻撃時の叫び声SE
-			m_spCrying3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Robot/ScrapBot/Cry.wav", m_pos, false);
+			m_spCrying3DSE = KdAudioManager::Instance().Play3D(GetCrySEPath(), m_pos, false);
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();

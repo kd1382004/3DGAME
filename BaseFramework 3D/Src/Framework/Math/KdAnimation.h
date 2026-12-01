@@ -91,9 +91,10 @@ public:
 	}
 
 
-	void CrossFade(const std::shared_ptr<KdAnimationData>& next, float fadeSec, bool isLoop = true)
+	// _forceRestart : 同じモーションでも最初からやり直す(敵の連続攻撃で同じアニメを続けて出すとき用)
+	void CrossFade(const std::shared_ptr<KdAnimationData>& next, float fadeSec, bool isLoop = true, bool _forceRestart = false)
 	{
-		if (m_spAnimation == next) { return; } // 同じモーションなら何もしない
+		if (m_spAnimation == next && !_forceRestart) { return; } // 同じモーションなら何もしない
 		m_spPrevAnimation = m_spAnimation;
 		m_prevTime = m_time;
 		m_prevIsLoop = m_isLoop;

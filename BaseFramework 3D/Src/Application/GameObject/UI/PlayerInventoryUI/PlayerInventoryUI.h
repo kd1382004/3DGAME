@@ -178,4 +178,7 @@ private:
 
 	//どのInventoryにするか
 	void InventoryTypeChangeUpdate();
+
+
+	int m_openKey = 'B';
 };
