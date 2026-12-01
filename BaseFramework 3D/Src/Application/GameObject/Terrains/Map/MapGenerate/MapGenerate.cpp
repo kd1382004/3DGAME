@@ -46,6 +46,9 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 {
 	m_chunks.clear();
 
+	//階層の深さから通路の複雑さを決める(奥ほど輪・T字路・寄り道が増え、直線が短くなる)
+	UpdateComplexityByDepth();
+
 	if (_roomNum <= kMinRoomNum)
 	{
 		_roomNum = kMinRoomNum;
@@ -187,7 +190,7 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 		//////////////////////////////////////////
 		// T字路
 		// 輪の辺の一部を、部屋Bそのものではなく「部屋Bから出ている別の通路の途中」につなぐ
-		if (p.m_isLoop && !p.m_a.m_isDummy && KdRandom::GetInt(1, 100) <= kTJunctionRate)
+		if (p.m_isLoop && !p.m_a.m_isDummy && KdRandom::GetInt(1, 100) <= m_tJunctionRate)
 		{
 			// 合流先の候補を集める
 			std::vector<std::pair<int, int>> tCandidateList;
@@ -1056,6 +1059,24 @@ void MapGenerate::LoadModelByMapType(MapType _type)
 //===================================================
 // 設定ファイル
 //===================================================
+//階層の深さ(0～kComplexityDepthMax)から通路の複雑さを線形補間で決める
+void MapGenerate::UpdateComplexityByDepth()
+{
+	int depth = std::clamp(m_floorDepth, 0, kComplexityDepthMax);
+	float t = (kComplexityDepthMax == 0) ? 1.0f
+		: static_cast<float>(depth) / static_cast<float>(kComplexityDepthMax);
+
+	auto lerpInt = [](int _shallow, int _deep, float _t) {
+		return static_cast<int>(std::round(_shallow + (_deep - _shallow) * _t));
+	};
+
+	m_loopRatio = kLoopRatioShallow + (kLoopRatioDeep - kLoopRatioShallow) * t;
+	m_tJunctionRate = lerpInt(kTJunctionRateShallow, kTJunctionRateDeep, t);
+	m_wiggleBumpRate = lerpInt(kWiggleBumpRateShallow, kWiggleBumpRateDeep, t);
+	m_wiggleBumpMax = lerpInt(kWiggleBumpMaxShallow, kWiggleBumpMaxDeep, t);
+	m_wiggleSegMax = lerpInt(kWiggleSegMaxShallow, kWiggleSegMaxDeep, t);
+}
+
 void MapGenerate::LoadRoomSize(std::string _filePath)
 {
 	std::ifstream ifs(_filePath);
@@ -1649,7 +1670,7 @@ std::vector<ConnectPair> MapGenerate::GetRoomConnectionPairs(const std::vector<R
 	}
 
 	//足す輪の数と、輪の辺を足したノードの印
-	int loopAddNum = std::max(1, static_cast<int>(std::round(_nodeList.size() * kLoopRatio)));
+	int loopAddNum = std::max(1, static_cast<int>(std::round(_nodeList.size() * m_loopRatio)));
 	std::vector<bool> loopUsedFlg(_nodeList.size(), false);
 	int loopCount = 0;
 
@@ -1926,7 +1947,8 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 
 	// 無限ループ防止
 	int guard = 0;
-	int guardMax = 50;
+	//深い階ほど曲がり角が増えるので、上限も深さに合わせて増やす
+	int guardMax = 50 + m_floorDepth * 10;
 
 	// runEndPos まで、横と縦を交互にランダムな長さで進む(階段状)
 	while (guard < guardMax)
@@ -1948,12 +1970,12 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 			int remOther = moveX ? std::abs(diffY) : std::abs(diffX);
 
 			// まっすぐ並んだときの寄り道(少し進む → 横へずれる → 進む → 元の列に戻る)
-			if (remOther >= kWiggleMinRun * 3 && KdRandom::GetInt(1, 100) <= kWiggleBumpRate)
+			if (remOther >= kWiggleMinRun * 3 && KdRandom::GetInt(1, 100) <= m_wiggleBumpRate)
 			{
 				int step = KdRandom::GetInt(kWiggleMinRun, remOther - kWiggleMinRun * 2);
 
 				// ずれる量と向き(左右または上下どちらか)
-				int bump = KdRandom::GetInt(1, kWiggleBumpMax);
+				int bump = KdRandom::GetInt(1, m_wiggleBumpMax);
 				if (KdRandom::GetInt(0, 1) == 0) { bump = -bump; }
 
 				if (moveX)
@@ -2004,7 +2026,10 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 		}
 		else
 		{
-			n = KdRandom::GetInt(kWiggleMinRun, rem - kWiggleMinRun);
+			//深い階ほど直線を短く切って、曲がり角の数を増やす
+			int nMax = std::min(rem - kWiggleMinRun, m_wiggleSegMax);
+			if (nMax < kWiggleMinRun) { nMax = kWiggleMinRun; }
+			n = KdRandom::GetInt(kWiggleMinRun, nMax);
 		}
 		// (C) n マス進んで、番を交代する
 

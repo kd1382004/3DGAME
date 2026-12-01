@@ -219,7 +219,7 @@ public:
 	//_mapSize			...マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
 	//_roomNum			...部屋の最大個数
 	//_type				...マップの種類
-	void GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _type);
+	void GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _type, int _floorDepth = 0); // _floorDepth: 階層の深さ(0=1階層目、奥ほど通路が複雑になる)
 
 	//_mapSize			...マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
 	//_type				...マップの種類

@@ -57,58 +57,58 @@
     },
     "sword": {
         "attack": {
-            "Lv": 4,
-            "nextLvNum": 3,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 36
+            "Lv": 10,
+            "nextLvNum": 6,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 217
         },
         "body": {
             "Lv": 1,
             "nextLvNum": 2,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 36
+            "strengtheningItemNum": 217
         },
         "characteristic": {
-            "Lv": 2,
-            "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "Lv": 3,
+            "nextLvNum": 11,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 22
         },
         "characteristic1": {
-            "Lv": 5,
-            "nextLvNum": 9,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "Lv": 10,
+            "nextLvNum": 13,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 22
         },
         "characteristic2": {
-            "Lv": 3,
-            "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "Lv": 10,
+            "nextLvNum": 13,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 22
         },
         "characteristic3": {
-            "Lv": 2,
-            "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "Lv": 10,
+            "nextLvNum": 13,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 22
         },
         "chargeTime": {
-            "Lv": 1,
-            "nextLvNum": 3,
+            "Lv": 0,
+            "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 36
+            "strengtheningItemNum": 217
         },
         "defenseIgnore": {
             "Lv": 10,
             "nextLvNum": 6,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 36
+            "strengtheningItemNum": 217
         },
         "stamina": {
             "Lv": 0,
             "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 36
+            "strengtheningItemNum": 217
         }
     }
 }

@@ -15,7 +15,7 @@
         {
             "id": 0,
             "name": "InstantHealPotion",
-            "stock": 1
+            "stock": 21
         },
         {
             "id": 1,
@@ -30,7 +30,7 @@
         {
             "id": 3,
             "name": "StaminaMaxUPPotion",
-            "stock": 1
+            "stock": 9
         },
         {
             "id": 4,

@@ -48,7 +48,6 @@
 #include"../../GameObject/UI/ItemBar/ItemBar.h"																		//アイテムバー
 #include"../../GameObject/UI/FloorTitleUI/FloorTitleUI.h"
 #include"../../GameObject/UI/FloorNumUI/FloorNumUI.h"
-#include"../../GameObject/UI/LockOnUI/LockOnUI.h"																	//ロックオンの照準
 
 //---- エディター ----
 #include"../../Editor/CharaStatusEditor/CharaStatusEditor.h"														//キャラステータス編集エディター
@@ -59,9 +58,6 @@
 #include"../../Info/FadeDraw/FadeDraw.h"																			//画面フェードの描画
 #include"../../../Application/Info/DebugInfo/DebugInfo.h"															//デバッグ用の状態
 #include"../../Info/SE/SEPlayer.h"																			//効果音
-
-//---- 標準ライブラリ ----
-#include <ctime>																									//時刻
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -331,7 +327,7 @@ void GameScene::Init()
 	spTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
 	spUIBase2->SetTex(spTex);
 	spUIBase2->Set2DPos({ 580, 300 });
-	spUIBase2->SetDrawKey('B');
+	spUIBase2->SetDrawKey(VK_TAB);
 	spUIBase2->SetDrawKeyPos(DrawKeyPos_Bot);
 	spUIBase2->SetDrawFlg(true);
 	m_spUIManager->AddUIObj(spUIBase2);
@@ -346,13 +342,6 @@ void GameScene::Init()
 	spFloorNumUI->SetGameScene(self);
 	m_spUIManager->AddUIObj(spFloorNumUI);
 
-	//ロックオンの照準
-	std::shared_ptr<LockOnUI> spLockOnUI = std::make_shared<LockOnUI>();
-	spLockOnUI->Init();
-	spLockOnUI->SetPlayer(m_spPlayer);
-	spLockOnUI->SetCamera(m_spCamera);
-	m_spUIManager->AddUIObj(spLockOnUI);
-
 	/////////////////////////////////////////
 	//プレイヤーにセット
 	/////////////////////////////////////////
@@ -364,10 +353,6 @@ void GameScene::Init()
 	m_spPlayer->SetHitDamage(spHitDamage);
 	m_spPlayer->SetAccessoryManager(spAccessoryManager);
 	m_spPlayer->GetPlayerBuffManager()->SetPlayer(m_spPlayer);
-
-	//ロックオン
-	m_spPlayer->WorkLockOn().SetEnemyManager(m_spEnemyManager);
-	m_spPlayer->WorkLockOn().SetCamera(m_spCamera);
 
 	/////////////////////////////////////////
 	//敵にセット
@@ -591,10 +576,6 @@ void GameScene::GenerateMap()
 	if (!m_spCamera) { return; }
 	if (!m_spUIManager) { return; }
 
-	//前の階の敵を狙ったままにしない
-	m_spPlayer->WorkLockOn().Release();
-	m_spCamera->SetLockOnTarget(nullptr);
-
 	//全effect停止
 	KdEffekseerManager::GetInstance().StopAllEffect();
 
@@ -714,7 +695,7 @@ void GameScene::GenerateMap()
 			m_spGameBGM->Play(true);
 		}
 
-		m_spMapManager->GenerateMap({ (float)mapSizeX,(float)mapSizeY }, roomCount, m_mapType);
+		m_spMapManager->GenerateMap({ (float)mapSizeX,(float)mapSizeY }, roomCount, m_mapType, m_mapGenerateDisplayFloor); 
 
 		SceneManager::Instance().SetFogEnable(true);
 		SceneManager::Instance().SetDefaultAmbient();

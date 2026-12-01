@@ -482,7 +482,7 @@ void MapManager::MapHitEnemy(const std::shared_ptr<EnemyBase>& _spObj)
 	MapHit(_spObj);
 }
 
-void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapType)
+void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapType, int _floorDepth)
 {
 	m_chunks.clear();
 	m_mapObj.clear();
@@ -496,6 +496,7 @@ void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapT
 	LoadModelByMapType(_mapType);
 
 	m_spMapGenerate->SetMapObjManager(m_wpMapObjManager.lock());
+	m_spMapGenerate->SetFloorDepth(_floorDepth);
 
 	//敵が歩ける一覧
 	std::vector<std::vector<bool>> mapData;

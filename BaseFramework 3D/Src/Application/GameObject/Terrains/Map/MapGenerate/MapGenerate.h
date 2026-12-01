@@ -258,6 +258,11 @@ public:
 	// _spCamera ... カメラ
 	void SetCamera(std::shared_ptr<CameraBase> _spCamera) { m_wpCamera = _spCamera; }
 
+	//階層の深さをセット(0=1階層目。奥ほど通路が複雑になる)
+	//GameScene の m_mapGenerateDisplayFloor(0～9で頭打ち) をそのまま渡す想定
+	// _floorDepth ... 階層の深さ(範囲外は kComplexityDepthMax で頭打ち)
+	void SetFloorDepth(int _floorDepth) { m_floorDepth = std::clamp(_floorDepth, 0, kComplexityDepthMax); }
+
 	//マップの種類に合わせたモデルを読み込んでセットする
 	// _type ... マップの種類
 	void LoadModelByMapType(MapType _type);
@@ -315,7 +320,7 @@ private:
 	//---- 小さな輪 ----
 
 	//部屋＋交差点の数に対して、足す輪の数の割合
-	static constexpr float kLoopRatio = 0.25f;
+	static constexpr float kLoopRatio = 0.25f;	// ※未使用(下の階層版 kLoopRatioShallow/Deep に移行)
 
 	//木の上で何本の通路をたどれば行ける2部屋までを、輪の候補にするか
 	//3なら2×2区画の四角い輪になる
@@ -327,10 +332,10 @@ private:
 	static const int kWiggleMinRun = 2;
 
 	//部屋がまっすぐ並んでいるときに、わざと寄り道する確率(%)
-	static const int kWiggleBumpRate = 70;
+	static const int kWiggleBumpRate = 70;	// ※未使用(階層版に移行)
 
 	//寄り道で横にずれる最大マス数
-	static const int kWiggleBumpMax = 5;
+	static const int kWiggleBumpMax = 5;	// ※未使用(階層版に移行)
 
 	//出口・入口の位置を選び直す最大回数
 	static const int kEdgeRetryMax = 10;
@@ -338,13 +343,36 @@ private:
 	//---- T字路 ----
 
 	//輪の辺をT字路にする確率(%)
-	static const int kTJunctionRate = 60;
+	static const int kTJunctionRate = 60;	// ※未使用(階層版に移行)
 
 	//T字路の合流点を、どの部屋からも何マス以上離すか
 	static const int kTMinFromRoom = 3;
 
 	//T字路の合流点を、部屋Aの中心から何マス以上離すか
 	static const int kTMinDistFromA = 6;
+
+	//---- 通路の複雑さ(階層で変える) ----
+
+	//複雑さが最大になる深さ(GameScene の m_mapGenerateDisplayFloorMax と同じ9)
+	static const int kComplexityDepthMax = 9;
+
+	//浅い階(深さ0) → 深い階(深さ kComplexityDepthMax) の値。間は線形に補間する
+	//輪の割合
+	static constexpr float kLoopRatioShallow = 0.10f;
+	static constexpr float kLoopRatioDeep = 0.50f;
+	//T字路にする確率(%)
+	static const int kTJunctionRateShallow = 20;
+	static const int kTJunctionRateDeep = 90;
+	//まっすぐ並んだときの寄り道確率(%)
+	static const int kWiggleBumpRateShallow = 30;
+	static const int kWiggleBumpRateDeep = 95;
+	//寄り道で横にずれる最大マス数
+	static const int kWiggleBumpMaxShallow = 2;
+	static const int kWiggleBumpMaxDeep = 8;
+	//通路の直線1本の最大マス数(深いほど短くして曲がり角を増やす)
+	//kWiggleMinRun*2 (=4) より小さくしないこと。坂を置く直線が足りなくなる
+	static const int kWiggleSegMaxShallow = 12;
+	static const int kWiggleSegMaxDeep = 4;
 
 	//////////////////////////////////////////////////////
 	// 中で使う構造体
@@ -424,6 +452,21 @@ private:
 	//trueのときだけ、つなぐ候補を隣の区画どうしに絞る
 	bool m_isAreaLayout = true;
 
+	//---- 通路の複雑さ(今回の生成分。SetFloorDepth → UpdateComplexityByDepth で決まる) ----
+
+	//階層の深さ(0=1階層目)
+	int m_floorDepth = 0;
+	//輪の割合(元 kLoopRatio の階層版)
+	float m_loopRatio = kLoopRatioShallow;
+	//T字路にする確率(%)(元 kTJunctionRate の階層版)
+	int m_tJunctionRate = kTJunctionRateShallow;
+	//寄り道確率(%)(元 kWiggleBumpRate の階層版)
+	int m_wiggleBumpRate = kWiggleBumpRateShallow;
+	//寄り道で横にずれる最大マス数(元 kWiggleBumpMax の階層版)
+	int m_wiggleBumpMax = kWiggleBumpMaxShallow;
+	//通路の直線1本の最大マス数
+	int m_wiggleSegMax = kWiggleSegMaxShallow;
+
 	//---- 区画 ----
 
 	//今回の生成での横の区画数(Generateのたびに計算する)
@@ -492,6 +535,10 @@ private:
 	//////////////////////////////////////////////////////
 
 	//---- 設定ファイル ----
+
+	//階層の深さから、今回の通路の複雑さ(m_loopRatio など)を決める
+	//Generate の先頭で呼ぶ。再生成(Generate の再帰)でも同じ深さで計算し直すだけなので安全
+	void UpdateComplexityByDepth();
 
 	//部屋のサイズをファイルから読み込む
 	// _filePath ... 読み込むファイルのパス
