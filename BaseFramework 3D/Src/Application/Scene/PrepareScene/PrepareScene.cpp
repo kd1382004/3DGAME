@@ -309,10 +309,6 @@ void PrepareScene::Event()
 		}
 		return;
 	}
-	if (GetAsyncKeyState(VK_RETURN) & 0x8000)
-	{
-		DebugInfo::Instance().SetSceneManagerImGUIFlg(true);
-	}
 
 	// TABでタブ切り替え
 	if (KeyInfo::Instance().GetValidKeyPush(VK_TAB, true, true))

@@ -202,7 +202,7 @@ void Giant::DrawLit()
 
 		//モデルが暗すぎるため無理やり明るく
 		Math::Color color = { 5,5,5,1 };
-		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, color);
+		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(color));
 
 
 		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);

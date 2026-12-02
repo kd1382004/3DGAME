@@ -343,6 +343,18 @@ protected:
 	//gltf の発光(emissiveFactor × 発光テクスチャ)にかかる。工場のロボットは 1 にする
 	Math::Vector3 m_drawEmissive = Math::Vector3::Zero;
 
+	//---- ヒットフラッシュ(攻撃が当たった瞬間に体を白く光らせる) ----
+
+	//光っている残り時間(秒)
+	float m_hitFlashTimer = 0.0f;
+
+	//光る時間(秒)。ヒットストップ中はゲーム内の時間が止まるので、その間は一番明るいまま
+	float m_hitFlashTime = 0.05f;
+
+	//光る強さ(色の倍率にこの値を足す。0 なら光らない)
+	float m_hitFlashPower = 3.0f;
+
+
 	//アニメーション
 	std::shared_ptr<KdAnimator>	m_spAnimator = nullptr;
 
@@ -466,6 +478,17 @@ protected:
 
 	//ふっとばしの更新
 	void UpdateKnockback();
+
+	//ヒットフラッシュを始める(攻撃が当たったときに呼ぶ)
+	void StartHitFlash() { m_hitFlashTimer = m_hitFlashTime; }
+
+	//ヒットフラッシュの残り時間を減らす
+	void UpdateHitFlash();
+
+	//ヒットフラッシュを掛けた描画の色を返す(光っていなければ _baseColor のまま)
+	// _baseColor ... 普段の描画の色
+	//戻り値 ... 描画に使う色
+	Math::Color GetHitFlashColor(const Math::Color& _baseColor)const;
 
 	//スイープ判定
 	//当たったかどうかを返す(座標の補正もおこなっている)

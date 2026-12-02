@@ -59,7 +59,7 @@ private:
 
 	//---------- クイックスロット(画面下のアイテムバー)への登録 ----------
 	// 選んでいるアイテムをクイックスロットに登録・解除するキー
-	int  m_slotSetKey = 'F';
+	int  m_slotSetKey = 'R';
 
 	// 「登録する」の画像
 	std::shared_ptr<KdTexture> m_spSlotRegisterTex;

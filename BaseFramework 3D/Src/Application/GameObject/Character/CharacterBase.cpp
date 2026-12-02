@@ -32,6 +32,7 @@ void CharacterBase::Update()
 //更新後の処理
 void CharacterBase::PostUpdate()
 {
+	UpdateHitFlash();
 	CollisionUpdate();
 }
 
@@ -54,13 +55,41 @@ void CharacterBase::DrawLit()
 	{
 		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
 		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
-
-		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, kWhiteColor, m_drawEmissive);
-
+		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(kWhiteColor), m_drawEmissive);
 		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
 		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
 	}
 }
+
+//ヒットフラッシュの残り時間を減らす
+void CharacterBase::UpdateHitFlash()
+{
+	if (m_hitFlashTimer <= 0.0f) { return; }
+
+	//ゲーム内の時間で減らす(ヒットストップ中は止まって、光ったままになる)
+	m_hitFlashTimer -= DeltaTime::Instance().GetGameDeltaTime();
+	if (m_hitFlashTimer < 0.0f)
+	{
+		m_hitFlashTimer = 0.0f;
+	}
+}
+
+//ヒットフラッシュを掛けた描画の色を返す
+// _baseColor ... 普段の描画の色
+//戻り値 ... 描画に使う色
+Math::Color CharacterBase::GetHitFlashColor(const Math::Color& _baseColor) const
+{
+	if (m_hitFlashTimer <= 0.0f || m_hitFlashTime <= 0.0f) { return _baseColor; }
+
+	//1(当たった瞬間) → 0(光り終わり)
+	const float t = m_hitFlashTimer / m_hitFlashTime;
+
+	//最初は強く、すっと消える
+	const float rate = 1.0f + m_hitFlashPower * t * t;
+
+	return Math::Color(_baseColor.x * rate, _baseColor.y * rate, _baseColor.z * rate, _baseColor.w);
+}
+
 
 //ステータスを編集するImGui
 void CharacterBase::ImGUI()
@@ -150,6 +179,8 @@ void CharacterBase::AddMaxStamina(float _boost)
 		spStaminaGauge->SetMaxStamina(m_status.m_stamina.m_staminaMax);
 	}
 }
+
+
 
 //=============================================
 // その他の処理
@@ -332,6 +363,12 @@ void CharacterBase::CameraShakeAt(const Math::Vector3& _pos, float _time, float 
 void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
 	if (m_isDead) { return; }
+
+	// 敵は当たった瞬間に白く光る(とどめの一撃でも光る)
+	if (!IsPlayer())
+	{
+		StartHitFlash();
+	}
 
 	// ダメージ処理
 	float damage= DamageCalculationFormula(_damage, _ignoreRate);

@@ -421,14 +421,9 @@ void TitleScene::Init()
 	spDrawTex->Init();
 	spDrawTex->Set2DPos({ 0,200 });
 
-	spDrawTex->LoadTex("Asset/Textures/Tite/紅フードと不思議の迷宮.png");
+	spDrawTex->LoadTex("Asset/Textures/Tite/TitelName.png");
 	spUIManager->AddUIObj(spDrawTex);
 
-
-	//std::shared_ptr<VOLUI>spVOLUI = std::make_shared<VOLUI>();
-	//spVOLUI->Init();
-	//spVOLUI->SetVolPos({ 400,-300 });
-	//spUIManager->AddUIObj(spVOLUI);
 	/////////////////////////////////////////
 	m_spTitleMove->SetMapManager(m_spMapManager);
 	m_spTitleMove->SetCamera(m_spCamera);
@@ -479,20 +474,6 @@ void TitleScene::Init()
 //タイトル画面のオブジェクトを読み込んで並べる
 void TitleScene::SetObjectList()
 {
-	//nlohmann::json root;
-
-	//for (const auto& obj : m_objList) {
-	//	nlohmann::json item;
-	//	item["name"] = obj->GetObjName();
-	//	item["data_path"] = obj->GetFilePass();   // ここにファイルパスを入れる
-
-	//	root["objects"].push_back(item);
-	//}
-
-	//std::ofstream ofs("Asset/Data/ObjeData/TitelObjeData/TitelObjeListData/TitelObjeListData.json");
-	//ofs << root.dump(4);
-
-
 	nlohmann::json root;
 	std::ifstream ifs("Asset/Data/ObjeData/TitelObjeData/TitelObjeListData/TitelObjeListData.json");
 	ifs >> root;
@@ -532,11 +513,6 @@ void TitleScene::Event()
 	ApplyBGMVolume();
 
 	MouseInfo::Instance().SetMouseFreeFlg(true);
-
-	if (GetAsyncKeyState(VK_RETURN) & 0x8000)
-	{
-		DebugInfo::Instance().SetSceneManagerImGUIFlg(true);
-	}
 
 	if (!m_spMapManager) { return; }
 	if (!m_spTitleMove) { return; }

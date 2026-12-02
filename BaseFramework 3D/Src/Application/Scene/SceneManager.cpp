@@ -28,6 +28,13 @@ void SceneManager::PreUpdate()
 		ChangeScene(m_nextSceneType);
 	}
 
+
+	//ImGUIを開く
+	if (GetAsyncKeyState(VK_RETURN) & 0x8000)
+	{
+		DebugInfo::Instance().SetSceneManagerImGUIFlg(true);
+	}
+
 	if (DebugInfo::Instance().GetSceneManagerImGUIFlg())
 	{
 		return;
@@ -35,6 +42,7 @@ void SceneManager::PreUpdate()
 
 	if (!m_spCurrentScene) { return; }
 	m_spCurrentScene->PreUpdate();
+
 }
 
 //今のシーンの更新

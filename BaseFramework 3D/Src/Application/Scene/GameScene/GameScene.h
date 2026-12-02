@@ -262,6 +262,14 @@ private:
 	//ImGuiで開けるエディタの一覧
 	std::vector<EditorEntry> m_editors;
 
+	//---- デバッグ(ImGui) ----
+
+	//無敵にしているか
+	bool m_debugGodModeFlg = false;
+
+	//ミニマップを全部見せるか(trueの間は次の階も最初から全部見せる)
+	bool m_debugMinimapRevealAllFlg = false;
+
 	//---- その他の処理 ----
 
 	//シーンのイベント(毎フレーム)
@@ -272,4 +280,7 @@ private:
 
 	//階の切り替え演出を進める(Event から毎フレーム呼ぶ)
 	void UpdateFloorChange();
+
+	//デバッグ用のImGui(プレイヤー・階層・敵などを直接いじる)
+	void DebugImGUI();
 };

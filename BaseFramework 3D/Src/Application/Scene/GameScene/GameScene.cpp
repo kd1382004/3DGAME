@@ -23,6 +23,7 @@
 #include"../../GameObject/Accessory/AccessoryManager.h"																//アクセサリーの管理
 
 //---- 消費アイテム ----
+#include"../../GameObject/Consumable/ConsumableType.h"																//消費アイテムの種類
 #include"../../GameObject/Consumable/ConsumableUseController.h"															//消費アイテムの使用処理
 
 //---- マップ ----
@@ -104,6 +105,9 @@ void GameScene::ImGUI()
 	{
 		camera->ImGUI();
 	}
+
+	//デバッグ
+	DebugImGUI();
 
 	//ImGUI
 	if (ImGui::TreeNode(U8("階数")))
@@ -747,6 +751,12 @@ void GameScene::GenerateMap()
 	}
 
 
+	//デバッグ：ミニマップ全開放中なら新しい階も最初から全部見せる
+	if (m_debugMinimapRevealAllFlg)
+	{
+		m_spUIManager->SetMinimapRevealAll(true);
+	}
+
 	Math::Vector3 playerSpawn = m_spMapManager->GetPlayerSpawnPos();
 	m_spPlayer->SetPos(playerSpawn);
 
@@ -876,38 +886,6 @@ void GameScene::Event()
 	UpdateFloorChange();
 
 	////////////////////////////////////////////
-	//デバック
-	static bool reFlg = false;
-
-	if (GetAsyncKeyState('3') & 0x8000)
-	{
-
-		if (!reFlg)
-		{
-			RequestNextFloor();
-			reFlg = true;
-		}
-	}
-	else
-	{
-		reFlg = false;
-	}
-
-	if (GetAsyncKeyState('5') & 0x8000)
-	{
-		DebugInfo::Instance().SetSceneManagerImGUIFlg(true);
-	}
-
-	if (GetAsyncKeyState('6') & 0x8000)
-	{
-		DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
-	}
-
-
-	if (GetAsyncKeyState('7') & 0x8000)
-	{
-		ChangeResultScene();
-	}
 
 	//////////////////////////////////////////
 
@@ -1061,4 +1039,114 @@ void GameScene::UpdateFloorChange()
 		}
 		break;
 	}
+}
+
+//デバッグ用のImGui(プレイヤー・階層・敵などを直接いじる)
+void GameScene::DebugImGUI()
+{
+	if (!ImGui::TreeNode(U8("デバック"))) { return; }
+
+	//生きているか(倒れたあとは回復などを効かせない)
+	const bool playerAlive = m_spPlayer && !m_spPlayer->GetIsDead();
+
+	//階やシーンを動かしていいか(階の切り替え中・倒れたあとは動かさない)
+	const bool canMove = playerAlive && !IsFloorChanging() && !m_playerDefeatFlg;
+
+	//---- プレイヤー ----
+
+	if (ImGui::Button(U8("Player死亡")) && playerAlive)
+	{
+		m_spPlayer->DebugKill();
+	}
+
+	if (ImGui::Button(U8("全アイテム1個入手")) && m_spPlayer)
+	{
+		std::shared_ptr<PlayerInventory> spInventory = m_spPlayer->GetPlayerInventory();
+		if (spInventory)
+		{
+			//消費アイテム
+			for (int id = 0; id < ConsumableTypeMax; id++)
+			{
+				spInventory->AddConsumableInventory(id);
+			}
+
+			//武器強化素材(一覧はID順に並んでいるので、番号 = 並び順)
+			const int materialNum = static_cast<int>(spInventory->GetWeaponsStrengtheningInventoryList().size());
+			for (int id = 0; id < materialNum; id++)
+			{
+				spInventory->AddWeaponsStrengtheningInventory(id);
+			}
+		}
+	}
+
+	if (ImGui::Button(U8("脱出(生存)")) && canMove)
+	{
+		//脱出ゲートに乗ったときと同じ(生きているので持ち物はセーブされる)
+		ChangeResultScene();
+	}
+
+	if (ImGui::Checkbox(U8("無敵"), &m_debugGodModeFlg) && m_spPlayer)
+	{
+		m_spPlayer->SetGodModeFlg(m_debugGodModeFlg);
+	}
+
+	if (ImGui::Button(U8("HP・スタミナ全回復")) && playerAlive)
+	{
+		m_spPlayer->HPHeal(m_spPlayer->GetMaxHP());
+		m_spPlayer->StaminaHeal(m_spPlayer->GetStaminaMax());
+	}
+
+	if (ImGui::Button(U8("お金+10000G")) && m_spPlayer && m_spPlayer->GetPlayerInventory())
+	{
+		m_spPlayer->GetPlayerInventory()->AddMoney(10000);
+	}
+
+	//---- 階層・マップ ----
+
+	static int targetFloor = 10;
+	ImGui::InputInt(U8("階層"), &targetFloor);
+	targetFloor = std::max(1, targetFloor);
+	if (ImGui::Button(U8("指定階層へ移動")) && canMove)
+	{
+		//GenerateMap の中で m_displayFloor が1増えるので、1つ手前にしておく
+		m_displayFloor = targetFloor - 1;
+		RequestNextFloor();
+	}
+
+	if (ImGui::Button(U8("マップ再生成")) && canMove)
+	{
+		//同じ階をもう一度作る(GenerateMap の中で1増えるので1つ戻しておく)
+		m_displayFloor = std::max(0, m_displayFloor - 1);
+		RequestNextFloor();
+	}
+
+	if (ImGui::Checkbox(U8("ミニマップ全開放"), &m_debugMinimapRevealAllFlg) && m_debugMinimapRevealAllFlg && m_spUIManager)
+	{
+		//今の階をすぐ全部見せる(次の階からは GenerateMap で見せる)
+		m_spUIManager->SetMinimapRevealAll(true);
+	}
+
+	//---- 敵 ----
+
+	if (ImGui::Button(U8("敵を全滅")) && m_spEnemyManager)
+	{
+		//倒したときに一覧が変わってもいいように、コピーしてから回す
+		const std::list<std::shared_ptr<EnemyBase>> enemyList = m_spEnemyManager->GetEnemyList();
+		for (const std::shared_ptr<EnemyBase>& spEnemy : enemyList)
+		{
+			if (!spEnemy || spEnemy->GetIsDead()) { continue; }
+
+			//防御無視(1.0)で最大HPより大きいダメージを与える
+			//(普通に倒したときと同じ処理を通すので、撃破数・経験値・ボスのゲートもそのまま動く)
+			const float damage = static_cast<float>(spEnemy->GetMaxHP()) * 10.0f + 1.0f;
+			spEnemy->OnAttackHit(damage, 0.0f, Math::Vector3::Zero, 0.0f, false, 1.0f);
+		}
+	}
+
+	//---- 表示 ----
+
+	//当たり判定(m_pDebugWire)の表示。「デバッグ表示」のチェックと同じフラグ
+	ImGui::Checkbox(U8("当たり判定表示"), DebugInfo::Instance().WorkDrawDebugWireFlg());
+
+	ImGui::TreePop();
 }

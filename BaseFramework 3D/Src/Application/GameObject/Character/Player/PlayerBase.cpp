@@ -713,16 +713,36 @@ void PlayerBase::ReloadCombo()
 // _hitPos ... 当たった位置(無ければnullptr)
 void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
+	//無敵中(デバッグ用)はダメージを受けない
+	if (m_godModeFlg) { return; }
+
 	if (m_evasionFlg)
 	{
+		//この回避でもう演出を出していたら、ダメージを受けないだけ(多段攻撃対策)
+		if (m_justEvadeDone) { return; }
+		m_justEvadeDone = true;
+
+		//スロー
 		DeltaTime::Instance().SetTimeScale(0.1);
 		DeltaTime::Instance().SetSlowTimer(1);
 
-		//回避成功演出入れる
+		//カメラ(視野を広げる)
 		std::shared_ptr<CameraBase>spCamera = m_wpCamera.lock();
 		if (spCamera)
 		{
 			spCamera->SetEvasionCamera(1);
+		}
+
+		//エフェクト(体の真ん中あたりに出す)
+		KdEffekseerManager::GetInstance().Play("JustEvade/JustEvade.efkefc", m_pos + Math::Vector3(0.0f, 1.0f, 0.0f), 2.0f, 1.0f, false);
+
+		//成功の音
+		SEPlayer::Play2D("Asset/Sound/SE/Player/JustEvade.wav", 1.0f);
+
+		//画面の端を青白く光らせる
+		if (m_spDamageOverlay)
+		{
+			m_spDamageOverlay->OnJustEvade();
 		}
 
 		return;
@@ -771,6 +791,23 @@ void PlayerBase::HPHeal(int _heal)
 	{
 		m_wpHealEffect = KdEffekseerManager::GetInstance().Play("Heel/HealEffect.efkefc", m_pos, 1.0f, 1.0f, false);
 	}
+}
+
+//すぐに倒れる(デバッグ用。HPを0にして死亡処理を呼ぶ)
+void PlayerBase::DebugKill()
+{
+	if (m_isDead) { return; }
+
+	m_status.m_HP.m_nowHP = 0;
+
+	std::shared_ptr<HPBar>spHPBar = m_wpHPBar.lock();
+	if (spHPBar)
+	{
+		spHPBar->SetHPBarTexPercentNODelayOffset(0.0f);
+	}
+
+	//SetDead の中で m_isDead が立つ(倒れるアニメが終わると GameScene::PlayerDefeat が呼ばれる)
+	SetDead();
 }
 
 // インベントリ表示時などのSE全停止処理
@@ -1579,6 +1616,7 @@ void PlayerBase::EvasionUpdate()
 			}
 
 			m_evasionAnimeFlg = true;
+			m_justEvadeDone = false;
 			m_evasionFlg = true;
 			m_nowPlayerAnimeMode = PlayerBase::RollAnime;
 

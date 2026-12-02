@@ -152,6 +152,10 @@ public:
 
 	//---- 設定 ----
 
+	//無敵にするかをセット(デバッグ用。trueの間はダメージを受けない)
+	// _flg ... 無敵にするならtrue
+	void SetGodModeFlg(bool _flg) { m_godModeFlg = _flg; }
+
 	//消費アイテムのインベントリリストを設定
 	// _consumable ... 設定する消費アイテムのリスト
 	void SetConsumableInventoryList(const std::vector<Inventory>& _consumable);
@@ -247,6 +251,9 @@ public:
 	//HPを回復する
 	// _heal ... 回復する量
 	void HPHeal(int _heal);
+
+	//すぐに倒れる(デバッグ用。HPを0にして死亡処理を呼ぶ)
+	void DebugKill();
 
 	// インベントリ表示時などのSE全停止処理
 	void StopSound();
@@ -402,6 +409,9 @@ protected:
 	//回避中か
 	bool m_evasionFlg = false;
 
+	//この回避でジャスト回避の演出をもう出したか
+	bool m_justEvadeDone = false;
+
 	//回避に使うスタミナ
 	float m_evasionCost = 10;
 
@@ -443,6 +453,9 @@ protected:
 
 	//ゲームシーンに死亡アニメーションが終わったかどうかを送ったかどうか
 	bool m_isGameSceneOut = false;
+
+	//無敵か(デバッグ用。trueの間はダメージを受けない)
+	bool m_godModeFlg = false;
 
 	//砂のエフェクトのファイル
 	std::string m_sunaEffectPath = "Suna/Suna.efkefc";

@@ -201,7 +201,7 @@ void Titan::DrawLit()
 		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
 
 		//体の光る溝・目などを光らせる(発光の倍率 1)
-		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, kWhiteColor, { 1.0f, 1.0f, 1.0f });
+		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(kWhiteColor), { 1.0f, 1.0f, 1.0f });
 
 
 		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);

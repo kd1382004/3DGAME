@@ -554,6 +554,9 @@ void EnemyBase::SetDead()
 	case EnemyMaterial::Stone:
 		KdEffekseerManager::GetInstance().Play("Death/Stone/Death_Stone.efkefc", m_pos, 3.0f, 1.0f, false);
 		break;
+	case EnemyMaterial::Metal:
+		KdEffekseerManager::GetInstance().Play("Death/Metal/Death_Metal.efkefc", m_pos, 3.0f, 1.0f, false);
+		break;
 	case EnemyMaterial::Num:
 		break;
 	default:

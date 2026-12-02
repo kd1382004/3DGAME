@@ -228,37 +228,6 @@ void PlayerInventoryUI::Update()
 			tab->Update();
 		}
 	}
-
-
-	//デバック
-	static bool flg = true;
-	if (GetAsyncKeyState('1') & 0x8000)
-	{
-		//if (!flg)
-		{
-			std::shared_ptr<PlayerBase>spPlayer = m_spContext->m_wpPlayer.lock();
-			if (spPlayer)
-			{
-				std::shared_ptr<PlayerInventory> spPlayerInventory = spPlayer->GetPlayerInventory();
-				if (!spPlayerInventory) { return; }
-
-				for (Inventory consumable : spPlayerInventory->GetConsumableInventory())
-				{
-					spPlayer->GetPlayerInventory()->AddConsumableInventory(consumable.m_ID);
-				}
-				for (Inventory weapon : spPlayerInventory->GetWeaponsStrengtheningInventory())
-				{
-					spPlayer->GetPlayerInventory()->AddWeaponsStrengtheningInventory(weapon.m_ID);
-				}
-			}
-		}
-
-		flg = true;
-	}
-	else
-	{
-		flg = false;
-	}
 }
 
 //描画前の処理

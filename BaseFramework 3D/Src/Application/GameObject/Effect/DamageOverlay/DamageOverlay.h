@@ -44,6 +44,12 @@ public:
 		m_damageOverlayAlpha = intensity;
 	}
 
+	//ジャスト回避に成功したときに呼ぶ(画面の端を青白く光らせる)
+	void OnJustEvade()
+	{
+		m_justEvadeAlpha = m_justEvadeAlphaMax;
+	}
+
 private:
 
 	//---- メンバ変数 ----
@@ -56,4 +62,18 @@ private:
 
 	//1秒で薄くなる速さ
 	float m_damageOverlayFadeSpeed = 1.0f;
+
+
+	//ジャスト回避の光の画像(画面の端が光る＋集中線)
+	std::shared_ptr<KdTexture>m_spJustEvadeTex;
+
+
+	//ジャスト回避の光の今の濃さ(不透明度)
+	float m_justEvadeAlpha = 0.0f;
+
+	//ジャスト回避の光の最初の濃さ
+	float m_justEvadeAlphaMax = 0.6f;
+
+	//ジャスト回避の光が1秒で薄くなる速さ(実際の時間で数える。スロー中でも同じ速さで消える)
+	float m_justEvadeFadeSpeed = 0.8f;
 };

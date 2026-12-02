@@ -14,6 +14,7 @@ void Flashlight::Init()
 //更新
 void Flashlight::Update()
 {
+
 }
 
 //更新後の処理(ライトの位置・向きを決める)
