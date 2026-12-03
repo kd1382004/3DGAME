@@ -6,7 +6,7 @@
         "LV": 1
     },
     "attck": {
-        "baseAttckPowe": 300.0
+        "baseAttckPowe": 240.0
     },
     "defense": {
         "baseDefensePowe": 30.0

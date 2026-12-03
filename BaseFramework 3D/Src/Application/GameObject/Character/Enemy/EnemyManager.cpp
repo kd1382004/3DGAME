@@ -310,7 +310,6 @@ void EnemyManager::SpawnBoss(MapType _maptype, Math::Vector3 _spawnPos)
 	}
 
 	m_spEnemyBoss = spBoss;
-	m_enemyList.push_back(m_spEnemyBoss);
 	m_enemyUpdateList.push_back(m_spEnemyBoss);
 }
 

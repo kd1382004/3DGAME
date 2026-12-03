@@ -182,6 +182,16 @@ void PlayerBase::PreUpdate()
 		}
 	}
 
+	//被弾後の無敵の時間を減らす
+	if (m_damageInvincibleTimer > 0.0f)
+	{
+		m_damageInvincibleTimer -= DeltaTime::Instance().GetRealDeltaTime();
+		if (m_damageInvincibleTimer < 0.0f)
+		{
+			m_damageInvincibleTimer = 0.0f;
+		}
+	}
+
 	m_isDetectedByEnemyNum = 0;
 
 	////デバック
@@ -377,6 +387,19 @@ void PlayerBase::PostUpdate()
 //影の描画
 void PlayerBase::GenerateDepthMapFromLight()
 {}
+
+//描画(被弾後の無敵中は点滅させる)
+void PlayerBase::DrawLit()
+{
+	if (m_damageInvincibleTimer > 0.0f)
+	{
+		//残り時間を間隔で区切って、奇数番目の区間は描かない
+		const int phase = static_cast<int>(m_damageInvincibleTimer / kDamageBlinkInterval);
+		if (phase % 2 == 1) { return; }
+	}
+
+	CharacterBase::DrawLit();
+}
 
 //=============================================
 // 取得
@@ -748,7 +771,13 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		return;
 	}
 
+	//被弾後の無敵中はダメージを受けない(同じ瞬間に複数の攻撃が当たったときの対策)
+	if (m_damageInvincibleTimer > 0.0f) { return; }
+
 	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
+
+	//しばらく無敵にする
+	m_damageInvincibleTimer = m_damageInvincibleTime;
 
 	if (m_spDamageOverlay)
 	{

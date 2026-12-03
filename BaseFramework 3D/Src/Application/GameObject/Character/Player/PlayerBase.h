@@ -106,6 +106,9 @@ public:
 	//影の描画
 	void GenerateDepthMapFromLight()override;
 
+	//描画(被弾後の無敵中は点滅させる)
+	void DrawLit()override;
+
 	//---- 取得 ----
 
 	//消費アイテムのインベントリリストを取得
@@ -456,6 +459,17 @@ protected:
 
 	//無敵か(デバッグ用。trueの間はダメージを受けない)
 	bool m_godModeFlg = false;
+
+	//---- 被弾後の無敵 ----
+
+	//被弾後の無敵の残り時間(秒)
+	float m_damageInvincibleTimer = 0.0f;
+
+	//被弾後に無敵になる時間(秒)
+	float m_damageInvincibleTime = 0.2f;
+
+	//無敵中に点滅する間隔(秒。この時間ごとに見える・消えるを切り替える)
+	const float kDamageBlinkInterval = 0.04f;
 
 	//砂のエフェクトのファイル
 	std::string m_sunaEffectPath = "Suna/Suna.efkefc";
