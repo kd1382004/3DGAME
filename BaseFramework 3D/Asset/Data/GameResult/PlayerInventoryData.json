@@ -5,13 +5,13 @@
             "ItemBarFlg": true,
             "id": 0,
             "name": "InstantHealPotion",
-            "num": 0
+            "num": 2
         },
         {
             "ItemBarFlg": false,
             "id": 1,
             "name": "AttackBoostPotion",
-            "num": 3
+            "num": 4
         },
         {
             "ItemBarFlg": true,
@@ -29,7 +29,7 @@
             "ItemBarFlg": false,
             "id": 4,
             "name": "StaminaRegenBoostPotion",
-            "num": 2
+            "num": 3
         },
         {
             "ItemBarFlg": true,

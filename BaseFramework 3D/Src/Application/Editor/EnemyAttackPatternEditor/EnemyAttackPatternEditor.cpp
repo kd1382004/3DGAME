@@ -17,9 +17,9 @@ namespace
 	constexpr int kHitShapeNum = 3;
 
 	// イベントの種類
-	const char* kEventTypeKey[]   = { "Effect", "Sound", "CameraShake" };
-	const char* kEventTypeLabel[] = { U8("エフェクト"), U8("音"), U8("画面の揺れ") };
-	constexpr int kEventTypeNum = 3;
+	const char* kEventTypeKey[]   = { "Effect", "Sound", "CameraShake", "Glow" };
+	const char* kEventTypeLabel[] = { U8("エフェクト"), U8("音"), U8("画面の揺れ"), U8("予兆フラッシュ") };
+	constexpr int kEventTypeNum = 4;
 
 	// よく使う骨の名前(ゴブリン)
 	const char* kBoneNames[] = { "thumb_2_L", "hand_L", "hand_R", "head", "foot_L", "foot_R" };
@@ -614,11 +614,39 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 		ImGui::SameLine();
 		if (ImGui::SmallButton(U8("消す"))) { eraseIndex = i; }
 
-		if (ev.value("type", std::string("Effect")) == "CameraShake")
+		const std::string type = ev.value("type", std::string("Effect"));
+		if (type == "CameraShake")
 		{
 			if (DragNumber(U8("強さ"), ev, "power", 0.5f, 0.01f, 0.0f, 5.0f)) { m_dirty = true; }
 			ImGui::SameLine();
 			if (DragNumber(U8("時間(秒)"), ev, "time", 0.3f, 0.01f, 0.0f, 5.0f)) { m_dirty = true; }
+		}
+		else if (type == "Glow")
+		{
+			//どこを光らせるか(空なら当たり判定の骨)
+			if (InputString(U8("骨(空=当たり判定の骨)"), ev, "bone", 160.0f)) { m_dirty = true; }
+			ImGui::SameLine();
+			ImGui::SetNextItemWidth(120.0f);
+			if (ImGui::BeginCombo("##GlowBone", U8("よく使う骨"), ImGuiComboFlags_NoArrowButton))
+			{
+				for (int b = 0; b < kBoneNameNum; b++)
+				{
+					if (ImGui::Selectable(kBoneNames[b]))
+					{
+						ev["bone"] = std::string(kBoneNames[b]);
+						m_dirty = true;
+					}
+				}
+				ImGui::EndCombo();
+			}
+
+			//どれくらい光らせるか
+			if (DragNumber(U8("時間(秒)"), ev, "time", 0.3f, 0.01f, 0.05f, 3.0f)) { m_dirty = true; }
+			ImGui::SameLine();
+			if (DragNumber(U8("大きさ"), ev, "power", 1.0f, 0.05f, 0.1f, 10.0f)) { m_dirty = true; }
+
+			//見た目(空なら標準の光)
+			if (InputString(U8("エフェクト(空=標準)"), ev, "name", 360.0f)) { m_dirty = true; }
 		}
 		else
 		{
@@ -895,7 +923,8 @@ std::vector<std::string> EnemyAttackPatternEditor::Validate()
 			{
 				for (const nlohmann::json& ev : extra["m_events"])
 				{
-					if (ev.value("type", std::string("Effect")) != "CameraShake" && ev.value("name", std::string()).empty())
+					const std::string type = ev.value("type", std::string("Effect"));
+					if ((type == "Effect" || type == "Sound") && ev.value("name", std::string()).empty())
 					{
 						errors.push_back(stepHead + U8("名前が空のイベントがあります"));
 						break;

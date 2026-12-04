@@ -37,6 +37,7 @@ enum class AttackEventType
 	Effect,			// エフェクトを出す
 	Sound,			// 音を鳴らす
 	CameraShake,	// 画面を揺らす
+	Glow,			// 骨を光らせる(予兆フラッシュ)
 };
 
 //段のイベント1つ分
@@ -47,6 +48,7 @@ struct AttackEvent
 	std::string     m_name;								// エフェクト・音のパス(ファイルでは "name")
 	float           m_power = 0.0f;						// 揺れの強さ(ファイルでは "power")
 	float           m_time = 0.0f;						// 揺れの時間(秒)(ファイルでは "time")
+	std::string     m_bone;								// 光らせる骨(Glow 用。空なら当たり判定の骨)(ファイルでは "bone")
 };
 
 //段ごとの特別な設定(何も書いていない段は普通の単発と同じ)
@@ -462,6 +464,22 @@ protected:
 	// _progress ... 今の段の進行度(0〜1)
 	void UpdateStepEvents(float _progress);
 
+	//予兆の光を出す(骨に付いていく)
+	// _ev ... イベント
+	void StartGlow(const AttackEvent& _ev);
+
+	//予兆の光を骨に付いていかせる・時間が来たら消す
+	void UpdateGlows();
+
+	//予兆の光を全部消す
+	void StopGlows();
+
+	//骨のワールド座標(見つからなければ体の中心あたり)
+	// _bone ... 骨の名前
+	//戻り値 ... 位置
+	Math::Vector3 GetBoneWorldPos(const std::string& _bone) const;
+
+
 	//今の段の飛びかかり(LeapToTarget)を進める
 	// _progress ... 今の段の進行度(0〜1)
 	void UpdateStepLeap(float _progress);
@@ -506,6 +524,23 @@ protected:
 
 	//この段のイベントを出したか(m_events と同じ数。進め方7で使う)
 	std::vector<bool> m_eventDone;
+
+	//予兆の光 1つ分
+	struct GlowInfo
+	{
+		std::weak_ptr<KdEffekseerObject> m_wpEffect;	// 光のエフェクト
+		std::string                      m_bone;		// 付いていく骨
+		float                            m_timer = 0.0f;	// 残り時間(秒)
+		std::string                      m_path;		// エフェクトのパス(出し直し用)
+		float                            m_size = 1.0f;	// 大きさ(出し直し用)
+	};
+
+	//今出ている予兆の光
+	std::vector<GlowInfo> m_glows;
+
+	//標準の予兆の光のエフェクト(イベントの名前が空のときに使う)
+	const std::string kDefaultGlowEffectPath = "WarnGlow/WarnGlow.efkefc";
+
 
 	//跳んだ位置(LeapToTarget 用)
 	Math::Vector3 m_leapStartPos = Math::Vector3::Zero;

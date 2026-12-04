@@ -69,6 +69,12 @@
                             "p": 0.36,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.28,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -109,6 +115,12 @@
                             "p": 0.36,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.28,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -133,6 +145,12 @@
                             "p": 0.36,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.28,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -172,6 +190,12 @@
                             "p": 0.6,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.406,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -248,6 +272,12 @@
                             "p": 0.36,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.28,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -272,6 +302,12 @@
                             "p": 0.36,
                             "type": "Sound",
                             "name": "Asset/Sound/SE/Enemy/Volcano/CinderImp/Claw.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.28,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitBoxSize": [

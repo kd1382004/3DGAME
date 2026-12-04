@@ -236,7 +236,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.268,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,

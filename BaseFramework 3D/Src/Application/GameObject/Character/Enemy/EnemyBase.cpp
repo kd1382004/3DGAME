@@ -1194,10 +1194,12 @@ AttackStepExtra EnemyBase::StepExtraFromJson(const nlohmann::json& _j)
 			const std::string type = e.value("type", std::string("Effect"));
 			if (type == "Sound") { ev.m_type = AttackEventType::Sound; }
 			else if (type == "CameraShake") { ev.m_type = AttackEventType::CameraShake; }
+			else if (type == "Glow") { ev.m_type = AttackEventType::Glow; }
 
 			ev.m_name = e.value("name", std::string());
 			ev.m_power = e.value("power", 0.0f);
 			ev.m_time = e.value("time", 0.0f);
+			ev.m_bone = e.value("bone", std::string());
 			extra.m_events.push_back(ev);
 		}
 	}
@@ -1257,7 +1259,15 @@ void EnemyBase::UpdateStepForward(float _progress)
 //各敵の Update から呼ぶ
 void EnemyBase::UpdatePatternAttack()
 {
-	if (m_isDead) { return; }
+	if (m_isDead)
+	{
+		//倒されたら予兆の光を消す
+		StopGlows();
+		return;
+	}
+
+	//予兆の光を骨に付いていかせる
+	UpdateGlows();
 
 	UpdatePatternCooldown();
 
@@ -1507,7 +1517,8 @@ void EnemyBase::CancelPattern()
 	{
 		spAttack->FinishAttack();
 	}
-
+	//予兆の光も消す
+	StopGlows();
 	m_attackFlg = false;
 	m_hitOn = false;
 	m_nowPatternIndex = -1;
@@ -1592,10 +1603,122 @@ void EnemyBase::UpdateStepEvents(float _progress)
 		case AttackEventType::CameraShake:
 			CameraShakeAt(center, ev.m_time, ev.m_power, 30.0f);
 			break;
+		case AttackEventType::Glow:
+			StartGlow(ev);
+			break;
 		default:
 			break;
 		}
 	}
+}
+
+void EnemyBase::StartGlow(const AttackEvent& _ev)
+{
+	std::string boneName = _ev.m_bone;
+	if (boneName.empty())
+	{
+		boneName = GetNowHitNode();
+	}
+
+	std::string effectName = _ev.m_name;
+	if (effectName.empty())
+	{
+		effectName = kDefaultGlowEffectPath;
+	}
+
+
+	float size = _ev.m_power;
+	if (size <= 0.0f)
+	{
+		size = 1.0f;
+	}
+
+	float time = _ev.m_time;
+	if (time <= 0.0f)
+	{
+		time = 0.3f;
+	}
+
+
+	std::weak_ptr<KdEffekseerObject> effect = KdEffekseerManager::GetInstance().Play(effectName, GetBoneWorldPos(boneName), size, 1.0f, false);
+	if (effect.expired()) { return; }
+	 GlowInfo  glow;
+	 glow.m_wpEffect = effect;
+	 glow.m_bone = boneName;
+	 glow.m_timer = time;
+	 glow.m_path = effectName;
+	 glow.m_size = size;
+
+	 m_glows.push_back(glow);
+}
+
+void EnemyBase::UpdateGlows()
+{
+	const float dt = DeltaTime::Instance().GetGameDeltaTime();
+	for (auto it = m_glows.begin(); it != m_glows.end(); )	// ← 3つ目は空
+	{
+		auto spEffect = it->m_wpEffect.lock();
+
+		//1回分の再生が終わっていたら、時間が残っていればもう一度出す(自分でループさせる)
+		if (!spEffect)
+		{
+			if (it->m_timer > 0.0f)
+			{
+				it->m_wpEffect = KdEffekseerManager::GetInstance().Play(it->m_path, GetBoneWorldPos(it->m_bone), it->m_size, 1.0f, false);
+				spEffect = it->m_wpEffect.lock();
+			}
+
+			//出し直せなかったら消す
+			if (!spEffect)
+			{
+				it = m_glows.erase(it);
+				continue;
+			}
+		}
+
+		//時間が来たら、止めて一覧から消して次へ
+		it->m_timer -= dt;
+		if (it->m_timer <= 0.0f)
+		{
+			spEffect->StopEffect();
+			it = m_glows.erase(it);
+			continue;
+		}
+
+		//まだ光っているので、骨の位置に合わせて次へ
+		spEffect->SetPos(GetBoneWorldPos(it->m_bone));
+		it++;
+	}
+}
+
+void EnemyBase::StopGlows()
+{
+	for(auto& glow : m_glows)
+	{
+		auto spEffect = glow.m_wpEffect.lock();
+		if (spEffect)
+		{
+			spEffect->StopEffect();
+		}
+	}
+	m_glows.clear();
+}
+
+Math::Vector3 EnemyBase::GetBoneWorldPos(const std::string& _bone) const
+{
+	const Math::Vector3 bodyCenter = m_pos + Math::Vector3{ 0.0f, 1.0f, 0.0f };
+
+	if (!m_spCharaModel || _bone.empty())
+	{
+		return bodyCenter;
+	}
+	const KdModelWork::Node* node = m_spCharaModel->FindNode(_bone);
+	if (!node)
+	{
+		return bodyCenter;
+	}
+
+	return (node->m_worldTransform * m_mWorld).Translation();
 }
 
 //飛びかかり・突進の着地点(m_leapStopDistance があればプレイヤーの手前で止める)

@@ -119,6 +119,7 @@ private:
 		FadeToBlack,	//暗転中
 		ShowFloor,		//階層の表示中(この間に次の階を作る)
 		FadeFromBlack,	//明転中
+		BossIntro,
 	};
 
 	//デバッグ用エディタ1つ分(表示名・開いているか・描画処理)
@@ -205,6 +206,10 @@ private:
 
 	//プレイした日時(Initで覚える。time_tの値)
 	long long m_playDate = 0;
+
+	//演出が始まってからの実時間
+	float m_bossIntroTimer;
+
 
 	//---- 音 ----
 

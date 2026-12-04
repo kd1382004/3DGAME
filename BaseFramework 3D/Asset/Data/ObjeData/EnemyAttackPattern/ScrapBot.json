@@ -14,7 +14,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.18,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -48,7 +55,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.18,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -66,7 +80,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.18,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -99,7 +120,14 @@
                 {
                     "m_aimLockEnd": 0.219,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.031,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -238,7 +266,14 @@
                 {
                     "m_aimLockEnd": 0.219,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.031,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -257,7 +292,14 @@
                 {
                     "m_aimLockEnd": 0.219,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.031,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -293,7 +335,14 @@
                 {
                     "m_aimLockEnd": 0.219,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.031,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,

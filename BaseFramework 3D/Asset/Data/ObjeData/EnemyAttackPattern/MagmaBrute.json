@@ -64,7 +64,14 @@
                 {
                     "m_aimLockEnd": 0.292,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.166,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -148,7 +155,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.25,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -182,7 +196,14 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.25,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -200,7 +221,14 @@
                 {
                     "m_aimLockEnd": 0.292,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.166,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
@@ -235,7 +263,14 @@
                 {
                     "m_aimLockEnd": 0.292,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.166,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         1,
                         1,
