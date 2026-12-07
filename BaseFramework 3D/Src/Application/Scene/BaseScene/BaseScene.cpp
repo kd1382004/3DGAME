@@ -1,4 +1,4 @@
-//---- 自分のヘッダー ----
+﻿//---- 自分のヘッダー ----
 #include "BaseScene.h"																//シーンの基底クラス
 
 //---- シーン ----
@@ -42,12 +42,13 @@ void BaseScene::PreUpdate()
 
 	// ↑の後には有効なオブジェクトだけのリストになっている
 
+	//ポーズメニュー中は止める
+	if (PauseUI::Instance().GetPauseMenuFlg()) { return; }
 
 	for (auto& obj : m_objList)
 	{
-		{
-			obj->PreUpdate();
-		}
+		if (m_poseFlg && obj->GetPauseStop()) { continue; }
+		obj->PreUpdate();
 	}
 }
 
@@ -90,12 +91,19 @@ void BaseScene::Update()
 		KdEffekseerManager::GetInstance().Update();
 	}
 }
+
+
 //全オブジェクトの更新後の処理
 void BaseScene::PostUpdate()
 {
+	//ポーズメニュー中は止める
+	if (PauseUI::Instance().GetPauseMenuFlg()) { return; }
 
 	for (auto& obj : m_objList)
 	{
+		//インベントリなどで止まっている間は、止まる設定のオブジェクトは飛ばす(Update と同じ)
+		if (m_poseFlg && obj->GetPauseStop()) { continue; }
+
 		obj->PostUpdate();
 	}
 
@@ -130,9 +138,7 @@ void BaseScene::Draw()
 	// スポットライト用のシャドウマップ生成
 	if (KdShaderManager::Instance().WorkAmbientController().IsSpotLightShadowEnable())
 	{
-		KdShaderManager::Instance().m_StandardShader.BeginGenerateDepthMapFromSpotLight(
-			KdShaderManager::Instance().WorkAmbientController().GetSpotLightVP()
-		);
+		KdShaderManager::Instance().m_StandardShader.BeginGenerateDepthMapFromSpotLight(KdShaderManager::Instance().WorkAmbientController().GetSpotLightVP());
 		{
 			for (auto& obj : m_objList)
 			{

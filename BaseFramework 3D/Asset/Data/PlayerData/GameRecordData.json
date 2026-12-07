@@ -16,6 +16,20 @@
         },
         {
             "CarryIn": {
+                "Money": 0,
+                "PotionNum": 0,
+                "Weapon": 0
+            },
+            "DisplayFloor": 4,
+            "EnemyKillCount": 4,
+            "GetMoney": 400,
+            "PlayDate": 1796364714,
+            "PlayTimeSc": 214.46267700195313,
+            "PlayerDead": true,
+            "TreasureChestsNum": 2
+        },
+        {
+            "CarryIn": {
                 "Money": 4200,
                 "PotionNum": 1,
                 "Weapon": 1
@@ -27,34 +41,20 @@
             "PlayTimeSc": 232.570556640625,
             "PlayerDead": false,
             "TreasureChestsNum": 15
-        },
-        {
-            "CarryIn": {
-                "Money": 0,
-                "PotionNum": 0,
-                "Weapon": 0
-            },
-            "DisplayFloor": 3,
-            "EnemyKillCount": 7,
-            "GetMoney": 790,
-            "PlayDate": 1796253945,
-            "PlayTimeSc": 196.9394989013672,
-            "PlayerDead": true,
-            "TreasureChestsNum": 15
         }
     ],
     "Latest": {
         "CarryIn": {
-            "Money": 5135,
-            "PotionNum": 5,
-            "Weapon": 1
+            "Money": 0,
+            "PotionNum": 0,
+            "Weapon": 0
         },
         "DisplayFloor": 1,
         "EnemyKillCount": 0,
         "GetMoney": 0,
-        "PlayDate": 1796346301,
-        "PlayTimeSc": 56.916770935058594,
+        "PlayDate": 1796365507,
+        "PlayTimeSc": 161.84654235839844,
         "PlayerDead": true,
-        "TreasureChestsNum": 4
+        "TreasureChestsNum": 0
     }
 }
