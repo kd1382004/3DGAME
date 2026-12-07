@@ -3,7 +3,7 @@
         {
             "id": 0,
             "name": "WeaponStrengthening_Crystal1",
-            "stock": 5
+            "stock": 4
         },
         {
             "id": 1,
@@ -20,12 +20,12 @@
         {
             "id": 1,
             "name": "AttackBoostPotion",
-            "stock": 3
+            "stock": 46
         },
         {
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "stock": 5
+            "stock": 6
         },
         {
             "id": 3,
@@ -40,7 +40,7 @@
         {
             "id": 5,
             "name": "MapScroll",
-            "stock": 1
+            "stock": 16
         }
     ],
     "weapons": [

@@ -21,6 +21,12 @@ public:
 	//1フレームの経過時間(秒)を取得
 	float	GetDeltaTime()		const	{ return m_fpsController.GetDeltaTime(); }
 
+	//---- 設定 ----
+
+	//FPSの上限をセット(チャンク比較の計測で上限を外すときに使う)
+	// _fps ... FPSの上限
+	void	SetMaxFPS(int _fps)			{ m_fpsController.m_maxFps = _fps; }
+
 	//---- その他の処理 ----
 
 	// アプリケーション実行

@@ -58,6 +58,8 @@
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"																			//マウス入力
 #include"../../Info/FadeDraw/FadeDraw.h"																			//画面フェードの描画
+#include"../../main.h"		//アプリケーション本体(FPSの上限)
+#include"../../Info/FrameProfiler/FrameProfiler.h"		//処理時間の計測(チャンク比較用)
 #include"../../../Application/Info/DebugInfo/DebugInfo.h"															//デバッグ用の状態
 #include"../../Info/SE/SEPlayer.h"																			//効果音
 
@@ -108,6 +110,9 @@ void GameScene::ImGUI()
 
 	//デバッグ
 	DebugImGUI();
+
+	//チャンク比較(FPS・処理時間の計測)
+	ChunkProfileImGUI();
 
 	//ImGUI
 	if (ImGui::TreeNode(U8("階数")))
@@ -917,6 +922,7 @@ void GameScene::Event()
 			{
 				m_spCamera->ResolveCameraOcclusionObject(map);
 			}
+
 			if (m_spMapObjManager)
 			{
 				for (auto& mapObj : m_spMapObjManager->GetMapUpdateObj())
@@ -927,8 +933,16 @@ void GameScene::Event()
 		}
 	}
 
-	//あたり判定セット
+	//チャンク比較の計測中は、いま更新・描画している数を記録しておく(結果の表に出す)
+	if (FrameProfiler::Instance().IsMeasuring())
+	{
+		FrameProfiler::Instance().SetObjectCounts(
+			m_spMapManager->GetUpdateChunkCount(),
+			m_spMapManager->GetDrawChunkCount(),
+			m_spEnemyManager ? static_cast<int>(m_spEnemyManager->GetEnemyUpdateList().size()) : 0);
+	}
 
+	//あたり判定セット
 	//プレイヤーのあたり判定リストを毎フレーム更新
 	m_spMapManager->MapHit(m_spPlayer);
 
@@ -1147,6 +1161,144 @@ void GameScene::DebugImGUI()
 
 	//当たり判定(m_pDebugWire)の表示。「デバッグ表示」のチェックと同じフラグ
 	ImGui::Checkbox(U8("当たり判定表示"), DebugInfo::Instance().WorkDrawDebugWireFlg());
+
+	ImGui::TreePop();
+}
+
+//チャンクで絞る／全部更新するを切り替えて、FPS・処理時間を比べるImGui
+//※ImGuiを開いている間はゲームが止まるので、計測はImGuiを閉じてから行う
+void GameScene::ChunkProfileImGUI()
+{
+	if (!ImGui::TreeNode(U8("チャンク比較(計測)"))) { return; }
+
+	FrameProfiler& profiler = FrameProfiler::Instance();
+
+	//---- 切り替え ----
+
+	bool useChunk = m_spMapManager ? m_spMapManager->GetUseChunkLimit() : true;
+	if (ImGui::Checkbox(U8("チャンクで更新範囲を絞る"), &useChunk) && m_spMapManager)
+	{
+		m_spMapManager->SetUseChunkLimit(useChunk);
+		profiler.CancelMeasure();
+	}
+	ImGui::TextDisabled(U8("OFFにすると、マップ全体を毎フレーム更新・描画・当たり判定する"));
+
+	if (ImGui::Checkbox(U8("FPSの上限を外す(計測用)"), &m_profileUnlockFpsFlg))
+	{
+		if (m_profileUnlockFpsFlg)
+		{
+			m_profileDefaultMaxFps = Application::Instance().GetMaxFPS();
+			Application::Instance().SetMaxFPS(1000);
+		}
+		else
+		{
+			Application::Instance().SetMaxFPS(m_profileDefaultMaxFps);
+		}
+	}
+
+	//---- いま処理している数 ----
+
+	ImGui::Separator();
+	if (m_spMapManager)
+	{
+		ImGui::Text(U8("更新中のマップ部品 : %d / %d"), m_spMapManager->GetUpdateChunkCount(), m_spMapManager->GetMapObjCount());
+		ImGui::Text(U8("描画中のマップ部品 : %d"), m_spMapManager->GetDrawChunkCount());
+	}
+	if (m_spEnemyManager)
+	{
+		ImGui::Text(U8("更新中の敵 : %d / %d"),
+			static_cast<int>(m_spEnemyManager->GetEnemyUpdateList().size()),
+			static_cast<int>(m_spEnemyManager->GetEnemyList().size()));
+	}
+	ImGui::TextDisabled(U8("※切り替えた直後は、ImGuiを閉じて1フレーム動くと数が変わる"));
+
+	//---- 計測 ----
+
+	ImGui::Separator();
+	ImGui::SliderFloat(U8("計測する秒数"), &m_profileSec, 1.0f, 30.0f, "%.0f");
+
+	if (profiler.IsMeasuring())
+	{
+		ImGui::Text(U8("計測中… 残り %.1f 秒"), profiler.GetRemainSec());
+		if (ImGui::Button(U8("計測をやめる"))) { profiler.CancelMeasure(); }
+	}
+	else if (ImGui::Button(U8("計測開始(ImGuiを閉じて計測する)")))
+	{
+		//0:チャンクあり 1:チャンクなし の枠に結果を入れる
+		profiler.StartMeasure(useChunk ? 0 : 1, m_profileSec);
+
+		//ゲームを動かすためにImGuiを閉じる(終わったらEnterでもう一度開いて結果を見る)
+		DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
+		MouseInfo::Instance().SetMouseFreeFlg(false);
+	}
+	ImGui::TextDisabled(U8("計測中はタイトルバーに残り秒数が出る。同じ場所に立って計ると比べやすい"));
+
+	//---- 結果 ----
+
+	ImGui::Separator();
+	const FrameProfiler::Result& on = profiler.GetResult(0);
+	const FrameProfiler::Result& off = profiler.GetResult(1);
+
+	//結果1つ分の値を文字にする(まだ計っていなければ「-」)
+	auto cell = [](const FrameProfiler::Result& _r, float _value, const char* _fmt)
+		{
+			if (!_r.m_valid) { ImGui::Text("-"); }
+			else { ImGui::Text(_fmt, _value); }
+			ImGui::NextColumn();
+		};
+
+	//1行分を出す
+	auto row = [&](const char* _label, float _on, float _off, const char* _fmt)
+		{
+			ImGui::Text("%s", _label);
+			ImGui::NextColumn();
+			cell(on, _on, _fmt);
+			cell(off, _off, _fmt);
+		};
+
+	ImGui::Columns(3, "chunkProfileTable", true);
+	ImGui::Text(U8("項目")); ImGui::NextColumn();
+	ImGui::Text(U8("チャンクあり")); ImGui::NextColumn();
+	ImGui::Text(U8("チャンクなし")); ImGui::NextColumn();
+	ImGui::Separator();
+	row(U8("平均FPS"), on.m_avgFps, off.m_avgFps, "%.1f");
+	row(U8("更新(ms)"), on.m_avgUpdateMs, off.m_avgUpdateMs, "%.3f");
+	row(U8("描画(ms)"), on.m_avgDrawMs, off.m_avgDrawMs, "%.3f");
+	row(U8("更新+描画(ms)"), on.m_avgTotalMs, off.m_avgTotalMs, "%.3f");
+	row(U8("最大 更新+描画(ms)"), on.m_maxTotalMs, off.m_maxTotalMs, "%.3f");
+	row(U8("更新中のマップ部品"), static_cast<float>(on.m_updateMapNum), static_cast<float>(off.m_updateMapNum), "%.0f");
+	row(U8("描画中のマップ部品"), static_cast<float>(on.m_drawMapNum), static_cast<float>(off.m_drawMapNum), "%.0f");
+	row(U8("更新中の敵"), static_cast<float>(on.m_updateEnemyNum), static_cast<float>(off.m_updateEnemyNum), "%.0f");
+	row(U8("計測フレーム数"), static_cast<float>(on.m_frames), static_cast<float>(off.m_frames), "%.0f");
+	ImGui::Columns(1);
+
+	//両方そろったら、どれだけ軽くなったかを出す
+	if (on.m_valid && off.m_valid && off.m_avgTotalMs > 0.0f)
+	{
+		ImGui::Separator();
+		ImGui::Text(U8("更新+描画の時間 : チャンクありは なしの %.0f%%"), on.m_avgTotalMs / off.m_avgTotalMs * 100.0f);
+		if (off.m_avgUpdateMs > 0.0f)
+		{
+			ImGui::Text(U8("更新の時間 : チャンクありは なしの %.0f%%"), on.m_avgUpdateMs / off.m_avgUpdateMs * 100.0f);
+		}
+	}
+
+	//ログウィンドウに出す(数字をコピーしたいとき用)
+	if (ImGui::Button(U8("結果をログに出す")))
+	{
+		for (int i = 0; i < FrameProfiler::kSlotNum; i++)
+		{
+			const FrameProfiler::Result& r = profiler.GetResult(i);
+			if (!r.m_valid) { continue; }
+			KdDebugGUI::Instance().AddLog(
+				"[%s] FPS %.1f / Update %.3fms / Draw %.3fms / Total %.3fms (max %.3fms) / map %d (draw %d) / enemy %d / %d frames\n",
+				i == 0 ? "chunk ON" : "chunk OFF",
+				r.m_avgFps, r.m_avgUpdateMs, r.m_avgDrawMs, r.m_avgTotalMs, r.m_maxTotalMs,
+				r.m_updateMapNum, r.m_drawMapNum, r.m_updateEnemyNum, r.m_frames);
+		}
+	}
+	ImGui::SameLine();
+	if (ImGui::Button(U8("結果を消す"))) { profiler.ClearResults(); }
 
 	ImGui::TreePop();
 }

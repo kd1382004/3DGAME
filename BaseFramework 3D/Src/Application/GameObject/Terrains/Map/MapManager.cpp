@@ -309,6 +309,23 @@ void MapManager::SetCamera(const std::shared_ptr<CameraBase>& _spCamera)
 // _pos ... プレイヤーの座標
 void MapManager::SetPlayerChunk(Math::Vector3 _pos)
 {
+	//チャンクで絞らないとき(比較用)は、マップ全体が入る半径にする
+	if (m_useChunkLimit)
+	{
+		m_updateChunkRadius = m_defaultUpdateChunkRadius;
+	}
+	else
+	{
+		int maxWidth = 0;
+		for (const auto& row : m_chunks)
+		{
+			maxWidth = std::max(maxWidth, static_cast<int>(row.size()));
+		}
+		m_updateChunkRadius = {
+			static_cast<float>(std::max(maxWidth, 1)),
+			static_cast<float>(std::max(static_cast<int>(m_chunks.size()), 1)) };
+	}
+
 	// ワールド座標 → タイル座標へ変換
 	int tileX = static_cast<int>(_pos.x / m_mapTileSize);
 	int tileY = static_cast<int>(-_pos.z / m_mapTileSize);
@@ -435,6 +452,18 @@ void MapManager::SetPlayerChunk(Math::Vector3 _pos)
 
 	m_boxPos = GetChunkCenterPos();
 	m_boxSiz = { sizeX, sizeY * 2.0f, sizeZ };
+}
+
+//チャンクで更新範囲を絞るかをセット(デバッグの比較用)
+// _use ... 絞るならtrue
+void MapManager::SetUseChunkLimit(bool _use)
+{
+	if (m_useChunkLimit == _use) { return; }
+
+	m_useChunkLimit = _use;
+
+	//次の SetPlayerChunk で、更新・描画リストを必ず作り直す
+	m_chunkNum = { -999,-999 };
 }
 
 //=============================================

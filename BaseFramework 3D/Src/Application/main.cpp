@@ -4,6 +4,10 @@
 //---- シーン ----
 #include "Scene/SceneManager.h"		//シーンの管理
 
+//---- デバッグ ----
+#include "Info/DebugInfo/DebugInfo.h"				//デバッグ用の状態
+#include "Info/FrameProfiler/FrameProfiler.h"		//処理時間の計測(チャンク比較用)
+
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 // エントリーポイント
 // アプリケーションはこの関数から進行する
@@ -105,11 +109,16 @@ void Application::Execute()
 
 		KdBeginUpdate();
 		{
+			//更新にかかった時間を計る(チャンク比較用)
+			FrameProfiler::Instance().BeginUpdate();
+
 			PreUpdate();
 
 			Update();
 
 			PostUpdate();
+
+			FrameProfiler::Instance().EndUpdate();
 		}
 		KdPostUpdate();
 
@@ -121,6 +130,9 @@ void Application::Execute()
 
 		KdBeginDraw();
 		{
+			//描画にかかった時間を計る(チャンク比較用)
+			FrameProfiler::Instance().BeginDraw();
+
 			PreDraw();
 
 			Draw();
@@ -128,6 +140,9 @@ void Application::Execute()
 			PostDraw();
 
 			DrawSprite();
+
+			//ImGuiを開いている間はゲームが止まっているので、計測には数えない
+			FrameProfiler::Instance().EndDraw(DebugInfo::Instance().GetSceneManagerImGUIFlg());
 		}
 		KdPostDraw();
 
@@ -148,6 +163,12 @@ void Application::Execute()
 		//
 		//=========================================
 		std::string titleBar = "'紅フードと不思議の迷宮' FPS :" + std::to_string(m_fpsController.m_nowfps);
+
+		//チャンク比較の計測中は、残り秒数をタイトルに出す
+		if (FrameProfiler::Instance().IsMeasuring())
+		{
+			titleBar += "  [MEASURING " + std::to_string(static_cast<int>(FrameProfiler::Instance().GetRemainSec() + 0.99f)) + "s]";
+		}
 		SetWindowTextA(m_window.GetWndHandle(), titleBar.c_str());
 
 	}

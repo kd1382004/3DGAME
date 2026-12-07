@@ -288,4 +288,16 @@ private:
 
 	//デバッグ用のImGui(プレイヤー・階層・敵などを直接いじる)
 	void DebugImGUI();
+
+	//チャンクで絞る／全部更新するを切り替えて、FPS・処理時間を比べるImGui
+	void ChunkProfileImGUI();
+
+	//チャンク比較で計測する秒数
+	float m_profileSec = 5.0f;
+
+	//チャンク比較でFPSの上限を外しているか
+	bool m_profileUnlockFpsFlg = false;
+
+	//FPSの上限を外す前の値(戻すときに使う)
+	int m_profileDefaultMaxFps = 60;
 };

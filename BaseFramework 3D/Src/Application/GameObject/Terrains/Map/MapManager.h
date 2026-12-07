@@ -175,6 +175,22 @@ public:
 	//戻り値 ... 中心の座標
 	Math::Vector3 GetChunkCenterPos();
 
+	//チャンクで更新範囲を絞っているか(デバッグの比較用)
+	//戻り値 ... 絞っているならtrue
+	bool GetUseChunkLimit() const { return m_useChunkLimit; }
+
+	//更新しているマップ部品の数
+	//戻り値 ... 数
+	int GetUpdateChunkCount() const { return static_cast<int>(m_updateChunks.size()); }
+
+	//描画しているマップ部品の数
+	//戻り値 ... 数
+	int GetDrawChunkCount() const { return static_cast<int>(m_drawChunks.size()); }
+
+	//マップ部品の総数
+	//戻り値 ... 数
+	int GetMapObjCount() const { return static_cast<int>(m_mapObj.size()); }
+
 	//---- 設定 ----
 
 	//カメラをセット
@@ -204,6 +220,10 @@ public:
 	//プレイヤーの座標をセットして、Update以降処理するチャンクを決める
 	// _pos ... プレイヤーの座標
 	void SetPlayerChunk(Math::Vector3 _pos);
+
+	//チャンクで更新範囲を絞るかをセット(デバッグの比較用。falseならマップ全体を更新・描画・当たり判定する)
+	// _use ... 絞るならtrue
+	void SetUseChunkLimit(bool _use);
 
 	//---- その他の処理 ----
 
@@ -323,6 +343,12 @@ private:
 
 	//生成直後の1回目か(最初に描画範囲に入ったものはフェードなしで表示する)
 	bool m_isFirstDraw = true;
+
+	//チャンクで更新範囲を絞るか(デバッグの比較用。falseならマップ全体を範囲にする)
+	bool m_useChunkLimit = true;
+
+	//チャンクで絞るときの更新チャンクの半径
+	Math::Vector2 m_defaultUpdateChunkRadius = { 2,2 };
 
 	//---- 取得 ----
 

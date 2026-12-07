@@ -73,12 +73,21 @@ void KdAmbientController::Draw()
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
 void KdAmbientController::AddPointLight(const Math::Vector3& Color, float Radius, const Math::Vector3& Pos, bool IsBright)
 {
-	m_pointLights.push_back(PointLight(Color, Radius, Pos, IsBright));
+
+	if (m_pointLights.size() < 100)
+	{
+		m_pointLights.push_back(PointLight(Color, Radius, Pos, IsBright));
+	}
+	
 }
 
 void KdAmbientController::AddPointLight(const PointLight& pointLight)
 {
-	m_pointLights.push_back(pointLight);
+	if (m_pointLights.size() < 100)
+	{
+		m_pointLights.push_back(pointLight);
+	}
+
 }
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////
