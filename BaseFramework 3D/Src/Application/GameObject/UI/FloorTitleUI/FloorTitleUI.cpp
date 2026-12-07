@@ -59,9 +59,9 @@ void FloorTitleUI::Update()
 	if (!m_active) { return; }
 	m_timer += DeltaTime::Instance().GetRealDeltaTime();
 
-	//最初の kTextFade 秒でふわっと出て、最後の kTextFade 秒でふわっと消える
-	float in = m_timer / kTextFade;
-	float out = (kShowTime - m_timer) / kTextFade;
+	//最初の UATextFade 秒でふわっと出て、最後の UATextFade 秒でふわっと消える
+	float in = m_timer / UATextFade;
+	float out = (UAShowTime - m_timer) / UATextFade;
 	m_alpha = std::clamp(std::min(in, out), 0.0f, 1.0f);
 }
 
@@ -83,7 +83,7 @@ void FloorTitleUI::DrawSprite()
 		const std::shared_ptr<KdTexture>& spNameTex = m_spMapNameTexList[m_mapType];
 		if (spNameTex)
 		{
-			KdShaderManager::Instance().m_spriteShader.DrawTex(spNameTex, 0, static_cast<int>(kMapNamePosY), nullptr, &numCol);
+			KdShaderManager::Instance().m_spriteShader.DrawTex(spNameTex, 0, static_cast<int>(UAMapNamePosY), nullptr, &numCol);
 		}
 	}
 	NumDraw::GetInstance().Draw(m_floor, RAligned, { -10, 0 }, numCol, 7.0f);

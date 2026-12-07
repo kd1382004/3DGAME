@@ -31,13 +31,13 @@
 namespace
 {
 	// 所持金の表示位置(画面中央が0,0・上がプラス。種類アイコンと同じ高さ)
-	const Math::Vector2 kCoinPos     = { 138.0f, 225.0f };	// 金貨のアイコンの中心(左端122)
-	const Math::Vector2 kMoneyNumPos = { 246.0f, 225.0f };	// 数字の右端
-	const Math::Vector2 kGoldPos     = { 268.0f, 227.0f };	// 「G」の中心
-	constexpr float kMoneyNumSize = 2.0f;					// 数字の大きさ(14 × 2 = 28)
+	const Math::Vector2 UACoinPos     = { 138.0f, 225.0f };	// 金貨のアイコンの中心(左端122)
+	const Math::Vector2 UAMoneyNumPos = { 246.0f, 225.0f };	// 数字の右端
+	const Math::Vector2 UAGoldPos     = { 268.0f, 227.0f };	// 「G」の中心
+	constexpr float UAMoneyNumSize = 2.0f;					// 数字の大きさ(14 × 2 = 28)
 
 	// 数字が超えてはいけない大きさ(金貨の右端158 〜 数字の右端246 の間に収める)
-	const Math::Vector2 kMoneyNumMaxSize = { 86.0f, 28.0f };
+	const Math::Vector2 UAMoneyNumMaxSize = { 86.0f, 28.0f };
 }
 
 //=============================================
@@ -362,7 +362,7 @@ void PlayerInventoryUI::DrawMoney()
 	// 金貨
 	if (m_spCoinTex)
 	{
-		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spCoinTex, (int)kCoinPos.x, (int)kCoinPos.y);
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spCoinTex, (int)UACoinPos.x, (int)UACoinPos.y);
 	}
 
 	// 所持金はプレイヤーのインベントリから読む
@@ -377,12 +377,12 @@ void PlayerInventoryUI::DrawMoney()
 
 	// 数字(右揃え・3桁区切り)
 	// 桁が多くて金貨にかぶるときは、横を縮めて収める
-	NumDraw::GetInstance().Draw(money, RAligned, kMoneyNumPos, kWhiteColor, kMoneyNumSize, true, -1, kMoneyNumMaxSize);
+	NumDraw::GetInstance().Draw(money, RAligned, UAMoneyNumPos, kWhiteColor, UAMoneyNumSize, true, -1, UAMoneyNumMaxSize);
 
 	// 「G」
 	if (m_spGoldTex)
 	{
-		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spGoldTex, (int)kGoldPos.x, (int)kGoldPos.y);
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spGoldTex, (int)UAGoldPos.x, (int)UAGoldPos.y);
 	}
 }
 

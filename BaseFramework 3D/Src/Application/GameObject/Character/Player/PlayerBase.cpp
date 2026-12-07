@@ -352,7 +352,7 @@ void PlayerBase::PostUpdate()
 		{
 			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
 			m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-				kStaminaRegenBoostEffectPath, pos, 1.0f, 1.0f, false);
+				UAStaminaRegenBoostEffectPath, pos, 1.0f, 1.0f, false);
 			spEffect = m_wpStaminaRegenBoostEffect.lock();
 		}
 
@@ -394,7 +394,7 @@ void PlayerBase::DrawLit()
 	if (m_damageInvincibleTimer > 0.0f)
 	{
 		//残り時間を間隔で区切って、奇数番目の区間は描かない
-		const int phase = static_cast<int>(m_damageInvincibleTimer / kDamageBlinkInterval);
+		const int phase = static_cast<int>(m_damageInvincibleTimer / UADamageBlinkInterval);
 		if (phase % 2 == 1) { return; }
 	}
 
@@ -871,7 +871,7 @@ void PlayerBase::ApplySoundVolume()
 	if (maxHP <= 0.0f) { return; }
 
 	// HPが減るほど大きく(0.5 〜 1.0)
-	float rate = 1.0f - (nowHP / (maxHP * kHeartbeatHPRate)) * 0.5f;
+	float rate = 1.0f - (nowHP / (maxHP * UAHeartbeatHPRate)) * 0.5f;
 	rate = std::clamp(rate, 0.5f, 1.0f);
 	m_spHeartbeatSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * rate);
 }
@@ -887,7 +887,7 @@ void PlayerBase::UpdateStatusSE()
 	}
 	else
 	{
-		if (m_airTime >= kLandSEAirTime && !m_isDead)
+		if (m_airTime >= UALandSEAirTime && !m_isDead)
 		{
 			SEPlayer::Play2D("Asset/Sound/SE/Player/Land.wav", 0.8f);
 		}
@@ -905,7 +905,7 @@ void PlayerBase::UpdateStatusSE()
 	//---- HPが少ないときの心音 ----
 	const float maxHP = m_status.m_HP.m_maxHP;
 	const float nowHP = m_status.m_HP.m_nowHP;
-	const bool danger = !m_isDead && maxHP > 0.0f && nowHP > 0.0f && nowHP <= maxHP * kHeartbeatHPRate;
+	const bool danger = !m_isDead && maxHP > 0.0f && nowHP > 0.0f && nowHP <= maxHP * UAHeartbeatHPRate;
 	if (danger)
 	{
 		if (!m_spHeartbeatSE)
@@ -959,7 +959,7 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
+		UAStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
 }
 
 //スタミナ回復力アップのエフェクトを止める
@@ -1607,18 +1607,18 @@ void PlayerBase::EvasionUpdate()
 		// 回避の速度カーブ
 		float evasionSpeed = 0.0f;
 
-		if (t < kEvasionAccelEnd)
+		if (t < UAEvasionAccelEnd)
 		{
-			evasionSpeed = 0.0f + (m_evasionSpeed - 0.0) * t / kEvasionAccelEnd;
+			evasionSpeed = 0.0f + (m_evasionSpeed - 0.0) * t / UAEvasionAccelEnd;
 		}
-		else if (t < kEvasionMaxSpeedEnd)
+		else if (t < UAEvasionMaxSpeedEnd)
 		{
 			evasionSpeed = m_evasionSpeed; // 最大速度
 		}
 		else
 		{
 			m_evasionFlg = false;
-			evasionSpeed = m_evasionSpeed + (0.0 - m_evasionSpeed) * (t - kEvasionMaxSpeedEnd) / (1.0 - kEvasionMaxSpeedEnd);
+			evasionSpeed = m_evasionSpeed + (0.0 - m_evasionSpeed) * (t - UAEvasionMaxSpeedEnd) / (1.0 - UAEvasionMaxSpeedEnd);
 		}
 
 		float dt = DeltaTime::Instance().GetGameDeltaTime();

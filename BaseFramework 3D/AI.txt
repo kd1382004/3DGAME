@@ -1,5 +1,6 @@
 決めたルール以外にそろえたこと
-定数：static const / constexpr と、元が大文字だった定数（CHUNK_SIZE → kChunkSize、BONE_HIPS → kBoneHips など）は k + 大文字始まりにしました。
+定数：static const / constexpr と、元が大文字だった定数（CHUNK_SIZE → UAChunkSize、BONE_HIPS → UABoneHips など）は UA + 大文字始まりにしました（UA = 自分のイニシャル。フレームワーク側の定数と区別するため。以前は k でした）。
+例外として、フレームワーク側の定数（kWhiteColor / kRedColor など）は k のままです。
 例外として、ふつうの const メンバは見本どおり m_ のままです（m_detectRange など）。
 メンバ：m_ + 小文字始まりにしました（m_Name → m_name）。HP / UI / LV / SE のような略語は大文字のままです（m_HPBarTex）。
 ローカル変数：小文字始まりにしました（Left → left、PotionInventoryList → potionInventoryList）。

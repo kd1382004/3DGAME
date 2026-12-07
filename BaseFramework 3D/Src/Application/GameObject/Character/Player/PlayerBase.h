@@ -422,10 +422,10 @@ protected:
 	float m_evasionSpeed = 10;
 
 	//回避の加速が終わる割合(0〜1)
-	const float kEvasionAccelEnd = 0.3f;
+	const float UAEvasionAccelEnd = 0.3f;
 
 	//回避の最高速度が終わる割合(0〜1)
-	const float kEvasionMaxSpeedEnd = 0.8f;
+	const float UAEvasionMaxSpeedEnd = 0.8f;
 
 	//通常攻撃
 	bool m_normalAttack = false;
@@ -469,7 +469,7 @@ protected:
 	float m_damageInvincibleTime = 0.2f;
 
 	//無敵中に点滅する間隔(秒。この時間ごとに見える・消えるを切り替える)
-	const float kDamageBlinkInterval = 0.04f;
+	const float UADamageBlinkInterval = 0.04f;
 
 	//砂のエフェクトのファイル
 	std::string m_sunaEffectPath = "Suna/Suna.efkefc";
@@ -489,13 +489,13 @@ protected:
 	//空中にいる秒数(着地の音を鳴らすかの判定)
 	float m_airTime = 0.0f;
 	//この秒数より長く空中にいたら着地の音を鳴らす
-	static constexpr float kLandSEAirTime = 0.3f;
+	static constexpr float UALandSEAirTime = 0.3f;
 
 	//前のフレームのスタミナ(使い切った瞬間を知るため)
 	float m_prevStamina = -1.0f;
 
 	//心音を鳴らし始める HP の割合
-	static constexpr float kHeartbeatHPRate = 0.25f;
+	static constexpr float UAHeartbeatHPRate = 0.25f;
 
 	//着地・スタミナ切れ・心音の更新
 	void UpdateStatusSE();
@@ -516,7 +516,7 @@ protected:
 	bool m_isStaminaRegenBoostActive = false;
 
 	//スタミナ回復力アップのエフェクトのパス
-	static constexpr const char* kStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
+	static constexpr const char* UAStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
 
 	//ダッシュのエフェクト
 	std::weak_ptr<KdEffekseerObject> m_wpDashEffect;

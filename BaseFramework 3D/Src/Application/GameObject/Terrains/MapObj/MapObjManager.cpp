@@ -266,13 +266,13 @@ void MapObjManager::MapObjHit(const std::shared_ptr<KdGameObject>& _spObj)
 	if (!_spObj) { return; }
 
 	const Math::Vector3 objPos = _spObj->GetPos();
-	constexpr float hitCheckDistSq = 15.0f * 15.0f;
+	constexpr float UAHitCheckDistSq = 15.0f * 15.0f;
 
 	for (const auto& mapObj : m_mapObjUpdateList)
 	{
 		if (!mapObj) continue;
 		float distSq = Math::Vector3::DistanceSquared(mapObj->GetPos(), objPos);
-		if (distSq <= hitCheckDistSq)
+		if (distSq <= UAHitCheckDistSq)
 		{
 			_spObj->RegisterHitObject(mapObj);
 		}

@@ -802,7 +802,7 @@ void ShopDisplay::ReadHave(const nlohmann::json& _inventory, const char* _key, i
 // _num ... 商品の種類数
 void ShopDisplay::WriteStock(nlohmann::json& _data, const char* _key, const ShopItem* _items, int _num)
 {
-	// 消費アイテムは表(kConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
+	// 消費アイテムは表(UAConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
 	if (std::string(_key) == "potions")
 	{
 		_data[_key] = nlohmann::json::array();
@@ -830,7 +830,7 @@ void ShopDisplay::WriteStock(nlohmann::json& _data, const char* _key, const Shop
 // _num ... 種類数
 void ShopDisplay::WriteHave(nlohmann::json& _data, const char* _key, const int* _have, int _num)
 {
-	// 消費アイテムは表(kConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
+	// 消費アイテムは表(UAConsumableDefs)から作り直す(増やした・消した消費アイテムも正しく保存される)
 	if (std::string(_key) == "potions")
 	{
 		// 元のデータにある "ItemBarFlg" を引き継ぐ(無ければ初期値 true)

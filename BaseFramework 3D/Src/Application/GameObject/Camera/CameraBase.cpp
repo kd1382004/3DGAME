@@ -92,7 +92,7 @@ void CameraBase::ResolveCameraOcclusion()
 	// 視線エリアの最小・最大座標
 	Math::Vector3 minPos = Math::Vector3::Min(targetPos, camPos);
 	Math::Vector3 maxPos = Math::Vector3::Max(targetPos, camPos);
-	constexpr float margin = 10.0f;
+	constexpr float UAMargin = 10.0f;
 
 	KdCollider::RayInfo rayInfo;
 
@@ -115,8 +115,8 @@ void CameraBase::ResolveCameraOcclusion()
 			Math::Vector3 objPos = spObj->GetPos();
 
 			// 視線エリアの外にあるオブジェクトは Raycast 前にスキップ
-			if (objPos.x < minPos.x - margin || objPos.x > maxPos.x + margin ||
-				objPos.z < minPos.z - margin || objPos.z > maxPos.z + margin)
+			if (objPos.x < minPos.x - UAMargin || objPos.x > maxPos.x + UAMargin ||
+				objPos.z < minPos.z - UAMargin || objPos.z > maxPos.z + UAMargin)
 			{
 				continue; // 高速スキップ
 			}

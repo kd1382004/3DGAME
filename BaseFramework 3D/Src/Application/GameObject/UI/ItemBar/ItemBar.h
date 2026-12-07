@@ -53,13 +53,13 @@ private:
 	//---- 定数 ----
 
 	//左右に出す数
-	static constexpr int kSideNum = 1;
+	static constexpr int UASideNum = 1;
 
 	//使うキー
-	static constexpr int kUseKey = 'R';
+	static constexpr int UAUseKey = 'R';
 
 	//使ったときにはねる時間(秒)
-	static constexpr float kPopTime = 0.25f;
+	static constexpr float UAPopTime = 0.25f;
 
 	//---- メンバ変数 ----
 

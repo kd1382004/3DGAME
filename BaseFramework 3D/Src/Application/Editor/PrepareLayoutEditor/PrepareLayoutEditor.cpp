@@ -23,7 +23,7 @@ namespace
 		PrepareScene::PrepareTab m_tab;		// 切り替えるタブ
 	};
 
-	const CameraTab kCameraTabs[] =
+	const CameraTab UACameraTabs[] =
 	{
 		{ "Explore", U8("EXPLORE (入口)"),           PrepareScene::PrepareTab::None    },
 		{ "Equip",   U8("EQUIP (テント・武器ラック)"), PrepareScene::PrepareTab::Equip   },
@@ -36,13 +36,13 @@ namespace
 	//  Campfire ... 炎とパチパチ音が付く
 	//  Player   ... 出発の演出で入口へ走るプレイヤー(1体だけ)
 	//  Merchant ... 商人
-	const char* kObjectKinds[] = { "Prop", "Campfire", "Player", "Merchant" };
+	const char* UAObjectKinds[] = { "Prop", "Campfire", "Player", "Merchant" };
 
 	// 追加するモデルを探すフォルダ
-	const char* kCampModelDir = "Asset/Models/Terrains/Camp";
+	const char* UACampModelDir = "Asset/Models/Terrains/Camp";
 
 	// 黄色の注意書き
-	const ImVec4 kWarnColor = { 1.0f, 0.8f, 0.3f, 1.0f };
+	const ImVec4 UAWarnColor = { 1.0f, 0.8f, 0.3f, 1.0f };
 
 	// "Asset/Models/Terrains/Camp/Barrel/Barrel.gltf" → "Barrel"
 	std::string ModelBaseName(const std::string& _path)
@@ -122,8 +122,8 @@ void PrepareLayoutEditor::Draw(bool* _open)
 
 	ImGui::TextDisabled(U8("配置 : %s"), spCamp->GetLayoutFilePath().c_str());
 	ImGui::TextDisabled(U8("調整 : %s"), spCamp->GetTuneFilePath().c_str());
-	if (m_layoutDirty) { ImGui::TextColored(kWarnColor, U8("置物・ライトの配置に未保存の変更があります")); }
-	if (m_tuneDirty)   { ImGui::TextColored(kWarnColor, U8("カメラ・ライトの明るさ・出発に未保存の変更があります")); }
+	if (m_layoutDirty) { ImGui::TextColored(UAWarnColor, U8("置物・ライトの配置に未保存の変更があります")); }
+	if (m_tuneDirty)   { ImGui::TextColored(UAWarnColor, U8("カメラ・ライトの明るさ・出発に未保存の変更があります")); }
 	if (!m_message.empty()) { ImGui::Text("%s", m_message.c_str()); }
 
 	ImGui::Separator();
@@ -254,7 +254,7 @@ void PrepareLayoutEditor::CameraImGui()
 
 	ImGui::TextWrapped(U8("「このタブで見る」で画面も切り替えてから値を動かすと、本番と同じ見た目で合わせられます"));
 
-	for (const auto& info : kCameraTabs)
+	for (const auto& info : UACameraTabs)
 	{
 		if (!cams.contains(info.m_name)) { continue; }
 		CampCameraData& cam = cams[info.m_name];
@@ -336,7 +336,7 @@ void PrepareLayoutEditor::ObjectImGui()
 	}
 	else
 	{
-		ImGui::TextDisabled(U8("%s にモデルが見つかりません"), kCampModelDir);
+		ImGui::TextDisabled(U8("%s にモデルが見つかりません"), UACampModelDir);
 	}
 
 	ImGui::Separator();
@@ -421,7 +421,7 @@ void PrepareLayoutEditor::ObjectImGui()
 
 	if (ImGui::BeginCombo(U8("種類"), d.m_kind.c_str()))
 	{
-		for (const char* kind : kObjectKinds)
+		for (const char* kind : UAObjectKinds)
 		{
 			if (ImGui::Selectable(kind, d.m_kind == kind) && d.m_kind != kind)
 			{
@@ -571,7 +571,7 @@ void PrepareLayoutEditor::DepartImGui()
 
 	if (!d.m_hasTarget)
 	{
-		ImGui::TextColored(kWarnColor, U8("行き先はまだ仮の値です(Explore カメラの注視点)"));
+		ImGui::TextColored(UAWarnColor, U8("行き先はまだ仮の値です(Explore カメラの注視点)"));
 	}
 
 	ImGui::Separator();
@@ -648,7 +648,7 @@ void PrepareLayoutEditor::DepartImGui()
 
 	if (d.m_walkTime * d.m_fadeStartRate + d.m_fadeTime > d.m_walkTime)
 	{
-		ImGui::TextColored(kWarnColor, U8("暗くなり切る前に行き先に着きます(着いたら止まって見えます)"));
+		ImGui::TextColored(UAWarnColor, U8("暗くなり切る前に行き先に着きます(着いたら止まって見えます)"));
 	}
 
 	// プレイヤーを行き先に置いて、画面で位置を確かめる(保存はされない。外すと元の位置に戻る)
@@ -915,9 +915,9 @@ void PrepareLayoutEditor::RefreshModelPaths()
 
 	// キャンプ用のモデルのフォルダ
 	std::error_code ec;
-	if (std::filesystem::exists(kCampModelDir, ec))
+	if (std::filesystem::exists(UACampModelDir, ec))
 	{
-		for (const auto& entry : std::filesystem::recursive_directory_iterator(kCampModelDir, ec))
+		for (const auto& entry : std::filesystem::recursive_directory_iterator(UACampModelDir, ec))
 		{
 			if (!entry.is_regular_file()) { continue; }
 			if (entry.path().extension() != ".gltf") { continue; }

@@ -157,7 +157,7 @@ std::shared_ptr<KdTexture> ItemTexInfo::GetWeaponsStrengtheningItemExplanation(i
 void ItemTexInfo::Load()
 {
 	{
-		// 消費アイテムの一覧は表(kConsumableDefs)から作る
+		// 消費アイテムの一覧は表(UAConsumableDefs)から作る
 		std::vector<Texs> inventoryList;
 		for (int id = 0; id < ConsumableTypeMax; id++)
 		{

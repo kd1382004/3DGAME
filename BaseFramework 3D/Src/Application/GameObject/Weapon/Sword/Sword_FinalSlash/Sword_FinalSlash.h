@@ -130,9 +130,9 @@ private:
 	std::shared_ptr<KdTexture> m_spDarkHaloTex = nullptr;
 
 	// 黒い稲妻（形違いを3枚。切り替えてバチバチさせる、Alpha）
-	static constexpr int kBoltTexNum = 3;
+	static constexpr int UABoltTexNum = 3;
 	//黒い稲妻の画像
-	std::shared_ptr<KdTexture> m_spBoltTex[kBoltTexNum];
+	std::shared_ptr<KdTexture> m_spBoltTex[UABoltTexNum];
 
 	// 衝撃波の黒い輪（Alpha）
 	std::shared_ptr<KdTexture> m_spRingTex = nullptr;
@@ -180,20 +180,20 @@ private:
 	//////////////////////////////////////////////////////////////
 
 	// 同時に出す稲妻の本数
-	static constexpr int kBoltNum = 5;
+	static constexpr int UABoltNum = 5;
 
 	// 稲妻ごとの、放射状に広げる基本の角度（度。板の面の中で回す）
 	// 0 が刃の向き。左右に広げて「斬撃から弾け飛ぶ」形にする
-	const float m_boltBaseDeg[kBoltNum] = { -40.0f, -15.0f, 0.0f, 15.0f, 40.0f };
+	const float m_boltBaseDeg[UABoltNum] = { -40.0f, -15.0f, 0.0f, 15.0f, 40.0f };
 
-	// 稲妻ごとの、今表示している絵の番号（0 〜 kBoltTexNum-1）
-	int m_boltIndices[kBoltNum] = {};
+	// 稲妻ごとの、今表示している絵の番号（0 〜 UABoltTexNum-1）
+	int m_boltIndices[UABoltNum] = {};
 
 	// 稲妻ごとの、基本の角度からのずれ（度。切り替えるたびにランダム）
-	float m_boltRollDegs[kBoltNum] = {};
+	float m_boltRollDegs[UABoltNum] = {};
 
 	// 稲妻ごとの、左右反転するか（切り替えるたびにランダム）
-	bool m_boltFlipFlgs[kBoltNum] = {};
+	bool m_boltFlipFlgs[UABoltNum] = {};
 
 	// 溜めのチラ見せで出す稲妻の本数（予告なので少なめ）
 	const int m_boltPeekNum = 1;
@@ -220,7 +220,7 @@ private:
 	const float m_boltPeekStartRate = 0.7f;
 
 	//---------- 1本だけのときの値（配列に置き換えたら消す） ----------
-	// 今表示している稲妻の番号（0 〜 kBoltTexNum-1）
+	// 今表示している稲妻の番号（0 〜 UABoltTexNum-1）
 	int m_boltIndex = 0;
 
 	// 稲妻を左右反転するか（切り替えるたびにランダムで決める）

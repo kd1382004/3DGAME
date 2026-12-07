@@ -118,7 +118,7 @@ void WarpGateBase::UpdateMagicCircleAnime()
 		const char* m_key;
 		float m_degPerSec;
 	};
-	static const Part parts[] =
+	static const Part UAParts[] =
 	{
 		{ "Outer",   8.0f },	// 外周のルーン：ゆっくり
 		{ "Star",  -18.0f },	// 六芒星：逆回転
@@ -129,7 +129,7 @@ void WarpGateBase::UpdateMagicCircleAnime()
 
 	for (auto& node : m_spWarpGateWork->WorkNodes())
 	{
-		for (const auto& part : parts)
+		for (const auto& part : UAParts)
 		{
 			if (node.m_name.find(part.m_key) == std::string::npos) { continue; }
 

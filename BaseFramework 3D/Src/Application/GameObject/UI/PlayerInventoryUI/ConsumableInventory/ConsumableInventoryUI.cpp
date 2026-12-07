@@ -286,25 +286,25 @@ void ConsumableInventoryUI::DrawSprite()
 
 		//数を出す
 		const int listSiz = spPlayerInventory->GetConsumableItemBarInventoryListSize();
-		const int listMaxSiz = spPlayerInventory->GetQUICK_SLOT_MAX();
+		const int listMaxSiz = spPlayerInventory->GetQuickSlotMax();
 
 		Math::Vector2 listSizPos = m_spContext->m_useTex2DPos;
 		Math::Vector2 listMaxPos = m_spContext->m_useTex2DPos;
 
 		listSizPos += {-10, 45};
 		listMaxPos += {10, 41};
-		float numSIz = 1.5;
-		NumDraw::GetInstance().Draw(listSiz, RAligned, listSizPos, kWhiteColor, numSIz);
+		float numSize = 1.5;
+		NumDraw::GetInstance().Draw(listSiz, RAligned, listSizPos, kWhiteColor, numSize);
 
 		//「/」
 		if (m_spNumSlashTex)
 		{
 			Math::Rectangle rec = { 0,0,9,14 };
-			float SlashSiz = numSIz;
-			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spNumSlashTex, (int)m_spContext->m_useTex2DPos.x, (int)m_spContext->m_useTex2DPos.y + 43, (int)(9 * SlashSiz), (int)(14 * SlashSiz),&rec);
+			float slashSize = numSize;
+			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spNumSlashTex, (int)m_spContext->m_useTex2DPos.x, (int)m_spContext->m_useTex2DPos.y + 43, (int)(9 * slashSize), (int)(14 * slashSize),&rec);
 		}
 
-		NumDraw::GetInstance().Draw(listMaxSiz, LAligned, listMaxPos, kWhiteColor, numSIz);
+		NumDraw::GetInstance().Draw(listMaxSiz, LAligned, listMaxPos, kWhiteColor, numSize);
 
 	}
 

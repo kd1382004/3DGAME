@@ -33,7 +33,7 @@ public:
 			// 止まった後、いきなり元の速さに戻さず、遅い速さから少しずつ戻す
 			m_hitRecoverTimer -= m_realDeltaTime;
 			const float rate = 1.0f - std::max(m_hitRecoverTimer, 0.0f) / m_hitRecoverLength;	// 0→1
-			const float speed = kHitRecoverStartSpeed + (1.0f - kHitRecoverStartSpeed) * rate * rate;
+			const float speed = UAHitRecoverStartSpeed + (1.0f - UAHitRecoverStartSpeed) * rate * rate;
 			m_gameDeltaTime = m_realDeltaTime * m_timeScale * speed;
 		}
 		else
@@ -78,7 +78,7 @@ public:
 		m_hitStopTimer = std::max(m_hitStopTimer, _duration);
 
 		// 止まった後の戻り(止めた長さに合わせる。長く止めたほど、ゆっくり戻す)
-		const float recover = std::min(_duration * kHitRecoverRate, kHitRecoverMax);
+		const float recover = std::min(_duration * UAHitRecoverRate, UAHitRecoverMax);
 		if (recover > m_hitRecoverLength || m_hitRecoverTimer <= 0.0f)
 		{
 			m_hitRecoverLength = recover;
@@ -118,11 +118,11 @@ private:
 	float m_hitRecoverLength = 0.0f;
 
 	//戻り始めの速さ(0.3なら3割の速さから戻る)
-	static constexpr float kHitRecoverStartSpeed = 0.3f;
+	static constexpr float UAHitRecoverStartSpeed = 0.3f;
 	//止めた長さの何倍かけて戻すか
-	static constexpr float kHitRecoverRate = 0.8f;
+	static constexpr float UAHitRecoverRate = 0.8f;
 	//戻りにかける時間の上限(秒)
-	static constexpr float kHitRecoverMax = 0.12f;
+	static constexpr float UAHitRecoverMax = 0.12f;
 	float m_maxDelta = 0.033f; // 最大33ms
 
 	//実際のデルタタイム(秒)

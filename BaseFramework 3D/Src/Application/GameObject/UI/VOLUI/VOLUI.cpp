@@ -42,7 +42,7 @@ void VOLUI::Init()
 	}
 	m_volDragIndex = -1;
 
-	for (int i = 0;i < kVolInfoSize;i++)
+	for (int i = 0;i < UAVolInfoSize;i++)
 	{
 		m_volInfo[i].m_spVolTex = std::make_shared<KdTexture>();
 		m_volInfo[i].m_spVolValTex = std::make_shared<KdTexture>();
@@ -129,7 +129,7 @@ void VOLUI::Update()
 	VolThumbUpdate();
 
 	// 音量を反映
-	for (int i = 0;i < kVolInfoSize;i++)
+	for (int i = 0;i < UAVolInfoSize;i++)
 	{
 		switch (i)
 		{
@@ -165,7 +165,7 @@ void VOLUI::DrawSprite()
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spVolBackTex, m_volBackPos.x, m_volBackPos.y, nullptr, nullptr, { 0.5,0 });
 	}
 
-	for (int i = 0;i < kVolInfoSize;i++)
+	for (int i = 0;i < UAVolInfoSize;i++)
 	{
 		if (!m_volInfo[i].m_spVolTex) { continue; }
 		if (!m_volInfo[i].m_spVolValTex) { continue; }
@@ -212,11 +212,11 @@ void VOLUI::SetVolPos(Math::Vector2 _pos)
 
 	Math::Vector2 volInfobasePos = m_volBackPos;
 	volInfobasePos.y += m_volSize.y + 20;
-	volInfobasePos.x -= (m_volBackSize.x / kVolInfoSize);
+	volInfobasePos.x -= (m_volBackSize.x / UAVolInfoSize);
 
 
 	float size = m_volBackSize.x / 3;
-	for (int i = 0;i < kVolInfoSize;i++)
+	for (int i = 0;i < UAVolInfoSize;i++)
 	{
 		m_volInfo[i].m_volPos = volInfobasePos;
 		m_volInfo[i].m_volValPos = m_volInfo[i].m_volPos;
@@ -272,7 +272,7 @@ void VOLUI::VolThumbUpdate()
 		}
 	}
 
-	for (int i = 0;i < kVolInfoSize;i++)
+	for (int i = 0;i < UAVolInfoSize;i++)
 	{
 		VolInfo& info = m_volInfo[i];
 

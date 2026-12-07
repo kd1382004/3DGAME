@@ -60,7 +60,7 @@ public:
 	// _3DPos ... 床の座標(ワールド)
 	// _worldTileSize ... 1タイルの大きさ
 	// _roomNum ... 部屋番号
-	void AddPosList(Math::Vector3 _3DPos, float _worldTileSize,int _roomNum= kNOTRoom);
+	void AddPosList(Math::Vector3 _3DPos, float _worldTileSize,int _roomNum= UANOTRoom);
 
 	//階段のタイルを追加
 	// _3DPos ... 階段の座標(ワールド)
@@ -114,7 +114,7 @@ public:
 	//戻り値 ... 同じ部屋ならtrue(どちらかが通路ならfalse)
 	bool IsSamePlayerRoom(int _x, int _y) const
 	{
-		if (m_playerRoomNum == kNOTRoom) { return false; }
+		if (m_playerRoomNum == UANOTRoom) { return false; }
 
 		const MiniMapInfo* tile = FindTile(_x, _y);
 		if (!tile) { return false; }
@@ -123,7 +123,7 @@ public:
 	}
 
 	//プレイヤーが部屋にいるか
-	bool IsPlayerInRoom() const { return m_playerRoomNum != kNOTRoom; }
+	bool IsPlayerInRoom() const { return m_playerRoomNum != UANOTRoom; }
 
 	//プレイヤーがいるタイルのx
 	int GetPlayerTileX() const { return m_playerTileX; }
@@ -136,12 +136,12 @@ private:
 	//---- 定数 ----
 
 	//部屋じゃないときの部屋番号
-	static const int kNOTRoom = -999;
+	static const int UANOTRoom = -999;
 
 	//---- メンバ変数 ----
 
-	//プレイヤーがいる部屋の番号(部屋の外なら kNOTRoom)
-	int m_playerRoomNum = kNOTRoom;
+	//プレイヤーがいる部屋の番号(部屋の外なら UANOTRoom)
+	int m_playerRoomNum = UANOTRoom;
 
 	//プレイヤーがいるタイルの座標
 	int m_playerTileX = 0;

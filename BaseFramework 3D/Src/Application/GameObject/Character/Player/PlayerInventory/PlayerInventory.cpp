@@ -15,7 +15,7 @@
 void PlayerInventory::Init()
 {
 	{
-		// 消費アイテムの一覧は表(kConsumableDefs)から作る
+		// 消費アイテムの一覧は表(UAConsumableDefs)から作る
 		std::vector<Inventory> consumableInventoryList;
 		for (int id = 0; id < ConsumableTypeMax; id++)
 		{
@@ -85,14 +85,14 @@ int PlayerInventory::GetWeaponsStrengtheningInventoryNum(int _weaponsStrengtheni
 bool PlayerInventory::GetQuickSlotFlg(int _consumableType)
 {
 	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return false; }
-	return m_consumableInventory[_consumableType].ItemBarFlg;
+	return m_consumableInventory[_consumableType].m_itemBarFlg;
 }
 
 //クイックスロットがいっぱいかを返す
 //戻り値 ... いっぱいならtrue
 bool PlayerInventory::IsQuickSlotFull() const
 {
-	return (m_consumableItemBarInventory.size() >= QUICK_SLOT_MAX);
+	return (m_consumableItemBarInventory.size() >= UAQuickSlotMax);
 }
 
 //消費アイテムがインベントリで増えたとき
@@ -123,12 +123,12 @@ void PlayerInventory::AddQuickSlot(int _consumableType, bool _flg)
 	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return; }
 
 	//もしも登録なら上限チェック
-	if (_flg == true && m_consumableItemBarInventory.size() >= QUICK_SLOT_MAX)
+	if (_flg == true && m_consumableItemBarInventory.size() >= UAQuickSlotMax)
 	{
 		return;
 	}
 
-	m_consumableInventory[_consumableType].ItemBarFlg = _flg;
+	m_consumableInventory[_consumableType].m_itemBarFlg = _flg;
 
 	RefreshQuickSlot();
 }
@@ -137,7 +137,7 @@ void PlayerInventory::AddQuickSlot(int _consumableType, bool _flg)
 // _consumableType ... 登録・解除する番号
 void PlayerInventory::AddQuickSlot(int _consumableType)
 {
-	AddQuickSlot(_consumableType, !m_consumableInventory[_consumableType].ItemBarFlg);
+	AddQuickSlot(_consumableType, !m_consumableInventory[_consumableType].m_itemBarFlg);
 }
 
 //武器強化素材がインベントリで増えたとき
@@ -166,7 +166,7 @@ void PlayerInventory::SetConsumableInventoryList(const std::vector<Inventory>& _
 	{
 		if (consumable.m_ID < 0 || consumable.m_ID >= m_consumableInventory.size()) { continue; }
 		m_consumableInventory[consumable.m_ID].m_num = consumable.m_num;
-		m_consumableInventory[consumable.m_ID].ItemBarFlg = consumable.ItemBarFlg;
+		m_consumableInventory[consumable.m_ID].m_itemBarFlg = consumable.m_itemBarFlg;
 	}
 
 
@@ -214,7 +214,7 @@ void PlayerInventory::RefreshQuickSlot()
 
 	for (const auto& list : m_consumableInventory)
 	{
-		if (list.ItemBarFlg)
+		if (list.m_itemBarFlg)
 		{
 			m_consumableItemBarInventory.push_back(list);
 		}

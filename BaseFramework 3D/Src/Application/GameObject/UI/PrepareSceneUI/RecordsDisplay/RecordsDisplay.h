@@ -202,7 +202,7 @@ private:
 	const float m_cardH = 110.0f;
 
 	//ランキングに出す数
-	static const int m_rankingNum = 3;
+	static const int UARankingNum = 3;
 
 	//記録の詳細パネル
 	const Math::Vector2 m_detailPos = { 443.0f, -31.0f };

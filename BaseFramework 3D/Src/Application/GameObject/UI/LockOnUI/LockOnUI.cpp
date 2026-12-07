@@ -26,7 +26,7 @@ void LockOnUI::Init()
 //更新(照準を回す)
 void LockOnUI::Update()
 {
-	m_rot += kRotSpeed * DeltaTime::Instance().GetGameDeltaTime();
+	m_rot += UARotSpeed * DeltaTime::Instance().GetGameDeltaTime();
 	if (m_rot >= 360.0f) { m_rot -= 360.0f; }
 }
 

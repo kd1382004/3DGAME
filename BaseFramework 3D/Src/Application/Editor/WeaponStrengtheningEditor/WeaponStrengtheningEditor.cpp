@@ -2,7 +2,7 @@
 #include"WeaponStrengtheningEditor.h"		//武器強化データ編集エディター
 
 //---- 武器 ----
-#include"../../GameObject/Weapon/WeaponBase.h"					//武器の基底クラス kStrengtheningKeys / WeaponsStrengtheningSiz
+#include"../../GameObject/Weapon/WeaponBase.h"					//武器の基底クラス UAStrengtheningKeys / WeaponsStrengtheningSiz
 
 //---- 標準ライブラリ ----
 #include<map>								//連想配列(std::map)
@@ -141,10 +141,10 @@ bool WeaponStrengtheningEditor::Save()
 // _weapon ... 武器のjson
 void WeaponStrengtheningEditor::DrawWeapon(nlohmann::json& _weapon)
 {
-	constexpr ImGuiTableFlags flags =
+	constexpr ImGuiTableFlags UAFlags =
 		ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit;
 
-	if (!ImGui::BeginTable("Items", 8, flags)) return;
+	if (!ImGui::BeginTable("Items", 8, UAFlags)) return;
 
 	ImGui::TableSetupColumn(U8("項目"));
 	ImGui::TableSetupColumn(U8("ノードID"));
@@ -156,10 +156,10 @@ void WeaponStrengtheningEditor::DrawWeapon(nlohmann::json& _weapon)
 	ImGui::TableSetupColumn(U8("合計必要数"));
 	ImGui::TableHeadersRow();
 
-	// nlohmann::json はキーをアルファベット順に並べるので、ゲームと同じ kStrengtheningKeys の順で回す
+	// nlohmann::json はキーをアルファベット順に並べるので、ゲームと同じ UAStrengtheningKeys の順で回す
 	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
 	{
-		const char* itemKey = kStrengtheningKeys[i];
+		const char* itemKey = UAStrengtheningKeys[i];
 		if (!_weapon.contains(itemKey) || !_weapon[itemKey].is_object()) { continue; }
 		nlohmann::json& item = _weapon[itemKey];
 
@@ -267,7 +267,7 @@ std::vector<std::string> WeaponStrengtheningEditor::Validate(const nlohmann::jso
 
 	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
 	{
-		const char* key = kStrengtheningKeys[i];
+		const char* key = UAStrengtheningKeys[i];
 		if (!_weapon.contains(key) || !_weapon[key].is_object())
 		{
 			errors.push_back(std::string(key) + U8(": 項目がありません"));

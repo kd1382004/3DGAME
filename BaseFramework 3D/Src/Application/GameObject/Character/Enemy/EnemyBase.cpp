@@ -1623,7 +1623,7 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 	std::string effectName = _ev.m_name;
 	if (effectName.empty())
 	{
-		effectName = kDefaultGlowEffectPath;
+		effectName = UADefaultGlowEffectPath;
 	}
 
 
@@ -1640,10 +1640,10 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 	}
 
 
-	std::weak_ptr<KdEffekseerObject> effect = KdEffekseerManager::GetInstance().Play(effectName, GetBoneWorldPos(boneName), size, 1.0f, false);
-	if (effect.expired()) { return; }
+	std::weak_ptr<KdEffekseerObject> wpEffect = KdEffekseerManager::GetInstance().Play(effectName, GetBoneWorldPos(boneName), size, 1.0f, false);
+	if (wpEffect.expired()) { return; }
 	 GlowInfo  glow;
-	 glow.m_wpEffect = effect;
+	 glow.m_wpEffect = wpEffect;
 	 glow.m_bone = boneName;
 	 glow.m_timer = time;
 	 glow.m_path = effectName;

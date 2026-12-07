@@ -41,7 +41,7 @@
 #include"../../GameObject/Weapon/WeaponBase.h"								//武器の強化情報
 
 //タイトルの BGM の音量の倍率(作ったときと毎フレームで同じ値を使う)
-namespace { constexpr float kTitleBGMVolRate = 0.5f; }
+namespace { constexpr float UATitleBGMVolRate = 0.5f; }
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -462,7 +462,7 @@ void TitleScene::Init()
 		m_spTitleBGM = KdAudioManager::Instance().Play("Asset/Sound/BGM/Titel/TitelBGM.wav", true);
 		if (m_spTitleBGM)
 		{
-			m_spTitleBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kTitleBGMVolRate);
+			m_spTitleBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UATitleBGMVolRate);
 		}
 	}
 }
@@ -502,7 +502,7 @@ void TitleScene::ApplyBGMVolume()
 {
 	if (m_spTitleBGM)
 	{
-		m_spTitleBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kTitleBGMVolRate);
+		m_spTitleBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UATitleBGMVolRate);
 	}
 }
 

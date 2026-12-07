@@ -148,7 +148,7 @@ bool KeyInfo::GetValidKeyPush(Key* _key, bool _useFlg, bool _flg)
 
 		if (_useFlg && _flg)
 		{
-			if (_key->m_pushS > kPushMax)
+			if (_key->m_pushS > UAPushMax)
 			{
 				_key->m_useFlg = false;
 				_key->m_pushS = 0;
@@ -225,7 +225,7 @@ void KeyInfo::KeyvalidReset()
 void KeyInfo::UpdateKey()
 {
 	//アルファベット
-	for (int i = 0; i < kAlphabetNum; i++)
+	for (int i = 0; i < UAAlphabetNum; i++)
 	{
 		if (!m_keyAlphabet[i].m_validFlg) { continue; }
 
@@ -248,7 +248,7 @@ void KeyInfo::UpdateKey()
 	}
 
 	//矢印
-	for (int i = 0; i < kArrowNum; i++)
+	for (int i = 0; i < UAArrowNum; i++)
 	{
 		if (!m_keyArrow[i].m_validFlg) { continue; }
 
@@ -291,7 +291,7 @@ void KeyInfo::UpdateKey()
 	}
 
 	//マウスボタン
-	for (int i = 0; i < kMousebuttonNum; i++)
+	for (int i = 0; i < UAMousebuttonNum; i++)
 	{
 		if (!m_mousebutton[i].m_validFlg) { continue; }
 
@@ -376,7 +376,7 @@ void KeyInfo::Init()
 		m_spKeyTexture->Load("Asset/Textures/Key/Keyboard Letters and Symbols.png");
 
 
-		m_keyTexSize.x = m_spKeyTexture->GetWidth() / kAlphabetNum;
+		m_keyTexSize.x = m_spKeyTexture->GetWidth() / UAAlphabetNum;
 		m_keyTexSize.y = m_spKeyTexture->GetHeight();
 	}
 

@@ -49,9 +49,9 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 	//階層の深さから通路の複雑さを決める(奥ほど輪・T字路・寄り道が増え、直線が短くなる)
 	UpdateComplexityByDepth();
 
-	if (_roomNum <= kMinRoomNum)
+	if (_roomNum <= UAMinRoomNum)
 	{
-		_roomNum = kMinRoomNum;
+		_roomNum = UAMinRoomNum;
 	}
 
 
@@ -78,8 +78,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 
 
 	//チャンク対応
-	int chunkW = std::max(1, static_cast<int>(std::ceil(_mapSize.x / static_cast<float>(kChunkSize))));
-	int chunkH = std::max(1, static_cast<int>(std::ceil(_mapSize.y / static_cast<float>(kChunkSize))));
+	int chunkW = std::max(1, static_cast<int>(std::ceil(_mapSize.x / static_cast<float>(UAChunkSize))));
+	int chunkH = std::max(1, static_cast<int>(std::ceil(_mapSize.y / static_cast<float>(UAChunkSize))));
 
 	m_chunks.resize(chunkH);
 	for (auto& row : m_chunks)
@@ -92,10 +92,10 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 	// 部屋と交差点を置く(区画分割)
 
 	//次に使う部屋ID(部屋を置くたびに1進む。交差点では進めない)
-	int roomID = kInitialRoomID;
+	int roomID = UAInitialRoomID;
 
 	//部屋(と交差点)を置く。どちらの置き方にするかは抽選で決める
-	bool useArea = (KdRandom::GetInt(1, 100) <= kAreaLayoutRate);
+	bool useArea = (KdRandom::GetInt(1, 100) <= UAAreaLayoutRate);
 	if (useArea)
 	{
 		//区画分割による生成
@@ -111,14 +111,14 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 	std::vector<RoomType> roomTypeList(roomID);
 
 	/////////////////////////////////////////////////////
-	//安全な部屋にする部屋を1つだけ先に決める(部屋IDは kInitialRoomID から始まる)
-	int safeRoomID = KdRandom::GetInt(kInitialRoomID, roomID - 1);
+	//安全な部屋にする部屋を1つだけ先に決める(部屋IDは UAInitialRoomID から始まる)
+	int safeRoomID = KdRandom::GetInt(UAInitialRoomID, roomID - 1);
 
 	//置いた部屋の数(roomID は次に使うIDなので、初期値を引く)
-	int placedRoomNum = roomID - kInitialRoomID;
+	int placedRoomNum = roomID - UAInitialRoomID;
 
 	//部屋の数が最低数しかないなら、安全な部屋は作らない
-	bool useSafeRoom = (kMinRoomNum < placedRoomNum);
+	bool useSafeRoom = (UAMinRoomNum < placedRoomNum);
 
 	for (int i = 0; i < roomID; i++)
 	{
@@ -208,12 +208,12 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					// まっすぐな通路の途中だけ(曲がり角・分かれ道は除く)
 					if (!IsStraightCorridor(x, y, map)) { continue; }
 
-					// どの部屋からも kTMinFromRoom マス以上離れている所だけ
-					if (IsNearRoom(x, y, kTMinFromRoom - 1)) { continue; }
+					// どの部屋からも UATMinFromRoom マス以上離れている所だけ
+					if (IsNearRoom(x, y, UATMinFromRoom - 1)) { continue; }
 
-					// 部屋Aから kTMinDistFromA マス以上離れている所だけ
+					// 部屋Aから UATMinDistFromA マス以上離れている所だけ
 					int distA = std::abs(x - static_cast<int>(p.m_a.m_center.x)) + std::abs(y - static_cast<int>(p.m_a.m_center.y));
-					if (distA < kTMinDistFromA) { continue; }
+					if (distA < UATMinDistFromA) { continue; }
 
 					tCandidateList.push_back({ x, y });
 				}
@@ -315,8 +315,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 		return left && right && upNone && downNone;
 		};
 
-	static const int dx[] = { 0, 0, -1, 1 };
-	static const int dy[] = { -1, 1, 0, 0 };
+	static const int UADx[] = { 0, 0, -1, 1 };
+	static const int UADy[] = { -1, 1, 0, 0 };
 
 	while (changed && maxPasses-- > 0)
 	{
@@ -329,8 +329,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 
 				for (int d = 0; d < 4; d++)
 				{
-					int nx = x + dx[d];
-					int ny = y + dy[d];
+					int nx = x + UADx[d];
+					int ny = y + UADy[d];
 
 					if (!isValidGrid(nx, ny)) continue;
 					if (map[ny][nx].m_tileType == TileType::None) continue;
@@ -338,7 +338,7 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					int diff = map[y][x].m_heightLevel - map[ny][nx].m_heightLevel;
 					if (diff == 0) continue;
 
-					bool isVertDir = (dx[d] == 0);
+					bool isVertDir = (UADx[d] == 0);
 					bool canSlopeInDir = isVertDir ? (canSlopeVertical(x, y) && canSlopeVertical(nx, ny))
 						: (canSlopeHorizontal(x, y) && canSlopeHorizontal(nx, ny));
 
@@ -389,7 +389,7 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 
 	/////////////////////////////////////////////////////
 	//プレイヤーのスポーン部屋を決める
-	int playerSpawnRoomID = KdRandom::GetInt(kInitialRoomID, roomID - 1);
+	int playerSpawnRoomID = KdRandom::GetInt(UAInitialRoomID, roomID - 1);
 
 	for (auto& room : m_roomInfo)
 	{
@@ -405,11 +405,11 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 	/////////////////////////////////////////////////////
 	//階段設置部屋を決める
 	int setStairsRoomID = playerSpawnRoomID;
-	if (roomID - 1 > kInitialRoomID)
+	if (roomID - 1 > UAInitialRoomID)
 	{
 		while (true)
 		{
-			setStairsRoomID = KdRandom::GetInt(kInitialRoomID, roomID - 1);
+			setStairsRoomID = KdRandom::GetInt(UAInitialRoomID, roomID - 1);
 			if (playerSpawnRoomID != setStairsRoomID)
 			{
 				break;
@@ -485,8 +485,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 
 					_ret->push_back(spMapA);
 
-					int cx = std::min(chunkW - 1, x / kChunkSize);
-					int cy = std::min(chunkH - 1, y / kChunkSize);
+					int cx = std::min(chunkW - 1, x / UAChunkSize);
+					int cy = std::min(chunkH - 1, y / UAChunkSize);
 
 					m_chunks[cy][cx].push_back(spMapA);
 				}
@@ -497,8 +497,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					spMapA->SetRoomID(rID);
 
 
-					int cx = std::min(chunkW - 1, x / kChunkSize);
-					int cy = std::min(chunkH - 1, y / kChunkSize);
+					int cx = std::min(chunkW - 1, x / UAChunkSize);
+					int cy = std::min(chunkH - 1, y / UAChunkSize);
 
 					//プレイヤースポーン位置を保存
 					if (rID == playerSpawnRoomID)
@@ -579,8 +579,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					_ret->push_back(spSlope);
 
 
-					int cx = std::min(chunkW - 1, x / kChunkSize);
-					int cy = std::min(chunkH - 1, y / kChunkSize);
+					int cx = std::min(chunkW - 1, x / UAChunkSize);
+					int cy = std::min(chunkH - 1, y / UAChunkSize);
 					m_chunks[cy][cx].push_back(spSlope);
 
 
@@ -652,8 +652,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 
 						if (map[y][x].m_tileType == TileType::Slope)
 						{
-							int cx = std::min(chunkW - 1, x / kChunkSize);
-							int cy = std::min(chunkH - 1, y / kChunkSize);
+							int cx = std::min(chunkW - 1, x / UAChunkSize);
+							int cy = std::min(chunkH - 1, y / UAChunkSize);
 
 							wallPos.y -= _tileSiz;
 							std::shared_ptr<MapBase>spWall = CreateWallOrStairs(wallPos, dir.m_rotY, false, _ret, rID, x, y, map, { static_cast<float>(cx) ,static_cast<float>(cy) });
@@ -664,12 +664,12 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 						}
 
 
-						int cx = std::min(chunkW - 1, x / kChunkSize);
-						int cy = std::min(chunkH - 1, y / kChunkSize);
+						int cx = std::min(chunkW - 1, x / UAChunkSize);
+						int cy = std::min(chunkH - 1, y / UAChunkSize);
 						Math::Vector2 chunkNum = { static_cast<float>(cx) ,static_cast<float>(cy) };
 
 						//一番下の段から一番上までの段数
-						int layerNum = kHeightLevelMax - startH + 1;
+						int layerNum = UAHeightLevelMax - startH + 1;
 
 						bool createStairs = dir.m_allowStairs && isStairsRoom && !stairsPlaced;
 						if (createStairs)
@@ -706,7 +706,7 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					Math::Vector3 floorPos = pos;
 
 
-					for (int i = map[y][x].m_heightLevel; i <= kHeightLevelMax; i++)
+					for (int i = map[y][x].m_heightLevel; i <= UAHeightLevelMax; i++)
 					{
 						floorPos.y += _tileSiz;
 					}
@@ -717,8 +717,8 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 					spMapA->Init();
 					spMapA->SetPos(floorPos);
 					spMapA->SetMapObjType(MapObjType::None);
-					int cx = std::min(chunkW - 1, x / kChunkSize);
-					int cy = std::min(chunkH - 1, y / kChunkSize);
+					int cx = std::min(chunkW - 1, x / UAChunkSize);
+					int cy = std::min(chunkH - 1, y / UAChunkSize);
 					_ret->push_back(spMapA);
 					m_chunks[cy][cx].push_back(spMapA);
 				}
@@ -874,8 +874,8 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 
 
 	//チャンク対応
-	int chunkW = std::max(1, static_cast<int>(std::ceil(_mapSize.x / static_cast<float>(kChunkSize))));
-	int chunkH = std::max(1, static_cast<int>(std::ceil(_mapSize.y / static_cast<float>(kChunkSize))));
+	int chunkW = std::max(1, static_cast<int>(std::ceil(_mapSize.x / static_cast<float>(UAChunkSize))));
+	int chunkH = std::max(1, static_cast<int>(std::ceil(_mapSize.y / static_cast<float>(UAChunkSize))));
 
 	m_chunks.resize(chunkH);
 	for (auto& row : m_chunks)
@@ -957,8 +957,8 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 			spMapA->SetRoomID(0);
 			_ret->push_back(spMapA);
 
-			int cx = std::min(chunkW - 1, x / kChunkSize);
-			int cy = std::min(chunkH - 1, y / kChunkSize);
+			int cx = std::min(chunkW - 1, x / UAChunkSize);
+			int cy = std::min(chunkH - 1, y / UAChunkSize);
 			m_chunks[cy][cx].push_back(spMapA);
 
 
@@ -1005,10 +1005,10 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 					bool torchFlg = true;
 
 					//一番下の段から一番上までを1本の壁にする
-					int layerNum = kHeightLevelMax - startH + 1;
+					int layerNum = UAHeightLevelMax - startH + 1;
 
-					int cx = std::min(chunkW - 1, x / kChunkSize);
-					int cy = std::min(chunkH - 1, y / kChunkSize);
+					int cx = std::min(chunkW - 1, x / UAChunkSize);
+					int cy = std::min(chunkH - 1, y / UAChunkSize);
 					std::shared_ptr<MapBase>spWall = CreateWallOrStairs(wallPos, dir.m_rotY, false, _ret, 0, x, y, map, { static_cast<float>(cx) ,static_cast<float>(cy) }, &torchFlg, layerNum);
 
 					m_chunks[cy][cx].push_back(spWall);
@@ -1020,7 +1020,7 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 			{
 				std::shared_ptr<FloorBase> spMapA = std::make_shared<FloorBase>();
 
-				float yPos = _tileSiz * kHeightLevelMax;
+				float yPos = _tileSiz * UAHeightLevelMax;
 
 				Math::Vector3 pos = { xPos,yPos,zPos };
 				spMapA->SetModel(m_spFloorModel);
@@ -1030,8 +1030,8 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 				spMapA->SetGroundType(GroundType::Room);
 				spMapA->SetRoomID(0);
 				_ret->push_back(spMapA);
-				int cx = std::min(chunkW - 1, x / kChunkSize);
-				int cy = std::min(chunkH - 1, y / kChunkSize);
+				int cx = std::min(chunkW - 1, x / UAChunkSize);
+				int cy = std::min(chunkH - 1, y / UAChunkSize);
 				m_chunks[cy][cx].push_back(spMapA);
 			}
 
@@ -1061,22 +1061,22 @@ void MapGenerate::LoadModelByMapType(MapType _type)
 //===================================================
 // 設定ファイル
 //===================================================
-//階層の深さ(0～kComplexityDepthMax)から通路の複雑さを線形補間で決める
+//階層の深さ(0～UAComplexityDepthMax)から通路の複雑さを線形補間で決める
 void MapGenerate::UpdateComplexityByDepth()
 {
-	int depth = std::clamp(m_floorDepth, 0, kComplexityDepthMax);
-	float t = (kComplexityDepthMax == 0) ? 1.0f
-		: static_cast<float>(depth) / static_cast<float>(kComplexityDepthMax);
+	int depth = std::clamp(m_floorDepth, 0, UAComplexityDepthMax);
+	float t = (UAComplexityDepthMax == 0) ? 1.0f
+		: static_cast<float>(depth) / static_cast<float>(UAComplexityDepthMax);
 
 	auto lerpInt = [](int _shallow, int _deep, float _t) {
 		return static_cast<int>(std::round(_shallow + (_deep - _shallow) * _t));
 	};
 
-	m_loopRatio = kLoopRatioShallow + (kLoopRatioDeep - kLoopRatioShallow) * t;
-	m_tJunctionRate = lerpInt(kTJunctionRateShallow, kTJunctionRateDeep, t);
-	m_wiggleBumpRate = lerpInt(kWiggleBumpRateShallow, kWiggleBumpRateDeep, t);
-	m_wiggleBumpMax = lerpInt(kWiggleBumpMaxShallow, kWiggleBumpMaxDeep, t);
-	m_wiggleSegMax = lerpInt(kWiggleSegMaxShallow, kWiggleSegMaxDeep, t);
+	m_loopRatio = UALoopRatioShallow + (UALoopRatioDeep - UALoopRatioShallow) * t;
+	m_tJunctionRate = lerpInt(UATJunctionRateShallow, UATJunctionRateDeep, t);
+	m_wiggleBumpRate = lerpInt(UAWiggleBumpRateShallow, UAWiggleBumpRateDeep, t);
+	m_wiggleBumpMax = lerpInt(UAWiggleBumpMaxShallow, UAWiggleBumpMaxDeep, t);
+	m_wiggleSegMax = lerpInt(UAWiggleSegMaxShallow, UAWiggleSegMaxDeep, t);
 }
 
 //部屋のサイズをファイルから読み込む
@@ -1162,7 +1162,7 @@ void MapGenerate::PlaceRoomsByArea(const Math::Vector2& _mapSize, int& _roomNum,
 }
 
 //ランダムな位置に部屋を置く(区画分割を使わないやり方)
-//重ならない場所が見つかるまでくり返し、部屋が kMinRoomNum 個に届かなければ全部作り直す
+//重ならない場所が見つかるまでくり返し、部屋が UAMinRoomNum 個に届かなければ全部作り直す
 // _mapSize ... マップの大きさ(マス)
 // _roomNum ... 置きたい部屋の数
 // _map ... マップ(部屋のタイルを書き込む)
@@ -1188,7 +1188,7 @@ void MapGenerate::PlaceRoomsRandom(const Math::Vector2& _mapSize, int& _roomNum,
 			std::fill(row.begin(), row.end(), -1);
 		}
 		m_roomInfo.clear();
-		_roomID = kInitialRoomID;
+		_roomID = UAInitialRoomID;
 		m_roomNum = 0;
 		// ==========================================
 
@@ -1214,7 +1214,7 @@ void MapGenerate::PlaceRoomsRandom(const Math::Vector2& _mapSize, int& _roomNum,
 				bool canPlace = true;
 
 				//部屋同士何タイル開けるか(通路に坂を置ける長さを残す)
-				int minMargin = kHeightLevel + 2;
+				int minMargin = UAHeightLevel + 2;
 				int aX = KdRandom::GetInt(minMargin, minMargin + 2);
 				int aY = KdRandom::GetInt(minMargin, minMargin + 2);
 
@@ -1238,7 +1238,7 @@ void MapGenerate::PlaceRoomsRandom(const Math::Vector2& _mapSize, int& _roomNum,
 
 				//////////////////////////////////////////
 				// 空いてるなら作る
-				int heightLevel = KdRandom::GetInt(0, kHeightLevel);
+				int heightLevel = KdRandom::GetInt(0, UAHeightLevel);
 
 				for (int y = roomY; y < roomY + roomH; y++)
 				{
@@ -1274,7 +1274,7 @@ void MapGenerate::PlaceRoomsRandom(const Math::Vector2& _mapSize, int& _roomNum,
 		}
 
 		//最低限の部屋を超えてたら終わり
-		if (kMinRoomNum <= m_roomNum)
+		if (UAMinRoomNum <= m_roomNum)
 		{
 			break;
 		}
@@ -1298,7 +1298,7 @@ void MapGenerate::DecideAreaDiv(const Math::Vector2& _mapSize, int& _roomNum)
 
 	//区画1つに必要な広さ(部屋の最大サイズ＋両側の余白)
 	int minAreaSize;
-	minAreaSize = roomMaxOdd + kAreaPadding * 2;
+	minAreaSize = roomMaxOdd + UAAreaPadding * 2;
 
 
 	//置ける区画数の上限(縦横)
@@ -1324,7 +1324,7 @@ void MapGenerate::DecideAreaDiv(const Math::Vector2& _mapSize, int& _roomNum)
 				float areaH = _mapSize.y / divY;
 
 				//点数 = 区画の縦横比のずれ(正方形なら0) + 余る区画の数 × 重み
-				float score = std::abs(std::log(areaW / areaH)) + kAreaAspectWeight * (areaNum - _roomNum);
+				float score = std::abs(std::log(areaW / areaH)) + UAAreaAspectWeight * (areaNum - _roomNum);
 
 				if (score < bestScore)
 				{
@@ -1433,8 +1433,8 @@ bool MapGenerate::PlaceRoomInArea(const AreaInfo& _area, std::vector<std::vector
 {
 	//////////////////////////////////////////
 	// 部屋を置ける広さ(区画から両側の余白を引いたもの)
-	int innerW = (_area.m_right - _area.m_left + 1) - kAreaPadding * 2;
-	int innerH = (_area.m_bottom - _area.m_top + 1) - kAreaPadding * 2;
+	int innerW = (_area.m_right - _area.m_left + 1) - UAAreaPadding * 2;
+	int innerH = (_area.m_bottom - _area.m_top + 1) - UAAreaPadding * 2;
 
 	//////////////////////////////////////////
 	// 部屋の大きさの上限
@@ -1470,11 +1470,11 @@ bool MapGenerate::PlaceRoomInArea(const AreaInfo& _area, std::vector<std::vector
 
 	//////////////////////////////////////////
 	// 部屋の左上の位置を決める(余白の内側に収まる範囲)
-	int roomX = KdRandom::GetInt(_area.m_left + kAreaPadding, _area.m_right - kAreaPadding - roomW + 1);
-	int roomY = KdRandom::GetInt(_area.m_top + kAreaPadding, _area.m_bottom - kAreaPadding - roomH + 1);
+	int roomX = KdRandom::GetInt(_area.m_left + UAAreaPadding, _area.m_right - UAAreaPadding - roomW + 1);
+	int roomY = KdRandom::GetInt(_area.m_top + UAAreaPadding, _area.m_bottom - UAAreaPadding - roomH + 1);
 
 	// 部屋の高さ(何階)
-	int heightLevel = KdRandom::GetInt(0, kHeightLevel);
+	int heightLevel = KdRandom::GetInt(0, UAHeightLevel);
 
 	//////////////////////////////////////////
 	// マップに書き込む
@@ -1525,11 +1525,11 @@ bool MapGenerate::PlaceRoomInArea(const AreaInfo& _area, std::vector<std::vector
 void MapGenerate::PlaceDummyInArea(const AreaInfo& _area, std::vector<std::vector<FloorInfo>>& _map)
 {
 	//置ける範囲(区画の余白の内側)
-	int xMin = _area.m_left + kAreaPadding;
-	int xMax = _area.m_right - kAreaPadding;
+	int xMin = _area.m_left + UAAreaPadding;
+	int xMax = _area.m_right - UAAreaPadding;
 
-	int yMin = _area.m_top + kAreaPadding;
-	int yMax = _area.m_bottom - kAreaPadding;
+	int yMin = _area.m_top + UAAreaPadding;
+	int yMax = _area.m_bottom - UAAreaPadding;
 
 	// 区画が小さすぎて範囲が逆転したら、区画の真ん中にする
 	if (xMax < xMin) { xMin = xMax = (_area.m_left + _area.m_right) / 2; }
@@ -1540,7 +1540,7 @@ void MapGenerate::PlaceDummyInArea(const AreaInfo& _area, std::vector<std::vecto
 	int dummyX = KdRandom::GetInt(xMin, xMax);
 	int dummyY = KdRandom::GetInt(yMin, yMax);
 
-	int heightLevel = KdRandom::GetInt(0, kHeightLevel);
+	int heightLevel = KdRandom::GetInt(0, UAHeightLevel);
 
 	//マップに書き込む(部屋IDがないので Room ではなく Floor にする)
 	_map[dummyY][dummyX].m_tileType = TileType::Floor;
@@ -1672,12 +1672,12 @@ std::vector<ConnectPair> MapGenerate::GetRoomConnectionPairs(const std::vector<R
 		}
 	}
 
-	// 木の上で kLoopMaxTreeDist 本以内の2部屋だけを、輪の候補にする
+	// 木の上で UALoopMaxTreeDist 本以内の2部屋だけを、輪の候補にする
 	std::vector<Edge> loopCandidateList;
 	for (const auto& e : loopEdges)
 	{
 		int dist = GetTreeDist(treeAdjList, e.m_roomA, e.m_roomB);
-		if (dist >= 1 && dist <= kLoopMaxTreeDist)
+		if (dist >= 1 && dist <= UALoopMaxTreeDist)
 		{
 			loopCandidateList.push_back(e);
 		}
@@ -1814,7 +1814,7 @@ std::vector<Math::Vector3> MapGenerate::GenerateCorridorPath(const RoomInfo& _a,
 	std::vector<Math::Vector2> lastPath;
 	int lastHB = _b.m_heightLevel;
 
-	for (int retry = 0; retry < kSlopeRetryMax; retry++)
+	for (int retry = 0; retry < UASlopeRetryMax; retry++)
 	{
 		//① くねくね通路のマスの並びを作る(部屋Aの出口 → 部屋Bの入口)
 		std::vector<Math::Vector2> path2D = BuildWigglePath(_a, _b, _map);
@@ -1882,11 +1882,11 @@ bool MapGenerate::IsReachedRoom(const Math::Vector2& _pos, const RoomInfo& _room
 	if (inRoom(x, y)) { return true; }
 
 	// 上下左右のどれかが部屋の中なら、隣で止まっているので届いている扱い
-	static const int dx[] = { 0, 0, -1, 1 };
-	static const int dy[] = { -1, 1, 0, 0 };
+	static const int UADx[] = { 0, 0, -1, 1 };
+	static const int UADy[] = { -1, 1, 0, 0 };
 	for (int d = 0; d < 4; d++)
 	{
-		if (inRoom(x + dx[d], y + dy[d])) { return true; }
+		if (inRoom(x + UADx[d], y + UADy[d])) { return true; }
 	}
 
 	return false;
@@ -1901,7 +1901,7 @@ bool MapGenerate::IsReachedRoom(const Math::Vector2& _pos, const RoomInfo& _room
 //===================================================
 
 //くねくね通路のマスの並びを作る
-//部屋Aの出口 → まっすぐ kWiggleMinRun マス → 階段状に曲がる(ときどき寄り道) → まっすぐ kWiggleMinRun マス → 部屋Bの入口
+//部屋Aの出口 → まっすぐ UAWiggleMinRun マス → 階段状に曲がる(ときどき寄り道) → まっすぐ UAWiggleMinRun マス → 部屋Bの入口
 std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, const RoomInfo& _b, const std::vector<std::vector<FloorInfo>>& _map) const
 {
 	//出る辺と入る辺
@@ -1910,7 +1910,7 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 
 	//部屋Aの出口(まっすぐ出る区間がふさがっていたら選び直す)
 	Math::Vector2 start;
-	for (int i = 0; i < kEdgeRetryMax; i++)
+	for (int i = 0; i < UAEdgeRetryMax; i++)
 	{
 		start = PickEdgePoint(_a, sideA);
 		if (IsExitClear(start, sideA, _map))
@@ -1922,7 +1922,7 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 	//部屋Bの入口(出口との辺に沿ったずれが1マスだと段差ができるので、0か2以上になるまで選び直す)
 	Math::Vector2 end;
 	int offset = 1;
-	for (int i = 0; i < kEdgeRetryMax; i++)
+	for (int i = 0; i < UAEdgeRetryMax; i++)
 	{
 		end = PickEdgePoint(_b, sideB);
 		if (sideA == ExitSide::Left || sideA == ExitSide::Right)
@@ -1943,14 +1943,14 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 	std::vector<Math::Vector2> path2D;
 	path2D.push_back(start);
 
-	// 部屋Aからまっすぐ kWiggleMinRun マス出る
+	// 部屋Aからまっすぐ UAWiggleMinRun マス出る
 	int outAX = 0;
 	int outAY = 0;
 	GetExitDir(sideA, outAX, outAY);
 
 	Math::Vector2 runStartPos;
-	runStartPos.x = start.x + outAX * kWiggleMinRun;
-	runStartPos.y = start.y + outAY * kWiggleMinRun;
+	runStartPos.x = start.x + outAX * UAWiggleMinRun;
+	runStartPos.y = start.y + outAY * UAWiggleMinRun;
 	AppendLine(path2D, static_cast<int>(runStartPos.x), static_cast<int>(runStartPos.y));
 
 	// 部屋Bに入る前の、まっすぐな区間の始まり(まだ足さない)
@@ -1959,8 +1959,8 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 	GetExitDir(sideB, outBX, outBY);
 
 	Math::Vector2 runEndPos;
-	runEndPos.x = end.x + outBX * kWiggleMinRun;
-	runEndPos.y = end.y + outBY * kWiggleMinRun;
+	runEndPos.x = end.x + outBX * UAWiggleMinRun;
+	runEndPos.y = end.y + outBY * UAWiggleMinRun;
 
 	// 最初は部屋から出た向きと直角に進む(上下に出たなら横から)
 	bool moveX = (outAY != 0);
@@ -1990,9 +1990,9 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 			int remOther = moveX ? std::abs(diffY) : std::abs(diffX);
 
 			// まっすぐ並んだときの寄り道(少し進む → 横へずれる → 進む → 元の列に戻る)
-			if (remOther >= kWiggleMinRun * 3 && KdRandom::GetInt(1, 100) <= m_wiggleBumpRate)
+			if (remOther >= UAWiggleMinRun * 3 && KdRandom::GetInt(1, 100) <= m_wiggleBumpRate)
 			{
-				int step = KdRandom::GetInt(kWiggleMinRun, remOther - kWiggleMinRun * 2);
+				int step = KdRandom::GetInt(UAWiggleMinRun, remOther - UAWiggleMinRun * 2);
 
 				// ずれる量と向き(左右または上下どちらか)
 				int bump = KdRandom::GetInt(1, m_wiggleBumpMax);
@@ -2003,7 +2003,7 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 					// x はそろっている → 縦に進む途中で横へずれる
 					int dirY = (diffY > 0) ? 1 : -1;
 					int y1 = curY + dirY * step;					// 1. 縦に step マス
-					int y2 = y1 + dirY * kWiggleMinRun;				// 3. さらに縦に kWiggleMinRun マス
+					int y2 = y1 + dirY * UAWiggleMinRun;				// 3. さらに縦に UAWiggleMinRun マス
 					AppendLine(path2D, curX, y1);					// 1.
 					AppendLine(path2D, curX + bump, y1);			// 2. 横へずれる
 					AppendLine(path2D, curX + bump, y2);			// 3.
@@ -2014,7 +2014,7 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 					// y はそろっている → 横に進む途中で縦へずれる
 					int dirX = (diffX > 0) ? 1 : -1;
 					int x1 = curX + dirX * step;
-					int x2 = x1 + dirX * kWiggleMinRun;
+					int x2 = x1 + dirX * UAWiggleMinRun;
 					AppendLine(path2D, x1, curY);
 					AppendLine(path2D, x1, curY + bump);
 					AppendLine(path2D, x2, curY + bump);
@@ -2025,7 +2025,7 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 			moveX = !moveX;
 			continue;
 		}
-		// (B) 進む長さ n を決める(どの直線も kWiggleMinRun マス以上にする)
+		// (B) 進む長さ n を決める(どの直線も UAWiggleMinRun マス以上にする)
 		int rem;
 		int other;
 		if (moveX)
@@ -2040,16 +2040,16 @@ std::vector<Math::Vector2> MapGenerate::BuildWigglePath(const RoomInfo& _a, cons
 		}
 
 		int n = 0;
-		if (other == 0 || rem <= kWiggleMinRun * 2)
+		if (other == 0 || rem <= UAWiggleMinRun * 2)
 		{
 			n = rem;
 		}
 		else
 		{
 			//深い階ほど直線を短く切って、曲がり角の数を増やす
-			int nMax = std::min(rem - kWiggleMinRun, m_wiggleSegMax);
-			if (nMax < kWiggleMinRun) { nMax = kWiggleMinRun; }
-			n = KdRandom::GetInt(kWiggleMinRun, nMax);
+			int nMax = std::min(rem - UAWiggleMinRun, m_wiggleSegMax);
+			if (nMax < UAWiggleMinRun) { nMax = UAWiggleMinRun; }
+			n = KdRandom::GetInt(UAWiggleMinRun, nMax);
 		}
 		// (C) n マス進んで、番を交代する
 
@@ -2198,7 +2198,7 @@ void MapGenerate::GetExitDir(ExitSide _side, int& _dx, int& _dy) const
 
 }
 
-//出口から kWiggleMinRun マスまっすぐ出る区間と、その両横が空いているか
+//出口から UAWiggleMinRun マスまっすぐ出る区間と、その両横が空いているか
 //ふさがっていると、掘り始めてすぐ自分の部屋の通路に合流して短い出っ張りになる
 bool MapGenerate::IsExitClear(const Math::Vector2& _pos, ExitSide _side, const std::vector<std::vector<FloorInfo>>& _map) const
 {
@@ -2221,8 +2221,8 @@ bool MapGenerate::IsExitClear(const Math::Vector2& _pos, ExitSide _side, const s
 	int startX = static_cast<int>(_pos.x);
 	int startY = static_cast<int>(_pos.y);
 
-	// 出口からまっすぐ kWiggleMinRun マス出る区間と、その両横を調べる
-	for (int k = 1; k <= kWiggleMinRun; k++)
+	// 出口からまっすぐ UAWiggleMinRun マス出る区間と、その両横を調べる
+	for (int k = 1; k <= UAWiggleMinRun; k++)
 	{
 		int x = startX + dx * k;
 		int y = startY + dy * k;
@@ -2344,8 +2344,8 @@ void MapGenerate::ConnectAllRegions(std::vector<std::vector<FloorInfo>>& _map)
 	if (mapH == 0 || m_roomInfo.size() <= 1) return;
 	const int mapW = static_cast<int>(_map[0].size());
 
-	static const int dx[] = { 0, 0, -1, 1 };
-	static const int dy[] = { -1, 1, 0, 0 };
+	static const int UADx[] = { 0, 0, -1, 1 };
+	static const int UADy[] = { -1, 1, 0, 0 };
 
 	for (int safety = 0; safety < 100; safety++)
 	{
@@ -2366,7 +2366,7 @@ void MapGenerate::ConnectAllRegions(std::vector<std::vector<FloorInfo>>& _map)
 					auto [cx, cy] = q.front(); q.pop();
 					for (int d = 0; d < 4; d++)
 					{
-						int nx = cx + dx[d], ny = cy + dy[d];
+						int nx = cx + UADx[d], ny = cy + UADy[d];
 						if (nx < 0 || nx >= mapW || ny < 0 || ny >= mapH) continue;
 						if (_map[ny][nx].m_tileType == TileType::None || label[ny][nx] != -1) continue;
 						label[ny][nx] = labelNum;
@@ -2483,14 +2483,14 @@ bool MapGenerate::CanRemoveCorridorTile(int _x, int _y, std::vector<std::vector<
 	// 通常の通路(Floor)のみ削除検討。RoomやSlopee、Noneは対象外
 	if (_map[_y][_x].m_tileType != TileType::Floor) return false;
 
-	static const int dx[] = { 0, 0, -1, 1 };
-	static const int dy[] = { -1, 1, 0, 0 };
+	static const int UADx[] = { 0, 0, -1, 1 };
+	static const int UADy[] = { -1, 1, 0, 0 };
 
 	std::vector<std::pair<int, int>> neighbors;
 	for (int d = 0; d < 4; d++)
 	{
-		int nx = _x + dx[d];
-		int ny = _y + dy[d];
+		int nx = _x + UADx[d];
+		int ny = _y + UADy[d];
 		if (ny >= 0 && ny < mapH && nx >= 0 && nx < mapW)
 		{
 			if (_map[ny][nx].m_tileType != TileType::None)
@@ -2530,8 +2530,8 @@ bool MapGenerate::CanRemoveCorridorTile(int _x, int _y, std::vector<std::vector<
 
 			for (int d = 0; d < 4; d++)
 			{
-				int nx = cur.first + dx[d];
-				int ny = cur.second + dy[d];
+				int nx = cur.first + UADx[d];
+				int ny = cur.second + UADy[d];
 				if (ny >= 0 && ny < mapH && nx >= 0 && nx < mapW)
 				{
 					if (_map[ny][nx].m_tileType != TileType::None && visited.find({ nx, ny }) == visited.end())
@@ -2593,7 +2593,7 @@ std::vector<int> MapGenerate::FindSlopeCandidates(const std::vector<Math::Vector
 	return candidates;
 }
 
-//段差を置く場所を、kSlopeMinGap 以上あけて必要な数だけ選ぶ
+//段差を置く場所を、UASlopeMinGap 以上あけて必要な数だけ選ぶ
 bool MapGenerate::PickSlopeIndices(const std::vector<int>& _candidates, int _needNum, std::vector<int>& _result) const
 {
 	_result.clear();
@@ -2606,13 +2606,13 @@ bool MapGenerate::PickSlopeIndices(const std::vector<int>& _candidates, int _nee
 		std::swap(shuffled[i], shuffled[KdRandom::GetInt(0, i)]);
 	}
 
-	//前から見て、すでに選んだ場所と kSlopeMinGap 以上離れていれば選ぶ
+	//前から見て、すでに選んだ場所と UASlopeMinGap 以上離れていれば選ぶ
 	for (int idx : shuffled)
 	{
 		bool farEnough = true;
 		for (int picked : _result)
 		{
-			if (std::abs(idx - picked) < kSlopeMinGap)
+			if (std::abs(idx - picked) < UASlopeMinGap)
 			{
 				farEnough = false;
 				break;
@@ -2635,8 +2635,8 @@ bool MapGenerate::PickSlopeIndices(const std::vector<int>& _candidates, int _nee
 //パスを、既存の床に当たった所(または隣に来た所)で切る
 void MapGenerate::CutPathAtExisting(std::vector<Math::Vector2>& _path2D, const RoomInfo& _a, const std::vector<std::vector<FloorInfo>>& _map, int& _hB) const
 {
-	static const int dx[] = { 0, 0, -1, 1 };
-	static const int dy[] = { -1, 1, 0, 0 };
+	static const int UADx[] = { 0, 0, -1, 1 };
+	static const int UADy[] = { -1, 1, 0, 0 };
 
 	// (_x, _y) が部屋Aの中ならtrue
 	auto inRoomA = [&](int _x, int _y)
@@ -2670,8 +2670,8 @@ void MapGenerate::CutPathAtExisting(std::vector<Math::Vector2>& _path2D, const R
 		// 隣接マス(上下左右)に部屋A以外の既存の床があれば、このマスで合流して切る
 		for (int d = 0; d < 4; d++)
 		{
-			int nx = x + dx[d];
-			int ny = y + dy[d];
+			int nx = x + UADx[d];
+			int ny = y + UADy[d];
 			if (ny < 0 || ny >= static_cast<int>(_map.size()) ||
 				nx < 0 || nx >= static_cast<int>(_map[ny].size()))
 			{
@@ -2846,7 +2846,7 @@ bool MapGenerate::MapCheck(std::vector<std::vector<FloorInfo>>& _map)
 
 	//---- 部屋の数チェック -----
 	//スポーン部屋・階段部屋・その他が別々に必要
-	if (static_cast<int>(m_roomInfo.size()) < kMinRoomNum)
+	if (static_cast<int>(m_roomInfo.size()) < UAMinRoomNum)
 	{
 		return false;
 	}
@@ -2935,8 +2935,8 @@ bool MapGenerate::MapCheck(std::vector<std::vector<FloorInfo>>& _map)
 		int mapH = static_cast<int>(_map.size());
 		int mapW = static_cast<int>(_map[0].size());
 
-		static const int dx[] = { 0, 0, -1, 1 };
-		static const int dy[] = { -1, 1, 0, 0 };
+		static const int UADx[] = { 0, 0, -1, 1 };
+		static const int UADy[] = { -1, 1, 0, 0 };
 
 		//1つ目の部屋の中心から、歩いて行けるマスを全部たどる(BFS)
 		std::vector<std::vector<bool>> visited(mapH, std::vector<bool>(mapW, false));
@@ -2954,8 +2954,8 @@ bool MapGenerate::MapCheck(std::vector<std::vector<FloorInfo>>& _map)
 
 			for (int d = 0; d < 4; d++)
 			{
-				int nx = x + dx[d];
-				int ny = y + dy[d];
+				int nx = x + UADx[d];
+				int ny = y + UADy[d];
 				if (nx < 0 || nx >= mapW || ny < 0 || ny >= mapH) { continue; }
 				if (visited[ny][nx]) { continue; }
 				if (_map[ny][nx].m_tileType == TileType::None) { continue; }

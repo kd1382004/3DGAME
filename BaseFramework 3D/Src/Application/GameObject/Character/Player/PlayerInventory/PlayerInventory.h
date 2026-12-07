@@ -13,7 +13,7 @@ struct Inventory
 	std::string m_name;
 
 	//クイックスロットに入れる?
-	bool ItemBarFlg = true;
+	bool m_itemBarFlg = true;
 };
 
 //プレイヤーが持ってるアイテムの数を管理するクラス
@@ -73,7 +73,7 @@ public:
 	bool GetQuickSlotFlg(int _consumableType);
 
 	//クイックスロットに入れられる最大数を返す
-	const int GetQUICK_SLOT_MAX() { return QUICK_SLOT_MAX; }
+	const int GetQuickSlotMax() { return UAQuickSlotMax; }
 
 	//クイックスロットに入っている消費アイテムの数を返す
 	const int GetConsumableItemBarInventoryListSize() { return m_consumableItemBarInventory.size(); }
@@ -165,5 +165,5 @@ private:
 	long m_money = 0;
 
 	//クイックスロットに設定できる数
-	static const int QUICK_SLOT_MAX = 3;
+	static const int UAQuickSlotMax = 3;
 };

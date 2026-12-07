@@ -51,11 +51,11 @@ void NextFloorAction::Update(bool _nextFloorActionFlg)
 	//UIにゲージの割合を渡す
 	if (spNextFloorGaugeUI)
 	{
-		spNextFloorGaugeUI->SetGaugePercent((float)m_nextFloorCount / (float)kNextFloorCountMax);
+		spNextFloorGaugeUI->SetGaugePercent((float)m_nextFloorCount / (float)UANextFloorCountMax);
 	}
 
 
-	if (m_nextFloorCount >= kNextFloorCountMax)
+	if (m_nextFloorCount >= UANextFloorCountMax)
 	{
 		//次の階に行く
 		auto spGameScene = m_wpGameScene.lock();

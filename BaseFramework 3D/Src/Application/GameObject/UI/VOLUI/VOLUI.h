@@ -69,9 +69,9 @@ private:
 
 
 	//音量の項目の数
-	static const int kVolInfoSize = 3;
+	static const int UAVolInfoSize = 3;
 	//音量の項目
-	VolInfo m_volInfo[kVolInfoSize];
+	VolInfo m_volInfo[UAVolInfoSize];
 
 	//---------- つまみ（インベントリのスクロールバーと同じ操作） ----------
 	// つまみの画像（通常・マウスを乗せたとき）

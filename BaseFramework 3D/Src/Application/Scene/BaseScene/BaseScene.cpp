@@ -309,7 +309,7 @@ void BaseScene::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _i
 			{"id", consumable.m_ID},
 			{"num", num},
 			{"name", consumable.m_name},
-			{"ItemBarFlg", consumable.ItemBarFlg}
+			{"ItemBarFlg", consumable.m_itemBarFlg}
 			});
 	}
 
@@ -403,7 +403,7 @@ std::vector<Inventory> BaseScene::ReadInventoryList(const nlohmann::json& _data,
 		item.m_ID = GetJsonItemID(itemData, _key);	// 消費アイテムは名前で探す
 		item.m_num = itemData.value("num", 0);
 		item.m_name = itemData.value("name", std::string{});
-		item.ItemBarFlg = itemData.value("ItemBarFlg", true);
+		item.m_itemBarFlg = itemData.value("ItemBarFlg", true);
 
 		// 消した消費アイテムなど、今の表に無いものは読み飛ばす
 		if (item.m_ID < 0) { continue; }
@@ -565,7 +565,7 @@ void BaseScene::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath,
 				item.m_lv = 1;
 			}
 
-			weaponData[kStrengtheningKeys[i]] = {
+			weaponData[UAStrengtheningKeys[i]] = {
 				{"Lv", item.m_lv},
 				{"nextLvNum", item.m_nextLvNum},
 				{"strengtheningItemNum", item.m_strengtheningItemNum},
@@ -618,9 +618,9 @@ std::vector<WeaponsStrengtheningInfo> BaseScene::ReadWeaponStrengtheningList(con
 		item.m_myNodeID = i; // MyNodeID がないデータは種類の番号にしておく
 
 		// 保存データがない項目は初期値のまま追加し、番号がずれないようにする
-		if (weaponData.contains(kStrengtheningKeys[i]) && weaponData[kStrengtheningKeys[i]].is_object())
+		if (weaponData.contains(UAStrengtheningKeys[i]) && weaponData[UAStrengtheningKeys[i]].is_object())
 		{
-			const nlohmann::json& itemData = weaponData[kStrengtheningKeys[i]];
+			const nlohmann::json& itemData = weaponData[UAStrengtheningKeys[i]];
 
 			item.m_myNodeID = itemData.value("MyNodeID", item.m_myNodeID);
 			item.m_lv = itemData.value("Lv", item.m_lv);

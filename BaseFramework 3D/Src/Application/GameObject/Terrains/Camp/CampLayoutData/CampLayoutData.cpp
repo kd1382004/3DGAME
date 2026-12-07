@@ -129,14 +129,14 @@ namespace
 		//---- 入口の奥のエフェクト ----
 		if (!d.m_hasEffectPos)
 		{
-			constexpr float kEffectBackDist = 4.0f;	// 行き先からさらに奥へ何m
+			constexpr float UAEffectBackDist = 4.0f;	// 行き先からさらに奥へ何m
 
 			Math::Vector3 dir = d.m_target - playerPos;
 			dir.y = 0.0f;
 			if (hasPlayer && dir.LengthSquared() > 0.0001f)
 			{
 				dir.Normalize();
-				d.m_effectPos = d.m_target + dir * kEffectBackDist;
+				d.m_effectPos = d.m_target + dir * UAEffectBackDist;
 			}
 			else
 			{

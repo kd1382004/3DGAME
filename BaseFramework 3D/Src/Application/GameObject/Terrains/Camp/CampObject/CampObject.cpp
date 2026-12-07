@@ -7,7 +7,7 @@
 namespace
 {
 	//エディタで選んでいる間の色(少し明るいオレンジ)
-	const Math::Color kHighlightColor = { 1.5f, 1.25f, 0.6f, 1.0f };
+	const Math::Color UAHighlightColor = { 1.5f, 1.25f, 0.6f, 1.0f };
 }
 
 //=============================================
@@ -41,7 +41,7 @@ void CampObject::DrawLit()
 {
 	if (!m_drawFlg) { return; }
 	if (!m_spModel) { return; }
-	KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spModel, m_mWorld, m_highlightFlg ? kHighlightColor : kWhiteColor);
+	KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spModel, m_mWorld, m_highlightFlg ? UAHighlightColor : kWhiteColor);
 }
 
 //影の描画

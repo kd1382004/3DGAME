@@ -241,7 +241,7 @@ private:
 	Math::Vector3 m_departStartPos  = Math::Vector3::Zero;	//歩き始めた位置
 
 	//足音の間隔(秒)。走るアニメーションに合わせる
-	static constexpr float kDepartStepInterval = 0.32f;
+	static constexpr float UADepartStepInterval = 0.32f;
 
 	//---- その他の処理 ----
 
