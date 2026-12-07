@@ -1584,7 +1584,7 @@ void MapGenerate::PlaceDummyInArea(const AreaInfo& _area, std::vector<std::vecto
 //////////////////////////////////////////////////////
 // つなぐ組を決める
 // 隣の区画どうしの辺から、最小全域木(クラスカル法)で全部がつながる辺を選び、
-// さらに2×2区画の小さな輪になる辺を足す
+// さらに木の上で UALoopMaxTreeDist 本以内の2部屋を結ぶ辺(BFSで判定)を足し、2×2区画ほどの小さな輪にする
 //////////////////////////////////////////////////////
 std::vector<ConnectPair> MapGenerate::GetRoomConnectionPairs(const std::vector<RoomInfo>& _nodeList)
 {
