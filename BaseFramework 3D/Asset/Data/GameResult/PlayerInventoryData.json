@@ -1,11 +1,11 @@
 {
-    "money": 620,
+    "money": 835,
     "potions": [
         {
             "ItemBarFlg": true,
             "id": 0,
             "name": "InstantHealPotion",
-            "num": 2
+            "num": 3
         },
         {
             "ItemBarFlg": false,
@@ -17,7 +17,7 @@
             "ItemBarFlg": true,
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "num": 2
+            "num": 3
         },
         {
             "ItemBarFlg": false,

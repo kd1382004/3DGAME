@@ -797,6 +797,8 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 
 			//CancelCombo では溜めのフラグは戻らないので、ここで戻す(残ると回避できなくなる・溜め攻撃の続きが出る)
 			m_chargeAttackFlg = false;
+			m_chargeAttackCount = 0;
+			m_chargeNeedReleaseFlg = true;
 		}
 
 		//被弾アニメに切り替える(切り替えの switch は now と old が違うときしか通らないので、ここで直接流す)
@@ -1053,29 +1055,33 @@ void PlayerBase::WeaponUpdate()
 
 	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_attack) && m_normalAttack)
 	{
-		m_nowPlayerAnimeMode = PlayerBase::SwordAttackAnime;
-		m_normalAttackWaitNow = 0;
-		m_spAnimator->SetAnimation(m_spCharaModel->GetAnimation(m_playerAnimeName.m_attackAnime), false);
-
-		m_chargeAttackFlg = true;
-		m_status.m_stamina.m_staminaRegenFlg = false;
-		std::shared_ptr<WeaponBase > spWeapon = m_wpWeapon.lock();
-		if (spWeapon)
+		if(!m_chargeNeedReleaseFlg)
 		{
-			float cost = spWeapon->GetChargeAttackMaxCost() * DeltaTime::Instance().GetGameDeltaTime();
-			if (!spWeapon->GetChargeTimeMaxFlg())
-			{
-				if (ConsumeStamina(cost))
-				{
-					m_chargeAttackCount += DeltaTime::Instance().GetGameDeltaTime() * spWeapon->GetAddChargeTime();
-				}
-			}
+			m_nowPlayerAnimeMode = PlayerBase::SwordAttackAnime;
+			m_normalAttackWaitNow = 0;
+			m_spAnimator->SetAnimation(m_spCharaModel->GetAnimation(m_playerAnimeName.m_attackAnime), false);
 
-			spWeapon->SetNowChargeTime(m_chargeAttackCount);
+			m_chargeAttackFlg = true;
+			m_status.m_stamina.m_staminaRegenFlg = false;
+			std::shared_ptr<WeaponBase > spWeapon = m_wpWeapon.lock();
+			if (spWeapon)
+			{
+				float cost = spWeapon->GetChargeAttackMaxCost() * DeltaTime::Instance().GetGameDeltaTime();
+				if (!spWeapon->GetChargeTimeMaxFlg())
+				{
+					if (ConsumeStamina(cost))
+					{
+						m_chargeAttackCount += DeltaTime::Instance().GetGameDeltaTime() * spWeapon->GetAddChargeTime();
+					}
+				}
+
+				spWeapon->SetNowChargeTime(m_chargeAttackCount);
+			}
 		}
 	}
 	else
 	{
+		m_chargeNeedReleaseFlg = false;
 		m_chargeAttackFlg = false;
 		if (m_chargeAttackCount != 0)
 		{

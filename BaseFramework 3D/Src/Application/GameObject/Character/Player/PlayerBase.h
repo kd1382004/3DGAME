@@ -622,4 +622,7 @@ protected:
 	const float UADamageFovMaxAmount = 8;
 	const float UADamageFovMinTime = 0.18f;
 	const float UADamageFovMaxTime = 0.35f;
+
+
+	bool m_chargeNeedReleaseFlg = false;
 };

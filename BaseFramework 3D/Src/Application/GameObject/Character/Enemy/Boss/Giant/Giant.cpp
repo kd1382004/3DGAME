@@ -22,7 +22,7 @@ void Giant::Init()
 	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Boss/Giant/Status/Status.json";
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Giant.json";
 	m_rootMotionNodeName = "mixamorigHips";
-	m_flinchRate = 0;
+	m_flinchRate = 0.5f;
 	m_attackWaitMax = 3;
 	if (!m_spCharaModel)
 	{
@@ -226,7 +226,8 @@ void Giant::DrawLit()
 // _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
 void Giant::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
 {
-	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
+	//ダメージ・ひるみ・質感ごとのヒットエフェクトと音(EnemyBase)
+	EnemyBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
 }
 
 //=============================================

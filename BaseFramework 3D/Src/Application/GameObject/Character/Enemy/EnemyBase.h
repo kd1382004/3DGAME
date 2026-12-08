@@ -555,7 +555,7 @@ protected:
 	float m_flinchValue = 0.0f;
 
 	//ひるむ割合(攻撃中に、最大HPのこの割合以上のダメージを受けたら攻撃が止まる。0以下ならひるまない)
-	float m_flinchRate = 0.15f;
+	float m_flinchRate = 0.5f;
 
 	//パターン攻撃中か
 	bool m_attackFlg = false;
