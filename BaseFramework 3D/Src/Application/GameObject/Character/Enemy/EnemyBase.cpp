@@ -1425,18 +1425,6 @@ void EnemyBase::UpdateStep()
 			progress >= extra->m_warnStart && progress <= step->m_hitEnd;
 		spAttack->SetWarnFlg(warn);
 
-		//予告が出た瞬間に「キラッ」と鳴らす(避けるタイミングを音でも分かるように)
-		if (warn && !m_warnSEPlayed)
-		{
-			m_warnSEPlayed = true;
-			std::shared_ptr<KdSoundInstance3D> spSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Warn.wav", m_pos, false);
-			if (spSE)
-			{
-				spSE->SetCurveDistanceScaler(20.0f);
-				spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.6f);
-			}
-		}
-
 		//当たり判定を出す
 		if (progress > step->m_hitStart && !m_hitOn)
 		{

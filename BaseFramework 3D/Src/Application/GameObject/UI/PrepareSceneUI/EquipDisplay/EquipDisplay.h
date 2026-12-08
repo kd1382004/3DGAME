@@ -87,7 +87,7 @@ private:
 
 	//---- メンバ変数 ----
 
-	//準備シーン(循環参照を防ぐためweak_ptr)
+	//準備シーン
 	std::weak_ptr<PrepareScene> m_wpPrepareScene;
 
 	//表示中かどうか(開いているタブの時だけtrue)

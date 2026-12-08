@@ -246,7 +246,7 @@ void Torch::PlayFireEffect()
 
 	// 出ていなければ出す
 	m_wpAuraEffect = KdEffekseerManager::GetInstance().Play(
-		"Fire/Fire.efkefc", worldEffectPos, 1.0f, 1.0f, true
+		"Torch/Torch.efkefc", worldEffectPos, 1.0f, 1.0f, true
 	);
 }
 

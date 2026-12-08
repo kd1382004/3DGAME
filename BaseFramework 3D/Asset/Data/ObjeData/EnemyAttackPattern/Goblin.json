@@ -71,6 +71,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -90,6 +95,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -126,6 +136,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -145,6 +160,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -260,6 +280,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.598,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -279,6 +304,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitRadius": 1.0,

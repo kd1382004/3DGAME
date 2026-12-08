@@ -45,16 +45,16 @@
     ],
     "Latest": {
         "CarryIn": {
-            "Money": 2100,
-            "PotionNum": 627,
-            "Weapon": 1
+            "Money": 0,
+            "PotionNum": 0,
+            "Weapon": 0
         },
-        "DisplayFloor": 6,
-        "EnemyKillCount": 12,
-        "GetMoney": 1605,
-        "PlayDate": 1796302858,
-        "PlayTimeSc": 263.6625061035156,
-        "PlayerDead": false,
-        "TreasureChestsNum": 7
+        "DisplayFloor": 1,
+        "EnemyKillCount": 0,
+        "GetMoney": 0,
+        "PlayDate": 1796698385,
+        "PlayTimeSc": 56.83470153808594,
+        "PlayerDead": true,
+        "TreasureChestsNum": 2
     }
 }

@@ -202,7 +202,6 @@ void PrepareSceneDisplay::Draw()
 	}
 
 	//いつも出す文字
-	DrawInfoText(InfoText::Title);
 	DrawInfoText(InfoText::NowEquip);
 	DrawInfoText(InfoText::Weapon);
 	DrawInfoText(InfoText::Consumable);

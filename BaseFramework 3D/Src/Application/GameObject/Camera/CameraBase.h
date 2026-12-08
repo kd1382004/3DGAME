@@ -121,6 +121,8 @@ public:
 	// _spTarget ... 狙っている敵
 	void SetLockOnTarget(const std::shared_ptr<KdGameObject>& _spTarget) { m_wpLockOnTarget = _spTarget; }
 
+	void FovPunch(float _amount, float _time);
+
 protected:
 
 
@@ -196,8 +198,37 @@ protected:
 	//カメラの揺れの更新
 	void ShakeUpdate();
 
+	void FovPunchUpdate();
+
 	// 揺れで今ずらしている量（x：右方向、y：上方向）
 	Math::Vector3 m_shakeOffset = Math::Vector3::Zero;
+
+	// 揺れで今回している角度（x：ピッチ、y：ヨー、z：ロール。度）
+	Math::Vector3 m_shakeAngle = Math::Vector3::Zero;
+
+	// 揺れのノイズの補間の始点・終点（-1〜1 の乱数3つ。x：左右、y：上下、z：傾き）
+	Math::Vector3 m_shakeNoiseFrom = Math::Vector3::Zero;
+	Math::Vector3 m_shakeNoiseTo = Math::Vector3::Zero;
+
+	// 始点から終点へ向かってからの時間（秒）
+	float m_shakeNoiseTimer = 0.0f;
+
+	// 全部の揺れにかける全体倍率
+	const float UAShakeGain = 2.0f;
+
+	// 位置の揺れの倍率
+	const float UAShakePosScale = 1.0f;
+
+	// 強さ 1.0 のときの最大角度（度）。ヨー：左右、ピッチ：上下、ロール：傾き
+	const float UAShakeYawDeg = 2.0f;
+	const float UAShakePitchDeg = 1.5f;
+	const float UAShakeRollDeg = 1.0f;
+
+	// 減衰の指
+	const float UAShakeDecayExp = 1.5f;
+
+	// 1秒間に揺れの向きを引き直す回数（Hz）
+	const float UAShakeFrequency = 20.0f;
 
 
 
@@ -211,4 +242,13 @@ protected:
 
 	//ロック中なら、左右の角度を敵の方へ回す
 	void UpdateRotateByLockOn();
+
+
+	bool m_isFovPunch = false;
+	float m_fovPunchTimer = 0.0f;
+	float m_fovPunchTime = 0.0f;
+	float m_fovPunchAmount = 0.0f;
+
+	const float UAFovPunchAttackRate = 0.2f;
+	const float UAFovPunchMaxAmount = 12.0f;
 };

@@ -36,7 +36,6 @@ void DamageOverlay::Update()
 		{
 			m_damageOverlayAlpha = 0.0f;
 		}
-
 	}
 
 

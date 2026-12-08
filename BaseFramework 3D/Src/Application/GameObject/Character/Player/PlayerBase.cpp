@@ -386,7 +386,8 @@ void PlayerBase::PostUpdate()
 
 //影の描画
 void PlayerBase::GenerateDepthMapFromLight()
-{}
+{
+}
 
 //描画(被弾後の無敵中は点滅させる)
 void PlayerBase::DrawLit()
@@ -774,7 +775,45 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 	//被弾後の無敵中はダメージを受けない(同じ瞬間に複数の攻撃が当たったときの対策)
 	if (m_damageInvincibleTimer > 0.0f) { return; }
 
+	const float hpBefore = m_status.m_HP.m_nowHP;
+
 	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
+
+	//被弾アニメ(倒れたときは SetDead で死亡アニメになっているので、上書きしない)
+	if (!m_isDead)
+	{
+		//攻撃中だったか(CancelCombo の中で m_nowNormalAttack が戻るので、先に調べておく)
+		const bool wasAttacking = m_nowNormalAttack || m_chargeAttackFlg;
+
+		//攻撃中なら構えたままの被弾、そうでなければ普通の被弾
+		const std::string& hitAnimeName = wasAttacking
+			? m_playerAnimeName.m_hitAttackingAnime
+			: m_playerAnimeName.m_hitAnime;
+
+		//攻撃中だったら、その攻撃を打ち切る
+		if (wasAttacking)
+		{
+			CancelCombo();
+
+			//CancelCombo では溜めのフラグは戻らないので、ここで戻す(残ると回避できなくなる・溜め攻撃の続きが出る)
+			m_chargeAttackFlg = false;
+		}
+
+		//被弾アニメに切り替える(切り替えの switch は now と old が違うときしか通らないので、ここで直接流す)
+		if (m_spAnimator && m_spCharaModel)
+		{
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(hitAnimeName), UAHitAnimeCrossFade, false);
+		}
+
+		//状態を両方そろえる(前のアニメのロックに戻されないように。回避で攻撃を打ち切るときと同じ考え方)
+		m_nowPlayerAnimeMode = PlayerAnimeMode::HitAnime;
+		m_oldPlayerAnimeMode = PlayerAnimeMode::HitAnime;
+	}
+
+
+	float realDamage = hpBefore - m_status.m_HP.m_nowHP;
+
+	realDamage = std::clamp(realDamage, 0.0f, m_status.m_HP.m_maxHP);
 
 	//しばらく無敵にする
 	m_damageInvincibleTimer = m_damageInvincibleTime;
@@ -792,8 +831,28 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 
 	KdEffekseerManager::GetInstance().Play("PlayerDamage/PlayerDamage.efkefc", m_pos, 3.0f, 1.0f, false);
 
+	if (m_status.m_HP.m_maxHP == 0) { return; }
+	float ratio = realDamage / m_status.m_HP.m_maxHP;
+	if (ratio == 0) { return; }
+
+	float t = (ratio - UADamageShakeMinRatio) / (UADamageShakeMaxRatio - UADamageShakeMinRatio);
+	t = std::clamp(t, 0.0f, 1.0f);
+	const float eased = std::pow(t, UADamageShakeCurve);
+	const float shakePower = std::lerp(UADamageShakeMinPower, UADamageShakeMaxPower, eased);
+	const float shakeTime = std::lerp(UADamageShakeMinTime, UADamageShakeMaxTime, eased);
+
 	// 被弾で画面を揺らす
-	CameraShake(0.2f, 0.15f);
+	CameraShake(shakeTime, shakePower);
+
+
+	float deg = std::lerp(UADamageFovMinAmount, UADamageFovMaxAmount, eased);
+	float time = std::lerp(UADamageFovMinTime, UADamageFovMaxTime, eased);
+
+	auto spCamera =m_wpCamera.lock();
+	if(spCamera)
+	{
+		spCamera->FovPunch(deg, time);
+	}
 }
 
 //HPを回復する
@@ -983,6 +1042,8 @@ void PlayerBase::WeaponUpdate()
 	if (m_evasionAnimeFlg) { return; }
 	//やられたらできない
 	if (m_isDead) { return; }
+
+	if (IsHitLock()) { return; }
 
 	//攻撃力の更新
 	m_status.m_attack.m_nowAttack = m_status.m_attack.m_baseAttackPower + m_status.m_attack.m_addAttack;
@@ -1219,6 +1280,8 @@ void PlayerBase::Move()
 
 	//やられたら移動できない
 	if (m_isDead) { return; }
+
+	if (IsHitLock()) { return; }
 
 
 	//////////////////////////////////////////////////////////////
@@ -1472,6 +1535,7 @@ void PlayerBase::PlayerAnimeModeUpdate()
 	case PlayerBase::SwordAttackAnime:
 	case PlayerBase::PunchAttackAnime:
 	case PlayerBase::RollAnime:
+	case PlayerBase::HitAnime:
 
 		if (!m_spAnimator->IsAnimationEnd())
 		{
@@ -1525,6 +1589,9 @@ void PlayerBase::PlayerAnimeModeUpdate()
 			break;
 		case PlayerBase::DeathAnime:
 			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), 0.2f, false);
+			break;
+		case PlayerBase::HitAnime:
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_hitAnime), UAHitAnimeCrossFade, false);
 			break;
 		default:
 			break;
@@ -1597,6 +1664,14 @@ void PlayerBase::EvasionUpdate()
 		float progress = m_spAnimator->GetAnimeProgress();
 		if (progress < m_attackCombo[m_comboStep].m_evasionCancel) { return; }
 
+		cancelByEvasion = true;
+	}
+
+	//被弾アニメ中も、すぐに回避アニメへ切り替える(被弾アニメのロックで、転がるアニメが出ないのを防ぐ)
+	//中の CancelCombo は、攻撃中でなければ何も起きないので通っても大丈夫
+	//(m_now は Move が硬直後に歩き・待機へ書き換えることがあるので、前のフレームの状態 m_old で見る)
+	if (m_oldPlayerAnimeMode == PlayerAnimeMode::HitAnime)
+	{
 		cancelByEvasion = true;
 	}
 
@@ -1821,4 +1896,17 @@ std::optional<Math::Vector3> PlayerBase::GetAttackTargetPos(const std::shared_pt
 		return spTarget->GetPos();
 	}
 	return _spWeapon->FindAimAssistTarget(m_pos);
+}
+
+bool PlayerBase::IsHitLock() const
+{
+	if (!m_spAnimator) { return false; }
+
+	if (m_nowPlayerAnimeMode == PlayerAnimeMode::HitAnime&& m_spAnimator->GetAnimeProgress()< UAHitAnimeLockRate)
+	{
+		return true;
+	}
+
+
+	return false;
 }

@@ -311,7 +311,13 @@
                 {
                     "m_aimLockEnd": 0.3,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.405,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitBoxSize": [
                         5.0,
                         2.5,

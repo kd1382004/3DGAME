@@ -6,6 +6,148 @@
     <Children>
       <Node>
         <IsRendered>True</IsRendered>
+        <Name>Haze</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>20</Center>
+            <Max>20</Max>
+            <Min>20</Min>
+          </Life>
+          <GenerationTime>
+            <Center>0.1</Center>
+            <Max>0.1</Max>
+            <Min>0.1</Min>
+          </GenerationTime>
+        <GenerationTimeOffset><Center>0</Center><Max>0</Max><Min>0</Min></GenerationTimeOffset></CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location>
+              <Y>
+                <Center>0</Center>
+                <Max>0</Max>
+                <Min>0</Min>
+              </Y>
+            </Location>
+            <Velocity>
+              <X>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </X>
+              <Y>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </Y>
+              <Z>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </Z>
+            </Velocity>
+            </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>1.6</Center>
+              <Max>1.6</Max>
+              <Min>1.6</Min>
+            </Start>
+            <End>
+              <Center>3.4</Center>
+              <Max>3.4</Max>
+              <Min>3.4</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>st_glow.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>4</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>180</Center>
+                  <Max>180</Max>
+                  <Min>180</Min>
+                </R>
+                <G>
+                  <Center>10</Center>
+                  <Max>10</Max>
+                  <Min>10</Min>
+                </G>
+                <B>
+                  <Center>10</Center>
+                  <Max>10</Max>
+                  <Min>10</Min>
+                </B>
+                <A>
+                  <Center>30</Center>
+                  <Max>30</Max>
+                  <Min>30</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>220</Center>
+                  <Max>220</Max>
+                  <Min>220</Min>
+                </R>
+                <G>
+                  <Center>20</Center>
+                  <Max>20</Max>
+                  <Min>20</Min>
+                </G>
+                <B>
+                  <Center>15</Center>
+                  <Max>15</Max>
+                  <Min>15</Min>
+                </B>
+                <A>
+                  <Center>150</Center>
+                  <Max>150</Max>
+                  <Min>150</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+    <Node>
+        <IsRendered>True</IsRendered>
         <Name>Aura</Name>
         <CommonValues>
           <MaxGeneration>
@@ -68,14 +210,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.6</Center>
-              <Max>0.6</Max>
-              <Min>0.6</Min>
+              <Center>0.8</Center>
+              <Max>0.8</Max>
+              <Min>0.8</Min>
             </Start>
             <End>
-              <Center>1.3</Center>
-              <Max>1.3</Max>
-              <Min>1.3</Min>
+              <Center>2.0</Center>
+              <Max>2.0</Max>
+              <Min>2.0</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -102,9 +244,9 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>30</Center>
-                  <Max>30</Max>
-                  <Min>30</Min>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
                 </G>
                 <B>
                   <Center>20</Center>
@@ -112,9 +254,9 @@
                   <Min>20</Min>
                 </B>
                 <A>
-                  <Center>40</Center>
-                  <Max>40</Max>
-                  <Min>40</Min>
+                  <Center>70</Center>
+                  <Max>70</Max>
+                  <Min>70</Min>
                 </A>
               </Start>
               <End>
@@ -124,19 +266,19 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>50</Center>
-                  <Max>50</Max>
-                  <Min>50</Min>
+                  <Center>70</Center>
+                  <Max>70</Max>
+                  <Min>70</Min>
                 </G>
                 <B>
-                  <Center>30</Center>
-                  <Max>30</Max>
-                  <Min>30</Min>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
                 </B>
                 <A>
-                  <Center>220</Center>
-                  <Max>220</Max>
-                  <Min>220</Min>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
                 </A>
               </End>
               <StartSpeed>0</StartSpeed>
@@ -198,14 +340,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>2.2</Center>
-              <Max>2.2</Max>
-              <Min>2.2</Min>
+              <Center>3.4</Center>
+              <Max>3.4</Max>
+              <Min>3.4</Min>
             </Start>
             <End>
-              <Center>0.25</Center>
-              <Max>0.25</Max>
-              <Min>0.25</Min>
+              <Center>0.3</Center>
+              <Max>0.3</Max>
+              <Min>0.3</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -232,9 +374,9 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>60</Center>
-                  <Max>60</Max>
-                  <Min>60</Min>
+                  <Center>70</Center>
+                  <Max>70</Max>
+                  <Min>70</Min>
                 </G>
                 <B>
                   <Center>40</Center>
@@ -242,9 +384,9 @@
                   <Min>40</Min>
                 </B>
                 <A>
-                  <Center>70</Center>
-                  <Max>70</Max>
-                  <Min>70</Min>
+                  <Center>90</Center>
+                  <Max>90</Max>
+                  <Min>90</Min>
                 </A>
               </Start>
               <End>
@@ -254,14 +396,144 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>120</Center>
-                  <Max>120</Max>
-                  <Min>120</Min>
+                  <Center>160</Center>
+                  <Max>160</Max>
+                  <Min>160</Min>
                 </G>
                 <B>
-                  <Center>80</Center>
-                  <Max>80</Max>
-                  <Min>80</Min>
+                  <Center>110</Center>
+                  <Max>110</Max>
+                  <Min>110</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+      <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Ring2</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>15</Center>
+            <Max>15</Max>
+            <Min>15</Min>
+          </Life>
+          <GenerationTime>
+            <Center>1.0</Center>
+            <Max>1.0</Max>
+            <Min>1.0</Min>
+          </GenerationTime>
+        <GenerationTimeOffset><Center>5</Center><Max>5</Max><Min>5</Min></GenerationTimeOffset></CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location>
+              <Y>
+                <Center>0</Center>
+                <Max>0</Max>
+                <Min>0</Min>
+              </Y>
+            </Location>
+          </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <X>
+                <Center>0</Center>
+                <Max>0</Max>
+                <Min>0</Min>
+              </X>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>2.6</Center>
+              <Max>2.6</Max>
+              <Min>2.6</Min>
+            </Start>
+            <End>
+              <Center>0.2</Center>
+              <Max>0.2</Max>
+              <Min>0.2</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>heal_ring.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>3</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
+                </G>
+                <B>
+                  <Center>20</Center>
+                  <Max>20</Max>
+                  <Min>20</Min>
+                </B>
+                <A>
+                  <Center>60</Center>
+                  <Max>60</Max>
+                  <Min>60</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>220</Center>
+                  <Max>220</Max>
+                  <Min>220</Min>
+                </G>
+                <B>
+                  <Center>180</Center>
+                  <Max>180</Max>
+                  <Min>180</Min>
                 </B>
                 <A>
                   <Center>255</Center>
@@ -340,14 +612,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.2</Center>
-              <Max>0.2</Max>
-              <Min>0.2</Min>
+              <Center>0.3</Center>
+              <Max>0.3</Max>
+              <Min>0.3</Min>
             </Start>
             <End>
-              <Center>0.5</Center>
-              <Max>0.5</Max>
-              <Min>0.5</Min>
+              <Center>1.0</Center>
+              <Max>1.0</Max>
+              <Min>1.0</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -369,14 +641,14 @@
             <ColorAll_Easing>
               <Start>
                 <R>
-                  <Center>200</Center>
-                  <Max>200</Max>
-                  <Min>200</Min>
+                  <Center>230</Center>
+                  <Max>230</Max>
+                  <Min>230</Min>
                 </R>
                 <G>
-                  <Center>20</Center>
-                  <Max>20</Max>
-                  <Min>20</Min>
+                  <Center>30</Center>
+                  <Max>30</Max>
+                  <Min>30</Min>
                 </G>
                 <B>
                   <Center>10</Center>
@@ -384,9 +656,9 @@
                   <Min>10</Min>
                 </B>
                 <A>
-                  <Center>200</Center>
-                  <Max>200</Max>
-                  <Min>200</Min>
+                  <Center>220</Center>
+                  <Max>220</Max>
+                  <Min>220</Min>
                 </A>
               </Start>
               <End>
@@ -396,14 +668,14 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>240</Center>
-                  <Max>240</Max>
-                  <Min>240</Min>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
                 </G>
                 <B>
-                  <Center>200</Center>
-                  <Max>200</Max>
-                  <Min>200</Min>
+                  <Center>235</Center>
+                  <Max>235</Max>
+                  <Min>235</Min>
                 </B>
                 <A>
                   <Center>255</Center>
@@ -482,14 +754,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.2</Center>
-              <Max>0.2</Max>
-              <Min>0.2</Min>
+              <Center>0.3</Center>
+              <Max>0.3</Max>
+              <Min>0.3</Min>
             </Start>
             <End>
-              <Center>1.8</Center>
-              <Max>1.8</Max>
-              <Min>1.8</Min>
+              <Center>3.0</Center>
+              <Max>3.0</Max>
+              <Min>3.0</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -551,6 +823,290 @@
                   <Center>255</Center>
                   <Max>255</Max>
                   <Min>255</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+    <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Glint2</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>9</Center>
+            <Max>9</Max>
+            <Min>9</Min>
+          </Life>
+          <GenerationTime>
+            <Center>0.1</Center>
+            <Max>0.1</Max>
+            <Min>0.1</Min>
+          </GenerationTime>
+        <GenerationTimeOffset><Center>11</Center><Max>11</Max><Min>11</Min></GenerationTimeOffset></CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location>
+              <Y>
+                <Center>0</Center>
+                <Max>0</Max>
+                <Min>0</Min>
+              </Y>
+            </Location>
+            <Velocity>
+              <X>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </X>
+              <Y>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </Y>
+              <Z>
+                <Center>0.0</Center>
+                <Max>0.0</Max>
+                <Min>0.0</Min>
+              </Z>
+            </Velocity>
+            </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>45</Center>
+                <Max>45</Max>
+                <Min>45</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.2</Center>
+              <Max>0.2</Max>
+              <Min>0.2</Min>
+            </Start>
+            <End>
+              <Center>2.2</Center>
+              <Max>2.2</Max>
+              <Min>2.2</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>heal_sparkle.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>4</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>240</Center>
+                  <Max>240</Max>
+                  <Min>240</Min>
+                </G>
+                <B>
+                  <Center>200</Center>
+                  <Max>200</Max>
+                  <Min>200</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>90</Center>
+                  <Max>90</Max>
+                  <Min>90</Min>
+                </G>
+                <B>
+                  <Center>50</Center>
+                  <Max>50</Max>
+                  <Min>50</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+    <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Sparks</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>12</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>10</Center>
+            <Max>10</Max>
+            <Min>10</Min>
+          </Life>
+          <GenerationTime>
+            <Center>0.05</Center>
+            <Max>0.05</Max>
+            <Min>0.05</Min>
+          </GenerationTime>
+        <GenerationTimeOffset><Center>11</Center><Max>11</Max><Min>11</Min></GenerationTimeOffset></CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location>
+              <Y>
+                <Center>0</Center>
+                <Max>0</Max>
+                <Min>0</Min>
+              </Y>
+            </Location>
+            <Velocity>
+              <X>
+                <Center>0.0</Center>
+                <Max>0.12</Max>
+                <Min>-0.12</Min>
+              </X>
+              <Y>
+                <Center>0.0</Center>
+                <Max>0.12</Max>
+                <Min>-0.12</Min>
+              </Y>
+              <Z>
+                <Center>0.0</Center>
+                <Max>0.12</Max>
+                <Min>-0.12</Min>
+              </Z>
+            </Velocity>
+            </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.25</Center>
+              <Max>0.25</Max>
+              <Min>0.25</Min>
+            </Start>
+            <End>
+              <Center>0.05</Center>
+              <Max>0.05</Max>
+              <Min>0.05</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>hit_dot.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>4</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>250</Center>
+                  <Max>250</Max>
+                  <Min>250</Min>
+                </G>
+                <B>
+                  <Center>220</Center>
+                  <Max>220</Max>
+                  <Min>220</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>80</Center>
+                  <Max>80</Max>
+                  <Min>80</Min>
+                </G>
+                <B>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
+                </B>
+                <A>
+                  <Center>200</Center>
+                  <Max>200</Max>
+                  <Min>200</Min>
                 </A>
               </End>
               <StartSpeed>0</StartSpeed>

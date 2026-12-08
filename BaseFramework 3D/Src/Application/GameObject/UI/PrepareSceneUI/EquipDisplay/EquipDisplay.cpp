@@ -78,8 +78,6 @@ void EquipDisplay::DrawSprite()
 	// 開いているタブでなければ何もしない
 	if (!m_activeFlg) { return; }
 
-	DrawTex(m_spTex[static_cast<int>(EquipTex::Title)], m_titlePos);
-
 	DrawList();
 	DrawScrollBar();
 	DrawDetail();

@@ -1,4 +1,4 @@
-//---- 自分のヘッダー ----
+﻿//---- 自分のヘッダー ----
 #include "ShopDisplay.h"									//準備シーンのショップ画面
 
 //---- シーン ----
@@ -310,8 +310,6 @@ void ShopDisplay::DrawInfoLabel(ShopTex _tex, int _row)
 //見出し・所持金・タブの描画
 void ShopDisplay::DrawHeader()
 {
-	DrawTex(m_spTex[static_cast<int>(ShopTex::Title)], m_titlePos);
-
 	//所持金(数字は右揃え、「G」はいつも同じ位置)
 	DrawTex(m_spTex[static_cast<int>(ShopTex::MoneyPanel)], m_moneyPanelPos);
 	DrawTex(m_spTex[static_cast<int>(ShopTex::MoneyLabel)], m_moneyLabelPos);

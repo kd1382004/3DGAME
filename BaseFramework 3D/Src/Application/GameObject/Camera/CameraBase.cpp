@@ -23,7 +23,7 @@ void CameraBase::Update()
 		EvasionCamera();
 	}
 
-
+	FovPunchUpdate();
 }
 
 //更新後の処理
@@ -40,7 +40,27 @@ void CameraBase::PreDraw()
 	// 画面に渡す用のコピー（m_mWorld 自体は変えない）
 	Math::Matrix mWorld = m_mWorld;
 
+	//---------- 向きの揺れ(ピッチ・ヨー・ロール) ----------
+	// ShakeUpdate で決めた角度の分だけ、カメラ自身の軸で回す
+	if (m_shakeAngle != Math::Vector3::Zero)
+	{
+		// 度 → ラジアン(行列を作る関数はラジアンで受け取る)
+		Math::Vector3 radians;
+		radians.x = DirectX::XMConvertToRadians(m_shakeAngle.x);	// ピッチ(上下の首振り)
+		radians.y = DirectX::XMConvertToRadians(m_shakeAngle.y);	// ヨー(左右の首振り)
+		radians.z = DirectX::XMConvertToRadians(m_shakeAngle.z);	// ロール(画面の傾き)
+
+		// 回転行列。引数の順番は ヨー → ピッチ → ロール(m_shakeAngle の x・y・z の並びとは違うので注意)
+		Math::Matrix shakeMatrix = Math::Matrix::CreateFromYawPitchRoll(radians.y, radians.x, radians.z);
+
+		// 左から掛ける = カメラのローカル空間(自分の位置・自分の軸)で回る
+		// 右から掛けると、ワールドの原点を中心に振り回されてしまう
+		mWorld = shakeMatrix * mWorld;
+	}
+
+	//---------- 位置の揺れ ----------
 	// 揺れの分だけ、カメラの右方向・上方向にずらす
+	// 先に回しているので、右と上は「回った後の向き」になり、傾いた画面に沿ってずれる
 	if (m_shakeOffset != Math::Vector3::Zero)
 	{
 		Math::Vector3 right = mWorld.Right();
@@ -51,6 +71,7 @@ void CameraBase::PreDraw()
 		mWorld.Translation(mWorld.Translation() + right * m_shakeOffset.x + up * m_shakeOffset.y);
 	}
 
+	// 揺らした行列をカメラにセットして、シェーダーに渡す
 	m_spCamera->SetCameraMatrix(mWorld);
 	m_spCamera->SetToShader();
 }
@@ -208,6 +229,19 @@ void CameraBase::Shake(float _time, float _power)
 	m_shakeTime = _time;
 }
 
+void CameraBase::FovPunch(float _amount, float _time)
+{
+	if (m_isEvasionCam || _time <= 0.0f) { return; }
+
+	_amount = std::clamp(_amount, 0.0f, UAFovPunchMaxAmount);
+	_amount = std::max(_amount, m_fovPunchAmount);
+
+	m_fovPunchTimer = 0.0f;
+	m_fovPunchAmount = _amount;
+	m_fovPunchTime = _time;
+	m_isFovPunch = true;
+}
+
 //回避成功のカメラの更新
 void CameraBase::EvasionCamera()
 {
@@ -281,12 +315,14 @@ void CameraBase::UpdateRotateByMouse()
 }
 
 //カメラの揺れの更新
+//「ノイズ(どっちへ・どんなリズムで揺れるか)」×「今の強さ(どれくらいの大きさか)」で、位置と向きの揺れを決める
 void CameraBase::ShakeUpdate()
 {
-	// 揺れていないときは、ずらさない
+	// 揺れていないときは、ずらさない・回さない
 	if (m_shakeTimer <= 0.0f)
 	{
 		m_shakeOffset = Math::Vector3::Zero;
+		m_shakeAngle = Math::Vector3::Zero;
 		return;
 	}
 
@@ -294,12 +330,14 @@ void CameraBase::ShakeUpdate()
 	m_shakeTimer -= DeltaTime::Instance().GetRealDeltaTime();
 	if (m_shakeTimer <= 0.0f)
 	{
+		// 揺れ終わり。傾いたまま・ずれたまま残らないように戻す
 		m_shakeTimer = 0.0f;
 		m_shakeOffset = Math::Vector3::Zero;
+		m_shakeAngle = Math::Vector3::Zero;
 		return;
 	}
 
-	//---------- 今の強さ ----------
+	//---------- 今の強さ(包絡線) ----------
 	// 残りの割合（揺らし始め = 1 → 終わり = 0）
 	float rate = 0.0f;
 	if (m_shakeTime > 0.0f)
@@ -307,18 +345,100 @@ void CameraBase::ShakeUpdate()
 		rate = std::clamp(m_shakeTimer / m_shakeTime, 0.0f, 1.0f);
 	}
 
-	// 2乗して、最初は強く・終わりはすっと収まるようにする
-	const float nowPower = m_shakePower * rate * rate;
+	// 減衰曲線(累乗のイーズアウト)。指数が 2 なら今までと同じ、小さいほど揺れが長く残る
+	// 全体倍率(UAShakeGain)もここで掛けて、全部の揺れをまとめて調整できるようにする
+	const float nowPower = m_shakePower * UAShakeGain * std::pow(rate, UAShakeDecayExp);
 
-	//---------- ずらす量 ----------
-	// -1 〜 1 のランダムな値
-	static std::mt19937 randEngine{ std::random_device{}() };
-	std::uniform_real_distribution<float> dist(-1.0f, 1.0f);
+	//---------- ノイズ(-1〜1 の揺れの波) ----------
+	// 毎フレーム乱数を引くと細かい「ブレ」になるので、決まった間隔でだけ目標を引き直して、その間はなめらかにつなぐ(バリューノイズ)
+	// 目標を引き直す間隔(秒)。20Hz なら 0.05秒
+	const float noiseInterval = 1.0f / UAShakeFrequency;
 
-	m_shakeOffset.x = dist(randEngine) * nowPower;			// 横揺れ
-	m_shakeOffset.y = dist(randEngine) * nowPower * 0.7f;	// 縦揺れは少し弱く
+	// 間隔の中でどこまで進んだか(実際の時間で進める。スロー中も同じ速さで揺れる)
+	m_shakeNoiseTimer += DeltaTime::Instance().GetRealDeltaTime();
+
+	// 間隔を過ぎたら次の目標へ(処理落ちで何回分も過ぎたときも追いつけるように while)
+	while (m_shakeNoiseTimer >= noiseInterval)
+	{
+		// 0 に戻さず間隔だけ引く(余りを持ち越して、周期がずれないようにする)
+		m_shakeNoiseTimer -= noiseInterval;
+
+		// 今の目標を次の出発点にする(値が跳ばずにつながる)
+		m_shakeNoiseFrom = m_shakeNoiseTo;
+
+		// 左右(x)・上下(y)は、前と逆の向きにする(必ず行って戻るので、片寄らず「グラグラ」になる)
+		const float signX = (m_shakeNoiseFrom.x >= 0.0f) ? -1.0f : 1.0f;
+		const float signY = (m_shakeNoiseFrom.y >= 0.0f) ? -1.0f : 1.0f;
+		m_shakeNoiseTo.x = std::abs(KdRandom::GetFloat(-1.0f, 1.0f)) * signX;
+		m_shakeNoiseTo.y = std::abs(KdRandom::GetFloat(-1.0f, 1.0f)) * signY;
+
+		// 傾き(z)は向きを決めずに乱数のまま(単調にならないように)
+		m_shakeNoiseTo.z = KdRandom::GetFloat(-1.0f, 1.0f);
+	}
+
+	// 補間係数(出発点 = 0 → 目標 = 1)
+	float s = m_shakeNoiseTimer / noiseInterval;
+
+	// スムーズステップ(出発と到着で減速する3次曲線)。折り返しでカクッとならないようにする
+	s = s * s * (3.0f - 2.0f * s);
+
+	// 今のノイズの値(x：左右、y：上下、z：傾き。どれも -1〜1)
+	const Math::Vector3 noise = Math::Vector3::Lerp(m_shakeNoiseFrom, m_shakeNoiseTo, s);
+
+	//---------- 位置の揺れ(PreDraw で右方向・上方向にずらす) ----------
+	m_shakeOffset.x = noise.x * nowPower * UAShakePosScale;			// 横揺れ
+	m_shakeOffset.y = noise.y * nowPower * UAShakePosScale * 0.7f;	// 縦揺れは少し弱く
 	m_shakeOffset.z = 0.0f;
+
+	//---------- 向きの揺れ(度。PreDraw でカメラ自身の軸で回す) ----------
+	// 位置と同じノイズを使うので、「右にずれながら右を向く」まとまった揺れになる
+	m_shakeAngle.x = noise.y * nowPower * UAShakePitchDeg;	// ピッチ（上下の首振り）
+	m_shakeAngle.y = noise.x * nowPower * UAShakeYawDeg;	// ヨー（左右の首振り）
+	m_shakeAngle.z = noise.z * nowPower * UAShakeRollDeg;	// ロール（画面の傾き）
 }
+
+void CameraBase::FovPunchUpdate()
+{
+	if (!m_isFovPunch) { return; }
+	if (m_isEvasionCam) 
+	{
+		m_fovPunchAmount = 0.0f;
+		m_isFovPunch = false;
+		return;
+	}
+
+	m_fovPunchTimer += DeltaTime::Instance().GetRealDeltaTime();
+
+	float t = m_fovPunchTimer / m_fovPunchTime;
+
+	t = std::clamp(t, 0.0f, 1.0f);
+	float k = 0;
+	if (t <= UAFovPunchAttackRate)
+	{
+		float a = t / UAFovPunchAttackRate;
+
+		k = 1 - ((1 - a) * (1 - a));
+	}
+	else
+	{
+		float r = (t - UAFovPunchAttackRate) / (1 - UAFovPunchAttackRate);
+		r = r * r * (3 - 2 * r);
+		k = 1 - r;
+
+	}
+
+	m_fov = m_defaultFov - m_fovPunchAmount * k;
+
+	if (t >= 1.0f)
+	{
+		m_fov = m_defaultFov;
+		m_isFovPunch = false;
+		m_fovPunchAmount = 0.0f;
+	}
+
+	m_spCamera->SetProjectionMatrix(m_fov);
+}
+
 
 //ロック中なら、左右の角度を敵の方へ回す
 void CameraBase::UpdateRotateByLockOn()

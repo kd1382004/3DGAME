@@ -324,6 +324,10 @@ protected:
 		std::string m_evasionAnime = "Roll";
 		//死亡アニメーション
 		std::string m_deathAnime = "Death";
+
+		//被弾アニメーション
+		std::string m_hitAnime = "RecieveHit";
+		std::string m_hitAttackingAnime = "RecieveHit_Attacking";
 	};
 
 	//プレイヤーのアニメーションの種類
@@ -336,7 +340,8 @@ protected:
 		SwordAttackAnime,
 		PunchAttackAnime,
 		RollAnime,
-		DeathAnime
+		DeathAnime,
+		HitAnime
 	};
 
 	//---- メンバ変数 ----
@@ -591,4 +596,30 @@ protected:
 
 	//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
 	std::optional<Math::Vector3> GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon);
+
+
+
+
+
+
+	const float UADamageShakeMinRatio = 0.05f;
+	const float UADamageShakeMaxRatio = 0.40f;
+	const float UADamageShakeMinPower = 0.25f;
+	const float UADamageShakeMaxPower = 0.90f;
+	const float UADamageShakeMinTime = 0.20f;
+	const float UADamageShakeMaxTime = 0.50f;
+	const float UADamageShakeCurve = 0.7f;
+
+
+	const float UAHitAnimeCrossFade = 0.05;
+	const float UAHitAnimeLockRate = 0.5;
+
+
+	bool IsHitLock() const;
+
+
+	const float UADamageFovMinAmount = 2;
+	const float UADamageFovMaxAmount = 8;
+	const float UADamageFovMinTime = 0.18f;
+	const float UADamageFovMaxTime = 0.35f;
 };

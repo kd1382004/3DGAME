@@ -70,6 +70,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.401,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -110,6 +115,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.401,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -151,6 +161,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.401,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -176,6 +191,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.401,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitBoxSize": [
@@ -267,6 +287,11 @@
                             "power": 1.0,
                             "time": 0.35,
                             "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.401,
+                            "type": "Sound"
                         }
                     ],
                     "m_hitBoxSize": [

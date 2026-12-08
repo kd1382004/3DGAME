@@ -62,8 +62,6 @@ void RecordsDisplay::DrawSprite()
 	// 開いているタブでなければ何もしない
 	if (!m_activeFlg) { return; }
 
-	DrawTex(GetTex(RecordsTex::Title), m_titlePos, m_pivotLeft);
-
 	//左側(最新のプレイ・ランキング)
 	DrawTex(GetTex(RecordsTex::LatestPlay), m_latestLabelPos, m_pivotLeft);
 	DrawTex(GetTex(RecordsTex::RankingLabel), m_rankingLabelPos, m_pivotLeft);
