@@ -350,6 +350,9 @@ private:
 	//チャンクで絞るときの更新チャンクの半径
 	Math::Vector2 m_defaultUpdateChunkRadius = { 2,2 };
 
+	//前回モデルを読み込んだマップの種類(同じなら読み込み直さない)
+	MapType m_oldMapType = MapType::Maptype_Siz;
+
 	//---- 取得 ----
 
 	// 上下左右を返す
@@ -386,7 +389,5 @@ private:
 	// _type ... マップの種類
 	void LoadModelByMapType(MapType _type);
 
-	//前回モデルを読み込んだマップの種類(同じなら読み込み直さない)
-	MapType m_oldMapType = MapType::Maptype_Siz;
 };
 

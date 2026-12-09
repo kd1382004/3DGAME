@@ -53,11 +53,11 @@ void CharacterBase::DrawLit()
 	if (!m_isInView) { return; }
 	if (m_spCharaModel)
 	{
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
 		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(kWhiteColor), m_drawEmissive);
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
 	}
 }
 

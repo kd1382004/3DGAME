@@ -352,7 +352,7 @@ void PlayerBase::PostUpdate()
 		{
 			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
 			m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-				UAStaminaRegenBoostEffectPath, pos, 1.0f, 1.0f, false);
+				kStaminaRegenBoostEffectPath, pos, 1.0f, 1.0f, false);
 			spEffect = m_wpStaminaRegenBoostEffect.lock();
 		}
 
@@ -395,7 +395,7 @@ void PlayerBase::DrawLit()
 	if (m_damageInvincibleTimer > 0.0f)
 	{
 		//残り時間を間隔で区切って、奇数番目の区間は描かない
-		const int phase = static_cast<int>(m_damageInvincibleTimer / UADamageBlinkInterval);
+		const int phase = static_cast<int>(m_damageInvincibleTimer / kDamageBlinkInterval);
 		if (phase % 2 == 1) { return; }
 	}
 
@@ -804,7 +804,7 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		//被弾アニメに切り替える(切り替えの switch は now と old が違うときしか通らないので、ここで直接流す)
 		if (m_spAnimator && m_spCharaModel)
 		{
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(hitAnimeName), UAHitAnimeCrossFade, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(hitAnimeName), kHitAnimeCrossFade, false);
 		}
 
 		//状態を両方そろえる(前のアニメのロックに戻されないように。回避で攻撃を打ち切るときと同じ考え方)
@@ -837,18 +837,18 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 	float ratio = realDamage / m_status.m_HP.m_maxHP;
 	if (ratio == 0) { return; }
 
-	float t = (ratio - UADamageShakeMinRatio) / (UADamageShakeMaxRatio - UADamageShakeMinRatio);
+	float t = (ratio - kDamageShakeMinRatio) / (kDamageShakeMaxRatio - kDamageShakeMinRatio);
 	t = std::clamp(t, 0.0f, 1.0f);
-	const float eased = std::pow(t, UADamageShakeCurve);
-	const float shakePower = std::lerp(UADamageShakeMinPower, UADamageShakeMaxPower, eased);
-	const float shakeTime = std::lerp(UADamageShakeMinTime, UADamageShakeMaxTime, eased);
+	const float eased = std::pow(t, kDamageShakeCurve);
+	const float shakePower = std::lerp(kDamageShakeMinPower, kDamageShakeMaxPower, eased);
+	const float shakeTime = std::lerp(kDamageShakeMinTime, kDamageShakeMaxTime, eased);
 
 	// 被弾で画面を揺らす
 	CameraShake(shakeTime, shakePower);
 
 
-	float deg = std::lerp(UADamageFovMinAmount, UADamageFovMaxAmount, eased);
-	float time = std::lerp(UADamageFovMinTime, UADamageFovMaxTime, eased);
+	float deg = std::lerp(kDamageFovMinAmount, kDamageFovMaxAmount, eased);
+	float time = std::lerp(kDamageFovMinTime, kDamageFovMaxTime, eased);
 
 	auto spCamera =m_wpCamera.lock();
 	if(spCamera)
@@ -932,7 +932,7 @@ void PlayerBase::ApplySoundVolume()
 	if (maxHP <= 0.0f) { return; }
 
 	// HPが減るほど大きく(0.5 〜 1.0)
-	float rate = 1.0f - (nowHP / (maxHP * UAHeartbeatHPRate)) * 0.5f;
+	float rate = 1.0f - (nowHP / (maxHP * kHeartbeatHPRate)) * 0.5f;
 	rate = std::clamp(rate, 0.5f, 1.0f);
 	m_spHeartbeatSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * rate);
 }
@@ -948,7 +948,7 @@ void PlayerBase::UpdateStatusSE()
 	}
 	else
 	{
-		if (m_airTime >= UALandSEAirTime && !m_isDead)
+		if (m_airTime >= kLandSEAirTime && !m_isDead)
 		{
 			SEPlayer::Play2D("Asset/Sound/SE/Player/Land.wav", 0.8f);
 		}
@@ -966,7 +966,7 @@ void PlayerBase::UpdateStatusSE()
 	//---- HPが少ないときの心音 ----
 	const float maxHP = m_status.m_HP.m_maxHP;
 	const float nowHP = m_status.m_HP.m_nowHP;
-	const bool danger = !m_isDead && maxHP > 0.0f && nowHP > 0.0f && nowHP <= maxHP * UAHeartbeatHPRate;
+	const bool danger = !m_isDead && maxHP > 0.0f && nowHP > 0.0f && nowHP <= maxHP * kHeartbeatHPRate;
 	if (danger)
 	{
 		if (!m_spHeartbeatSE)
@@ -1020,7 +1020,7 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-		UAStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
+		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
 }
 
 //スタミナ回復力アップのエフェクトを止める
@@ -1597,7 +1597,7 @@ void PlayerBase::PlayerAnimeModeUpdate()
 			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), 0.2f, false);
 			break;
 		case PlayerBase::HitAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_hitAnime), UAHitAnimeCrossFade, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_hitAnime), kHitAnimeCrossFade, false);
 			break;
 		default:
 			break;
@@ -1688,18 +1688,18 @@ void PlayerBase::EvasionUpdate()
 		// 回避の速度カーブ
 		float evasionSpeed = 0.0f;
 
-		if (t < UAEvasionAccelEnd)
+		if (t < kEvasionAccelEnd)
 		{
-			evasionSpeed = 0.0f + (m_evasionSpeed - 0.0) * t / UAEvasionAccelEnd;
+			evasionSpeed = 0.0f + (m_evasionSpeed - 0.0) * t / kEvasionAccelEnd;
 		}
-		else if (t < UAEvasionMaxSpeedEnd)
+		else if (t < kEvasionMaxSpeedEnd)
 		{
 			evasionSpeed = m_evasionSpeed; // 最大速度
 		}
 		else
 		{
 			m_evasionFlg = false;
-			evasionSpeed = m_evasionSpeed + (0.0 - m_evasionSpeed) * (t - UAEvasionMaxSpeedEnd) / (1.0 - UAEvasionMaxSpeedEnd);
+			evasionSpeed = m_evasionSpeed + (0.0 - m_evasionSpeed) * (t - kEvasionMaxSpeedEnd) / (1.0 - kEvasionMaxSpeedEnd);
 		}
 
 		float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -1908,7 +1908,7 @@ bool PlayerBase::IsHitLock() const
 {
 	if (!m_spAnimator) { return false; }
 
-	if (m_nowPlayerAnimeMode == PlayerAnimeMode::HitAnime&& m_spAnimator->GetAnimeProgress()< UAHitAnimeLockRate)
+	if (m_nowPlayerAnimeMode == PlayerAnimeMode::HitAnime&& m_spAnimator->GetAnimeProgress()< kHitAnimeLockRate)
 	{
 		return true;
 	}

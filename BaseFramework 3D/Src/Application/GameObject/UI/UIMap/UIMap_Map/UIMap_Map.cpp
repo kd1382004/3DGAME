@@ -140,7 +140,7 @@ void UIMap_Map::PosListReset()
 	m_stairsMiniMapInfo.m_drawFlg = false;
 	m_isStairsMine = false;
 	m_isDirty = true;
-	m_playerRoomNum = UANOTRoom;
+	m_playerRoomNum = kNOTRoom;
 }
 
 //プレイヤーの近くのタイルを踏破したことにする
@@ -153,7 +153,7 @@ void UIMap_Map::DiscoverTile()
 	m_playerTileX = px;
 	m_playerTileY = py;
 	const MiniMapInfo* playerTile = FindTile(px, py);
-	m_playerRoomNum = playerTile ? playerTile->m_roomNum : UANOTRoom;
+	m_playerRoomNum = playerTile ? playerTile->m_roomNum : kNOTRoom;
 
 	float discoverRadius = m_discoverTileNum * m_mapTexSize.x;
 	int r = m_discoverTileNum + 1;
@@ -175,7 +175,7 @@ void UIMap_Map::DiscoverTile()
 			{
 				info->m_drawFlg = true;
 				m_isDirty = true; // ②（テクスチャに焼く方法）を入れない場合はこの行は不要
-				if (info->m_roomNum != UANOTRoom) { revealedRooms.insert(info->m_roomNum); }
+				if (info->m_roomNum != kNOTRoom) { revealedRooms.insert(info->m_roomNum); }
 			}
 		}
 	}

@@ -60,6 +60,10 @@ public:
 	//戻り値 ... 今のタブ
 	PrepareTab GetCurrentTab() const { return m_currentTab; }
 
+	//今ポーズメニューを開いていいか
+	//戻り値 ... 開いていいならtrue
+	bool CanOpenPause() override;
+
 	//---- その他の処理 ----
 
 	//表示するタブを切り替える
@@ -83,10 +87,6 @@ public:
 	void UpdateRackWeapons();
 
 
-	//今ポーズメニューを開いていいか
-	//戻り値 ... 開いていいならtrue
-	bool CanOpenPause() override;
-
 private:
 
 	//---- メンバ変数 ----
@@ -100,7 +100,7 @@ private:
 	//音
 	std::shared_ptr<KdSoundInstance> m_spPrepareBGM;
 	//BGMの音量の倍率
-	static constexpr float UAPrepareBGMVolRate = 0.5f;
+	static constexpr float kPrepareBGMVolRate = 0.5f;
 
 	//今開いているタブ
 	PrepareTab m_currentTab = PrepareTab::None;

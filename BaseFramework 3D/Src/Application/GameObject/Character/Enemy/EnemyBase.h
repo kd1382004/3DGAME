@@ -539,7 +539,7 @@ protected:
 	std::vector<GlowInfo> m_glows;
 
 	//標準の予兆の光のエフェクト(イベントの名前が空のときに使う)
-	const std::string UADefaultGlowEffectPath = "WarnGlow/WarnGlow.efkefc";
+	const std::string kDefaultGlowEffectPath = "WarnGlow/WarnGlow.efkefc";
 
 
 	//跳んだ位置(LeapToTarget 用)

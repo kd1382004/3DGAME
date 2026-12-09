@@ -47,15 +47,15 @@ std::shared_ptr<EnemyBase> LockOnController::FindBest(const Math::Vector3& _owne
 
 	for (const auto& spEnemy : spManager->GetEnemyUpdateList())
 	{
-		if (!IsValid(spEnemy, _ownerPos, UALockRange)) { continue; }
+		if (!IsValid(spEnemy, _ownerPos, kLockRange)) { continue; }
 
 		float angle = GetAngleFromCamera(spEnemy, _ownerPos);
-		if (angle > UALockAngle) { continue; }
+		if (angle > kLockAngle) { continue; }
 
 		float dist = Math::Vector3::Distance(spEnemy->GetPos(), _ownerPos);
 
 		//角度と距離を合わせた点数(小さいほど狙いやすい)
-		float score = (angle / UALockAngle) * UAAngleWeight + (dist / UALockRange) * UADistWeight;
+		float score = (angle / kLockAngle) * kAngleWeight + (dist / kLockRange) * kDistWeight;
 		if (score < bestScore)
 		{
 			bestScore = score;
@@ -73,7 +73,7 @@ void LockOnController::Update(const Math::Vector3& _ownerPos)
 	if (!spTarget) { return; }
 
 	//死んだ・遠くなったら外す
-	if (!IsValid(spTarget, _ownerPos, UAReleaseRange)) { Release(); }
+	if (!IsValid(spTarget, _ownerPos, kReleaseRange)) { Release(); }
 }
 
 //ロックする・外すを切り替える
@@ -105,8 +105,8 @@ void LockOnController::Switch(const Math::Vector3& _ownerPos, int _dir)
 	for (const auto& spEnemy : spManager->GetEnemyUpdateList())
 	{
 		if (spEnemy == spNow) { continue; }
-		if (!IsValid(spEnemy, _ownerPos, UALockRange)) { continue; }
-		if (GetAngleFromCamera(spEnemy, _ownerPos) > UALockAngle) { continue; }
+		if (!IsValid(spEnemy, _ownerPos, kLockRange)) { continue; }
+		if (GetAngleFromCamera(spEnemy, _ownerPos) > kLockAngle) { continue; }
 
 		//今の敵から見て、右(プラス)か左(マイナス)にどれだけ離れているか
 		float side = (spEnemy->GetPos() - spNow->GetPos()).Dot(camRight) * _dir;

@@ -32,7 +32,7 @@ void ConsumableUseController::ConsumableUse(int _consumableID)
 		void (ConsumableUseController::* m_func)();		// 使ったときに呼ぶ関数
 	};
 
-	static const UseFunc UAUseFuncs[] =
+	static const UseFunc kUseFuncs[] =
 	{
 		{ ConsumableType_InstantHeal,        &ConsumableUseController::UseInstantHeal             },
 		{ ConsumableType_AttackBoostPotion,  &ConsumableUseController::UseAttackBoostPotion       },
@@ -42,7 +42,7 @@ void ConsumableUseController::ConsumableUse(int _consumableID)
 		{ ConsumableType_MapScroll,          &ConsumableUseController::UseMapScroll               },
 	};
 
-	for (const UseFunc& use : UAUseFuncs)
+	for (const UseFunc& use : kUseFuncs)
 	{
 		if (use.m_type == _consumableID)
 		{

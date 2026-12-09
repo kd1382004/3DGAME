@@ -151,12 +151,6 @@ private:
 	//LV
 	int m_LV = 1;
 
-	//---- その他の処理 ----
-
-	//遅れて減るバーの描画前の処理
-	void HPBarDelayPreDraw();
-
-
 	//1目盛りあたりのHP
 	const float m_hpPerScale = 100.0f;
 
@@ -165,4 +159,10 @@ private:
 
 	//目盛りを描くか
 	bool m_drawMemoryFlg = false;
+
+	//---- その他の処理 ----
+
+	//遅れて減るバーの描画前の処理
+	void HPBarDelayPreDraw();
+
 };

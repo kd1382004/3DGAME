@@ -23,18 +23,18 @@ namespace
 		PlayerWeaponInfo m_weapon;	//武器の種類
 	};
 
-	const RackWeaponName UARackWeaponNames[] =
+	const RackWeaponName kRackWeaponNames[] =
 	{
 		{ "RackDagger", PlayerWeaponInfo_Dagger },
 		{ "RackSword",  PlayerWeaponInfo_Sword  },
 	};
 
 	//焚き火の炎のエフェクトと音
-	const char* UACampfireEffectPath = "Campfire/Campfire.efkefc";
-	const char* UACampfireSEPath     = "Asset/Sound/SE/Prepare/Campfire.wav";
+	const char* kCampfireEffectPath = "Campfire/Campfire.efkefc";
+	const char* kCampfireSEPath     = "Asset/Sound/SE/Prepare/Campfire.wav";
 
 	//商人の待機アニメーションの名前(モデルの中の名前と合わせる)
-	const char* UAMerchantIdleAnime = "Idle";
+	const char* kMerchantIdleAnime = "Idle";
 
 	//商人の反応ごとのアニメーションの名前(モデルの中の名前と合わせる)
 	// _reaction ... 何が起きたか
@@ -47,7 +47,7 @@ namespace
 		case MerchantReaction::Sell:    return "Sell";
 		case MerchantReaction::NoMoney: return "NoMoney";
 		}
-		return UAMerchantIdleAnime;
+		return kMerchantIdleAnime;
 	}
 }
 
@@ -241,7 +241,7 @@ bool CampManager::UpdateDepart()
 			m_departStepTimer -= DeltaTime::Instance().GetGameDeltaTime();
 			if (m_departStepTimer <= 0.0f)
 			{
-				m_departStepTimer += UADepartStepInterval;
+				m_departStepTimer += kDepartStepInterval;
 				SEPlayer::Play2D("Asset/Sound/SE/Prepare/DepartStep.wav", 0.7f);
 			}
 		}
@@ -394,7 +394,7 @@ void CampManager::OnCampObjectMoved(const std::shared_ptr<CampObject>& _spObj)
 
 		// 音は位置を変えられないので鳴らし直す
 		if (fire.m_spSE) { fire.m_spSE->Stop(); }
-		fire.m_spSE = SEPlayer::Play3D(UACampfireSEPath, _spObj->WorkData().m_pos, m_campfireVolRate, true);
+		fire.m_spSE = SEPlayer::Play3D(kCampfireSEPath, _spObj->WorkData().m_pos, m_campfireVolRate, true);
 	}
 }
 
@@ -450,7 +450,7 @@ void CampManager::PlayMerchantReaction(MerchantReaction _reaction)
 	auto spMerchant = m_wpMerchant.lock();
 	if (!spMerchant) { return; }	// 商人を置いていない
 
-	spMerchant->PlayAnimeOnce(MerchantReactionAnime(_reaction), UAMerchantIdleAnime);
+	spMerchant->PlayAnimeOnce(MerchantReactionAnime(_reaction), kMerchantIdleAnime);
 }
 
 //=============================================
@@ -467,10 +467,10 @@ void CampManager::StartCampfire(const std::shared_ptr<CampObject>& _spObj)
 	const Math::Vector3& pos = _spObj->WorkData().m_pos;
 
 	// 炎。ループ再生
-	fire.m_wpEffect = KdEffekseerManager::GetInstance().Play(UACampfireEffectPath, pos, 1.0f, 1.0f, true);
+	fire.m_wpEffect = KdEffekseerManager::GetInstance().Play(kCampfireEffectPath, pos, 1.0f, 1.0f, true);
 
 	// パチパチ音(ループ・焚き火の位置から聞こえる)
-	fire.m_spSE = SEPlayer::Play3D(UACampfireSEPath, pos, m_campfireVolRate, true);
+	fire.m_spSE = SEPlayer::Play3D(kCampfireSEPath, pos, m_campfireVolRate, true);
 
 	m_campfires.push_back(fire);
 }
@@ -495,7 +495,7 @@ void CampManager::RegisterSpecialObject(const std::shared_ptr<CampObject>& _spOb
 	const CampObjectData& data = _spObj->WorkData();
 
 	// 武器立ての武器なら、武器の種類ごとに覚えておく(表示を切り替えるため)
-	for (const auto& rack : UARackWeaponNames)
+	for (const auto& rack : kRackWeaponNames)
 	{
 		if (data.m_name.rfind(rack.m_prefix, 0) == 0)
 		{
@@ -515,7 +515,7 @@ void CampManager::RegisterSpecialObject(const std::shared_ptr<CampObject>& _spOb
 	if (data.m_kind == "Merchant")
 	{
 		m_wpMerchant = _spObj;
-		_spObj->PlayAnime(UAMerchantIdleAnime, true);
+		_spObj->PlayAnime(kMerchantIdleAnime, true);
 	}
 }
 

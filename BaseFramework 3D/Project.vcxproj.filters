@@ -624,7 +624,7 @@
     <ClInclude Include="Src\Framework\Utility\KdDebug\KdDebugWireFrame.h">
       <Filter>Src\Framework\Utility\KdDebug</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Framework\Shader\UAEffectShaderManager.h">
+    <ClInclude Include="Src\Framework\Shader\EffectShaderManager.h">
       <Filter>Src\Framework\Shader</Filter>
     </ClInclude>
   </ItemGroup>
@@ -758,7 +758,7 @@
     <ClCompile Include="Src\Framework\Utility\KdDebug\KdDebugWireFrame.cpp">
       <Filter>Src\Framework\Utility\KdDebug</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Framework\Shader\UAEffectShaderManager.cpp">
+    <ClCompile Include="Src\Framework\Shader\EffectShaderManager.cpp">
       <Filter>Src\Framework\Shader</Filter>
     </ClCompile>
   </ItemGroup>

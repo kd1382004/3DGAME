@@ -174,7 +174,7 @@ void PrepareScene::Init()
 		m_spPrepareBGM = KdAudioManager::Instance().Play("Asset/Sound/BGM/Prepare/PrepareBGM.wav", true);
 		if (m_spPrepareBGM)
 		{
-			m_spPrepareBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UAPrepareBGMVolRate);
+			m_spPrepareBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kPrepareBGMVolRate);
 		}
 	}
 
@@ -279,7 +279,7 @@ void PrepareScene::ApplyBGMVolume()
 
 	if (m_spPrepareBGM)
 	{
-		m_spPrepareBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UAPrepareBGMVolRate * departRate);
+		m_spPrepareBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kPrepareBGMVolRate * departRate);
 	}
 
 	//たき火の音も効果音の音量に合わせる(鳴らし始めと同じ倍率 1.0)

@@ -153,6 +153,12 @@ public:
 	//戻り値 ... ボーンのワールド行列
 	Math::Matrix GetBoneWorldMatrix(const std::string& _boneName);
 
+	//ゲームシーンを取得(地図の巻物でミニマップを開くときなどに使う)
+	//戻り値 ... ゲームシーン(無ければnullptr)
+	std::shared_ptr<GameScene> GetGameScene() const { return m_wpGameScene.lock(); }
+
+	LockOnController& WorkLockOn() { return m_lockOn; }
+
 	//---- 設定 ----
 
 	//無敵にするかをセット(デバッグ用。trueの間はダメージを受けない)
@@ -170,10 +176,6 @@ public:
 	//ゲームシーンをセット
 	// _spGameScene ... ゲームシーン
 	void SetGameScene(const std::shared_ptr<GameScene>& _spGameScene);
-
-	//ゲームシーンを取得(地図の巻物でミニマップを開くときなどに使う)
-	//戻り値 ... ゲームシーン(無ければnullptr)
-	std::shared_ptr<GameScene> GetGameScene() const { return m_wpGameScene.lock(); }
 
 	//次の階に行ける場所にいるかをセット
 	// _flg ... 次の階に行ける場所にいるか
@@ -275,8 +277,6 @@ public:
 
 	//スタミナ回復力アップのエフェクトを止める
 	void StopStaminaRegenBoostEffect();
-
-	LockOnController& WorkLockOn() { return m_lockOn; }
 
 protected:
 
@@ -427,10 +427,10 @@ protected:
 	float m_evasionSpeed = 10;
 
 	//回避の加速が終わる割合(0〜1)
-	const float UAEvasionAccelEnd = 0.3f;
+	const float kEvasionAccelEnd = 0.3f;
 
 	//回避の最高速度が終わる割合(0〜1)
-	const float UAEvasionMaxSpeedEnd = 0.8f;
+	const float kEvasionMaxSpeedEnd = 0.8f;
 
 	//通常攻撃
 	bool m_normalAttack = false;
@@ -474,7 +474,7 @@ protected:
 	float m_damageInvincibleTime = 0.2f;
 
 	//無敵中に点滅する間隔(秒。この時間ごとに見える・消えるを切り替える)
-	const float UADamageBlinkInterval = 0.04f;
+	const float kDamageBlinkInterval = 0.04f;
 
 	//砂のエフェクトのファイル
 	std::string m_sunaEffectPath = "Suna/Suna.efkefc";
@@ -494,13 +494,13 @@ protected:
 	//空中にいる秒数(着地の音を鳴らすかの判定)
 	float m_airTime = 0.0f;
 	//この秒数より長く空中にいたら着地の音を鳴らす
-	static constexpr float UALandSEAirTime = 0.3f;
+	static constexpr float kLandSEAirTime = 0.3f;
 
 	//前のフレームのスタミナ(使い切った瞬間を知るため)
 	float m_prevStamina = -1.0f;
 
 	//心音を鳴らし始める HP の割合
-	static constexpr float UAHeartbeatHPRate = 0.25f;
+	static constexpr float kHeartbeatHPRate = 0.25f;
 
 	//着地・スタミナ切れ・心音の更新
 	void UpdateStatusSE();
@@ -521,7 +521,7 @@ protected:
 	bool m_isStaminaRegenBoostActive = false;
 
 	//スタミナ回復力アップのエフェクトのパス
-	static constexpr const char* UAStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
+	static constexpr const char* kStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
 
 	//ダッシュのエフェクト
 	std::weak_ptr<KdEffekseerObject> m_wpDashEffect;
@@ -544,6 +544,27 @@ protected:
 	bool  m_comboReserved = false;	// 次の段の攻撃入力を受け付け済みか
 	float m_stepForwardDone = 0.0f;   // この段で踏み込んだ距離（m）
 	float m_animeSpeedRate = 1.0f;	// アニメーションの再生速度の倍率(今の段の速さ)
+
+	//ロックオンの管理
+	LockOnController m_lockOn;
+
+	const float kDamageShakeMinRatio = 0.05f;
+	const float kDamageShakeMaxRatio = 0.40f;
+	const float kDamageShakeMinPower = 0.25f;
+	const float kDamageShakeMaxPower = 0.90f;
+	const float kDamageShakeMinTime = 0.20f;
+	const float kDamageShakeMaxTime = 0.50f;
+	const float kDamageShakeCurve = 0.7f;
+
+	const float kHitAnimeCrossFade = 0.05;
+	const float kHitAnimeLockRate = 0.5;
+
+	const float kDamageFovMinAmount = 2;
+	const float kDamageFovMaxAmount = 8;
+	const float kDamageFovMinTime = 0.18f;
+	const float kDamageFovMaxTime = 0.35f;
+
+	bool m_chargeNeedReleaseFlg = false;
 
 	//---- その他の処理 ----
 
@@ -588,41 +609,11 @@ protected:
 
 
 
-	//ロックオンの管理
-	LockOnController m_lockOn;
-
 	//ロックオンの入力
 	void LockOnUpdate();
 
 	//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
 	std::optional<Math::Vector3> GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon);
 
-
-
-
-
-
-	const float UADamageShakeMinRatio = 0.05f;
-	const float UADamageShakeMaxRatio = 0.40f;
-	const float UADamageShakeMinPower = 0.25f;
-	const float UADamageShakeMaxPower = 0.90f;
-	const float UADamageShakeMinTime = 0.20f;
-	const float UADamageShakeMaxTime = 0.50f;
-	const float UADamageShakeCurve = 0.7f;
-
-
-	const float UAHitAnimeCrossFade = 0.05;
-	const float UAHitAnimeLockRate = 0.5;
-
-
 	bool IsHitLock() const;
-
-
-	const float UADamageFovMinAmount = 2;
-	const float UADamageFovMaxAmount = 8;
-	const float UADamageFovMinTime = 0.18f;
-	const float UADamageFovMaxTime = 0.35f;
-
-
-	bool m_chargeNeedReleaseFlg = false;
 };

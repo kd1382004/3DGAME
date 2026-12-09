@@ -244,10 +244,10 @@ void Sword::Update()
 				auto spParentChara = m_wpParentChara.lock();
 				if (spParentChara)
 				{
-					constexpr float UAHealBase = 1.0f;     // Lv1のときの回復量
-					constexpr float UAHealPerLv = 2.0f;    // Lvが1上がるごとに増える量
+					constexpr float kHealBase = 1.0f;     // Lv1のときの回復量
+					constexpr float kHealPerLv = 2.0f;    // Lvが1上がるごとに増える量
 
-					int healAmount = (int)(UAHealBase + (lv - 1) * UAHealPerLv);
+					int healAmount = (int)(kHealBase + (lv - 1) * kHealPerLv);
 					spParentChara->StaminaHeal(healAmount);
 				}
 			}
@@ -291,8 +291,8 @@ void Sword::DrawLit()
 //戻り値 ... コンボの一覧
 const std::vector<ComboStep>& Sword::GetComboList()
 {
-	constexpr int UABaseComboCount = 3;
-	const int unlocked = std::max(0, UABaseComboCount + GetWeaponsStrengtheningLv(WeaponsStrengthening_Characteristic));
+	constexpr int kBaseComboCount = 3;
+	const int unlocked = std::max(0, kBaseComboCount + GetWeaponsStrengtheningLv(WeaponsStrengthening_Characteristic));
 	const size_t count = std::min(m_comboList.size(), static_cast<size_t>(unlocked));
 
 	m_nowLvComboList.assign(m_comboList.begin(), m_comboList.begin() + count);
@@ -590,8 +590,8 @@ void Sword::SpawnFinalSlash(int _lv)
 	const int comboCount = m_comboStepNow.m_comboIndex + 1;
 
 	// 基本の 3段からいくつ伸びているか（3段:0 〜 6段:3）
-	constexpr int UABaseComboCount = 3;
-	const int comboBonus = std::max(0, comboCount - UABaseComboCount);
+	constexpr int kBaseComboCount = 3;
+	const int comboBonus = std::max(0, comboCount - kBaseComboCount);
 
 	//---------- Lv と段数で変わる値 ----------
 	// ダメージ倍率：Lv で +0.5、段数が1つ伸びるごとに +0.3

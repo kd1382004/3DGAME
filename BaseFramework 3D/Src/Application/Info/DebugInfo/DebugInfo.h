@@ -15,6 +15,9 @@ public:
 	//戻り値 ... 描画するならtrue
 	bool GetDrawDebugWireFlg() { return m_drawDebugWireFlg; }
 
+	//ImGui のチェックボックス用(bool を直接書き換える)
+	bool* WorkDrawDebugWireFlg() { return &m_drawDebugWireFlg; }
+
 	//---- 設定 ----
 
 	//SceneManagerのImGui編集モードにするかをセット
@@ -24,9 +27,6 @@ public:
 	//当たり判定(m_pDebugWire)を描画するかをセット
 	// _flg ... 描画するならtrue
 	void SetDrawDebugWireFlg(bool _flg) { m_drawDebugWireFlg = _flg; }
-
-	//ImGui のチェックボックス用(bool を直接書き換える)
-	bool* WorkDrawDebugWireFlg() { return &m_drawDebugWireFlg; }
 
 	//---- シングルトン ----
 

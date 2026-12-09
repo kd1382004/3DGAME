@@ -10,6 +10,8 @@ class CameraBase;
 class Sword_FinalSlash :public KdGameObject
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	Sword_FinalSlash() {}
 	//デストラクタ
@@ -19,6 +21,8 @@ public:
 		if (m_spChargeSE) { m_spChargeSE->Stop(); }
 	}
 
+	//---- 基本の処理 ----
+
 	//初期化
 	void Init()override;
 	//更新
@@ -27,6 +31,8 @@ public:
 	void DrawEffect()override;
 	//光る部分の描画
 	void DrawBright()override;
+
+	//---- 設定 ----
 
 	// 出すときに Sword から呼ぶ
 	// _obb ... 斬撃の跡の判定（ワールド)
@@ -50,12 +56,8 @@ public:
 	}
 
 private:
-	// 弾けたときに敵へダメージを入れる（1回だけ）
-	void Burst();
 
-	//////////////////////////////////////////////////////////////
-	// 段階と時間
-	//////////////////////////////////////////////////////////////
+	//---- 型 ----
 
 	// 今どの段階か
 	enum class State
@@ -64,6 +66,71 @@ private:
 		Burst,		// 弾け：このフレームで判定
 		Fade,		// 消える
 	};
+
+	//描くのに使う値(段階ごとに CalcDrawParam で入れる)
+	struct DrawParam
+	{
+		//線の横幅の倍率
+		float m_lineWidthRate = 1.0f;
+
+		//線の長さの倍率
+		float m_lineLengthRate = 1.0f;
+
+		//線の色と透明度
+		Math::Color m_lineColor = { 1, 1, 1, 0 };
+
+		//光の横幅の倍率
+		float m_glowWidthRate = 1.0f;
+
+		//光の色と透明度
+		Math::Color m_glowColor = { 1, 1, 1, 0 };
+
+		//稲妻を描くか
+		bool m_drawBolt = false;
+
+		//稲妻の色と透明度
+		Math::Color m_boltColor = { 1, 1, 1, 0 };
+
+		//描く稲妻の本数
+		int m_boltNum = 0;
+
+		//稲妻の横幅の倍率
+		float m_boltWidthRate = 3.0f;
+
+		//稲妻の長さの倍率
+		float m_boltLengthRate = 1.0f;
+
+		//黒いもやを描くか
+		bool m_drawHalo = false;
+
+		//黒いもやの大きさの倍率(縦・横とも)
+		float m_haloScale = 1.0f;
+
+		//黒いもやの色と透明度
+		Math::Color m_haloColor = { 1, 1, 1, 0 };
+
+		//衝撃波リングを描くか(Fade の最初の m_ringTime 秒だけ)
+		bool m_drawRing = false;
+
+		//衝撃波リングの大きさ(m。直径)
+		float m_ringSize = 0.0f;
+
+		//衝撃波リングの行列
+		Math::Matrix m_ringMat = Math::Matrix::Identity;
+
+		//衝撃波リングの光の色と透明度(加算)
+		Math::Color m_ringGlowColor = { 1, 1, 1, 0 };
+
+		//衝撃波リングの黒い輪の色と透明度(Alpha)
+		Math::Color m_ringColor = { 1, 1, 1, 0 };
+	};
+
+	//---- メンバ変数 ----
+
+	//////////////////////////////////////////////////////////////
+	// 段階と時間
+	//////////////////////////////////////////////////////////////
+
 	//今の段階
 	State m_state = State::Charge;
 
@@ -130,9 +197,9 @@ private:
 	std::shared_ptr<KdTexture> m_spDarkHaloTex = nullptr;
 
 	// 黒い稲妻（形違いを3枚。切り替えてバチバチさせる、Alpha）
-	static constexpr int UABoltTexNum = 3;
+	static constexpr int kBoltTexNum = 3;
 	//黒い稲妻の画像
-	std::shared_ptr<KdTexture> m_spBoltTex[UABoltTexNum];
+	std::shared_ptr<KdTexture> m_spBoltTex[kBoltTexNum];
 
 	// 衝撃波の黒い輪（Alpha）
 	std::shared_ptr<KdTexture> m_spRingTex = nullptr;
@@ -180,20 +247,20 @@ private:
 	//////////////////////////////////////////////////////////////
 
 	// 同時に出す稲妻の本数
-	static constexpr int UABoltNum = 5;
+	static constexpr int kBoltNum = 5;
 
 	// 稲妻ごとの、放射状に広げる基本の角度（度。板の面の中で回す）
 	// 0 が刃の向き。左右に広げて「斬撃から弾け飛ぶ」形にする
-	const float m_boltBaseDeg[UABoltNum] = { -40.0f, -15.0f, 0.0f, 15.0f, 40.0f };
+	const float m_boltBaseDeg[kBoltNum] = { -40.0f, -15.0f, 0.0f, 15.0f, 40.0f };
 
-	// 稲妻ごとの、今表示している絵の番号（0 〜 UABoltTexNum-1）
-	int m_boltIndices[UABoltNum] = {};
+	// 稲妻ごとの、今表示している絵の番号（0 〜 kBoltTexNum-1）
+	int m_boltIndices[kBoltNum] = {};
 
 	// 稲妻ごとの、基本の角度からのずれ（度。切り替えるたびにランダム）
-	float m_boltRollDegs[UABoltNum] = {};
+	float m_boltRollDegs[kBoltNum] = {};
 
 	// 稲妻ごとの、左右反転するか（切り替えるたびにランダム）
-	bool m_boltFlipFlgs[UABoltNum] = {};
+	bool m_boltFlipFlgs[kBoltNum] = {};
 
 	// 溜めのチラ見せで出す稲妻の本数（予告なので少なめ）
 	const int m_boltPeekNum = 1;
@@ -220,7 +287,7 @@ private:
 	const float m_boltPeekStartRate = 0.7f;
 
 	//---------- 1本だけのときの値（配列に置き換えたら消す） ----------
-	// 今表示している稲妻の番号（0 〜 UABoltTexNum-1）
+	// 今表示している稲妻の番号（0 〜 kBoltTexNum-1）
 	int m_boltIndex = 0;
 
 	// 稲妻を左右反転するか（切り替えるたびにランダムで決める）
@@ -242,72 +309,16 @@ private:
 	// 輪の最後の大きさ（m）
 	const float m_ringEndSize = 4.0f;
 
-	//稲妻の向きと形をランダムに決め直す
-	void RandomizeBolts();
-
-
-
-	//---- 型 ----
-
-	//描くのに使う値(段階ごとに CalcDrawParam で入れる)
-	struct DrawParam
-	{
-		//線の横幅の倍率
-		float m_lineWidthRate = 1.0f;
-
-		//線の長さの倍率
-		float m_lineLengthRate = 1.0f;
-
-		//線の色と透明度
-		Math::Color m_lineColor = { 1, 1, 1, 0 };
-
-		//光の横幅の倍率
-		float m_glowWidthRate = 1.0f;
-
-		//光の色と透明度
-		Math::Color m_glowColor = { 1, 1, 1, 0 };
-
-		//稲妻を描くか
-		bool m_drawBolt = false;
-
-		//稲妻の色と透明度
-		Math::Color m_boltColor = { 1, 1, 1, 0 };
-
-		//描く稲妻の本数
-		int m_boltNum = 0;
-
-		//稲妻の横幅の倍率
-		float m_boltWidthRate = 3.0f;
-
-		//稲妻の長さの倍率
-		float m_boltLengthRate = 1.0f;
-
-		//黒いもやを描くか
-		bool m_drawHalo = false;
-
-		//黒いもやの大きさの倍率(縦・横とも)
-		float m_haloScale = 1.0f;
-
-		//黒いもやの色と透明度
-		Math::Color m_haloColor = { 1, 1, 1, 0 };
-
-		//衝撃波リングを描くか(Fade の最初の m_ringTime 秒だけ)
-		bool m_drawRing = false;
-
-		//衝撃波リングの大きさ(m。直径)
-		float m_ringSize = 0.0f;
-
-		//衝撃波リングの行列
-		Math::Matrix m_ringMat = Math::Matrix::Identity;
-
-		//衝撃波リングの光の色と透明度(加算)
-		Math::Color m_ringGlowColor = { 1, 1, 1, 0 };
-
-		//衝撃波リングの黒い輪の色と透明度(Alpha)
-		Math::Color m_ringColor = { 1, 1, 1, 0 };
-	};
+	//ブルームの強さ(ブルームに描く色の倍率)
+	float m_bloomRate = 1.0f;
 
 	//---- その他の処理 ----
+
+	// 弾けたときに敵へダメージを入れる（1回だけ）
+	void Burst();
+
+	//稲妻の向きと形をランダムに決め直す
+	void RandomizeBolts();
 
 	//今の段階の描く値を計算する
 	//戻り値 ... 描く値
@@ -320,7 +331,4 @@ private:
 	// _flip ... 左右反転するか
 	//戻り値 ... [0] = 1枚目、[1] = 2枚目
 	std::array<Math::Matrix, 2> MakeCrossMats(float _widthRate, float _lengthRate = 1.0f, float _rollDeg = 0.0f, bool _flip = false) const;
-
-	//ブルームの強さ(ブルームに描く色の倍率)
-	float m_bloomRate = 1.0f;
 };

@@ -46,17 +46,17 @@ private:
 	//---- 定数 ----
 
 	//表示位置(数字の右端)
-	const Math::Vector2 UAPos = { -590.0f, 300.0f };
+	const Math::Vector2 kPos = { -590.0f, 300.0f };
 
 	//数字の大きさ(元の画像は1文字 9×14)
-	const float UANumSize = 2.0f;
+	const float kNumSize = 2.0f;
 
 	//数字と「階」の文字のすき間
-	const float UATextGap = 4.0f;
+	const float kTextGap = 4.0f;
 
 	//下線と文字のすき間
-	const float UALineGap = 4.0f;
+	const float kLineGap = 4.0f;
 
 	//下線を数字の左端よりどれだけ左から始めるか
-	const float UALineExtend = 6.0f;
+	const float kLineExtend = 6.0f;
 };

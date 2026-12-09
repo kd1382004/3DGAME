@@ -1611,7 +1611,7 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 	std::string effectName = _ev.m_name;
 	if (effectName.empty())
 	{
-		effectName = UADefaultGlowEffectPath;
+		effectName = kDefaultGlowEffectPath;
 	}
 
 

@@ -13,11 +13,14 @@ struct Inventory;
 class ResultDisplay_ConsumableInventory :public ResultDisplayBase
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	ResultDisplay_ConsumableInventory() {}
 	//デストラクタ
 	~ResultDisplay_ConsumableInventory() {}
 
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init();
@@ -30,17 +33,14 @@ public:
 	//2Dの描画
 	void DrawSprite();
 
+	//---- 設定 ----
 
 	//あるものを入れてく関数
 	// _consumable ... 持っている消費アイテムの一覧
 	void AddConsumableTexInfo(std::vector<Inventory>_consumable);
 private:
 
-	//アイコンとマウスが当たってるか
-	void IconHit();
-
-	//スクロールした段数に合わせてアイコンの位置を決める
-	void UpdateIconPos();
+	//---- 型 ----
 
 	//リザルトに並べるアイテムのアイコン1つ分の情報
 	struct ItemIconInfo
@@ -67,6 +67,7 @@ private:
 		std::shared_ptr<KdTexture> m_spNameTex;
 	};
 
+	//---- メンバ変数 ----
 
 	//表示するアイテムのアイコン一覧
 	std::vector<ItemIconInfo> m_itemIconInfo;
@@ -141,15 +142,6 @@ private:
 	// 溝のふちの太さ（つまみが動けるのは、溝からこの分だけ内側）
 	const float m_scrollTrackInset = 2.0f;
 
-	//スクロールバーの描画（溝 → つまみ）
-	void ScrollBarDraw();
-
-	//スクロールバーの更新（ホイール・ドラッグでスクロール位置を変える）
-	void ScrollBarUpdate();
-
-	//つまみの長さと位置を計算する
-	void ScrollBarCalcThumb();
-
 	//---------- スクロールの状態 ----------
 	// 今いちばん上に表示している段（0 = 一番上までスクロールしている）
 	int m_scrollRow = 0;
@@ -159,6 +151,23 @@ private:
 
 	// つかんだ位置と、つまみの中心との縦のずれ（マウスのy − つまみの中心のy）
 	float m_scrollDragOffsetY = 0.0f;
+
+	//---- その他の処理 ----
+
+	//アイコンとマウスが当たってるか
+	void IconHit();
+
+	//スクロールした段数に合わせてアイコンの位置を決める
+	void UpdateIconPos();
+
+	//スクロールバーの描画（溝 → つまみ）
+	void ScrollBarDraw();
+
+	//スクロールバーの更新（ホイール・ドラッグでスクロール位置を変える）
+	void ScrollBarUpdate();
+
+	//つまみの長さと位置を計算する
+	void ScrollBarCalcThumb();
 
 	//その高さのマスが今見えている範囲か
 	// _y ... マスの中心のy

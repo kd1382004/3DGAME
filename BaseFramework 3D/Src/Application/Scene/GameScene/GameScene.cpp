@@ -659,7 +659,7 @@ void GameScene::GenerateMap()
 		}
 		if (m_spFactoryAmbientSE)
 		{
-			m_spFactoryAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAFactoryAmbientVolRate);
+			m_spFactoryAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kFactoryAmbientVolRate);
 		}
 	}
 	else if (m_spFactoryAmbientSE)
@@ -680,7 +680,7 @@ void GameScene::GenerateMap()
 		}
 		if (m_spVolcanoAmbientSE)
 		{
-			m_spVolcanoAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAVolcanoAmbientVolRate);
+			m_spVolcanoAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kVolcanoAmbientVolRate);
 		}
 	}
 	else if (m_spVolcanoAmbientSE)
@@ -701,7 +701,7 @@ void GameScene::GenerateMap()
 		}
 		if (m_spMausoleumAmbientSE)
 		{
-			m_spMausoleumAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAMausoleumAmbientVolRate);
+			m_spMausoleumAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kMausoleumAmbientVolRate);
 		}
 	}
 	else if (m_spMausoleumAmbientSE)
@@ -718,7 +718,7 @@ void GameScene::GenerateMap()
 
 		if (m_spGameBGM && !m_spGameBGM->IsPlaying())
 		{
-			m_spGameBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UAGameBGMVolRate);
+			m_spGameBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kGameBGMVolRate);
 			m_spGameBGM->Play(true);
 		}
 
@@ -737,7 +737,7 @@ void GameScene::GenerateMap()
 
 		if (m_spBossBGM)
 		{
-			m_spBossBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UABossBGMVolRate);
+			m_spBossBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBossBGMVolRate);
 			m_spBossBGM->Play(true);
 		}
 
@@ -816,7 +816,7 @@ void GameScene::PlayerDefeat()
 void GameScene::RequestNextFloor()
 {
 	if (m_floorChangeState != FloorChangeState::None) { return; }
-	FadeDraw::Instance().SetFadeType(FadeOut, UAFloorFadeTime);	//画面 → 黒
+	FadeDraw::Instance().SetFadeType(FadeOut, kFloorFadeTime);	//画面 → 黒
 	m_floorChangeState = FloorChangeState::FadeToBlack;
 }
 
@@ -846,23 +846,23 @@ void GameScene::ApplyBGMVolume()
 	//倍率は鳴らし始めたときと同じ(通常 0.4・ボス 0.1)
 	if (m_spGameBGM && m_spGameBGM->IsPlaying())
 	{
-		m_spGameBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UAGameBGMVolRate);
+		m_spGameBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kGameBGMVolRate);
 	}
 	if (m_spBossBGM && m_spBossBGM->IsPlaying())
 	{
-		m_spBossBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * UABossBGMVolRate);
+		m_spBossBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBossBGMVolRate);
 	}
 	if (m_spFactoryAmbientSE && m_spFactoryAmbientSE->IsPlaying())
 	{
-		m_spFactoryAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAFactoryAmbientVolRate);
+		m_spFactoryAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kFactoryAmbientVolRate);
 	}
 	if (m_spVolcanoAmbientSE && m_spVolcanoAmbientSE->IsPlaying())
 	{
-		m_spVolcanoAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAVolcanoAmbientVolRate);
+		m_spVolcanoAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kVolcanoAmbientVolRate);
 	}
 	if (m_spMausoleumAmbientSE && m_spMausoleumAmbientSE->IsPlaying())
 	{
-		m_spMausoleumAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * UAMausoleumAmbientVolRate);
+		m_spMausoleumAmbientSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kMausoleumAmbientVolRate);
 	}
 
 	//鳴り続けている効果音(たいまつ・宝箱・ワープゲート・心音)
@@ -1040,7 +1040,7 @@ void GameScene::UpdateFloorChange()
 			if (m_spFloorTitleUI) { m_spFloorTitleUI->Hide(); }
 
 			//黒 → 明るく(同じフレームで始めるので隙間ができない)
-			FadeDraw::Instance().SetFadeType(FadeIn, UAFloorFadeTime);
+			FadeDraw::Instance().SetFadeType(FadeIn, kFloorFadeTime);
 			m_floorChangeState = FloorChangeState::FadeFromBlack;
 		}
 		break;
@@ -1286,7 +1286,7 @@ void GameScene::ChunkProfileImGUI()
 	//ログウィンドウに出す(数字をコピーしたいとき用)
 	if (ImGui::Button(U8("結果をログに出す")))
 	{
-		for (int i = 0; i < FrameProfiler::UASlotNum; i++)
+		for (int i = 0; i < FrameProfiler::kSlotNum; i++)
 		{
 			const FrameProfiler::Result& r = profiler.GetResult(i);
 			if (!r.m_valid) { continue; }

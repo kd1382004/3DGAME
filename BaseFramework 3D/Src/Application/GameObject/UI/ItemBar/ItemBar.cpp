@@ -26,7 +26,7 @@
 void ItemBar::Init()
 {
 	// 使うキーを有効にする
-	KeyInfo::Instance().SetKeyValid(UAUseKey);
+	KeyInfo::Instance().SetKeyValid(kUseKey);
 
 	// バーの中心位置
 	m_2DPos = { 500, -280 };
@@ -62,14 +62,14 @@ void ItemBar::DrawSprite()
 	float pop = 1.0f;
 	if (m_popTimer > 0.0f)
 	{
-		pop = 1.0f + 0.15f * std::sin((m_popTimer / UAPopTime) * DirectX::XM_PI);
+		pop = 1.0f + 0.15f * std::sin((m_popTimer / kPopTime) * DirectX::XM_PI);
 	}
 
 	// 帯
 	if (m_spBackTex)
 	{
 		// 大きさはアイコンの間隔と大きさから決める(数値を変えても帯が合うように)
-		const float backW = m_slotSpacing * (UASideNum * 2 + 1) + m_slotSize;
+		const float backW = m_slotSpacing * (kSideNum * 2 + 1) + m_slotSize;
 		const float backH = m_selectSize * 0.9f;
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBackTex, (int)m_2DPos.x, (int)m_2DPos.y,
 			(int)backW, (int)backH);
@@ -82,8 +82,8 @@ void ItemBar::DrawSprite()
 	if (num > 0 && selectIndex >= 0)
 	{
 		// アイテムが少ないときに同じものが二重に出ないよう、左右に出す数を絞る
-		const int left = std::min(UASideNum, (num - 1) / 2);
-		const int right = std::min(UASideNum, num - 1 - left);
+		const int left = std::min(kSideNum, (num - 1) / 2);
+		const int right = std::min(kSideNum, num - 1 - left);
 
 		// 端の外にも1つ描いておくと、スライドで入ってくる分が途切れない
 		const bool canExtra = (num > left + right + 1);
@@ -109,8 +109,8 @@ void ItemBar::DrawSprite()
 			if (k == 0) { size *= pop; }
 
 			// 不透明度:離れるほど薄く、左右に出す数を超えたら消す
-			float alpha = 1.0f - 0.2f * std::min(t, (float)UASideNum);
-			if (t > UASideNum) { alpha *= std::clamp(UASideNum + 1.0f - t, 0.0f, 1.0f); }
+			float alpha = 1.0f - 0.2f * std::min(t, (float)kSideNum);
+			if (t > kSideNum) { alpha *= std::clamp(kSideNum + 1.0f - t, 0.0f, 1.0f); }
 			if (alpha <= 0.0f) { continue; }
 
 			DrawSlot(m_itemIDList[index], x, size, alpha, k == 0);
@@ -135,7 +135,7 @@ void ItemBar::DrawSprite()
 
 		// 選択枠の下端に、キーの上端を合わせる(pivotを上にする)
 		const Math::Vector2 keyPos = { m_2DPos.x, m_2DPos.y - m_selectSize * 0.7f };
-		KeyInfo::Instance().Draw2Dkey(UAUseKey, keyPos, { keySize, keySize }, 1.0f, { 0.5f, 1.0f });
+		KeyInfo::Instance().Draw2Dkey(kUseKey, keyPos, { keySize, keySize }, 1.0f, { 0.5f, 1.0f });
 	}
 
 
@@ -252,7 +252,7 @@ void ItemBar::SelectUpdate()
 void ItemBar::UseUpdate()
 {
 	// 押した瞬間だけ(長押しで連続して使わない)
-	if (!KeyInfo::Instance().GetValidKeyPush(UAUseKey, true)) { return; }
+	if (!KeyInfo::Instance().GetValidKeyPush(kUseKey, true)) { return; }
 
 	if (m_selectID < 0) { return; }
 
@@ -273,7 +273,7 @@ void ItemBar::UseUpdate()
 	spController->ConsumableUse(m_selectID);
 	spInventory->UseConsumableInventory(m_selectID);
 
-	m_popTimer = UAPopTime;
+	m_popTimer = kPopTime;
 }
 
 //演出の更新

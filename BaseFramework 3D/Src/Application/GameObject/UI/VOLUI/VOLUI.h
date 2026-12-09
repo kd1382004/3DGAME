@@ -5,10 +5,14 @@
 class  VOLUI :public UIBase
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	VOLUI() {};
 	//デストラクタ
 	~VOLUI() {};
+
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()override;
@@ -17,30 +21,15 @@ public:
 	//2Dの描画
 	void DrawSprite()override;
 
+	//---- 設定 ----
+
 	//音量UIの位置をセット
 	// _pos ... 位置(画面)
 	void SetVolPos(Math::Vector2 _pos);
 
 private:
 
-	//音量アイコンの画像
-	std::shared_ptr<KdTexture>m_spVolTex;
-	//音量アイコンの位置
-	Math::Vector2 m_volPos;
-	//音量アイコンの大きさ
-	Math::Vector2 m_volSize;
-
-
-	//音量の設定を開いているか
-	bool m_volChangeOpenFlg = false;
-
-	//背景の画像
-	std::shared_ptr<KdTexture>m_spVolBackTex;
-	//背景の位置
-	Math::Vector2 m_volBackPos;
-	//背景の大きさ
-	Math::Vector2 m_volBackSize;
-
+	//---- 型 ----
 
 	//音量設定の項目1つ分(項目の名前・音量バー)の表示情報
 	struct VolInfo
@@ -66,12 +55,32 @@ private:
 		bool m_thumbHoverFlg = false;
 	};
 
+	//---- メンバ変数 ----
+
+
+	//音量アイコンの画像
+	std::shared_ptr<KdTexture>m_spVolTex;
+	//音量アイコンの位置
+	Math::Vector2 m_volPos;
+	//音量アイコンの大きさ
+	Math::Vector2 m_volSize;
+
+
+	//音量の設定を開いているか
+	bool m_volChangeOpenFlg = false;
+
+	//背景の画像
+	std::shared_ptr<KdTexture>m_spVolBackTex;
+	//背景の位置
+	Math::Vector2 m_volBackPos;
+	//背景の大きさ
+	Math::Vector2 m_volBackSize;
 
 
 	//音量の項目の数
-	static const int UAVolInfoSize = 3;
+	static const int kVolInfoSize = 3;
 	//音量の項目
-	VolInfo m_volInfo[UAVolInfoSize];
+	VolInfo m_volInfo[kVolInfoSize];
 
 	//---------- つまみ（インベントリのスクロールバーと同じ操作） ----------
 	// つまみの画像（通常・マウスを乗せたとき）
@@ -94,6 +103,8 @@ private:
 
 	// ホイール1回で変わる音量
 	const float m_volWheelStep = 0.05f;
+
+	//---- その他の処理 ----
 
 	// 音量 → つまみの中心のy
 	// _index ... 音量の項目の番号

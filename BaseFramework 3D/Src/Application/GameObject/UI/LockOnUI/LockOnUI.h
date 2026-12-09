@@ -55,5 +55,5 @@ private:
 	float m_rot = 0.0f;
 
 	//1秒に何度回すか
-	const float UARotSpeed = 90.0f;
+	const float kRotSpeed = 90.0f;
 };

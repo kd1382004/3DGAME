@@ -88,10 +88,10 @@ private:
 	//ノード
 
 	//左手首
-	const std::string UABoneLeftHand = "mixamorigLeftHand";
+	const std::string kBoneLeftHand = "mixamorigLeftHand";
 
 	//右手首
-	const std::string UABoneRightHand = "mixamorigRightHand";
+	const std::string kBoneRightHand = "mixamorigRightHand";
 
 	// 3DサウンドSE
 	std::shared_ptr<KdSoundInstance3D> m_spRun3DSE;

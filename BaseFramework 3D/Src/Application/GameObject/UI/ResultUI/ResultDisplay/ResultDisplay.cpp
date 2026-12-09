@@ -185,7 +185,7 @@ void ResultDisplay::SetPlayerDead(bool _flg)
 			m_lostTexSize.y = m_spLostTex->GetHeight();
 		}
 
-		m_lostStampAngle = UALostStampBaseAngle + KdRandom::GetFloat(-UALostStampAngleRange, UALostStampAngleRange);
+		m_lostStampAngle = kLostStampBaseAngle + KdRandom::GetFloat(-kLostStampAngleRange, kLostStampAngleRange);
 	}
 }
 
@@ -345,8 +345,8 @@ void ResultDisplay::LostUpdate()
 	// ハンコが出るページ（2ページ目以降）にいる間だけ進める
 	if (m_currentDisplayIndex <= 0) { return; }
 
-	const float hitTime = UALostDelayTime + UALostFallTime;		// 押した瞬間
-	const float endTime = hitTime + UALostBounceTime;			// 演出が終わる時間
+	const float hitTime = kLostDelayTime + kLostFallTime;		// 押した瞬間
+	const float endTime = hitTime + kLostBounceTime;			// 演出が終わる時間
 
 	const float prevTime = m_lostTimer;
 	m_lostTimer += dt;
@@ -354,7 +354,7 @@ void ResultDisplay::LostUpdate()
 	// 押した瞬間（このフレームで hitTime をまたいだ）に揺らし始める
 	if (prevTime < hitTime && m_lostTimer >= hitTime)
 	{
-		m_lostShakeTimer = UALostShakeTime;
+		m_lostShakeTimer = kLostShakeTime;
 
 		// ハンコを押した音
 		{
@@ -376,7 +376,7 @@ void ResultDisplay::LostDraw()
 	if (!m_spLostTex) { return; }
 
 	float scale = 1.0f;		// 大きさ（倍）
-	float alpha = UALostStampAlpha;		// 透明度
+	float alpha = kLostStampAlpha;		// 透明度
 	float flash = 0.0f;		// 白く光らせる強さ（0〜1）
 
 	if (!m_lostStampedFlg)
@@ -384,22 +384,22 @@ void ResultDisplay::LostDraw()
 		const float t = m_lostTimer;
 
 		// まだ出す前
-		if (t < UALostDelayTime) { return; }
+		if (t < kLostDelayTime) { return; }
 
-		if (t < UALostDelayTime + UALostFallTime)
+		if (t < kLostDelayTime + kLostFallTime)
 		{
 			// 押されている途中：大きい → 1倍（だんだん速く）、透明 → 不透明
-			float r = (t - UALostDelayTime) / UALostFallTime;
+			float r = (t - kLostDelayTime) / kLostFallTime;
 			float ease = r * r;
-			scale = UALostStartScale + (1.0f - UALostStartScale) * ease;
-			alpha = r * UALostStampAlpha;
+			scale = kLostStartScale + (1.0f - kLostStartScale) * ease;
+			alpha = r * kLostStampAlpha;
 		}
 		else
 		{
 			// 押した後：1倍 → 少し膨らむ → 1倍、光はだんだん消える
-			float r = (t - UALostDelayTime - UALostFallTime) / UALostBounceTime;
+			float r = (t - kLostDelayTime - kLostFallTime) / kLostBounceTime;
 			r = std::clamp(r, 0.0f, 1.0f);
-			scale = 1.0f + UALostBounceScale * sinf(DirectX::XM_PI * r);
+			scale = 1.0f + kLostBounceScale * sinf(DirectX::XM_PI * r);
 			flash = 1.0f - r;
 		}
 	}
@@ -408,8 +408,8 @@ void ResultDisplay::LostDraw()
 	Math::Vector2 shake = {};
 	if (m_lostShakeTimer > 0.0f)
 	{
-		float p = m_lostShakeTimer / UALostShakeTime;		// 1 → 0
-		float amp = UALostShakePower * p;
+		float p = m_lostShakeTimer / kLostShakeTime;		// 1 → 0
+		float amp = kLostShakePower * p;
 		shake.x = sinf(m_lostShakeTimer * 90.0f) * amp;
 		shake.y = cosf(m_lostShakeTimer * 70.0f) * amp;
 	}

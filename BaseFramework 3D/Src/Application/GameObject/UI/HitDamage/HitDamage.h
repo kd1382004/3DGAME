@@ -43,11 +43,14 @@ struct HitDamageDrawInfo {
 class HitDamage :public UIBase
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	HitDamage() {};
 	//デストラクタ
 	~HitDamage()override {};
 
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()override;
@@ -62,6 +65,7 @@ public:
 	//2Dの描画
 	void DrawSprite()override;
 
+	//---- 設定 ----
 
 	//ダメージ数字を出す
 	// _damage ... ダメージ量
@@ -92,6 +96,9 @@ public:
 	// _spCamera ... カメラ
 	void SetCamera(const std::shared_ptr<CameraBase>& _spCamera) { m_wpCamera = _spCamera; }
 private:
+
+	//---- メンバ変数 ----
+
 
 	//表示中のダメージ数字の一覧
 	std::list<HitDamageDrawInfo>m_hitDamageList;

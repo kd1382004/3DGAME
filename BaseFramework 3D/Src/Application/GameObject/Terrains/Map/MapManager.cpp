@@ -488,7 +488,7 @@ void MapManager::MapHit(const std::shared_ptr<KdGameObject>& _spObj)
 	int cx = tileX / m_chunkSize;
 	int cy = tileY / m_chunkSize;
 
-	constexpr float UAHitCheckDistSq = 15.0f * 15.0f;
+	constexpr float kHitCheckDistSq = 15.0f * 15.0f;
 
 	// チャンク範囲チェック
 	auto inRange = [&](int _x, int _y)
@@ -520,7 +520,7 @@ void MapManager::MapHit(const std::shared_ptr<KdGameObject>& _spObj)
 				float dz = objPos.z - pos.z;
 				float distSq = dx * dx + dz * dz;
 
-				if (distSq <= UAHitCheckDistSq)
+				if (distSq <= kHitCheckDistSq)
 				{
 					_spObj->RegisterHitObject(spMapObj);
 				}
@@ -1084,18 +1084,18 @@ std::vector<Node*> MapManager::GetNeighbors(Node* _node)
 	int height = static_cast<int>(m_nodes.size());
 
 	// 周囲8方向のオフセット (上下左右 ＋ 斜め4方向)
-	static const int UADirX[8] = { 0,  0, -1,  1, -1,  1, -1,  1 };
-	static const int UADirY[8] = { -1,  1,  0,  0, -1, -1,  1,  1 };
+	static const int kDirX[8] = { 0,  0, -1,  1, -1,  1, -1,  1 };
+	static const int kDirY[8] = { -1,  1,  0,  0, -1, -1,  1,  1 };
 
 	for (int i = 0; i < 8; i++)
 	{
-		int nx = x + UADirX[i];
-		int ny = y + UADirY[i];
+		int nx = x + kDirX[i];
+		int ny = y + kDirY[i];
 
 		if (nx >= 0 && nx < width && ny >= 0 && ny < height)
 		{
 			// 斜め移動時の角抜け防止チェック（直交する壁がある場合は斜め移動を許可しない）
-			if (UADirX[i] != 0 && UADirY[i] != 0)
+			if (kDirX[i] != 0 && kDirY[i] != 0)
 			{
 				if (!m_nodes[y][nx].m_walkable || !m_nodes[ny][x].m_walkable)
 				{

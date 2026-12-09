@@ -43,7 +43,7 @@ void Sword_FinalSlash::Init()
 	loadTex(m_spRingGlowTex, texPath + "FinalSlash_RingGlow.png");
 	// 黒い稲妻（FinalSlash_Bolt0.png 〜 FinalSlash_Bolt2.png）
 	
-	for (int i = 0; i < UABoltTexNum; i++)
+	for (int i = 0; i < kBoltTexNum; i++)
 	{
 		loadTex(m_spBoltTex[i], texPath + "FinalSlash_Bolt" + std::to_string(i) + ".png");
 	}
@@ -195,7 +195,7 @@ void Sword_FinalSlash::DrawEffect()
 	if (param.m_drawBolt)
 	{
 		// 何番目の稲妻から使うか（1本なら真ん中、5本なら全部）
-		const int startIndex = (UABoltNum - param.m_boltNum) / 2;
+		const int startIndex = (kBoltNum - param.m_boltNum) / 2;
 
 		for (int i = 0; i < param.m_boltNum; i++)
 		{
@@ -255,7 +255,7 @@ void Sword_FinalSlash::DrawBright()
 	if (param.m_drawBolt)
 	{
 		// 何番目の稲妻から使うか（1本なら真ん中、5本なら全部）
-		const int startIndex = (UABoltNum - param.m_boltNum) / 2;
+		const int startIndex = (kBoltNum - param.m_boltNum) / 2;
 
 		for (int i = 0; i < param.m_boltNum; i++)
 		{
@@ -368,10 +368,10 @@ void Sword_FinalSlash::Burst()
 //稲妻の向きと形をランダムに決め直す
 void Sword_FinalSlash::RandomizeBolts()
 {
-	for (int i = 0; i < UABoltNum; i++)
+	for (int i = 0; i < kBoltNum; i++)
 	{
 		// 今と違う絵の番号にする
-		m_boltIndices[i] = (m_boltIndices[i] + KdRandom::GetInt(1, UABoltTexNum - 1)) % UABoltTexNum;
+		m_boltIndices[i] = (m_boltIndices[i] + KdRandom::GetInt(1, kBoltTexNum - 1)) % kBoltTexNum;
 
 		// 基本の角度からのずれ（基本の角度は描くときに足す）
 		m_boltRollDegs[i] = KdRandom::GetFloat(-10.0f, 10.0f);

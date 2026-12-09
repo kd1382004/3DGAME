@@ -11,7 +11,7 @@ namespace
 		const char* m_filePath;
 		bool        m_isPlayer;
 	};
-	const CharaDef UACharaDefList[] =
+	const CharaDef kCharaDefList[] =
 	{
 		{ U8("プレイヤー"),     "Asset/Data/ObjeData/Character/Praeyr/Status/Status.json",          true  },
 		{ U8("ゴブリン"),       "Asset/Data/ObjeData/Character/Enemy/Goblin/Status/Status.json",    false },
@@ -25,7 +25,7 @@ namespace
 		const char* m_key;
 		const char* m_label;
 	};
-	const GroupDef UAGroupList[] =
+	const GroupDef kGroupList[] =
 	{
 		{ "HP",        U8("HP")       },
 		{ "attck",     U8("攻撃力")   },
@@ -35,9 +35,9 @@ namespace
 		{ "LV",        U8("レベル")   },
 	};
 
-	const ImVec4 UAErrorColor   = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);	// エラーの文字色
-	const ImVec4 UADirtyColor   = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);	// 未保存の文字色
-	constexpr float UAInputW    = 140.0f;							// 入力欄の幅
+	const ImVec4 kErrorColor   = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);	// エラーの文字色
+	const ImVec4 kDirtyColor   = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);	// 未保存の文字色
+	constexpr float kInputW    = 140.0f;							// 入力欄の幅
 }
 
 //=============================================
@@ -49,7 +49,7 @@ namespace
 CharaStatusEditor::CharaStatusEditor(const std::string& _playerSaveFilePath)
 	: m_playerSaveFilePath(_playerSaveFilePath)
 {
-	for (const CharaDef& def : UACharaDefList)
+	for (const CharaDef& def : kCharaDefList)
 	{
 		CharaFile chara;
 		chara.m_name     = def.m_name;
@@ -90,7 +90,7 @@ void CharaStatusEditor::Draw(bool* _open)
 	if (anyDirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(UADirtyColor, U8("* 未保存"));
+		ImGui::TextColored(kDirtyColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -195,7 +195,7 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 
 	if (!_chara.m_loaded)
 	{
-		ImGui::TextColored(UAErrorColor, U8("このファイルが読み込めませんでした"));
+		ImGui::TextColored(kErrorColor, U8("このファイルが読み込めませんでした"));
 		if (ImGui::Button(U8("読み直す"))) { LoadChara(_chara); }
 		return;
 	}
@@ -209,13 +209,13 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 	// ---- 決まりに合わないもの(赤字で出す。あると保存できない) ----
 	for (const std::string& error : Validate(_chara))
 	{
-		ImGui::TextColored(UAErrorColor, "%s", error.c_str());
+		ImGui::TextColored(kErrorColor, "%s", error.c_str());
 	}
 
 	ImGui::Separator();
 
 	// ---- グループごとに値を並べる ----
-	for (const GroupDef& group : UAGroupList)
+	for (const GroupDef& group : kGroupList)
 	{
 		if (!ImGui::CollapsingHeader(group.m_label, ImGuiTreeNodeFlags_DefaultOpen)) { continue; }
 
@@ -228,7 +228,7 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 			const FieldInfo* pField = &field;
 
 			ImGui::PushID(field.m_key);
-			ImGui::SetNextItemWidth(UAInputW);
+			ImGui::SetNextItemWidth(kInputW);
 
 			if (pField->m_isInt)
 			{
@@ -317,7 +317,7 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 		}
 		else
 		{
-			ImGui::TextColored(UAErrorColor, U8("赤字のエラーを直すと、セーブデータを上書きできます"));
+			ImGui::TextColored(kErrorColor, U8("赤字のエラーを直すと、セーブデータを上書きできます"));
 		}
 
 		ImGui::TextDisabled(U8("ゲームを始めるときはセーブデータの方を読むので、すぐ試したいときに使う"));
@@ -328,11 +328,11 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 // 全キャラの値を並べた表(見るだけ)
 void CharaStatusEditor::DrawCompareTable()
 {
-	constexpr ImGuiTableFlags UAFlags =
+	constexpr ImGuiTableFlags kFlags =
 		ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_ScrollX;
 
 	const int columnNum = 1 + static_cast<int>(m_charaList.size());
-	if (!ImGui::BeginTable("CharaStatusCompare", columnNum, UAFlags)) { return; }
+	if (!ImGui::BeginTable("CharaStatusCompare", columnNum, kFlags)) { return; }
 
 	ImGui::TableSetupColumn(U8("項目"));
 	for (const CharaFile& chara : m_charaList)
@@ -376,7 +376,7 @@ void CharaStatusEditor::DrawCompareTable()
 // { グループ, キー, 表示名, 説明, 無いときに代わりに使うキー, +/-の量, 整数か }
 const std::vector<CharaStatusEditor::FieldInfo>& CharaStatusEditor::GetFieldList()
 {
-	static const std::vector<FieldInfo> UAFieldList =
+	static const std::vector<FieldInfo> kFieldList =
 	{
 		// HP
 		{ "HP", "baseHP", U8("基礎HP"),   U8("HPの元の値。敵はレベル(階)が上がると、この値を元に最大HPが増える"),               nullptr,   1.0f, false },
@@ -406,7 +406,7 @@ const std::vector<CharaStatusEditor::FieldInfo>& CharaStatusEditor::GetFieldList
 		// レベル
 		{ "LV", "LV", U8("レベル"), U8("始めのレベル(1以上)"), nullptr, 1.0f, true },
 	};
-	return UAFieldList;
+	return kFieldList;
 }
 
 // 値を取り出す(無ければ m_fallbackKey の値、それも無ければ0)

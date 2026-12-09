@@ -36,7 +36,7 @@ public:
 	//---- 定数 ----
 
 	//ドロップテーブルのファイルのパス
-	static constexpr const char* UADefaultPath = "Asset/Data/ObjeData/Item/TreasureChestTable/slot.json";
+	static constexpr const char* kDefaultPath = "Asset/Data/ObjeData/Item/TreasureChestTable/slot.json";
 
 	//---- コンストラクタ・デストラクタ ----
 
@@ -83,7 +83,7 @@ private:
 	std::unordered_map<std::string, LootTable> m_tables;
 
 	//読み込んだファイルのパス
-	std::string m_path = UADefaultPath;
+	std::string m_path = kDefaultPath;
 
 	//---- その他の処理 ----
 

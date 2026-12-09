@@ -15,9 +15,9 @@ ComboStepEditor::ComboStepEditor()
 
 
 	// 最初はプレイヤーの剣のコンボを開く。なければ仮データ（保存先は同じ場所）
-	if (!LoadFromFile(UATestPath))
+	if (!LoadFromFile(kTestPath))
 	{
-		m_filePath = UATestPath;
+		m_filePath = kTestPath;
 		CreateDummyData();
 
 		// モデルのパスが決まってから、アニメーション一覧を作る
@@ -40,7 +40,7 @@ void ComboStepEditor::Draw(bool* _open)
 	// ### より後ろが ID。ここを固定しておけば、名前が変わっても同じウィンドウとして扱われる
 	//  開いているファイル名も出す（新規なら「（未保存の新規）」）
 	const std::string fileLabel = m_filePath.empty() ? std::string(U8("（未保存の新規）"))
-		: std::filesystem::path(m_filePath).lexically_relative(UAComboRoot).generic_string();
+		: std::filesystem::path(m_filePath).lexically_relative(kComboRoot).generic_string();
 	const std::string title =
 		std::string("ComboStepEditor - ") + fileLabel + (m_isDirty ? " *" : "") + "###ComboStepEditor";
 
@@ -324,7 +324,7 @@ void ComboStepEditor::Draw(bool* _open)
 			auto mark = [&](bool _changed) { if (_changed) { MarkEdited(); } };
 
 			// 最小・最大の外に出さない（直接入力でも）
-			constexpr ImGuiSliderFlags UAClamp = ImGuiSliderFlags_AlwaysClamp;
+			constexpr ImGuiSliderFlags kClamp = ImGuiSliderFlags_AlwaysClamp;
 
 			ImGui::PushID(m_selected);   // 段が変わったら別の部品として扱う
 			ImGui::PushItemWidth(200.0f); // 部品の幅（ラベルが切れないように）
@@ -345,7 +345,7 @@ void ComboStepEditor::Draw(bool* _open)
 
 			// 再生速度
 			mark(ImGui::DragFloat(U8("再生速度"), &selectSteps.m_speed,
-				0.01f, 0.1f, 3.0f, U8("%.2f 倍"), UAClamp));
+				0.01f, 0.1f, 3.0f, U8("%.2f 倍"), kClamp));
 
 			//==============================
 			ImGui::SeparatorText(U8("タイミング（進行度 0〜1）"));
@@ -378,44 +378,44 @@ void ComboStepEditor::Draw(bool* _open)
 			else
 			{
 				mark(ImGui::SliderFloat(U8("受付開始"), &selectSteps.m_acceptStart,
-					0.0f, 1.0f, "%.2f", UAClamp));
+					0.0f, 1.0f, "%.2f", kClamp));
 				mark(ImGui::SliderFloat(U8("切替点"), &selectSteps.m_cancelPoint,
-					0.0f, 1.0f, "%.2f", UAClamp));
+					0.0f, 1.0f, "%.2f", kClamp));
 			}
 			ImGui::EndDisabled();
 
 			// 回避キャンセル
 			mark(ImGui::SliderFloat(U8("回避キャンセル"), &selectSteps.m_evasionCancel,
-				0.0f, 1.0f, "%.2f", UAClamp));
+				0.0f, 1.0f, "%.2f", kClamp));
 
 			// 当たり判定の範囲
 			mark(ImGui::DragFloatRange2(U8("当たり判定"),
 				&selectSteps.m_hitStart, &selectSteps.m_hitEnd,
-				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), UAClamp));
+				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
 
 			// 軌跡の範囲
 			mark(ImGui::DragFloatRange2(U8("軌跡"),
 				&selectSteps.m_trailStart, &selectSteps.m_trailEnd,
-				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), UAClamp));
+				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
 
 			//==============================
 			ImGui::SeparatorText(U8("威力・手触り"));
 			//==============================
 
 			mark(ImGui::DragFloat(U8("ダメージ倍率"), &selectSteps.m_damageRate,
-				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), UAClamp));
+				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), kClamp));
 
 			mark(ImGui::DragFloat(U8("ノックバック倍率"), &selectSteps.m_knockbackRate,
-				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), UAClamp));
+				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), kClamp));
 
 			mark(ImGui::DragFloat(U8("ヒットストップ"), &selectSteps.m_hitStopTime,
-				0.001f, 0.0f, 0.5f, U8("%.3f 秒"), UAClamp));
+				0.001f, 0.0f, 0.5f, U8("%.3f 秒"), kClamp));
 
 			mark(ImGui::DragFloat(U8("踏み込み距離"), &selectSteps.m_stepForward,
-				0.01f, 0.0f, 5.0f, "%.2f m", UAClamp));
+				0.01f, 0.0f, 5.0f, "%.2f m", kClamp));
 
 			mark(ImGui::DragFloat(U8("消費スタミナ"), &selectSteps.m_staminaCost,
-				0.5f, 0.0f, 100.0f, "%.1f", UAClamp));
+				0.5f, 0.0f, 100.0f, "%.1f", kClamp));
 
 			ImGui::PopItemWidth();
 			ImGui::PopID();
@@ -471,7 +471,7 @@ void ComboStepEditor::DrawFilePopups()
 	ImGui::SetNextWindowSize(ImVec2(420.0f, 360.0f), ImGuiCond_Appearing);
 	if (ImGui::BeginPopupModal(U8("ファイルを開く###ComboOpen")))
 	{
-		ImGui::TextDisabled("%s/", UAComboRoot.c_str());
+		ImGui::TextDisabled("%s/", kComboRoot.c_str());
 
 		if (m_isDirty)
 		{
@@ -524,7 +524,7 @@ void ComboStepEditor::DrawFilePopups()
 
 		if (doOpen && hasSelect)
 		{
-			LoadFromFile(UAComboRoot + "/" + m_fileList[m_fileListSelected]);
+			LoadFromFile(kComboRoot + "/" + m_fileList[m_fileListSelected]);
 			ImGui::CloseCurrentPopup();
 		}
 		ImGui::EndPopup();
@@ -545,7 +545,7 @@ void ComboStepEditor::DrawFilePopups()
 		ImGui::SetNextItemWidth(200.0f);
 		ImGui::InputText(U8("武器名（ファイル名）"), &m_saveAsWeapon);
 
-		const std::string path = UAComboRoot + "/" + m_saveAsOwner + "/" + m_saveAsWeapon + ".json";
+		const std::string path = kComboRoot + "/" + m_saveAsOwner + "/" + m_saveAsWeapon + ".json";
 		ImGui::TextDisabled(U8("保存先：%s"), path.c_str());
 
 		const bool valid = !m_saveAsOwner.empty() && !m_saveAsWeapon.empty();
@@ -852,7 +852,7 @@ void ComboStepEditor::DrawComboTimeline()
 		const ComboStep& step = m_steps[i];
 		const float length = GetAnimeLength(step.m_animeName);
 		const float speed = std::max(step.m_speed, 0.01f);
-		fullSecs[i] = length / (UAAnimeFramePerSec * speed);
+		fullSecs[i] = length / (kAnimeFramePerSec * speed);
 
 		const bool isLast = (i == num - 1) || (step.m_cancelPoint > 1.0f);
 		const float usedRate = isLast ? 1.0f : std::clamp(step.m_cancelPoint, 0.05f, 1.0f);
@@ -1121,21 +1121,21 @@ bool ComboStepEditor::SaveToFile(const std::string& _path)
 	return true;
 }
 
-// UAComboRoot の下の .json を集める（「開く」の一覧用）
+// kComboRoot の下の .json を集める（「開く」の一覧用）
 void ComboStepEditor::RefreshFileList()
 {
 	m_fileList.clear();
 	m_fileListSelected = -1;
 
 	std::error_code ec;
-	if (!std::filesystem::exists(UAComboRoot, ec)) { return; }
+	if (!std::filesystem::exists(kComboRoot, ec)) { return; }
 
-	for (const auto& entry : std::filesystem::recursive_directory_iterator(UAComboRoot, ec))
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(kComboRoot, ec))
 	{
 		if (!entry.is_regular_file()) { continue; }
 		if (entry.path().extension() != ".json") { continue; }
 
-		m_fileList.push_back(entry.path().lexically_relative(UAComboRoot).generic_string());
+		m_fileList.push_back(entry.path().lexically_relative(kComboRoot).generic_string());
 	}
 	std::sort(m_fileList.begin(), m_fileList.end());
 }
@@ -1147,7 +1147,7 @@ void ComboStepEditor::PushUndoState(const std::vector<ComboStep>& _state)
 	m_undoStack.push_back(_state);
 
 	// 古いものから捨てる
-	if (m_undoStack.size() > UAUndoMax)
+	if (m_undoStack.size() > kUndoMax)
 	{
 		m_undoStack.erase(m_undoStack.begin());
 	}
@@ -1513,7 +1513,7 @@ void ComboStepEditor::UpdatePreview(float _dt)
 	}
 
 	// KdAnimator::AdvanceTime と同じ進め方：1秒で 100 × speed フレーム
-	m_preview.m_time += _dt * UAAnimeFramePerSec * step.m_speed;
+	m_preview.m_time += _dt * kAnimeFramePerSec * step.m_speed;
 	const float progress = m_preview.m_time / length;
 
 	// 当たり判定の開始で、当たったことにしてヒットストップ

@@ -15,10 +15,14 @@ enum class DropCoinState
 class DropCoin :public KdGameObject
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	DropCoin() {}
 	//デストラクタ
 	~DropCoin()override {};
+
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()override;
@@ -33,6 +37,8 @@ public:
 
 	//光る部分の描画
 	void DrawBright()override;
+
+	//---- 設定 ----
 
 	//プレイヤーをセット
 	// _spPlayer ... プレイヤー
@@ -51,6 +57,9 @@ public:
 	}
 
 private:
+
+	//---- メンバ変数 ----
+
 	//コインのモデル
 	std::shared_ptr<KdModelData>m_spCoinModel = nullptr;
 	//プレイヤー
@@ -90,6 +99,8 @@ private:
 	float m_rotY = 0.0f;                  // くるくる回す角度
 	float m_rotSpeed = 360.0f;            // 1秒に何度回るか
 	float m_scale = 0.3f;                 // コインの大きさ
+
+	//---- その他の処理 ----
 
 	//飛び散る
 	void PopUpdate();

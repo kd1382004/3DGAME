@@ -1,7 +1,7 @@
-﻿#include "UAEffectShaderManager.h"
+﻿#include "EffectShaderManager.h"
 #include "Framework/KdFramework.h"
 
-void UAEffectShaderManager::Init()
+void EffectShaderManager::Init()
 {
 	m_cb10_Effect.Create();
 	m_cb10_Effect.Write();
@@ -9,7 +9,7 @@ void UAEffectShaderManager::Init()
 	KdDirect3D::Instance().WorkDevContext()->PSSetConstantBuffers(10, 1, m_cb10_Effect.GetAddress());
 }
 
-void UAEffectShaderManager::ClearEffect()
+void EffectShaderManager::ClearEffect()
 {
 	auto& cb = m_cb10_Effect.Work();
 	cb.circleEffectNum = 0;
@@ -20,7 +20,7 @@ void UAEffectShaderManager::ClearEffect()
 
 }
 
-void UAEffectShaderManager::AddCircleEffect(Math::Vector3 pos, float radius, Math::Vector3 color)
+void EffectShaderManager::AddCircleEffect(Math::Vector3 pos, float radius, Math::Vector3 color)
 {
 	auto& cb = m_cb10_Effect.Work();
 	if (cb.circleEffectNum >= 10) return; // 上限
@@ -34,7 +34,7 @@ void UAEffectShaderManager::AddCircleEffect(Math::Vector3 pos, float radius, Mat
 	m_cb10_Effect.Write();
 }
 
-void UAEffectShaderManager::WriteCBCircleEffectEnable(bool enable)
+void EffectShaderManager::WriteCBCircleEffectEnable(bool enable)
 {
 	//データをセット
 	m_cb10_Effect.Work().circleColorEnable = enable;
@@ -42,12 +42,12 @@ void UAEffectShaderManager::WriteCBCircleEffectEnable(bool enable)
 	m_cb10_Effect.Write();
 }
 
-void UAEffectShaderManager::WriteCBCircleEffect(Math::Vector3 pos, float radius, Math::Vector3 color)
+void EffectShaderManager::WriteCBCircleEffect(Math::Vector3 pos, float radius, Math::Vector3 color)
 {
 	AddCircleEffect(pos, radius, color);
 }
 
-void UAEffectShaderManager::WriteCBBoxEffectEnable(bool enable)
+void EffectShaderManager::WriteCBBoxEffectEnable(bool enable)
 {
 	//データをセット
 	m_cb10_Effect.Work().boxColorEnable = enable;
@@ -55,7 +55,7 @@ void UAEffectShaderManager::WriteCBBoxEffectEnable(bool enable)
 	m_cb10_Effect.Write();
 }
 
-void UAEffectShaderManager::WriteCBBoxEffect(Math::Vector3 pos, Math::Vector3 boxSiz, float worldAngleY, Math::Vector3 color)
+void EffectShaderManager::WriteCBBoxEffect(Math::Vector3 pos, Math::Vector3 boxSiz, float worldAngleY, Math::Vector3 color)
 {
 		auto& cb = m_cb10_Effect.Work();
 
@@ -84,7 +84,7 @@ void UAEffectShaderManager::WriteCBBoxEffect(Math::Vector3 pos, Math::Vector3 bo
 		m_cb10_Effect.Write();
 }
 
-void UAEffectShaderManager::Release()
+void EffectShaderManager::Release()
 {
 	m_cb10_Effect.Release();
 }

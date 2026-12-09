@@ -38,7 +38,7 @@ public:
 	};
 
 	//比較用の枠の数(0:チャンクあり 1:チャンクなし)
-	static constexpr int UASlotNum = 2;
+	static constexpr int kSlotNum = 2;
 
 	//---- 計る ----
 
@@ -92,7 +92,7 @@ public:
 	// _sec ... 何秒計るか
 	void StartMeasure(int _slot, float _sec)
 	{
-		m_slot = std::clamp(_slot, 0, UASlotNum - 1);
+		m_slot = std::clamp(_slot, 0, kSlotNum - 1);
 		m_measureSec = std::max(_sec, 0.5f);
 		m_measuring = true;
 		m_skipFrames = 10;
@@ -131,7 +131,7 @@ public:
 	float GetDrawMs() const { return m_smoothDrawMs; }
 
 	//枠の結果
-	const Result& GetResult(int _slot) const { return m_results[std::clamp(_slot, 0, UASlotNum - 1)]; }
+	const Result& GetResult(int _slot) const { return m_results[std::clamp(_slot, 0, kSlotNum - 1)]; }
 
 	//結果を消す
 	void ClearResults() { for (Result& r : m_results) { r = Result(); } }
@@ -201,7 +201,7 @@ private:
 	int   m_drawMapNum = 0;
 	int   m_updateEnemyNum = 0;
 
-	Result m_results[UASlotNum];
+	Result m_results[kSlotNum];
 
 	FrameProfiler() = default;
 };

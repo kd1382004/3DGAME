@@ -197,16 +197,16 @@ void Giant::DrawLit()
 	if (m_spCharaModel)
 	{
 
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
 
 		//モデルが暗すぎるため無理やり明るく
 		Math::Color color = { 5,5,5,1 };
 		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(color));
 
 
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
 
 
 	}

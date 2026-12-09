@@ -4,14 +4,14 @@
 namespace
 {
 	// タブの順番(ショップ画面と同じ)
-	const char* UACategoryKey[]   = { "potions", "materials", "weapons" };
-	const char* UACategoryLabel[] = { U8("消耗品"), U8("素材"), U8("武器") };
+	const char* kCategoryKey[]   = { "potions", "materials", "weapons" };
+	const char* kCategoryLabel[] = { U8("消耗品"), U8("素材"), U8("武器") };
 	//ショップの商品の種類の数(消耗品・素材・武器)
-	constexpr int UACategoryNum = 3;
+	constexpr int kCategoryNum = 3;
 
-	constexpr float UAIconSize = 40.0f;	// 表に出すアイコンの大きさ
-	constexpr float UANameW   = 150.0f;	// 名前画像の幅(元は200×53)
-	constexpr float UANameH   = 40.0f;
+	constexpr float kIconSize = 40.0f;	// 表に出すアイコンの大きさ
+	constexpr float kNameW   = 150.0f;	// 名前画像の幅(元は200×53)
+	constexpr float kNameH   = 40.0f;
 }
 
 //=============================================
@@ -62,10 +62,10 @@ void ShopEditor::Draw(bool* _open)
 	ImGui::SameLine();
 	if (ImGui::Button(U8("全部の売値に反映")))
 	{
-		for (int c = 0; c < UACategoryNum; c++)
+		for (int c = 0; c < kCategoryNum; c++)
 		{
-			if (!m_data.contains(UACategoryKey[c])) { continue; }
-			for (auto& item : m_data[UACategoryKey[c]])
+			if (!m_data.contains(kCategoryKey[c])) { continue; }
+			for (auto& item : m_data[kCategoryKey[c]])
 			{
 				item["sellPrice"] = item.value("buyPrice", 0) * m_sellRate / 100;
 			}
@@ -92,13 +92,13 @@ void ShopEditor::Draw(bool* _open)
 	// ---- 種類ごとのタブ ----
 	if (ImGui::BeginTabBar("ShopCategory"))
 	{
-		for (int c = 0; c < UACategoryNum; c++)
+		for (int c = 0; c < kCategoryNum; c++)
 		{
-			if (!m_data.contains(UACategoryKey[c])) { continue; }
+			if (!m_data.contains(kCategoryKey[c])) { continue; }
 
-			if (ImGui::BeginTabItem(UACategoryLabel[c]))
+			if (ImGui::BeginTabItem(kCategoryLabel[c]))
 			{
-				DrawCategory({ UACategoryKey[c], UACategoryLabel[c] });
+				DrawCategory({ kCategoryKey[c], kCategoryLabel[c] });
 				ImGui::EndTabItem();
 			}
 		}
@@ -169,10 +169,10 @@ bool ShopEditor::Save()
 // _category ... 表示する商品の種類
 void ShopEditor::DrawCategory(const Category& _category)
 {
-	constexpr ImGuiTableFlags UAFlags =
+	constexpr ImGuiTableFlags kFlags =
 		ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit;
 
-	if (!ImGui::BeginTable(_category.m_key, 6, UAFlags)) return;
+	if (!ImGui::BeginTable(_category.m_key, 6, kFlags)) return;
 
 	ImGui::TableSetupColumn(U8("アイコン"));
 	ImGui::TableSetupColumn(U8("名前"));
@@ -196,11 +196,11 @@ void ShopEditor::DrawCategory(const Category& _category)
 		std::shared_ptr<KdTexture> spIcon = GetTex(GetIconPath(_category.m_key, name));
 		if (spIcon && spIcon->WorkSRView())
 		{
-			ImGui::Image((ImTextureID)spIcon->WorkSRView(), ImVec2(UAIconSize, UAIconSize));
+			ImGui::Image((ImTextureID)spIcon->WorkSRView(), ImVec2(kIconSize, kIconSize));
 		}
 		else
 		{
-			ImGui::Dummy(ImVec2(UAIconSize, UAIconSize));
+			ImGui::Dummy(ImVec2(kIconSize, kIconSize));
 		}
 
 		// ---- 名前(ゲーム内の名前画像 + JSONの名前) ----
@@ -208,7 +208,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 		std::shared_ptr<KdTexture> spName = GetTex(GetNamePath(_category.m_key, name));
 		if (spName && spName->WorkSRView())
 		{
-			ImGui::Image((ImTextureID)spName->WorkSRView(), ImVec2(UANameW, UANameH));
+			ImGui::Image((ImTextureID)spName->WorkSRView(), ImVec2(kNameW, kNameH));
 		}
 		ImGui::TextDisabled("%d : %s", id, name.c_str());
 
@@ -324,10 +324,10 @@ std::vector<std::string> ShopEditor::Validate() const
 {
 	std::vector<std::string> errors;
 
-	for (int c = 0; c < UACategoryNum; c++)
+	for (int c = 0; c < kCategoryNum; c++)
 	{
-		if (!m_data.contains(UACategoryKey[c])) { continue; }
-		for (const auto& item : m_data[UACategoryKey[c]])
+		if (!m_data.contains(kCategoryKey[c])) { continue; }
+		for (const auto& item : m_data[kCategoryKey[c]])
 		{
 			const std::string name = item.value("name", std::string());
 			const int buy  = item.value("buyPrice", 0);
@@ -336,7 +336,7 @@ std::vector<std::string> ShopEditor::Validate() const
 			// 売値が買値より高いと、買って売るだけでお金が増やせてしまう
 			if (sell > buy)
 			{
-				errors.push_back(std::string(UACategoryLabel[c]) + " / " + name + U8(" : 売値が買値より高いです"));
+				errors.push_back(std::string(kCategoryLabel[c]) + " / " + name + U8(" : 売値が買値より高いです"));
 			}
 		}
 	}

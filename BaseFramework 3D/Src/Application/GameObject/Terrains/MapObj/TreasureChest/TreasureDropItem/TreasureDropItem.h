@@ -16,10 +16,14 @@ enum class DropState
 class TreasureDropItem :public KdGameObject
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	TreasureDropItem() {}
 	 //デストラクタ
 	 ~TreasureDropItem()override {};
+
+	//---- 基本の処理 ----
 
 	 //初期化
 	 void Init()override;
@@ -29,7 +33,9 @@ public:
 	 void Update()override;
 	 //エフェクトの描画
 	 void DrawEffect()override;
-	
+
+	//---- 設定 ----
+
 	 //ドロップテーブルの管理をセット
 	 // _spLootTableManager ... ドロップテーブルの管理
 	 void SetLootTableManager(std::shared_ptr<LootTableManager> _spLootTableManager) { m_wpLootTableManager = _spLootTableManager; };
@@ -49,6 +55,9 @@ public:
 	// _path ... モデルのパス
 	void SetPath(std::string _path) { m_path = _path; }
 private:
+
+	//---- メンバ変数 ----
+
 	//アイテムのモデル
 	std::shared_ptr<KdModelData>m_spDropItemModel = nullptr;
 	//プレイヤー
@@ -112,6 +121,8 @@ private:
 
 	//今の状態
 	DropState m_dropStateMode = DropState::Pop;
+
+	//---- その他の処理 ----
 
 
 	//宝箱から飛び出す

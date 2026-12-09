@@ -4,10 +4,15 @@
 class CameraBase : public KdGameObject
 {
 public:
+
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	CameraBase() {}
 	//デストラクタ
 	virtual ~CameraBase()	override {}
+
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()				override;
@@ -18,9 +23,7 @@ public:
 	//描画前の処理(カメラをセット)
 	void PreDraw()			override;
 
-	//追いかける相手をセット
-	// _spTarget ... 追いかける相手(プレイヤーなど)
-	void SetTarget(const std::shared_ptr<KdGameObject>& _spTarget);
+	//---- 取得 ----
 
 	// 「絶対変更しません！見るだけ！」な書き方
 	const std::shared_ptr<KdCamera>& GetCamera() const
@@ -52,27 +55,6 @@ public:
 			DirectX::XMConvertToRadians(m_degAng.y));
 	}
 
-	//カメラの当たり判定をするオブジェクトを追加
-	// _spObject ... 当たり判定をするオブジェクト
-	void RegisterHitObject(const std::shared_ptr<KdGameObject>& _spObject)
-	{
-		m_wpHitObjectList.push_back(_spObject);
-	}
-
-
-
-
-	//自分追加
-	//ターゲットとカメラの間にオブジェクトがあるかどうか
-	void ResolveCameraOcclusion();
-
-	//ターゲットとカメラの間にあるかどうか確認したいものを入れる
-	// _spObject ... 確認したいオブジェクト
-	void ResolveCameraOcclusionObject(const std::shared_ptr<KdGameObject>& _spObject)
-	{
-		m_cameraOcclusionObjects.push_back(_spObject);
-	}
-
 	//カメラに映る範囲(視錐台)をワールド座標で取得
 	//戻り値 ... 視錐台
 	DirectX::BoundingFrustum GetBoundingFrustum()
@@ -88,26 +70,6 @@ public:
 		return m_worldFrustum;
 	}
 
-	//回避成功したら呼ぶ
-	// _time ... 　近づけてから戻るまでの時間
-	void SetEvasionCamera(float _time);
-
-	// 目標のYaw角度(度数法)に向けて制限付きで回転させる
-	// _maxSpeedDegPerSec ... 1秒あたりの最大回転角度
-	//向き切ったかどうかを返す
-	// _targetYawDeg ... 目標のYaw角度(度)
-	bool RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec);
-
-
-	//カメラとターゲットの間を調べるオブジェクトのリストを空にする
-	void ClearCameraOcclusionObject() { m_cameraOcclusionObjects.clear(); }
-
-
-	// カメラを揺らす
-	// _time ... 揺らす秒数（この時間でだんだん弱まって止まる）
-	// _power ... 揺らす強さ（揺れ幅。目安は 0.05〜0.3 くらい）
-	void Shake(float _time, float _power);
-
 	// 追いかけている相手（プレイヤー）の位置。いなければカメラの位置
 	Math::Vector3 GetTargetPos() const
 	{
@@ -115,16 +77,59 @@ public:
 		return GetPos();
 	}
 
+	//---- 設定 ----
 
+	//追いかける相手をセット
+	// _spTarget ... 追いかける相手(プレイヤーなど)
+	void SetTarget(const std::shared_ptr<KdGameObject>& _spTarget);
+
+	//カメラの当たり判定をするオブジェクトを追加
+	// _spObject ... 当たり判定をするオブジェクト
+	void RegisterHitObject(const std::shared_ptr<KdGameObject>& _spObject)
+	{
+		m_wpHitObjectList.push_back(_spObject);
+	}
+
+	//ターゲットとカメラの間にあるかどうか確認したいものを入れる
+	// _spObject ... 確認したいオブジェクト
+	void ResolveCameraOcclusionObject(const std::shared_ptr<KdGameObject>& _spObject)
+	{
+		m_cameraOcclusionObjects.push_back(_spObject);
+	}
+
+	//回避成功したら呼ぶ
+	// _time ... 　近づけてから戻るまでの時間
+	void SetEvasionCamera(float _time);
+
+	//カメラとターゲットの間を調べるオブジェクトのリストを空にする
+	void ClearCameraOcclusionObject() { m_cameraOcclusionObjects.clear(); }
 
 	//ロックオンの相手をセット(外すときは nullptr)
 	// _spTarget ... 狙っている敵
 	void SetLockOnTarget(const std::shared_ptr<KdGameObject>& _spTarget) { m_wpLockOnTarget = _spTarget; }
 
+	//---- その他の処理 ----
+
+	//自分追加
+	//ターゲットとカメラの間にオブジェクトがあるかどうか
+	void ResolveCameraOcclusion();
+
+	// 目標のYaw角度(度数法)に向けて制限付きで回転させる
+	// _maxSpeedDegPerSec ... 1秒あたりの最大回転角度
+	//向き切ったかどうかを返す
+	// _targetYawDeg ... 目標のYaw角度(度)
+	bool RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec);
+
+	// カメラを揺らす
+	// _time ... 揺らす秒数（この時間でだんだん弱まって止まる）
+	// _power ... 揺らす強さ（揺れ幅。目安は 0.05〜0.3 くらい）
+	void Shake(float _time, float _power);
+
 	void FovPunch(float _amount, float _time);
 
 protected:
 
+	//---- メンバ変数 ----
 
 	//ワールド座標での視錐台
 	DirectX::BoundingFrustum m_worldFrustum;
@@ -138,14 +143,8 @@ protected:
 	//回避成功のときにカメラを動かす位置
 	Math::Vector3 m_cameraEvasionPos = { 0,0,0 };
 
-	//回避成功のカメラの更新
-	void EvasionCamera();
-
 	// カメラ回転用角度
 	Math::Vector3								m_degAng = Math::Vector3::Zero;
-
-	//マウスでカメラを回転させる
-	void UpdateRotateByMouse();
 
 	//カメラ本体
 	std::shared_ptr<KdCamera>					m_spCamera = nullptr;
@@ -164,12 +163,9 @@ protected:
 	//カメラのデフォルトの位置
 	Math::Vector3 m_cameraDefaultPos = { 0,0,0 };
 
-
-
 	//自分追加
 	//ターゲットとカメラの間にあるかどうか確認したいものを入れる
 	std::list<std::weak_ptr<KdGameObject>>	m_cameraOcclusionObjects;
-
 
 	//当たり判定をする半径(この円ないならあたり判定)
 	float m_detectRange = 0.0f;
@@ -195,11 +191,6 @@ protected:
 	// 揺らす強さ（揺れ幅）
 	float m_shakePower = 0.0f;
 
-	//カメラの揺れの更新
-	void ShakeUpdate();
-
-	void FovPunchUpdate();
-
 	// 揺れで今ずらしている量（x：右方向、y：上方向）
 	Math::Vector3 m_shakeOffset = Math::Vector3::Zero;
 
@@ -214,23 +205,21 @@ protected:
 	float m_shakeNoiseTimer = 0.0f;
 
 	// 全部の揺れにかける全体倍率
-	const float UAShakeGain = 2.0f;
+	const float kShakeGain = 2.0f;
 
 	// 位置の揺れの倍率
-	const float UAShakePosScale = 1.0f;
+	const float kShakePosScale = 1.0f;
 
 	// 強さ 1.0 のときの最大角度（度）。ヨー：左右、ピッチ：上下、ロール：傾き
-	const float UAShakeYawDeg = 2.0f;
-	const float UAShakePitchDeg = 1.5f;
-	const float UAShakeRollDeg = 1.0f;
+	const float kShakeYawDeg = 2.0f;
+	const float kShakePitchDeg = 1.5f;
+	const float kShakeRollDeg = 1.0f;
 
 	// 減衰の指
-	const float UAShakeDecayExp = 1.5f;
+	const float kShakeDecayExp = 1.5f;
 
 	// 1秒間に揺れの向きを引き直す回数（Hz）
-	const float UAShakeFrequency = 20.0f;
-
-
+	const float kShakeFrequency = 20.0f;
 
 	//---------- ロックオン ----------
 
@@ -240,15 +229,27 @@ protected:
 	//ロック中にカメラが敵へ向く速さ(1秒あたりの最大角度)
 	float m_lockOnTurnSpeed = 360.0f;
 
-	//ロック中なら、左右の角度を敵の方へ回す
-	void UpdateRotateByLockOn();
-
-
 	bool m_isFovPunch = false;
 	float m_fovPunchTimer = 0.0f;
 	float m_fovPunchTime = 0.0f;
 	float m_fovPunchAmount = 0.0f;
 
-	const float UAFovPunchAttackRate = 0.2f;
-	const float UAFovPunchMaxAmount = 12.0f;
+	const float kFovPunchAttackRate = 0.2f;
+	const float kFovPunchMaxAmount = 12.0f;
+
+	//---- その他の処理 ----
+
+	//回避成功のカメラの更新
+	void EvasionCamera();
+
+	//マウスでカメラを回転させる
+	void UpdateRotateByMouse();
+
+	//カメラの揺れの更新
+	void ShakeUpdate();
+
+	void FovPunchUpdate();
+
+	//ロック中なら、左右の角度を敵の方へ回す
+	void UpdateRotateByLockOn();
 };

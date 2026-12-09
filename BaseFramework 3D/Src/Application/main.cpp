@@ -307,9 +307,9 @@ bool Application::Init(int w, int h)
 	KdEffekseerManager::GetInstance().Create(w, h);
 
 	//===================================================================
-	// UAEffectShaderManager初期化
+	// EffectShaderManager初期化
 	//===================================================================
-	UAEffectShaderManager::Instance().Init();
+	EffectShaderManager::Instance().Init();
 
 	//===================================================================
 	// ゲーム固有の初期化
@@ -351,7 +351,7 @@ void Application::KdBeginUpdate()
 	KdShaderManager::Instance().WorkAmbientController().Update();
 
 
-	UAEffectShaderManager::Instance().ClearEffect();
+	EffectShaderManager::Instance().ClearEffect();
 }
 
 // ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// ///// /////

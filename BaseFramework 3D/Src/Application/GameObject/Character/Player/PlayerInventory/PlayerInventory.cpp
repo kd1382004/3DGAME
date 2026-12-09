@@ -15,7 +15,7 @@
 void PlayerInventory::Init()
 {
 	{
-		// 消費アイテムの一覧は表(UAConsumableDefs)から作る
+		// 消費アイテムの一覧は表(kConsumableDefs)から作る
 		std::vector<Inventory> consumableInventoryList;
 		for (int id = 0; id < ConsumableTypeMax; id++)
 		{
@@ -92,7 +92,7 @@ bool PlayerInventory::GetQuickSlotFlg(int _consumableType)
 //戻り値 ... いっぱいならtrue
 bool PlayerInventory::IsQuickSlotFull() const
 {
-	return (m_consumableItemBarInventory.size() >= UAQuickSlotMax);
+	return (m_consumableItemBarInventory.size() >= kQuickSlotMax);
 }
 
 //消費アイテムがインベントリで増えたとき
@@ -123,7 +123,7 @@ void PlayerInventory::AddQuickSlot(int _consumableType, bool _flg)
 	if (_consumableType<0 || _consumableType>m_consumableInventory.size() - 1) { return; }
 
 	//もしも登録なら上限チェック
-	if (_flg == true && m_consumableItemBarInventory.size() >= UAQuickSlotMax)
+	if (_flg == true && m_consumableItemBarInventory.size() >= kQuickSlotMax)
 	{
 		return;
 	}

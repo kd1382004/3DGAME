@@ -28,8 +28,8 @@ public:
 	//---- 取得 ----
 
 	//表示し終わったかを返す
-	//戻り値 ... 表示時間(UAShowTime)を過ぎたならtrue
-	bool IsFinished() const { return (m_timer >= UAShowTime); }
+	//戻り値 ... 表示時間(kShowTime)を過ぎたならtrue
+	bool IsFinished() const { return (m_timer >= kShowTime); }
 
 	//---- その他の処理 ----
 
@@ -81,11 +81,11 @@ private:
 	//---- 定数 ----
 
 	//マップ名を出す高さ(画面の中心から上へ)
-	const float UAMapNamePosY = 150.0f;
+	const float kMapNamePosY = 150.0f;
 
 	//表示する時間(秒)
-	const float UAShowTime = 1.6f;
+	const float kShowTime = 1.6f;
 
 	//文字が出る・消えるのにかける時間(秒)
-	const float UATextFade = 0.5f;
+	const float kTextFade = 0.5f;
 };

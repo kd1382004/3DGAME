@@ -204,8 +204,8 @@ void SceneManager::ImGUI()
 const std::list<std::shared_ptr<KdGameObject>>& SceneManager::GetObjList()
 {
 	// シーンが無いときは空のリストを返す
-	static const std::list<std::shared_ptr<KdGameObject>> UAEmptyList;
-	if (!m_spCurrentScene) { return UAEmptyList; }
+	static const std::list<std::shared_ptr<KdGameObject>> kEmptyList;
+	if (!m_spCurrentScene) { return kEmptyList; }
 	return m_spCurrentScene->GetObjList();
 }
 

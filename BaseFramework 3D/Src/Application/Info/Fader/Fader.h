@@ -76,22 +76,6 @@ public:
 		Start(FadeState::FadingOut);
 	}
 
-	//フェードなしで表示にする
-	void SetVisibleImmediate()
-	{
-		m_state = FadeState::Visible;
-		m_elapsed = 0.0f;
-		m_progress = 0.0f;
-	}
-
-	//フェードなしで非表示にする
-	void SetHiddenImmediate()
-	{
-		m_state = FadeState::Hidden;
-		m_elapsed = 0.0f;
-		m_progress = 0.0f;
-	}
-
 	//---- 取得 ----
 
 	//ディゾルブの値を返す
@@ -132,6 +116,22 @@ public:
 	//フェードにかける時間をセット
 	// _duration ... 時間(秒)
 	void SetDuration(float _duration) { m_duration = _duration; }
+
+	//フェードなしで表示にする
+	void SetVisibleImmediate()
+	{
+		m_state = FadeState::Visible;
+		m_elapsed = 0.0f;
+		m_progress = 0.0f;
+	}
+
+	//フェードなしで非表示にする
+	void SetHiddenImmediate()
+	{
+		m_state = FadeState::Hidden;
+		m_elapsed = 0.0f;
+		m_progress = 0.0f;
+	}
 
 private:
 

@@ -82,13 +82,13 @@ void AttackShape::DrawWarn()
 
 	if (m_shape == AttackHitShape::Circle)
 	{
-		UAEffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius, { 0.5,0,0 });
-		UAEffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius * m_warnPercent, { 1,0,0 });
+		EffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius, { 0.5,0,0 });
+		EffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius * m_warnPercent, { 1,0,0 });
 	}
 	else if (m_shape == AttackHitShape::Box)
 	{
 		const float rad = DirectX::XMConvertToRadians(m_angleY);
-		UAEffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize, rad, { 0.5,0,0 });
-		UAEffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize * m_warnPercent, rad, { 0.5,0,0 });
+		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize, rad, { 0.5,0,0 });
+		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize * m_warnPercent, rad, { 0.5,0,0 });
 	}
 }

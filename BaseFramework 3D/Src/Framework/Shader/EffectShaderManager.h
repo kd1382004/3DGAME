@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-class UAEffectShaderManager
+class EffectShaderManager
 {
 public:
 
@@ -69,16 +69,16 @@ private:
 	// エフェクトの追加
 	void AddCircleEffect(Math::Vector3 pos, float radius, Math::Vector3 color);
 
-	UAEffectShaderManager() {};
-	~UAEffectShaderManager() {};
+	EffectShaderManager() {};
+	~EffectShaderManager() {};
 
 	//エフェクト定数バッファ
 	KdConstantBuffer<cbEffectData>	m_cb10_Effect;
 
 public:
-	static UAEffectShaderManager& Instance()
+	static EffectShaderManager& Instance()
 	{
-		static UAEffectShaderManager instance;
+		static EffectShaderManager instance;
 		return instance;
 	}
 };

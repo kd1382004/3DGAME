@@ -73,7 +73,7 @@ public:
 	bool GetQuickSlotFlg(int _consumableType);
 
 	//クイックスロットに入れられる最大数を返す
-	const int GetQuickSlotMax() { return UAQuickSlotMax; }
+	const int GetQuickSlotMax() { return kQuickSlotMax; }
 
 	//クイックスロットに入っている消費アイテムの数を返す
 	const int GetConsumableItemBarInventoryListSize() { return m_consumableItemBarInventory.size(); }
@@ -165,5 +165,5 @@ private:
 	long m_money = 0;
 
 	//クイックスロットに設定できる数
-	static const int UAQuickSlotMax = 3;
+	static const int kQuickSlotMax = 3;
 };

@@ -5,7 +5,7 @@
 //
 // 消費アイテムを増やす・消すときに触るのは、このファイルの
 //   ① enum ConsumableType
-//   ② UAConsumableDefs(表)
+//   ② kConsumableDefs(表)
 // の2か所だけ。あとは
 //   ・画像を Asset/Textures/GameUI/Item/Potion/<名前>/ に置く
 //   ・使ったときの処理を ConsumableUseController の表に足す(効果があるものだけ)
@@ -47,7 +47,7 @@ struct ConsumableDef
 };
 
 //消費アイテムの一覧(enum と同じ順番で書く)
-inline constexpr ConsumableDef UAConsumableDefs[] =
+inline constexpr ConsumableDef kConsumableDefs[] =
 {
 	{ ConsumableType_InstantHeal,        "InstantHealPotion"        },
 	{ ConsumableType_AttackBoostPotion,  "AttackBoostPotion"        },
@@ -58,8 +58,8 @@ inline constexpr ConsumableDef UAConsumableDefs[] =
 };
 
 //enum と表の数がずれていたらコンパイルエラーにする(追加し忘れ防止)
-static_assert(sizeof(UAConsumableDefs) / sizeof(UAConsumableDefs[0]) == ConsumableTypeMax,
-	"ConsumableType と UAConsumableDefs の数が合っていません");
+static_assert(sizeof(kConsumableDefs) / sizeof(kConsumableDefs[0]) == ConsumableTypeMax,
+	"ConsumableType と kConsumableDefs の数が合っていません");
 
 //番号から消費アイテムの名前を返す
 // _id ... 消費アイテムの番号
@@ -67,7 +67,7 @@ static_assert(sizeof(UAConsumableDefs) / sizeof(UAConsumableDefs[0]) == Consumab
 inline const char* GetConsumableName(int _id)
 {
 	if (_id < 0 || _id >= ConsumableTypeMax) { return ""; }
-	return UAConsumableDefs[_id].m_name;
+	return kConsumableDefs[_id].m_name;
 }
 
 //名前から消費アイテムの番号を返す
@@ -77,7 +77,7 @@ inline int FindConsumableID(const std::string& _name)
 {
 	for (int i = 0; i < ConsumableTypeMax; i++)
 	{
-		if (_name == UAConsumableDefs[i].m_name) { return i; }
+		if (_name == kConsumableDefs[i].m_name) { return i; }
 	}
 	return -1;
 }

@@ -15,10 +15,14 @@ struct Inventory;
 class ResultDisplay :public UIBase
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	ResultDisplay() {};
 	//デストラクタ
 	~ResultDisplay() {};
+
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()override;
@@ -31,6 +35,7 @@ public:
 	//2Dの描画
 	void DrawSprite()override;
 
+	//---- 設定 ----
 
 	//パスをセット(今は何もしない)
 	// _path ... パス
@@ -58,6 +63,9 @@ public:
 	// _flg ... 死んだか
 	void SetPlayerDead(bool _flg);
 private:
+
+	//---- メンバ変数 ----
+
 	//背景の画像
 	std::shared_ptr<KdTexture>m_spResultBackTex;
 	//背景2の画像
@@ -101,11 +109,6 @@ private:
 	//1秒あたりの矢印のアルファの増減
 	float m_addArrowAlpha = 1;
 
-	//矢印の更新(クリックでページを変える)
-	void ArrowUpdate();
-	//矢印の描画
-	void ArrowDrawSprite();
-
 
 	//持ち物の一覧
 	std::vector<std::vector<Inventory>> m_playerInventoryList;
@@ -137,34 +140,39 @@ private:
 	float m_lostShakeTimer = 0;
 
 
+	//---------- Lost（失敗のハンコ）の演出の時間 
+
+	const float kLostDelayTime = 0.4f;	// ページを開いてからハンコが出始めるまで
+	const float kLostFallTime = 0.15f;	// 大きいところから押されるまで
+	const float kLostBounceTime = 0.15f;	// 押した後に少し跳ね返る時間
+	const float kLostShakeTime = 0.25f;	// 押した瞬間の揺れの長さ
+
+	const float kLostStartScale = 2.5f;	// 押す前の大きさ（倍）
+	const float kLostBounceScale = 0.08f;	// 跳ね返りの大きさ（1 + この値 まで膨らむ）
+	const float kLostShakePower = 6.0f;	// 揺れの強さ（ピクセル）
+
+	// ロストのハンコの透明度（少し透けさせて、インクが染みた感じにする）
+	static constexpr float kLostStampAlpha = 0.85f;
+
+	// ロストのハンコの基本の傾き（度）。マイナスで左上が上がる向き
+	static constexpr float kLostStampBaseAngle = -15.0f;
+
+	// 押すたびに付けるブレの幅（度）。基本の傾き ± この値の範囲で決まる
+	static constexpr float kLostStampAngleRange = 10.0f;
+
+	// 今回押したハンコの傾き（度）。押すときに一度だけ決める
+	float m_lostStampAngle = kLostStampBaseAngle;
+
+	//---- その他の処理 ----
+
+	//矢印の更新(クリックでページを変える)
+	void ArrowUpdate();
+	//矢印の描画
+	void ArrowDrawSprite();
 
 	//Lost（失敗のハンコ）の更新（タイマーを進める）
 	void LostUpdate();
 
 	//Lost（失敗のハンコ）の描画（大きさ・透明度・光・揺れを計算して描く）
 	void LostDraw();
-
-
-	//---------- Lost（失敗のハンコ）の演出の時間 
-
-	const float UALostDelayTime = 0.4f;	// ページを開いてからハンコが出始めるまで
-	const float UALostFallTime = 0.15f;	// 大きいところから押されるまで
-	const float UALostBounceTime = 0.15f;	// 押した後に少し跳ね返る時間
-	const float UALostShakeTime = 0.25f;	// 押した瞬間の揺れの長さ
-
-	const float UALostStartScale = 2.5f;	// 押す前の大きさ（倍）
-	const float UALostBounceScale = 0.08f;	// 跳ね返りの大きさ（1 + この値 まで膨らむ）
-	const float UALostShakePower = 6.0f;	// 揺れの強さ（ピクセル）
-
-	// ロストのハンコの透明度（少し透けさせて、インクが染みた感じにする）
-	static constexpr float UALostStampAlpha = 0.85f;
-
-	// ロストのハンコの基本の傾き（度）。マイナスで左上が上がる向き
-	static constexpr float UALostStampBaseAngle = -15.0f;
-
-	// 押すたびに付けるブレの幅（度）。基本の傾き ± この値の範囲で決まる
-	static constexpr float UALostStampAngleRange = 10.0f;
-
-	// 今回押したハンコの傾き（度）。押すときに一度だけ決める
-	float m_lostStampAngle = UALostStampBaseAngle;
 };

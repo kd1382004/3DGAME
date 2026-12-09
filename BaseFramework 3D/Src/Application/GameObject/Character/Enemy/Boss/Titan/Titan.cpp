@@ -197,15 +197,15 @@ void Titan::DrawLit()
 	if (m_spCharaModel)
 	{
 
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(false);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(false);
 
 		//体の光る溝・目などを光らせる(発光の倍率 1)
 		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spCharaModel, m_mWorld, GetHitFlashColor(kWhiteColor), { 1.0f, 1.0f, 1.0f });
 
 
-		UAEffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
-		UAEffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBCircleEffectEnable(true);
+		EffectShaderManager::Instance().WriteCBBoxEffectEnable(true);
 
 
 	}

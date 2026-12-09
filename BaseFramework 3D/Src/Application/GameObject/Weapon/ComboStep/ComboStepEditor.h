@@ -38,7 +38,7 @@ private:
 
 	//---- 型・定数 ----
 
-	static constexpr size_t UAUndoMax = 100;   // 履歴の上限
+	static constexpr size_t kUndoMax = 100;   // 履歴の上限
 
 	// プレビュー用モデルとアニメーション一覧（第5章）
 
@@ -53,7 +53,7 @@ private:
 	// 連続再生プレビュー（第6章）
 
 	// 1秒で進むフレーム数（PlayerBase::Update の AdvanceTime(…, 100 * m_animeSpeedRate) と同じ）
-	static constexpr float UAAnimeFramePerSec = 100.0f;
+	static constexpr float kAnimeFramePerSec = 100.0f;
 
 	// 入力の真似方
 	enum PreviewInputMode
@@ -83,8 +83,8 @@ private:
 	// ファイル（開く・名前を付けて保存・新規）
 
 	// コンボファイルを置く一番上のフォルダー（この下に 持ち主/武器.json）
-	const std::string UAComboRoot = "Asset/Data/ObjeData/Combo";
-	std::vector<std::string> m_fileList;          // UAComboRoot からの相対パス（"Player/Sword.json"）
+	const std::string kComboRoot = "Asset/Data/ObjeData/Combo";
+	std::vector<std::string> m_fileList;          // kComboRoot からの相対パス（"Player/Sword.json"）
 	int  m_fileListSelected = -1;                 // ファイル一覧で選んでいる番号(-1 = なし)
 	bool m_requestOpenPopup = false;              // 次のフレームでポップアップを開く
 	bool m_requestSaveAsPopup = false;            // 次のフレームで名前を付けて保存のポップアップを開く
@@ -134,7 +134,7 @@ private:
 	std::vector<ComboStepIssue> m_issues;
 
 	// 動作確認用の固定パス（後で「開く」「名前を付けて保存」で選べるようにする）
-	const std::string UATestPath = "Asset/Data/ObjeData/Combo/Player/Sword.json";
+	const std::string kTestPath = "Asset/Data/ObjeData/Combo/Player/Sword.json";
 
 	//モデルのパス
 	std::string m_charaModelPath;
@@ -204,7 +204,7 @@ private:
 	// _path に保存する（成功したら m_filePath も _path にする）
 	bool SaveToFile(const std::string& _path);
 
-	// UAComboRoot の下の .json を集める（「開く」の一覧用）
+	// kComboRoot の下の .json を集める（「開く」の一覧用）
 	void RefreshFileList();
 
 	// 変更する前に呼ぶ（今の m_steps を履歴に積む）。ボタンやメニューの操作用

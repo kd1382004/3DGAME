@@ -631,6 +631,14 @@ private:
 	//戻り値 ... 画像
 	const std::shared_ptr<KdTexture>& GetStackTex(int _index, ItemTex _tex) const;
 
+	//「購入」ボタンの真ん中を返す
+	//戻り値 ... 座標
+	Math::Vector2 GetBuyButtonPos() const { return { m_buyColCenterX, m_priceButtonY }; }
+
+	//「売却」ボタンの真ん中を返す
+	//戻り値 ... 座標
+	Math::Vector2 GetSellButtonPos() const { return { m_sellColCenterX, m_priceButtonY }; }
+
 	//---- その他の処理 ----
 
 	//マウスと当たってるかを返す
@@ -748,11 +756,4 @@ private:
 	void SaveShopData();
 
 
-	//「購入」ボタンの真ん中を返す
-	//戻り値 ... 座標
-	Math::Vector2 GetBuyButtonPos() const { return { m_buyColCenterX, m_priceButtonY }; }
-
-	//「売却」ボタンの真ん中を返す
-	//戻り値 ... 座標
-	Math::Vector2 GetSellButtonPos() const { return { m_sellColCenterX, m_priceButtonY }; }
 };

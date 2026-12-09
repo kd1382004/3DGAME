@@ -113,7 +113,7 @@ void CameraBase::ResolveCameraOcclusion()
 	// 視線エリアの最小・最大座標
 	Math::Vector3 minPos = Math::Vector3::Min(targetPos, camPos);
 	Math::Vector3 maxPos = Math::Vector3::Max(targetPos, camPos);
-	constexpr float UAMargin = 10.0f;
+	constexpr float kMargin = 10.0f;
 
 	KdCollider::RayInfo rayInfo;
 
@@ -136,8 +136,8 @@ void CameraBase::ResolveCameraOcclusion()
 			Math::Vector3 objPos = spObj->GetPos();
 
 			// 視線エリアの外にあるオブジェクトは Raycast 前にスキップ
-			if (objPos.x < minPos.x - UAMargin || objPos.x > maxPos.x + UAMargin ||
-				objPos.z < minPos.z - UAMargin || objPos.z > maxPos.z + UAMargin)
+			if (objPos.x < minPos.x - kMargin || objPos.x > maxPos.x + kMargin ||
+				objPos.z < minPos.z - kMargin || objPos.z > maxPos.z + kMargin)
 			{
 				continue; // 高速スキップ
 			}
@@ -233,7 +233,7 @@ void CameraBase::FovPunch(float _amount, float _time)
 {
 	if (m_isEvasionCam || _time <= 0.0f) { return; }
 
-	_amount = std::clamp(_amount, 0.0f, UAFovPunchMaxAmount);
+	_amount = std::clamp(_amount, 0.0f, kFovPunchMaxAmount);
 	_amount = std::max(_amount, m_fovPunchAmount);
 
 	m_fovPunchTimer = 0.0f;
@@ -346,13 +346,13 @@ void CameraBase::ShakeUpdate()
 	}
 
 	// 減衰曲線(累乗のイーズアウト)。指数が 2 なら今までと同じ、小さいほど揺れが長く残る
-	// 全体倍率(UAShakeGain)もここで掛けて、全部の揺れをまとめて調整できるようにする
-	const float nowPower = m_shakePower * UAShakeGain * std::pow(rate, UAShakeDecayExp);
+	// 全体倍率(kShakeGain)もここで掛けて、全部の揺れをまとめて調整できるようにする
+	const float nowPower = m_shakePower * kShakeGain * std::pow(rate, kShakeDecayExp);
 
 	//---------- ノイズ(-1〜1 の揺れの波) ----------
 	// 毎フレーム乱数を引くと細かい「ブレ」になるので、決まった間隔でだけ目標を引き直して、その間はなめらかにつなぐ(バリューノイズ)
 	// 目標を引き直す間隔(秒)。20Hz なら 0.05秒
-	const float noiseInterval = 1.0f / UAShakeFrequency;
+	const float noiseInterval = 1.0f / kShakeFrequency;
 
 	// 間隔の中でどこまで進んだか(実際の時間で進める。スロー中も同じ速さで揺れる)
 	m_shakeNoiseTimer += DeltaTime::Instance().GetRealDeltaTime();
@@ -386,15 +386,15 @@ void CameraBase::ShakeUpdate()
 	const Math::Vector3 noise = Math::Vector3::Lerp(m_shakeNoiseFrom, m_shakeNoiseTo, s);
 
 	//---------- 位置の揺れ(PreDraw で右方向・上方向にずらす) ----------
-	m_shakeOffset.x = noise.x * nowPower * UAShakePosScale;			// 横揺れ
-	m_shakeOffset.y = noise.y * nowPower * UAShakePosScale * 0.7f;	// 縦揺れは少し弱く
+	m_shakeOffset.x = noise.x * nowPower * kShakePosScale;			// 横揺れ
+	m_shakeOffset.y = noise.y * nowPower * kShakePosScale * 0.7f;	// 縦揺れは少し弱く
 	m_shakeOffset.z = 0.0f;
 
 	//---------- 向きの揺れ(度。PreDraw でカメラ自身の軸で回す) ----------
 	// 位置と同じノイズを使うので、「右にずれながら右を向く」まとまった揺れになる
-	m_shakeAngle.x = noise.y * nowPower * UAShakePitchDeg;	// ピッチ（上下の首振り）
-	m_shakeAngle.y = noise.x * nowPower * UAShakeYawDeg;	// ヨー（左右の首振り）
-	m_shakeAngle.z = noise.z * nowPower * UAShakeRollDeg;	// ロール（画面の傾き）
+	m_shakeAngle.x = noise.y * nowPower * kShakePitchDeg;	// ピッチ（上下の首振り）
+	m_shakeAngle.y = noise.x * nowPower * kShakeYawDeg;	// ヨー（左右の首振り）
+	m_shakeAngle.z = noise.z * nowPower * kShakeRollDeg;	// ロール（画面の傾き）
 }
 
 void CameraBase::FovPunchUpdate()
@@ -413,15 +413,15 @@ void CameraBase::FovPunchUpdate()
 
 	t = std::clamp(t, 0.0f, 1.0f);
 	float k = 0;
-	if (t <= UAFovPunchAttackRate)
+	if (t <= kFovPunchAttackRate)
 	{
-		float a = t / UAFovPunchAttackRate;
+		float a = t / kFovPunchAttackRate;
 
 		k = 1 - ((1 - a) * (1 - a));
 	}
 	else
 	{
-		float r = (t - UAFovPunchAttackRate) / (1 - UAFovPunchAttackRate);
+		float r = (t - kFovPunchAttackRate) / (1 - kFovPunchAttackRate);
 		r = r * r * (3 - 2 * r);
 		k = 1 - r;
 

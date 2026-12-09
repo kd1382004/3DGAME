@@ -7,26 +7,26 @@
 namespace
 {
 	// 移動の種類(JSONの値 / 画面に出す名前)
-	const char* UAMoveTypeKey[]   = { "None", "Step", "LeapToTarget" };
-	const char* UAMoveTypeLabel[] = { U8("なし"), U8("踏み込み(stepForward)"), U8("着地点へ飛ぶ") };
-	constexpr int UAMoveTypeNum = 3;
+	const char* kMoveTypeKey[]   = { "None", "Step", "LeapToTarget" };
+	const char* kMoveTypeLabel[] = { U8("なし"), U8("踏み込み(stepForward)"), U8("着地点へ飛ぶ") };
+	constexpr int kMoveTypeNum = 3;
 
 	// 当たり判定の形
-	const char* UAHitShapeKey[]   = { "Bone", "Circle", "Box" };
-	const char* UAHitShapeLabel[] = { U8("骨に付ける"), U8("円(敵の前・着地点)"), U8("箱(敵の前)") };
-	constexpr int UAHitShapeNum = 3;
+	const char* kHitShapeKey[]   = { "Bone", "Circle", "Box" };
+	const char* kHitShapeLabel[] = { U8("骨に付ける"), U8("円(敵の前・着地点)"), U8("箱(敵の前)") };
+	constexpr int kHitShapeNum = 3;
 
 	// イベントの種類
-	const char* UAEventTypeKey[]   = { "Effect", "Sound", "CameraShake", "Glow" };
-	const char* UAEventTypeLabel[] = { U8("エフェクト"), U8("音"), U8("画面の揺れ"), U8("予兆フラッシュ") };
-	constexpr int UAEventTypeNum = 4;
+	const char* kEventTypeKey[]   = { "Effect", "Sound", "CameraShake", "Glow" };
+	const char* kEventTypeLabel[] = { U8("エフェクト"), U8("音"), U8("画面の揺れ"), U8("予兆フラッシュ") };
+	constexpr int kEventTypeNum = 4;
 
 	// よく使う骨の名前(ゴブリン)
-	const char* UABoneNames[] = { "thumb_2_L", "hand_L", "hand_R", "head", "foot_L", "foot_R" };
-	constexpr int UABoneNameNum = 6;
+	const char* kBoneNames[] = { "thumb_2_L", "hand_L", "hand_R", "head", "foot_L", "foot_R" };
+	constexpr int kBoneNameNum = 6;
 
-	const ImVec4 UAErrorColor = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);
-	const ImVec4 UADirtyColor = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);
+	const ImVec4 kErrorColor = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);
+	const ImVec4 kDirtyColor = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);
 
 	// keys の中から value の番号を探す(なければ0)
 	int FindIndex(const char* const* _keys, int _num, const std::string& _value)
@@ -149,7 +149,7 @@ void EnemyAttackPatternEditor::Draw(bool* _open)
 	const std::vector<std::string> errors = Validate();
 	for (const std::string& error : errors)
 	{
-		ImGui::TextColored(UAErrorColor, "%s", error.c_str());
+		ImGui::TextColored(kErrorColor, "%s", error.c_str());
 	}
 
 	DrawDistanceTest();
@@ -280,7 +280,7 @@ void EnemyAttackPatternEditor::DrawFileBar()
 	if (m_dirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(UADirtyColor, U8("* 未保存"));
+		ImGui::TextColored(kDirtyColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -451,7 +451,7 @@ void EnemyAttackPatternEditor::DrawPatternDetail(nlohmann::json& _pattern)
 	}
 	else if (stepNum == 0)
 	{
-		ImGui::TextColored(UAErrorColor, U8("コンボファイルが読めないか、段がありません"));
+		ImGui::TextColored(kErrorColor, U8("コンボファイルが読めないか、段がありません"));
 	}
 
 	// 段の数と、骨・特別な設定の数がずれていたら合わせる(コンボファイルの段を増やした・減らしたとき)
@@ -507,11 +507,11 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	ImGui::SetNextItemWidth(120.0f);
 	if (ImGui::BeginCombo("##BoneList", U8("よく使う骨"), ImGuiComboFlags_NoArrowButton))
 	{
-		for (int b = 0; b < UABoneNameNum; b++)
+		for (int b = 0; b < kBoneNameNum; b++)
 		{
-			if (ImGui::Selectable(UABoneNames[b]))
+			if (ImGui::Selectable(kBoneNames[b]))
 			{
-				hitNodes[_stepIndex] = std::string(UABoneNames[b]);
+				hitNodes[_stepIndex] = std::string(kBoneNames[b]);
 				m_dirty = true;
 			}
 		}
@@ -521,7 +521,7 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	// ---- 特別な設定 ----
 	nlohmann::json& extra = _pattern["m_stepExtras"][_stepIndex];
 
-	if (SelectKey(U8("移動"), extra, "m_moveType", UAMoveTypeKey, UAMoveTypeLabel, UAMoveTypeNum)) { m_dirty = true; }
+	if (SelectKey(U8("移動"), extra, "m_moveType", kMoveTypeKey, kMoveTypeLabel, kMoveTypeNum)) { m_dirty = true; }
 	if (extra.value("m_moveType", std::string("None")) == "LeapToTarget")
 	{
 		ImGui::Indent();
@@ -539,7 +539,7 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 		m_dirty = true;
 	}
 
-	if (SelectKey(U8("当たり判定の形"), extra, "m_hitShape", UAHitShapeKey, UAHitShapeLabel, UAHitShapeNum)) { m_dirty = true; }
+	if (SelectKey(U8("当たり判定の形"), extra, "m_hitShape", kHitShapeKey, kHitShapeLabel, kHitShapeNum)) { m_dirty = true; }
 	const std::string hitShape = extra.value("m_hitShape", std::string("Bone"));
 	ImGui::Indent();
 	if (hitShape == "Bone")
@@ -610,7 +610,7 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 
 		if (DragNumber(U8("進行度"), ev, "p", 0.5f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
 		ImGui::SameLine();
-		if (SelectKey(U8("種類"), ev, "type", UAEventTypeKey, UAEventTypeLabel, UAEventTypeNum)) { m_dirty = true; }
+		if (SelectKey(U8("種類"), ev, "type", kEventTypeKey, kEventTypeLabel, kEventTypeNum)) { m_dirty = true; }
 		ImGui::SameLine();
 		if (ImGui::SmallButton(U8("消す"))) { eraseIndex = i; }
 
@@ -629,11 +629,11 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 			ImGui::SetNextItemWidth(120.0f);
 			if (ImGui::BeginCombo("##GlowBone", U8("よく使う骨"), ImGuiComboFlags_NoArrowButton))
 			{
-				for (int b = 0; b < UABoneNameNum; b++)
+				for (int b = 0; b < kBoneNameNum; b++)
 				{
-					if (ImGui::Selectable(UABoneNames[b]))
+					if (ImGui::Selectable(kBoneNames[b]))
 					{
-						ev["bone"] = std::string(UABoneNames[b]);
+						ev["bone"] = std::string(kBoneNames[b]);
 						m_dirty = true;
 					}
 				}

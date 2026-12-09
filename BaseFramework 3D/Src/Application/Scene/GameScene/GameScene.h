@@ -67,6 +67,14 @@ public:
 	//戻り値 ... 今の階層
 	int GetDisplayFloor() const { return m_displayFloor; }
 
+	//階の切り替え演出の途中かを返す
+	//戻り値 ... 演出中ならtrue
+	bool IsFloorChanging() const { return m_floorChangeState != FloorChangeState::None; }
+
+	//今ポーズメニューを開いていいか(階の切り替え中などは開かない)
+	//戻り値 ... 開いていいならtrue
+	bool CanOpenPause()override;
+
 	//---- 設定 ----
 
 	//ゲーム結果の保存
@@ -96,14 +104,6 @@ public:
 
 	//次の階へ進む演出を始める(次の階へのゲートから呼ぶ)
 	void RequestNextFloor();
-
-	//階の切り替え演出の途中かを返す
-	//戻り値 ... 演出中ならtrue
-	bool IsFloorChanging() const { return m_floorChangeState != FloorChangeState::None; }
-
-	//今ポーズメニューを開いていいか(階の切り替え中などは開かない)
-	//戻り値 ... 開いていいならtrue
-	bool CanOpenPause()override;
 
 	//ポーズメニューを開いたときに呼ばれる(プレイヤーの音とチャージを止める)
 	void OnPauseOpen()override;
@@ -210,6 +210,15 @@ private:
 	//演出が始まってからの実時間
 	float m_bossIntroTimer;
 
+	//チャンク比較で計測する秒数
+	float m_profileSec = 5.0f;
+
+	//チャンク比較でFPSの上限を外しているか
+	bool m_profileUnlockFpsFlg = false;
+
+	//FPSの上限を外す前の値(戻すときに使う)
+	int m_profileDefaultMaxFps = 60;
+
 
 	//---- 音 ----
 
@@ -220,20 +229,20 @@ private:
 	std::shared_ptr<KdSoundInstance> m_spBossBGM;
 
 	//BGM の音量の倍率(設定の音量 × この値)
-	static constexpr float UAGameBGMVolRate = 0.4f;	//通常の階
-	static constexpr float UABossBGMVolRate = 0.1f;	//ボスの階(わざと小さめ)
+	static constexpr float kGameBGMVolRate = 0.4f;	//通常の階
+	static constexpr float kBossBGMVolRate = 0.1f;	//ボスの階(わざと小さめ)
 
 	//工場マップの環境音(機械のうなり・遠くの金属音。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spFactoryAmbientSE;
-	static constexpr float UAFactoryAmbientVolRate = 0.3f;
+	static constexpr float kFactoryAmbientVolRate = 0.3f;
 
 	//火山帯マップの環境音(地鳴り・溶岩の泡・岩のはぜる音。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spVolcanoAmbientSE;
-	static constexpr float UAVolcanoAmbientVolRate = 0.3f;
+	static constexpr float kVolcanoAmbientVolRate = 0.3f;
 
 	//霊廟マップの環境音(すすり泣く風・遠くの鐘・ささやき・水滴。ループ)と、その音量の倍率
 	std::shared_ptr<KdSoundInstance> m_spMausoleumAmbientSE;
-	static constexpr float UAMausoleumAmbientVolRate = 0.3f;
+	static constexpr float kMausoleumAmbientVolRate = 0.3f;
 
 	//---- 階の切り替え演出 ----
 
@@ -244,7 +253,7 @@ private:
 	std::shared_ptr<FloorTitleUI> m_spFloorTitleUI;
 
 	//暗転・明転にかける時間(秒)
-	static constexpr float UAFloorFadeTime = 0.5f;
+	static constexpr float kFloorFadeTime = 0.5f;
 
 	//---- エディター(ImGui) ----
 
@@ -292,12 +301,4 @@ private:
 	//チャンクで絞る／全部更新するを切り替えて、FPS・処理時間を比べるImGui
 	void ChunkProfileImGUI();
 
-	//チャンク比較で計測する秒数
-	float m_profileSec = 5.0f;
-
-	//チャンク比較でFPSの上限を外しているか
-	bool m_profileUnlockFpsFlg = false;
-
-	//FPSの上限を外す前の値(戻すときに使う)
-	int m_profileDefaultMaxFps = 60;
 };

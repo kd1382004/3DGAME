@@ -200,7 +200,7 @@ public:
 
 	//マップ生成
 	// _mapSize ... マップのサイズ(マップタイルが縦横それぞれ何個ずつか)
-	// _roomNum ... 部屋の数(区画が足りないときは減る。最低 UAMinRoomNum)
+	// _roomNum ... 部屋の数(区画が足りないときは減る。最低 kMinRoomNum)
 	// _tileSiz ... 1タイルのサイズ(正方形)
 	// _type ... マップの種類
 	// _ret ... 生成結果を格納する先
@@ -242,11 +242,11 @@ public:
 
 	//1チャンクのタイル数を返す
 	//戻り値 ... 1チャンクのタイル数(縦横)
-	int GetChunkSize() { return UAChunkSize; }
+	int GetChunkSize() { return kChunkSize; }
 
 	//階層の最大数を返す
 	//戻り値 ... 階層の最大数
-	const int GetHeightLevelMax() { return UAHeightLevelMax; }
+	const int GetHeightLevelMax() { return kHeightLevelMax; }
 
 	//---- 設定 ----
 
@@ -260,8 +260,8 @@ public:
 
 	//階層の深さをセット(0=1階層目。奥ほど通路が複雑になる)
 	//GameScene の m_mapGenerateDisplayFloor(0～9で頭打ち) をそのまま渡す想定
-	// _floorDepth ... 階層の深さ(範囲外は UAComplexityDepthMax で頭打ち)
-	void SetFloorDepth(int _floorDepth) { m_floorDepth = std::clamp(_floorDepth, 0, UAComplexityDepthMax); }
+	// _floorDepth ... 階層の深さ(範囲外は kComplexityDepthMax で頭打ち)
+	void SetFloorDepth(int _floorDepth) { m_floorDepth = std::clamp(_floorDepth, 0, kComplexityDepthMax); }
 
 	//マップの種類に合わせたモデルを読み込んでセットする
 	// _type ... マップの種類
@@ -275,109 +275,109 @@ private:
 	//---- 部屋 ----
 
 	//部屋IDの初期値
-	static const int UAInitialRoomID = 1;
+	static const int kInitialRoomID = 1;
 
 	//最低限の部屋の数
 	//プレイヤースポーン部屋,階段部屋,その他の3つが最低限必要な数
-	static const int UAMinRoomNum = 3;
+	static const int kMinRoomNum = 3;
 
 	//---- 部屋の置き方 ----
 
 	//区画分割で部屋を置く確率(%)。外れたらランダム配置にする
-	static const int UAAreaLayoutRate = 50;
+	static const int kAreaLayoutRate = 50;
 
 	//---- 高さ(階層) ----
 
 	//階層の数
-	static const int UAHeightLevel = 2;
+	static const int kHeightLevel = 2;
 
 	//階層の最大数
-	static const int UAHeightLevelMax = UAHeightLevel + 5;
+	static const int kHeightLevelMax = kHeightLevel + 5;
 
 	//---- 通路の段差 ----
 
 	//段差の場所が足りないときに、通路の形を作り直す最大回数
-	static const int UASlopeRetryMax = 5;
+	static const int kSlopeRetryMax = 5;
 
 	//段差どうしを何マス以上離すか(2未満だと続けて上がって坂にならない)
-	static const int UASlopeMinGap = 2;
+	static const int kSlopeMinGap = 2;
 
 	//---- チャンク ----
 
 	//1チャンクのタイル数(縦横)
-	const	int  UAChunkSize = 5;
+	const	int  kChunkSize = 5;
 
 	//---- 区画分割 ----
 
 	//区画の内側に空ける余白(マス)。隣の部屋との距離はこの2倍になる
-	//今までの部屋の間隔(UAHeightLevel + 2)を、両側の区画で半分ずつ持つ
-	//※ UAHeightLevel を使うので、UAHeightLevel より後ろに置く
-	static const int UAAreaPadding = (UAHeightLevel + 2 + 1) / 2;
+	//今までの部屋の間隔(kHeightLevel + 2)を、両側の区画で半分ずつ持つ
+	//※ kHeightLevel を使うので、kHeightLevel より後ろに置く
+	static const int kAreaPadding = (kHeightLevel + 2 + 1) / 2;
 
 	//区画数を選ぶときに、余る区画(交差点になる区画)をどれだけ嫌うか
-	static constexpr float UAAreaAspectWeight = 0.05f;
+	static constexpr float kAreaAspectWeight = 0.05f;
 
 	//---- 小さな輪 ----
 
 	//部屋＋交差点の数に対して、足す輪の数の割合
-	static constexpr float UALoopRatio = 0.25f;	// ※未使用(下の階層版 UALoopRatioShallow/Deep に移行)
+	static constexpr float kLoopRatio = 0.25f;	// ※未使用(下の階層版 kLoopRatioShallow/Deep に移行)
 
 	//木の上で何本の通路をたどれば行ける2部屋までを、輪の候補にするか
 	//3なら2×2区画の四角い輪になる
-	static const int UALoopMaxTreeDist = 3;
+	static const int kLoopMaxTreeDist = 3;
 
 	//---- くねくね通路 ----
 
 	//通路の直線1本の最低マス数(部屋から出るときと入る前の直線にも使う)
-	static const int UAWiggleMinRun = 2;
+	static const int kWiggleMinRun = 2;
 
 	//部屋がまっすぐ並んでいるときに、わざと寄り道する確率(%)
-	static const int UAWiggleBumpRate = 70;	// ※未使用(階層版に移行)
+	static const int kWiggleBumpRate = 70;	// ※未使用(階層版に移行)
 
 	//寄り道で横にずれる最大マス数
-	static const int UAWiggleBumpMax = 5;	// ※未使用(階層版に移行)
+	static const int kWiggleBumpMax = 5;	// ※未使用(階層版に移行)
 
 	//出口・入口の位置を選び直す最大回数
-	static const int UAEdgeRetryMax = 10;
+	static const int kEdgeRetryMax = 10;
 
 	//---- T字路 ----
 
 	//輪の辺をT字路にする確率(%)
-	static const int UATJunctionRate = 60;	// ※未使用(階層版に移行)
+	static const int kTJunctionRate = 60;	// ※未使用(階層版に移行)
 
 	//T字路の合流点を、どの部屋からも何マス以上離すか
-	static const int UATMinFromRoom = 3;
+	static const int kTMinFromRoom = 3;
 
 	//T字路の合流点を、部屋Aの中心から何マス以上離すか
-	static const int UATMinDistFromA = 6;
+	static const int kTMinDistFromA = 6;
 
 	//---- 通路の複雑さ(階層で変える) ----
 
 	//複雑さが最大になる深さ(GameScene の m_mapGenerateDisplayFloorMax と同じ9)
-	static const int UAComplexityDepthMax = 9;
+	static const int kComplexityDepthMax = 9;
 
-	//浅い階(深さ0) → 深い階(深さ UAComplexityDepthMax) の値。間は線形に補間する
+	//浅い階(深さ0) → 深い階(深さ kComplexityDepthMax) の値。間は線形に補間する
 
 	//輪の割合(浅い階・深い階)
-	static constexpr float UALoopRatioShallow = 0.10f;
-	static constexpr float UALoopRatioDeep = 0.50f;
+	static constexpr float kLoopRatioShallow = 0.10f;
+	static constexpr float kLoopRatioDeep = 0.50f;
 
 	//T字路にする確率(%)(浅い階・深い階)
-	static const int UATJunctionRateShallow = 20;
-	static const int UATJunctionRateDeep = 90;
+	static const int kTJunctionRateShallow = 20;
+	static const int kTJunctionRateDeep = 90;
 
 	//まっすぐ並んだときの寄り道確率(%)(浅い階・深い階)
-	static const int UAWiggleBumpRateShallow = 30;
-	static const int UAWiggleBumpRateDeep = 95;
+	static const int kWiggleBumpRateShallow = 30;
+	static const int kWiggleBumpRateDeep = 95;
 
 	//寄り道で横にずれる最大マス数(浅い階・深い階)
-	static const int UAWiggleBumpMaxShallow = 2;
-	static const int UAWiggleBumpMaxDeep = 8;
+	static const int kWiggleBumpMaxShallow = 2;
+	static const int kWiggleBumpMaxDeep = 8;
 
 	//通路の直線1本の最大マス数(浅い階・深い階。深いほど短くして曲がり角を増やす)
-	//UAWiggleMinRun*2 (=4) より小さくしないこと。坂を置く直線が足りなくなる
-	static const int UAWiggleSegMaxShallow = 12;
-	static const int UAWiggleSegMaxDeep = 4;
+	//kWiggleMinRun*2 (=4) より小さくしないこと。坂を置く直線が足りなくなる
+	static const int kWiggleSegMaxShallow = 12;
+	static const int kWiggleSegMaxDeep = 4;
 
 	//////////////////////////////////////////////////////
 	// 中で使う構造体
@@ -461,16 +461,16 @@ private:
 
 	//階層の深さ(0=1階層目)
 	int m_floorDepth = 0;
-	//輪の割合(元 UALoopRatio の階層版)
-	float m_loopRatio = UALoopRatioShallow;
-	//T字路にする確率(%)(元 UATJunctionRate の階層版)
-	int m_tJunctionRate = UATJunctionRateShallow;
-	//寄り道確率(%)(元 UAWiggleBumpRate の階層版)
-	int m_wiggleBumpRate = UAWiggleBumpRateShallow;
-	//寄り道で横にずれる最大マス数(元 UAWiggleBumpMax の階層版)
-	int m_wiggleBumpMax = UAWiggleBumpMaxShallow;
+	//輪の割合(元 kLoopRatio の階層版)
+	float m_loopRatio = kLoopRatioShallow;
+	//T字路にする確率(%)(元 kTJunctionRate の階層版)
+	int m_tJunctionRate = kTJunctionRateShallow;
+	//寄り道確率(%)(元 kWiggleBumpRate の階層版)
+	int m_wiggleBumpRate = kWiggleBumpRateShallow;
+	//寄り道で横にずれる最大マス数(元 kWiggleBumpMax の階層版)
+	int m_wiggleBumpMax = kWiggleBumpMaxShallow;
 	//通路の直線1本の最大マス数
-	int m_wiggleSegMax = UAWiggleSegMaxShallow;
+	int m_wiggleSegMax = kWiggleSegMaxShallow;
 
 	//---- 区画 ----
 
@@ -565,7 +565,7 @@ private:
 	void PlaceRoomsByArea(const Math::Vector2& _mapSize, int& _roomNum, std::vector<std::vector<FloorInfo>>& _map, std::vector<std::vector<int>>& _roomIDVector, int& _roomID);
 
 	//ランダムな位置に部屋を置く(区画分割を使わないやり方)
-	//重ならない場所が見つかるまでくり返し、部屋が UAMinRoomNum 個に届かなければ全部作り直す
+	//重ならない場所が見つかるまでくり返し、部屋が kMinRoomNum 個に届かなければ全部作り直す
 	// _mapSize ... マップの大きさ(マス)
 	// _roomNum ... 置きたい部屋の数
 	// _map ... マップ(部屋のタイルを書き込む)
@@ -690,7 +690,7 @@ private:
 	// _dy ... yの向き(-1, 0, 1 のどれかを入れる)
 	void GetExitDir(ExitSide _side, int& _dx, int& _dy) const;
 
-	//出口から UAWiggleMinRun マスまっすぐ出る区間と、その両横が空いているか
+	//出口から kWiggleMinRun マスまっすぐ出る区間と、その両横が空いているか
 	// _pos ... 出口の位置(マス)
 	// _side ... 出る辺
 	// _map ... マップ
@@ -744,7 +744,7 @@ private:
 	//戻り値 ... 段差を置ける番号の一覧
 	std::vector<int> FindSlopeCandidates(const std::vector<Math::Vector2>& _path2D) const;
 
-	//段差を置く場所を、UASlopeMinGap 以上あけて _needNum 個選ぶ
+	//段差を置く場所を、kSlopeMinGap 以上あけて _needNum 個選ぶ
 	// _candidates ... 段差を置ける番号の一覧
 	// _needNum ... 必要な段差の数(高さの差)
 	// _result ... 選んだ番号(小さい順)

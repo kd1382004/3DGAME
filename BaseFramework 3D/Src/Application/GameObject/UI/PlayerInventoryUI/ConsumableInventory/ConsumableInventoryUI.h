@@ -7,10 +7,14 @@
 class ConsumableInventoryUI :public InventoryTabBase
 {
 public:
+	//---- コンストラクタ・デストラクタ ----
+
 	//コンストラクタ
 	ConsumableInventoryUI() {}
 	//デストラクタ
 	~ConsumableInventoryUI()override {}
+
+	//---- 基本の処理 ----
 
 	//初期化
 	void Init()override;
@@ -18,23 +22,19 @@ public:
 	void Update()override;			// = 旧 ConsumableUpdate
 	void DrawSprite()override;		// = 旧 ConsumableDraw ＋ 使用ボタン
 
+	//---- その他の処理 ----
+
 	// インベントリを開いたとき（アイテムがあれば true）
 	bool OnInventoryOpen();
 
 private:
-	//あるものを入れてく関数
-	void AddConsumableTexInfo();
 
-	//アイコンとマウスが当たってるか
-	void IconHit();
-
-	//使用
-	void ConsumableUse();
-
-	//---- メンバ変数 ----
+	//---- 型 ----
 
 	//アイコン1つ分の情報(InventoryUIContext.h と同じ型)
 	using ItemIconInfo = InventoryItemIconInfo;
+
+	//---- メンバ変数 ----
 
 	//表示するアイテムのアイコン一覧
 	std::vector<ItemIconInfo> m_itemIconInfo;
@@ -99,15 +99,6 @@ private:
 	// 枠の右端から一番右のボタンまでの余白（ピクセル）
 	const float m_categoryRightMargin = 30.0f;
 
-	//種類の切り替えボタンの更新（クリックで m_nowCategory を変える）
-	void CategoryUpdate();
-
-	//種類の切り替えボタンの描画
-	void CategoryDraw();
-
-	//種類を変えたときの後始末（スクロールを戻す・先頭を選ぶ）
-	void OnCategoryChange();
-
 	//---------- スクロールバー ----------
 	// 溝（レール）
 	std::shared_ptr<KdTexture> m_spScrollTrackTex;
@@ -146,15 +137,6 @@ private:
 	// 溝のふちの太さ（つまみが動けるのは、溝からこの分だけ内側）
 	const float m_scrollTrackInset = 2.0f;
 
-	//スクロールバーの描画（溝 → つまみ）
-	void ScrollBarDraw();
-
-	//スクロールバーの更新（ホイール・ドラッグでスクロール位置を変える）
-	void ScrollBarUpdate();
-
-	//つまみの長さと位置を計算する
-	void ScrollBarCalcThumb();
-
 	//---------- スクロールの状態 ----------
 	// 今いちばん上に表示している段（0 = 一番上までスクロールしている）
 	// 0 〜 (全部の段数 - m_slotRows) の範囲で動く
@@ -168,6 +150,35 @@ private:
 	// つかんだ位置と、つまみの中心との縦のずれ（マウスのy − つまみの中心のy）
 	// ドラッグ開始時に記録して、つまみの端をつかんでも中心にワープしないようにする
 	float m_scrollDragOffsetY = 0.0f;
+
+	//---- その他の処理 ----
+
+	//あるものを入れてく関数
+	void AddConsumableTexInfo();
+
+	//アイコンとマウスが当たってるか
+	void IconHit();
+
+	//使用
+	void ConsumableUse();
+
+	//種類の切り替えボタンの更新（クリックで m_nowCategory を変える）
+	void CategoryUpdate();
+
+	//種類の切り替えボタンの描画
+	void CategoryDraw();
+
+	//種類を変えたときの後始末（スクロールを戻す・先頭を選ぶ）
+	void OnCategoryChange();
+
+	//スクロールバーの描画（溝 → つまみ）
+	void ScrollBarDraw();
+
+	//スクロールバーの更新（ホイール・ドラッグでスクロール位置を変える）
+	void ScrollBarUpdate();
+
+	//つまみの長さと位置を計算する
+	void ScrollBarCalcThumb();
 
 	//その高さのマスが今見えている範囲か
 	// _y ... マスの中心のy

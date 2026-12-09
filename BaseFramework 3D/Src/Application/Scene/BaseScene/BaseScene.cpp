@@ -565,7 +565,7 @@ void BaseScene::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath,
 				item.m_lv = 1;
 			}
 
-			weaponData[UAStrengtheningKeys[i]] = {
+			weaponData[kStrengtheningKeys[i]] = {
 				{"Lv", item.m_lv},
 				{"nextLvNum", item.m_nextLvNum},
 				{"strengtheningItemNum", item.m_strengtheningItemNum},
@@ -618,9 +618,9 @@ std::vector<WeaponsStrengtheningInfo> BaseScene::ReadWeaponStrengtheningList(con
 		item.m_myNodeID = i; // MyNodeID がないデータは種類の番号にしておく
 
 		// 保存データがない項目は初期値のまま追加し、番号がずれないようにする
-		if (weaponData.contains(UAStrengtheningKeys[i]) && weaponData[UAStrengtheningKeys[i]].is_object())
+		if (weaponData.contains(kStrengtheningKeys[i]) && weaponData[kStrengtheningKeys[i]].is_object())
 		{
-			const nlohmann::json& itemData = weaponData[UAStrengtheningKeys[i]];
+			const nlohmann::json& itemData = weaponData[kStrengtheningKeys[i]];
 
 			item.m_myNodeID = itemData.value("MyNodeID", item.m_myNodeID);
 			item.m_lv = itemData.value("Lv", item.m_lv);

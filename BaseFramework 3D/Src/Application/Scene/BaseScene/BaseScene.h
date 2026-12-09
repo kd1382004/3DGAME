@@ -58,6 +58,10 @@ public:
 		return m_objList;
 	}
 
+	//今ポーズメニューを開いていいか
+	//戻り値 ... 開いていいならtrue
+	virtual bool CanOpenPause();
+
 	//---- 設定 ----
 
 	// オブジェクトリストに追加
@@ -76,10 +80,6 @@ public:
 
 	//BGMの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 	virtual void ApplyBGMVolume() {}
-
-	//今ポーズメニューを開いていいか
-	//戻り値 ... 開いていいならtrue
-	virtual bool CanOpenPause();
 
 	//ポーズメニューを開いたときに呼ばれる
 	virtual void OnPauseOpen() {}

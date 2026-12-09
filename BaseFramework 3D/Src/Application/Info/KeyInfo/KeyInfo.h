@@ -75,30 +75,30 @@ private:
 	//---- 定数 ----
 
 	//大文字アルファベット
-	static const int UAAlphabetNum = 26;
+	static const int kAlphabetNum = 26;
 
 	//数字
-	static const int UANum = 10;
+	static const int kNum = 10;
 
 	//矢印
-	static const int UAArrowNum = 4;
+	static const int kArrowNum = 4;
 
 	//マウス
-	static const int UAMousebuttonNum = 2;
+	static const int kMousebuttonNum = 2;
 
 	//押しっぱなしで使えるようになるまでのフレーム数
-	static const int UAPushMax = 20;
+	static const int kPushMax = 20;
 
 	//---- メンバ変数 ----
 
 	//アルファベットのキーの状態('A'〜'Z')
-	Key m_keyAlphabet[UAAlphabetNum];
+	Key m_keyAlphabet[kAlphabetNum];
 
 	//数字のキーの状態('0'〜'9')
-	Key m_keyNum[UANum];
+	Key m_keyNum[kNum];
 
 	//矢印のキーの状態
-	Key m_keyArrow[UAArrowNum];
+	Key m_keyArrow[kArrowNum];
 
 	//スペースキー
 	Key m_keySpace;
@@ -110,7 +110,7 @@ private:
 	Key m_keyEnter;
 
 	//マウスボタンの状態(左・右)
-	Key m_mousebutton[UAMousebuttonNum];
+	Key m_mousebutton[kMousebuttonNum];
 
 	//シフト
 	Key m_shift;

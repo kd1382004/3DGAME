@@ -40,7 +40,7 @@ enum WeaponStrengtheningID
 };
 
 // WeaponStrengtheningIDと同じ順番にする
-const char* const UAStrengtheningKeys[WeaponsStrengtheningSize] =
+const char* const kStrengtheningKeys[WeaponsStrengtheningSize] =
 {
 	"attack",               // WeaponsStrengthening_Attack
 	"stamina",              // WeaponsStrengthening_Stamina
@@ -345,7 +345,7 @@ public:
 		IsWeaponsStrengtheningPossible(_type);
 	}
 
-	// 種類の順（UAStrengtheningKeys の順）で受け取る。並べ替えはしない
+	// 種類の順（kStrengtheningKeys の順）で受け取る。並べ替えはしない
 	// _weaponsStrengtheningInfo ... 強化情報の一覧
 	void SetWeaponsStrengtheningInfo(std::vector<WeaponsStrengtheningInfo> _weaponsStrengtheningInfo)
 	{

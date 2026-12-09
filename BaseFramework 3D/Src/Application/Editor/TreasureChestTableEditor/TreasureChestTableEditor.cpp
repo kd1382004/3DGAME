@@ -313,11 +313,11 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 	ImGui::Text(U8("重みの合計: %.2f　／　1箱あたり平均 %.1f 個"), totalWeight, avgDropNum);
 	ImGui::TextDisabled(U8("出現率 = 重み ÷ 合計（1個ごとの抽選）。平均個数 = 1箱あたりに出る数の目安"));
 
-	constexpr ImGuiTableFlags UAFlags =
+	constexpr ImGuiTableFlags kFlags =
 		ImGuiTableFlags_Borders | ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit;
 
 	int removeIndex = -1;
-	if (ImGui::BeginTable("Items", 6, UAFlags))
+	if (ImGui::BeginTable("Items", 6, kFlags))
 	{
 		ImGui::TableSetupColumn(U8("種類"));
 		ImGui::TableSetupColumn(U8("アイテム"));

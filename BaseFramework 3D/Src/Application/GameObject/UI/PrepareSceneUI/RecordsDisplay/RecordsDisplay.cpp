@@ -36,7 +36,7 @@ void RecordsDisplay::Update()
 
 	// カーソルが乗っている枠を探す
 	m_hoverIndex = -1;
-	for (int i = 0; i <= UARankingNum; i++)
+	for (int i = 0; i <= kRankingNum; i++)
 	{
 		//記録が無い枠は選べない
 		if (!GetCardResult(i)) { continue; }
@@ -65,7 +65,7 @@ void RecordsDisplay::DrawSprite()
 	//左側(最新のプレイ・ランキング)
 	DrawTex(GetTex(RecordsTex::LatestPlay), m_latestLabelPos, m_pivotLeft);
 	DrawTex(GetTex(RecordsTex::RankingLabel), m_rankingLabelPos, m_pivotLeft);
-	for (int i = 0; i <= UARankingNum; i++)
+	for (int i = 0; i <= kRankingNum; i++)
 	{
 		DrawCard(i);
 	}
@@ -153,7 +153,7 @@ void RecordsDisplay::ResetSelect()
 	m_selectIndex = -1;
 
 	// 最新 → ランキング1位 → … の順で、最初に記録がある枠を選ぶ
-	for (int i = 0; i <= UARankingNum; i++)
+	for (int i = 0; i <= kRankingNum; i++)
 	{
 		if (GetCardResult(i))
 		{
