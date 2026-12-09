@@ -90,27 +90,27 @@ void MapManager::PreUpdate()
 //更新
 void MapManager::Update()
 {
-	for (const auto& mapObj : m_updateChunks)
+	for (const auto& spMapObj : m_updateChunks)
 	{
-		mapObj->Update();
+		spMapObj->Update();
 	}
 }
 
 //更新後の処理
 void MapManager::PostUpdate()
 {
-	for (const auto& mapObj : m_updateChunks)
+	for (const auto& spMapObj : m_updateChunks)
 	{
-		mapObj->PostUpdate();
+		spMapObj->PostUpdate();
 	}
 }
 
 //ライトありの描画
 void MapManager::DrawLit()
 {
-	for (const auto& mapObj : m_drawChunks)
+	for (const auto& spMapObj : m_drawChunks)
 	{
-		mapObj->DrawLit();
+		spMapObj->DrawLit();
 	}
 
 	if (m_spBoxModel)
@@ -129,18 +129,18 @@ void MapManager::DrawLit()
 //描画前の処理(視錐台カリングなど)
 void MapManager::PreDraw()
 {
-	for (const auto& mapObj : m_drawChunks)
+	for (const auto& spMapObj : m_drawChunks)
 	{
-		mapObj->PreDraw();
+		spMapObj->PreDraw();
 	}
 }
 
 //影の描画
 void MapManager::GenerateDepthMapFromLight()
 {
-	for (const auto& mapObj : m_drawChunks)
+	for (const auto& spMapObj : m_drawChunks)
 	{
-		mapObj->GenerateDepthMapFromLight();
+		spMapObj->GenerateDepthMapFromLight();
 	}
 }
 
@@ -296,10 +296,10 @@ void MapManager::SetCamera(const std::shared_ptr<CameraBase>& _spCamera)
 {
 	m_wpCamera = _spCamera;
 
-	for (const auto& mapObj : m_mapObj)
+	for (const auto& spMapObj : m_mapObj)
 	{
-		mapObj->SetCamera(_spCamera);
-		_spCamera->ResolveCameraOcclusionObject(mapObj);
+		spMapObj->SetCamera(_spCamera);
+		_spCamera->ResolveCameraOcclusionObject(spMapObj);
 	}
 
 	m_spMapGenerate->SetCamera(_spCamera);
@@ -396,30 +396,30 @@ void MapManager::SetPlayerChunk(Math::Vector3 _pos)
 	m_updateChunks.assign(uniqueUpdateSet.begin(), uniqueUpdateSet.end());
 
 	// 描画範囲内 → 出現させる
-	for (auto& sp : inDrawRangeSet)
+	for (auto& spMap : inDrawRangeSet)
 	{
 		if (m_isFirstDraw)
 		{
 			// 生成直後はフェードなしでいきなり表示
-			sp->GetFader().SetVisibleImmediate();
+			spMap->GetFader().SetVisibleImmediate();
 		}
 		else
 		{
 			// 表示中・出現中なら何もしない
-			sp->GetFader().FadeIn();
+			spMap->GetFader().FadeIn();
 		}
 	}
 	m_isFirstDraw = false;
 
 	// 前回描画していて範囲外になったもの → 消失させて、消え終わるまで描画リストに残す
 	std::vector<std::shared_ptr<MapBase>> newDraw(inDrawRangeSet.begin(), inDrawRangeSet.end());
-	for (auto& sp : m_drawChunks)
+	for (auto& spMap : m_drawChunks)
 	{
-		if (inDrawRangeSet.count(sp)) { continue; }
-		if (sp->GetFader().IsHidden()) { continue; }
+		if (inDrawRangeSet.count(spMap)) { continue; }
+		if (spMap->GetFader().IsHidden()) { continue; }
 
-		sp->GetFader().FadeOut();
-		newDraw.push_back(sp);
+		spMap->GetFader().FadeOut();
+		newDraw.push_back(spMap);
 	}
 	m_drawChunks = std::move(newDraw);
 
@@ -569,9 +569,9 @@ void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapT
 	std::shared_ptr<PlayerBase> spPlayerBase = m_wpPlayerBase.lock();
 	if (spPlayerBase)
 	{
-		for (const auto& mapObj : m_mapObj)
+		for (const auto& spMapObj : m_mapObj)
 		{
-			mapObj->SetPlayer(spPlayerBase);
+			spMapObj->SetPlayer(spPlayerBase);
 		}
 	}
 
@@ -589,26 +589,26 @@ void MapManager::GenerateMap(Math::Vector2 _mapSize, int _roomNum, MapType _mapT
 			spUIMapManager->GetUIMap_Map()->PosListReset();
 			spUIMapManager->ResetTreasureChest();
 
-			for (const auto& mapObj : m_mapObj)
+			for (const auto& spMapObj : m_mapObj)
 			{
-				if (mapObj->GetMapObjType() == MapObjType::Ground || mapObj->GetMapObjType() == MapObjType::TypeSlope)
+				if (spMapObj->GetMapObjType() == MapObjType::Ground || spMapObj->GetMapObjType() == MapObjType::TypeSlope)
 				{
 
-					if (mapObj->GetRoomType() == RoomType::RoomType_NORoom)
+					if (spMapObj->GetRoomType() == RoomType::RoomType_NORoom)
 					{
-						spUIMapManager->GetUIMap_Map()->AddPosList(mapObj->GetPos(), m_mapTileSize);
+						spUIMapManager->GetUIMap_Map()->AddPosList(spMapObj->GetPos(), m_mapTileSize);
 					}
 					else
 					{
-						spUIMapManager->GetUIMap_Map()->AddPosList(mapObj->GetPos(), m_mapTileSize, mapObj->GetRoomID());
+						spUIMapManager->GetUIMap_Map()->AddPosList(spMapObj->GetPos(), m_mapTileSize, spMapObj->GetRoomID());
 					}
 
 
 				}
 
-				if (mapObj->GetMapObjType() == MapObjType::Stairs)
+				if (spMapObj->GetMapObjType() == MapObjType::Stairs)
 				{
-					spUIMapManager->GetUIMap_Map()->AddStairsPos(mapObj->GetPos(), m_mapTileSize, mapObj->GetRoomID());
+					spUIMapManager->GetUIMap_Map()->AddStairsPos(spMapObj->GetPos(), m_mapTileSize, spMapObj->GetRoomID());
 					spUIMapManager->GetUIMap_Map()->SetIsStairsMine(true);
 				}
 			}
@@ -890,12 +890,12 @@ void MapManager::GenerateBossMap(Math::Vector2 _mapSize, MapType _type)
 	std::shared_ptr<PlayerBase> spPlayerBase = m_wpPlayerBase.lock();
 	if (spPlayerBase)
 	{
-		for (const auto& mapObj : m_mapObj)
+		for (const auto& spMapObj : m_mapObj)
 		{
-			mapObj->SetPlayer(spPlayerBase);
+			spMapObj->SetPlayer(spPlayerBase);
 
 
-			mapObj->GetFader().SetVisibleImmediate();
+			spMapObj->GetFader().SetVisibleImmediate();
 		}
 	}
 	////////////////////////////////////////////////////
@@ -920,11 +920,11 @@ void MapManager::GenerateBossMap(Math::Vector2 _mapSize, MapType _type)
 			spUIMapManager->GetUIMap_Map()->PosListReset();
 			spUIMapManager->ResetTreasureChest();
 
-			for (const auto& mapObj : m_mapObj)
+			for (const auto& spMapObj : m_mapObj)
 			{
-				if (mapObj->GetMapObjType() == MapObjType::Ground)
+				if (spMapObj->GetMapObjType() == MapObjType::Ground)
 				{
-					spUIMapManager->GetUIMap_Map()->AddPosList(mapObj->GetPos(), m_mapTileSize);
+					spUIMapManager->GetUIMap_Map()->AddPosList(spMapObj->GetPos(), m_mapTileSize);
 				}
 			}
 		}

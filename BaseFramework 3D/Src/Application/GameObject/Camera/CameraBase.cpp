@@ -229,6 +229,9 @@ void CameraBase::Shake(float _time, float _power)
 	m_shakeTime = _time;
 }
 
+//画面を一瞬ズームする(視野角を狭めてから戻す)
+// _amount ... 狭める角度(度)
+// _time   ... 戻るまでの時間(秒)
 void CameraBase::FovPunch(float _amount, float _time)
 {
 	if (m_isEvasionCam || _time <= 0.0f) { return; }
@@ -397,6 +400,7 @@ void CameraBase::ShakeUpdate()
 	m_shakeAngle.z = noise.z * nowPower * kShakeRollDeg;	// ロール（画面の傾き）
 }
 
+//ズームの演出の更新
 void CameraBase::FovPunchUpdate()
 {
 	if (!m_isFovPunch) { return; }

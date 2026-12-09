@@ -568,11 +568,11 @@ void Sword::StopWeaponSE()
 //戻り値 ... 当たっていたらtrue
 bool Sword::IsAlreadyHit(const std::shared_ptr<CharacterBase>& _spChara)
 {
-	for (auto& wp : m_hitCharactersList)
+	for (auto& wpHitChara : m_hitCharactersList)
 	{
-		if (auto sp = wp.lock())
+		if (auto spHitChara = wpHitChara.lock())
 		{
-			if (sp == _spChara) return true;
+			if (spHitChara == _spChara) return true;
 		}
 	}
 	return false;

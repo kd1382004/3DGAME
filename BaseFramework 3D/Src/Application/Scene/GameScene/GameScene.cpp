@@ -104,9 +104,9 @@ GameScene::~GameScene()
 //ImGuiの表示
 void GameScene::ImGUI()
 {
-	for (auto camera : m_spCharacterStatus)
+	for (auto spCamera : m_spCharacterStatus)
 	{
-		camera->ImGUI();
+		spCamera->ImGUI();
 	}
 
 	//デバッグ
@@ -175,7 +175,7 @@ void GameScene::Init()
 	/////////////////////////////////////////
 	//ゲームシーン
 	/////////////////////////////////////////
-	auto self = shared_from_this();
+	auto spSelf = shared_from_this();
 	m_displayFloor = 0;
 
 	/////////////////////////////////////////
@@ -312,7 +312,7 @@ void GameScene::Init()
 	//UIにセット
 	/////////////////////////////////////////
 	m_spUIManager->SetPlayer(m_spPlayer);
-	m_spUIManager->SetGameScene(self);
+	m_spUIManager->SetGameScene(spSelf);
 	m_spUIManager->SetConsumableUseController(m_spConsumableUseController);
 
 	std::shared_ptr<BuffUI>spBuffUI = std::make_shared<BuffUI>();
@@ -353,7 +353,7 @@ void GameScene::Init()
 
 	std::shared_ptr<FloorNumUI> spFloorNumUI = std::make_shared<FloorNumUI>();
 	spFloorNumUI->Init();
-	spFloorNumUI->SetGameScene(self);
+	spFloorNumUI->SetGameScene(spSelf);
 	m_spUIManager->AddUIObj(spFloorNumUI);
 
 	//ロックオン中の敵の頭の上に出す照準
@@ -367,7 +367,7 @@ void GameScene::Init()
 	//プレイヤーにセット
 	/////////////////////////////////////////
 	m_spPlayer->SetCamera(m_spCamera);
-	m_spPlayer->SetGameScene(self);
+	m_spPlayer->SetGameScene(spSelf);
 	m_spPlayer->SetWeapon(m_spWeapon);
 	m_spPlayer->AddUIList(m_spUIManager);
 	m_spPlayer->SetEffectManager(spEffect);
@@ -382,7 +382,7 @@ void GameScene::Init()
 	m_spEnemyManager->SetMapManager(m_spMapManager);
 	m_spEnemyManager->SetCamera(m_spCamera);
 	m_spEnemyManager->AddUIList(m_spUIManager);
-	m_spEnemyManager->SetGameScene(self);
+	m_spEnemyManager->SetGameScene(spSelf);
 	m_spEnemyManager->SetHitDamage(spHitDamage);
 	m_spEnemyManager->SetEnemyManager(m_spEnemyManager);
 
@@ -415,12 +415,12 @@ void GameScene::Init()
 	//ワープゲートマネージャーにセット
 	/////////////////////////////////////////	
 	m_spWarpGateManager->SetPlayer(m_spPlayer);
-	m_spWarpGateManager->SetGameScene(self);
+	m_spWarpGateManager->SetGameScene(spSelf);
 
 	/////////////////////////////////////////
 	//マップオブジェクトにセット
 	/////////////////////////////////////////
-	m_spMapObjManager->SetGameScene(self);
+	m_spMapObjManager->SetGameScene(spSelf);
 
 
 	/////////////////////////////////////////
@@ -919,16 +919,16 @@ void GameScene::Event()
 		if (m_spCamera)
 		{
 			m_spCamera->ClearCameraOcclusionObject();
-			for (auto& map : m_spMapManager->GetUpdateChunks())
+			for (auto& spMap : m_spMapManager->GetUpdateChunks())
 			{
-				m_spCamera->ResolveCameraOcclusionObject(map);
+				m_spCamera->ResolveCameraOcclusionObject(spMap);
 			}
 
 			if (m_spMapObjManager)
 			{
-				for (auto& mapObj : m_spMapObjManager->GetMapUpdateObj())
+				for (auto& spMapObj : m_spMapObjManager->GetMapUpdateObj())
 				{
-					m_spCamera->ResolveCameraOcclusionObject(mapObj);
+					m_spCamera->ResolveCameraOcclusionObject(spMapObj);
 				}
 			}
 		}
@@ -955,12 +955,12 @@ void GameScene::Event()
 
 	//敵のあたり判定リストを毎フレーム更新
 	if (!m_spEnemyManager) { return; }
-	for (auto enemy : m_spEnemyManager->GetEnemyUpdateList())
+	for (auto spEnemy : m_spEnemyManager->GetEnemyUpdateList())
 	{
-		m_spMapManager->MapHitEnemy(enemy);
+		m_spMapManager->MapHitEnemy(spEnemy);
 		if (m_spMapObjManager)
 		{
-			m_spMapObjManager->MapObjHit(enemy);
+			m_spMapObjManager->MapObjHit(spEnemy);
 		}
 	}
 
@@ -977,12 +977,12 @@ void GameScene::Event()
 
 	//武器とのあたり判定
 	auto& enemies = m_spEnemyManager->GetEnemyUpdateList();
-	for (auto& enemyA : enemies)
+	for (auto& spEnemyA : enemies)
 	{
 		// 武器とのあたり判定
 		if (m_spWeapon)
 		{
-			m_spWeapon->AddAttackHitCharacterList(enemyA);
+			m_spWeapon->AddAttackHitCharacterList(spEnemyA);
 		}
 	}
 

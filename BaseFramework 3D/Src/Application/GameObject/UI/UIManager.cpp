@@ -60,18 +60,18 @@ void UIManager::PreUpdate()
 	}
 
 
-	for (auto ui : m_spUIList)
+	for (auto spUI : m_spUIList)
 	{
-		ui->PreUpdate();
+		spUI->PreUpdate();
 	}
 }
 
 //更新
 void UIManager::Update()
 {
-	for (auto ui : m_spUIList)
+	for (auto spUI : m_spUIList)
 	{
-		ui->Update();
+		spUI->Update();
 	}
 }
 
@@ -91,18 +91,18 @@ void UIManager::PreDraw()
 		m_needSort = false;
 	}
 
-	for (auto ui : m_spUIList)
+	for (auto spUI : m_spUIList)
 	{
-		ui->PreDraw();
+		spUI->PreDraw();
 	}	
 }
 
 //2Dの描画
 void UIManager::DrawSprite()
 {
-	for (auto ui : m_spUIList)
+	for (auto spUI : m_spUIList)
 	{
-		ui->DrawSprite();
+		spUI->DrawSprite();
 	}
 }
 

@@ -1005,9 +1005,9 @@ void PlayerBase::StopAttackBoostEffect()
 {
 	m_isAttackBoostActive = false;
 
-	if (auto effect = m_wpAttackBoostEffect.lock())
+	if (auto spEffect = m_wpAttackBoostEffect.lock())
 	{
-		effect->StopEffect();   // 中で SetLoop(false) も呼ばれる
+		spEffect->StopEffect();   // 中で SetLoop(false) も呼ばれる
 	}
 	m_wpAttackBoostEffect.reset();
 }
@@ -1905,6 +1905,8 @@ std::optional<Math::Vector3> PlayerBase::GetAttackTargetPos(const std::shared_pt
 	return _spWeapon->FindAimAssistTarget(m_pos);
 }
 
+//被弾のアニメ中で動けないか
+//戻り値 ... 動けないならtrue
 bool PlayerBase::IsHitLock() const
 {
 	if (!m_spAnimator) { return false; }

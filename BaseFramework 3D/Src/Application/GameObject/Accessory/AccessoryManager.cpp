@@ -30,44 +30,44 @@ void AccessoryManager::PreUpdate()
 //更新
 void AccessoryManager::Update()
 {
-	for (auto accessory : m_accessoryList)
+	for (auto spAccessory : m_accessoryList)
 	{
-		accessory->Update();
+		spAccessory->Update();
 	}
 }
 
 //更新後の処理
 void AccessoryManager::PostUpdate()
 {
-	for (auto accessory : m_accessoryList)
+	for (auto spAccessory : m_accessoryList)
 	{
-		accessory->PostUpdate();
+		spAccessory->PostUpdate();
 	}
 }
 
 //影の描画
 void AccessoryManager::GenerateDepthMapFromLight()
 {
-	for (auto accessory : m_accessoryList)
+	for (auto spAccessory : m_accessoryList)
 	{
-		accessory->GenerateDepthMapFromLight();
+		spAccessory->GenerateDepthMapFromLight();
 	}
 }
 
 //ライトありの描画
 void AccessoryManager::DrawLit()
 {
-	for (auto accessory : m_accessoryList)
+	for (auto spAccessory : m_accessoryList)
 	{
-		accessory->DrawLit();
+		spAccessory->DrawLit();
 	}
 }
 
 //光る部分の描画
 void AccessoryManager::DrawBright()
 {
-	for (auto accessory : m_accessoryList)
+	for (auto spAccessory : m_accessoryList)
 	{
-		accessory->DrawBright();
+		spAccessory->DrawBright();
 	}
 }

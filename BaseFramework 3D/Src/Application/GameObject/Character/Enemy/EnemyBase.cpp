@@ -1035,7 +1035,7 @@ void EnemyBase::UpdatePatternCooldown()
 //戻り値 ... 選んだパターンの番号(選べなければ-1)
 int EnemyBase::SelectPattern(float _distance, bool _ignoreCooldown)
 {
-	std::vector<int> Candidate;
+	std::vector<int> candidateList;
 
 	int i = -1;
 	for (const auto& list : m_patternList)
@@ -1058,41 +1058,41 @@ int EnemyBase::SelectPattern(float _distance, bool _ignoreCooldown)
 			continue;
 		}
 
-		Candidate.push_back(i);
+		candidateList.push_back(i);
 	}
 
 	//候補が2つ以上あるなら、前に使ったパターンは外す(同じ技が続かないように)
-	if (Candidate.size() >= 2)
+	if (candidateList.size() >= 2)
 	{
-		Candidate.erase(std::remove(Candidate.begin(), Candidate.end(), m_lastPatternIndex), Candidate.end());
+		candidateList.erase(std::remove(candidateList.begin(), candidateList.end(), m_lastPatternIndex), candidateList.end());
 	}
 
-	if (Candidate.size() == 0)
+	if (candidateList.size() == 0)
 	{
 		return -1;
 	}
 
 
 	float weight = 0;
-	for (int i = 0;i < Candidate.size();i++)
+	for (int i = 0;i < candidateList.size();i++)
 	{
-		const int Index = Candidate[i];
-		weight += m_patternList[Index].m_weight;
+		const int index = candidateList[i];
+		weight += m_patternList[index].m_weight;
 	}
 	float weightMax = KdRandom::GetFloat(0, weight);
-	for (int i = 0;i < Candidate.size();i++)
+	for (int i = 0;i < candidateList.size();i++)
 	{
-		const int Index = Candidate[i];
-		weightMax -= m_patternList[Index].m_weight;
+		const int index = candidateList[i];
+		weightMax -= m_patternList[index].m_weight;
 
 		if (weightMax <= 0)
 		{
-			return Index;
+			return index;
 		}
 	}
 
 
-	return Candidate[Candidate.size() - 1];
+	return candidateList[candidateList.size() - 1];
 }
 
 //今のパターン(攻撃していなければnullptr)
@@ -1601,6 +1601,8 @@ void EnemyBase::UpdateStepEvents(float _progress)
 	}
 }
 
+//予兆の光を出す(骨に付いていく)
+// _ev ... イベント
 void EnemyBase::StartGlow(const AttackEvent& _ev)
 {
 	std::string boneName = _ev.m_bone;
@@ -1641,6 +1643,7 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 	 m_glows.push_back(glow);
 }
 
+//予兆の光を骨に付いていかせる・時間が来たら消す
 void EnemyBase::UpdateGlows()
 {
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
@@ -1680,6 +1683,7 @@ void EnemyBase::UpdateGlows()
 	}
 }
 
+//予兆の光を全部消す
 void EnemyBase::StopGlows()
 {
 	for(auto& glow : m_glows)
@@ -1693,6 +1697,9 @@ void EnemyBase::StopGlows()
 	m_glows.clear();
 }
 
+//骨のワールド座標(見つからなければ体の中心あたり)
+// _bone ... 骨の名前
+//戻り値 ... 位置
 Math::Vector3 EnemyBase::GetBoneWorldPos(const std::string& _bone) const
 {
 	const Math::Vector3 bodyCenter = m_pos + Math::Vector3{ 0.0f, 1.0f, 0.0f };

@@ -42,11 +42,11 @@ Math::Vector3 EnemyCrowdController::CalcSeparation(EnemyBase* _enemy)
 
 	auto& enemies = _enemy->GetEnemyManager()->GetEnemyUpdateList();
 
-	for (auto& other : enemies)
+	for (auto& spOther : enemies)
 	{
-		if (other.get() == _enemy) continue;
+		if (spOther.get() == _enemy) continue;
 
-		Math::Vector3 diff = _enemy->GetPos() - other->GetPos();
+		Math::Vector3 diff = _enemy->GetPos() - spOther->GetPos();
 		diff.y = 0;
 
 		float dist = diff.Length();
@@ -75,12 +75,12 @@ Math::Vector3 EnemyCrowdController::CalcAvoidance(EnemyBase* _enemy)
 
 	const Math::Vector3 myPos = _enemy->GetPos();
 
-	for (auto& other : spManager->GetEnemyUpdateList())
+	for (auto& spOther : spManager->GetEnemyUpdateList())
 	{
-		if (!other || other.get() == _enemy) continue;
+		if (!spOther || spOther.get() == _enemy) continue;
 		// if (other->IsDead()) continue;   // 死亡判定がある場合
 
-		Math::Vector3 diff = myPos - other->GetPos();
+		Math::Vector3 diff = myPos - spOther->GetPos();
 		diff.y = 0.0f;
 
 		float distSq = diff.LengthSquared();
@@ -96,7 +96,7 @@ Math::Vector3 EnemyCrowdController::CalcAvoidance(EnemyBase* _enemy)
 		else
 		{
 			// 完全に重なっている → アドレスの大小で方向を決めてお互い逆に押す
-			dir = (_enemy < other.get()) ? Math::Vector3(1, 0, 0) : Math::Vector3(-1, 0, 0);
+			dir = (_enemy < spOther.get()) ? Math::Vector3(1, 0, 0) : Math::Vector3(-1, 0, 0);
 			dist = 0.0f;
 		}
 

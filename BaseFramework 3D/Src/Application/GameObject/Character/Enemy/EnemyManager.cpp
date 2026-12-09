@@ -83,9 +83,9 @@ void EnemyManager::PreUpdate()
 		}
 	}
 
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->PreUpdate();
+		spEnemy->PreUpdate();
 	}
 }
 
@@ -99,18 +99,18 @@ void EnemyManager::Update()
 		if (spGameScene->IsFloorChanging()) { return; }
 	}
 
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->Update();
+		spEnemy->Update();
 	}
 }
 
 //更新後の処理
 void EnemyManager::PostUpdate()
 {
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->PostUpdate();
+		spEnemy->PostUpdate();
 	}
 }
 
@@ -125,10 +125,10 @@ void EnemyManager::PreDraw()
 		{
 
 			spUIMapManager->GetUIMap_Enemy()->PosListReset();
-			for (const auto& enemy : m_enemyList)
+			for (const auto& spEnemy : m_enemyList)
 			{
-				enemy->PreDraw();
-				spUIMapManager->GetUIMap_Enemy()->SetEnemyPosAngleList(enemy->GetPos(), enemy->GetAngle());
+				spEnemy->PreDraw();
+				spUIMapManager->GetUIMap_Enemy()->SetEnemyPosAngleList(spEnemy->GetPos(), spEnemy->GetAngle());
 			}
 		}
 	}
@@ -150,27 +150,27 @@ void EnemyManager::PreDraw()
 //ライトありの描画
 void EnemyManager::DrawLit()
 {
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->DrawLit();
+		spEnemy->DrawLit();
 	}
 }
 
 //影の描画
 void EnemyManager::GenerateDepthMapFromLight()
 {
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->GenerateDepthMapFromLight();
+		spEnemy->GenerateDepthMapFromLight();
 	}
 }
 
 //デバッグ描画
 void EnemyManager::DrawDebug()
 {
-	for (const auto& enemy : m_enemyUpdateList)
+	for (const auto& spEnemy : m_enemyUpdateList)
 	{
-		enemy->DrawDebug();
+		spEnemy->DrawDebug();
 	}
 }
 
@@ -183,9 +183,9 @@ void EnemyManager::DrawDebug()
 void EnemyManager::SetPlayer(std::shared_ptr<PlayerBase> _spPlayer)
 {
 	m_wpPlayer = _spPlayer;
-	for (const auto& enemy : m_enemyList)
+	for (const auto& spEnemy : m_enemyList)
 	{
-		enemy->SetPlayer(m_wpPlayer.lock());
+		spEnemy->SetPlayer(m_wpPlayer.lock());
 	}
 }
 
@@ -196,12 +196,12 @@ void EnemyManager::SetEnemyUpdateList(std::shared_ptr<MapManager> _spMapManager)
 	if (!_spMapManager) { return; }
 
 	m_enemyUpdateList.clear();
-	for (auto& obj : m_enemyList)
+	for (auto& spObj : m_enemyList)
 	{
-		Math::Vector3 pso = obj->GetPos();
+		Math::Vector3 pso = spObj->GetPos();
 		if (_spMapManager->GetChunksUpdate(pso))
 		{
-			m_enemyUpdateList.push_back(obj);
+			m_enemyUpdateList.push_back(spObj);
 		}
 	}
 
@@ -216,9 +216,9 @@ void EnemyManager::SetEnemyUpdateList(std::shared_ptr<MapManager> _spMapManager)
 // _flg ... 表示するならtrue
 void EnemyManager::SetVisionFlg(bool _flg)
 {
-	for (const auto& enemy : m_enemyList)
+	for (const auto& spEnemy : m_enemyList)
 	{
-		enemy->SetVisionFlg(_flg);
+		spEnemy->SetVisionFlg(_flg);
 	}
 }
 
@@ -320,9 +320,9 @@ void EnemyManager::SpawnBoss(MapType _maptype, Math::Vector3 _spawnPos)
 //全部の敵にプレイヤーをセットする
 void EnemyManager::SetEnemyListPlayer()
 {
-	for (const auto& enemy : m_enemyList)
+	for (const auto& spEnemy : m_enemyList)
 	{
-		enemy->SetPlayer(m_wpPlayer.lock());
+		spEnemy->SetPlayer(m_wpPlayer.lock());
 	}
 }
 

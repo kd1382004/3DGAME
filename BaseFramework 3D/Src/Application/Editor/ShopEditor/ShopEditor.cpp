@@ -275,7 +275,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 //=============================================
 
 // 商品のアイコン・名前画像のパス
-// _key ... 商品の種類のキー("consumable"など)
+// _key ... 商品の種類のキー("potions"など)
 // _name ... 商品の名前(画像のフォルダ名)
 std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& _name) const
 {
@@ -287,7 +287,7 @@ std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& 
 }
 
 //商品の名前画像のパス
-// _key ... 商品の種類のキー("consumable"など)
+// _key ... 商品の種類のキー("potions"など)
 // _name ... 商品の名前(画像のフォルダ名)
 //戻り値 ... 名前画像のパス
 std::string ShopEditor::GetNamePath(const std::string& _key, const std::string& _name) const

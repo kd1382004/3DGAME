@@ -535,12 +535,12 @@ void TitleScene::Event()
 
 	//敵のあたり判定リストを毎フレーム更新
 	if (!m_spEnemyManager) { return; }
-	for (auto enemy : m_spEnemyManager->GetEnemyUpdateList())
+	for (auto spEnemy : m_spEnemyManager->GetEnemyUpdateList())
 	{
-		m_spMapManager->MapHitEnemy(enemy);
+		m_spMapManager->MapHitEnemy(spEnemy);
 		if (m_spMapObjManager)
 		{
-			m_spMapObjManager->MapObjHit(enemy);
+			m_spMapObjManager->MapObjHit(spEnemy);
 		}
 	}
 }

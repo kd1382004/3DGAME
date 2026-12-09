@@ -77,38 +77,38 @@ void MapObjManager::PreUpdate()
 //更新
 void MapObjManager::Update()
 {
-	for (auto& obj : m_mapObjUpdateList)
+	for (auto& spObj : m_mapObjUpdateList)
 	{
-		obj->Update();
+		spObj->Update();
 	}
 }
 
 //更新後の処理
 void MapObjManager::PostUpdate()
 {
-	for (auto& obj : m_mapObjUpdateList)
+	for (auto& spObj : m_mapObjUpdateList)
 	{
-		obj->PostUpdate();
+		spObj->PostUpdate();
 	}
 }
 
 //更新範囲内のマップオブジェクトの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void MapObjManager::ApplySoundVolume()
 {
-	for (auto& obj : m_mapObjUpdateList)
+	for (auto& spObj : m_mapObjUpdateList)
 	{
-		obj->ApplySoundVolume();
+		spObj->ApplySoundVolume();
 	}
 }
 
 // それぞれの状況で描画する関数
 void MapObjManager::GenerateDepthMapFromLight()
 {
-	for (auto& obj : m_mapObjDrawList)
+	for (auto& spObj : m_mapObjDrawList)
 	{
-		if (!obj) continue;
+		if (!spObj) continue;
 
-		obj->GenerateDepthMapFromLight();
+		spObj->GenerateDepthMapFromLight();
 	}
 }
 
@@ -117,43 +117,43 @@ void MapObjManager::PreDraw()
 {
 	float deltaTime = DeltaTime::Instance().GetRealDeltaTime();
 
-	for (auto& obj : m_mapObjDrawList)
+	for (auto& spObj : m_mapObjDrawList)
 	{
-		if (!obj) continue;
+		if (!spObj) continue;
 
 		//出現・消失のフェードを進める
-		obj->GetFader().Update(deltaTime);
+		spObj->GetFader().Update(deltaTime);
 
-		obj->PreDraw();
+		spObj->PreDraw();
 	}
 }
 
 //ライトありの描画
 void MapObjManager::DrawLit()
 {
-	for (auto& obj : m_mapObjDrawList)
+	for (auto& spObj : m_mapObjDrawList)
 	{
-		if (!obj) continue;
+		if (!spObj) continue;
 
-		obj->DrawLit();
+		spObj->DrawLit();
 	}
 }
 
 //エフェクトの描画
 void MapObjManager::DrawEffect()
 {
-	for (auto& obj : m_mapObjUpdateList)
+	for (auto& spObj : m_mapObjUpdateList)
 	{
-		obj->DrawEffect();
+		spObj->DrawEffect();
 	}
 }
 
 //デバッグ描画
 void MapObjManager::DrawDebug()
 {
-	for (auto& obj : m_mapObjUpdateList)
+	for (auto& spObj : m_mapObjUpdateList)
 	{
-		obj->DrawDebug();
+		spObj->DrawDebug();
 	}
 }
 
@@ -182,14 +182,14 @@ void MapObjManager::SetMapObjUpdateList(std::shared_ptr<MapManager> _spMapManage
 	// 今回の描画範囲内のもの
 	std::unordered_set<std::shared_ptr<MapObjBase>> inDrawRangeSet;
 
-	for (auto& obj : m_mapObjList)
+	for (auto& spObj : m_mapObjList)
 	{
-		Math::Vector2 chunkNum = obj->GetChunkNum();
+		Math::Vector2 chunkNum = spObj->GetChunkNum();
 
 		// 自分のチャンクか、追加のチャンク(部屋がまたがるチャンク)のどれかが範囲内か
 		bool inUpdate = _spMapManager->GetChunksUpdate(chunkNum);
 		bool inDraw   = _spMapManager->GetChunksDraw(chunkNum);
-		for (const auto& chunk : obj->GetChunkNumList())
+		for (const auto& chunk : spObj->GetChunkNumList())
 		{
 			if (inUpdate && inDraw) { break; }
 			if (!inUpdate && _spMapManager->GetChunksUpdate(chunk)) { inUpdate = true; }
@@ -198,48 +198,48 @@ void MapObjManager::SetMapObjUpdateList(std::shared_ptr<MapManager> _spMapManage
 
 		if (inUpdate)
 		{
-			m_mapObjUpdateList.push_back(obj);
-			obj->SetInChunk(true);
+			m_mapObjUpdateList.push_back(spObj);
+			spObj->SetInChunk(true);
 		}
 		else
 		{
-			obj->SetInChunk(false);
+			spObj->SetInChunk(false);
 		}
 
 		if (inDraw)
 		{
-			inDrawRangeSet.insert(obj);
+			inDrawRangeSet.insert(spObj);
 		}
 	}
 
 	// 描画範囲内 → 出現させる
 	std::list<std::shared_ptr<MapObjBase>> newDrawList;
-	for (auto& obj : m_mapObjList)
+	for (auto& spObj : m_mapObjList)
 	{
-		if (!inDrawRangeSet.count(obj)) { continue; }
+		if (!inDrawRangeSet.count(spObj)) { continue; }
 
 		if (m_isFirstDraw)
 		{
 			// 生成直後はフェードなしでいきなり表示
-			obj->GetFader().SetVisibleImmediate();
+			spObj->GetFader().SetVisibleImmediate();
 		}
 		else
 		{
 			// 表示中・出現中なら何もしない
-			obj->GetFader().FadeIn();
+			spObj->GetFader().FadeIn();
 		}
-		newDrawList.push_back(obj);
+		newDrawList.push_back(spObj);
 	}
 	m_isFirstDraw = false;
 
 	// 前回描画していて範囲外になったもの → 消失させて、消え終わるまで描画リストに残す
-	for (auto& obj : m_mapObjDrawList)
+	for (auto& spObj : m_mapObjDrawList)
 	{
-		if (inDrawRangeSet.count(obj)) { continue; }
-		if (obj->GetFader().IsHidden()) { continue; }
+		if (inDrawRangeSet.count(spObj)) { continue; }
+		if (spObj->GetFader().IsHidden()) { continue; }
 
-		obj->GetFader().FadeOut();
-		newDrawList.push_back(obj);
+		spObj->GetFader().FadeOut();
+		newDrawList.push_back(spObj);
 	}
 
 	m_mapObjDrawList = std::move(newDrawList);
@@ -253,9 +253,9 @@ void MapObjManager::SetMapObjUpdateList(std::shared_ptr<MapManager> _spMapManage
 // _spCameraBase ... カメラ
 void MapObjManager::ObjSetCamera(std::shared_ptr<CameraBase> _spCameraBase)
 {
-	for (auto& obj : m_mapObjList)
+	for (auto& spObj : m_mapObjList)
 	{
-		obj->SetCamera(_spCameraBase);
+		spObj->SetCamera(_spCameraBase);
 	}
 }
 
@@ -268,13 +268,13 @@ void MapObjManager::MapObjHit(const std::shared_ptr<KdGameObject>& _spObj)
 	const Math::Vector3 objPos = _spObj->GetPos();
 	constexpr float kHitCheckDistSq = 15.0f * 15.0f;
 
-	for (const auto& mapObj : m_mapObjUpdateList)
+	for (const auto& spMapObj : m_mapObjUpdateList)
 	{
-		if (!mapObj) continue;
-		float distSq = Math::Vector3::DistanceSquared(mapObj->GetPos(), objPos);
+		if (!spMapObj) continue;
+		float distSq = Math::Vector3::DistanceSquared(spMapObj->GetPos(), objPos);
 		if (distSq <= kHitCheckDistSq)
 		{
-			_spObj->RegisterHitObject(mapObj);
+			_spObj->RegisterHitObject(spMapObj);
 		}
 	}
 }

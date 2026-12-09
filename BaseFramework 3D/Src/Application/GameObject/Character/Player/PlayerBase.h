@@ -615,5 +615,7 @@ protected:
 	//攻撃で向く相手の位置(ロック中ならその敵、そうでなければエイムアシスト)
 	std::optional<Math::Vector3> GetAttackTargetPos(const std::shared_ptr<WeaponBase>& _spWeapon);
 
+	//被弾のアニメ中で動けないか
+	//戻り値 ... 動けないならtrue
 	bool IsHitLock() const;
 };

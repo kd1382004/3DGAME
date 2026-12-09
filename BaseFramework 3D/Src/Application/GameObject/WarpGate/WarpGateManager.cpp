@@ -43,36 +43,36 @@ void WarpGateManager::PreUpdate()
 //更新
 void WarpGateManager::Update()
 {
-	for (auto warp : m_warpGateList)
+	for (auto spWarp : m_warpGateList)
 	{
-		warp->Update();
+		spWarp->Update();
 	}
 }
 
 //全ワープゲートの音量を今の設定に合わせる(ポーズ中も呼ばれる)
 void WarpGateManager::ApplySoundVolume()
 {
-	for (auto warp : m_warpGateList)
+	for (auto spWarp : m_warpGateList)
 	{
-		warp->ApplySoundVolume();
+		spWarp->ApplySoundVolume();
 	}
 }
 
 //描画前の処理
 void WarpGateManager::PreDraw()
 {
-	for (auto warp : m_warpGateList)
+	for (auto spWarp : m_warpGateList)
 	{
-		warp->PreDraw();
+		spWarp->PreDraw();
 	}
 }
 
 //ライトありの描画
 void WarpGateManager::DrawLit()
 {
-	for (auto warp : m_warpGateList)
+	for (auto spWarp : m_warpGateList)
 	{
-		warp->DrawLit();
+		spWarp->DrawLit();
 	}
 }
 
@@ -109,8 +109,8 @@ void WarpGateManager::WarpGateInit(Math::Vector3 _setNextGatePos, Math::Vector3 
 //ワープゲートを全部消す
 void WarpGateManager::WarpGateReset()
 {
-	for (auto obj : m_warpGateList)
+	for (auto spObj : m_warpGateList)
 	{
-		obj->SetIsExpired(true);
+		spObj->SetIsExpired(true);
 	}
 }

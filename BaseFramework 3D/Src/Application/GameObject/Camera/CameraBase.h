@@ -125,6 +125,9 @@ public:
 	// _power ... 揺らす強さ（揺れ幅。目安は 0.05〜0.3 くらい）
 	void Shake(float _time, float _power);
 
+	//画面を一瞬ズームする(視野角を狭めてから戻す)
+	// _amount ... 狭める角度(度)
+	// _time   ... 戻るまでの時間(秒)
 	void FovPunch(float _amount, float _time);
 
 protected:
@@ -248,6 +251,7 @@ protected:
 	//カメラの揺れの更新
 	void ShakeUpdate();
 
+	//ズームの演出の更新
 	void FovPunchUpdate();
 
 	//ロック中なら、左右の角度を敵の方へ回す

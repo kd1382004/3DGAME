@@ -45,10 +45,10 @@ void BaseScene::PreUpdate()
 	//ポーズメニュー中は止める
 	if (PauseUI::Instance().GetPauseMenuFlg()) { return; }
 
-	for (auto& obj : m_objList)
+	for (auto& spObj : m_objList)
 	{
-		if (m_poseFlg && obj->GetPauseStop()) { continue; }
-		obj->PreUpdate();
+		if (m_poseFlg && spObj->GetPauseStop()) { continue; }
+		spObj->PreUpdate();
 	}
 }
 
@@ -64,18 +64,18 @@ void BaseScene::Update()
 	if (!PauseUI::Instance().GetPauseMenuFlg())
 	{
 		// KdGameObjectを継承した全てのオブジェクトの更新 (ポリモーフィズム)
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
 			if (m_poseFlg)
 			{
-				if (!obj->GetPauseStop())
+				if (!spObj->GetPauseStop())
 				{
-					obj->Update();
+					spObj->Update();
 				}
 			}
 			else
 			{
-				obj->Update();
+				spObj->Update();
 			}
 		}
 	}
@@ -99,12 +99,12 @@ void BaseScene::PostUpdate()
 	//ポーズメニュー中は止める
 	if (PauseUI::Instance().GetPauseMenuFlg()) { return; }
 
-	for (auto& obj : m_objList)
+	for (auto& spObj : m_objList)
 	{
 		//インベントリなどで止まっている間は、止まる設定のオブジェクトは飛ばす(Update と同じ)
-		if (m_poseFlg && obj->GetPauseStop()) { continue; }
+		if (m_poseFlg && spObj->GetPauseStop()) { continue; }
 
-		obj->PostUpdate();
+		spObj->PostUpdate();
 	}
 
 }
@@ -112,9 +112,9 @@ void BaseScene::PostUpdate()
 //全オブジェクトの描画前の処理
 void BaseScene::PreDraw()
 {
-	for (auto& obj : m_objList)
+	for (auto& spObj : m_objList)
 	{
-		obj->PreDraw();
+		spObj->PreDraw();
 	}
 }
 
@@ -140,9 +140,9 @@ void BaseScene::Draw()
 	{
 		KdShaderManager::Instance().m_StandardShader.BeginGenerateDepthMapFromSpotLight(KdShaderManager::Instance().WorkAmbientController().GetSpotLightVP());
 		{
-			for (auto& obj : m_objList)
+			for (auto& spObj : m_objList)
 			{
-				obj->GenerateDepthMapFromLight();
+				spObj->GenerateDepthMapFromLight();
 			}
 		}
 		KdShaderManager::Instance().m_StandardShader.EndGenerateDepthMapFromSpotLight();
@@ -152,9 +152,9 @@ void BaseScene::Draw()
 	// 陰影のないオブジェクト(背景など)はBeginとEndの間にまとめてDrawする
 	KdShaderManager::Instance().m_StandardShader.BeginUnLit();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawUnLit();
+			spObj->DrawUnLit();
 		}
 	}
 	KdShaderManager::Instance().m_StandardShader.EndUnLit();
@@ -163,9 +163,9 @@ void BaseScene::Draw()
 	// 陰影のあるオブジェクト(光源の影響を受けるオブジェクト)はBeginとEndの間にまとめてDrawする
 	KdShaderManager::Instance().m_StandardShader.BeginLit();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawLit();
+			spObj->DrawLit();
 		}
 	}
 	KdShaderManager::Instance().m_StandardShader.EndLit();
@@ -174,9 +174,9 @@ void BaseScene::Draw()
 	// 陰影のないオブジェクト(エフェクトなど)はBeginとEndの間にまとめてDrawする
 	KdShaderManager::Instance().m_StandardShader.BeginUnLit();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawEffect();
+			spObj->DrawEffect();
 		}
 
 
@@ -189,9 +189,9 @@ void BaseScene::Draw()
 	// 光源オブジェクト(自ら光るオブジェクトやエフェクト)はBeginとEndの間にまとめてDrawする
 	KdShaderManager::Instance().m_postProcessShader.BeginBright();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawBright();
+			spObj->DrawBright();
 		}
 	}
 	KdShaderManager::Instance().m_postProcessShader.EndBright();
@@ -204,9 +204,9 @@ void BaseScene::DrawSprite()
 	// 2Dの描画はこの間で行う
 	KdShaderManager::Instance().m_spriteShader.Begin();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawSprite();
+			spObj->DrawSprite();
 		}
 	}
 	KdShaderManager::Instance().m_spriteShader.End();
@@ -222,9 +222,9 @@ void BaseScene::DrawDebug()
 	// デバッグ情報の描画はこの間で行う
 	KdShaderManager::Instance().m_StandardShader.BeginUnLit();
 	{
-		for (auto& obj : m_objList)
+		for (auto& spObj : m_objList)
 		{
-			obj->DrawDebug();
+			spObj->DrawDebug();
 		}
 	}
 	KdShaderManager::Instance().m_StandardShader.EndUnLit();
@@ -386,7 +386,7 @@ std::vector<std::vector<Inventory>> BaseScene::LoadInventoryData(std::string _fi
 
 //JSONから持ち物のリストを読み込む
 // _data ... 読み込んだJSON
-// _key ... 読むリストのキー("consumable"など)
+// _key ... 読むリストのキー("potions"など)
 //戻り値 ... 持ち物のリスト
 std::vector<Inventory> BaseScene::ReadInventoryList(const nlohmann::json& _data, const std::string& _key)
 {
@@ -756,7 +756,7 @@ void BaseScene::RestockShop()
 	nlohmann::json       stock = readJson(m_shopStockFilePath);	// 今の在庫
 
 	//---------- 配列1つ分を再入荷する ----------
-	// _key ... "consumable" / "materials" / "weapons"
+	// _key ... "potions" / "materials" / "weapons"
 	auto restock = [&](const char* _key)
 		{
 			if (!master.contains(_key) || !stock.contains(_key)) { return; }

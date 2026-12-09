@@ -28,26 +28,26 @@ void EffectManager::PreUpdate()
 //更新
 void EffectManager::Update()
 {
-	for (auto effect : m_effectBaseList)
+	for (auto spEffect : m_effectBaseList)
 	{
-		effect->Update();
+		spEffect->Update();
 	}
 }
 
 //エフェクトの描画
 void EffectManager::DrawEffect()
 {
-	for (auto effect : m_effectBaseList)
+	for (auto spEffect : m_effectBaseList)
 	{
-		effect->DrawEffect();
+		spEffect->DrawEffect();
 	}
 }
 
 //2D描画
 void EffectManager::DrawSprite()
 {
-	for (auto effect : m_effectBaseList)
+	for (auto spEffect : m_effectBaseList)
 	{
-		effect->DrawSprite();
+		spEffect->DrawSprite();
 	}
 }

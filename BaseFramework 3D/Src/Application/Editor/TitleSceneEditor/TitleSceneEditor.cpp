@@ -42,20 +42,20 @@ void TitleSceneEditor::ImGui()
 	std::list< std::shared_ptr<KdGameObject>>objeClassTerrains;
 
 
-	for (auto obj : SceneManager::Instance().GetObjList())
+	for (auto spObj : SceneManager::Instance().GetObjList())
 	{
-		switch (obj->GetGameObjectClass())
+		switch (spObj->GetGameObjectClass())
 		{
 		case KdGameObject::GameObjectClass::GameObjectClass_Camera:
-			objeClassCamera.push_back(obj);
+			objeClassCamera.push_back(spObj);
 			break;
 
 		case  KdGameObject::GameObjectClass::GameObjectClass_Button:
-			objeClassButton.push_back(obj);
+			objeClassButton.push_back(spObj);
 			break;
 
 		case KdGameObject::GameObjectClass::GameObjectClass_Terrains:
-			objeClassTerrains.push_back(obj);
+			objeClassTerrains.push_back(spObj);
 			break;
 		default:
 			break;
@@ -114,13 +114,13 @@ void TitleSceneEditor::CameraImGUI(std::list<std::shared_ptr<KdGameObject>>_obj)
 		ImGui::Text(U8("カメラクラスの量 : %d"), _obj.size());
 
 		int i = 0;
-		for (auto obj : _obj)
+		for (auto spObj : _obj)
 		{
 
-			std::string titleBar = obj->GetImGUIName() + std::to_string(i);
+			std::string titleBar = spObj->GetImGUIName() + std::to_string(i);
 			if (ImGui::TreeNode((void*)(intptr_t)i, U8("%s"), titleBar.c_str()))
 			{
-				obj->ImGUI();
+				spObj->ImGUI();
 
 				ImGui::TreePop();
 			}
@@ -153,12 +153,12 @@ void TitleSceneEditor::ButtonImGUI(std::list<std::shared_ptr<KdGameObject>> _obj
 
 
 		int i = 0;
-		for (auto obj : _obj)
+		for (auto spObj : _obj)
 		{
-			std::string titleBar = obj->GetImGUIName() + std::to_string(i);
+			std::string titleBar = spObj->GetImGUIName() + std::to_string(i);
 			if (ImGui::TreeNode((void*)(intptr_t)i, U8("%s"), titleBar.c_str()))
 			{
-				obj->ImGUI();
+				spObj->ImGUI();
 
 				ImGui::TreePop();
 			}
@@ -191,12 +191,12 @@ void TitleSceneEditor::TerrainsImGUI(std::list<std::shared_ptr<KdGameObject>> _o
 
 
 		int i = 0;
-		for (auto obj : _obj)
+		for (auto spObj : _obj)
 		{
-			std::string titleBar = obj->GetImGUIName() + std::to_string(i);
+			std::string titleBar = spObj->GetImGUIName() + std::to_string(i);
 			if (ImGui::TreeNode((void*)(intptr_t)i, U8("%s"), titleBar.c_str()))
 			{
-				obj->ImGUI();
+				spObj->ImGUI();
 
 				ImGui::TreePop();
 			}

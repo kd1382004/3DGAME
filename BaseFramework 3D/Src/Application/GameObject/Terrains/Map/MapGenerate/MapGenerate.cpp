@@ -626,17 +626,17 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 				bool torchFlg = true;
 
 				// 部屋の床の壁は部屋リストへ、それ以外(通路・坂)は今まで通りチャンクへ
-				auto pushWall = [&](int _cx, int _cy, const std::shared_ptr<MapBase>& _sp)
+				auto pushWall = [&](int _cx, int _cy, const std::shared_ptr<MapBase>& _spMap)
 					{
-						if (!_sp) { return; }
+						if (!_spMap) { return; }
 						if (map[y][x].m_tileType == TileType::Room &&
 							rID >= 0 && rID < static_cast<int>(roomWallList.size()))
 						{
-							roomWallList[rID].push_back(_sp);
+							roomWallList[rID].push_back(_spMap);
 						}
 						else
 						{
-							m_chunks[_cy][_cx].push_back(_sp);
+							m_chunks[_cy][_cx].push_back(_spMap);
 						}
 					};
 
@@ -754,9 +754,9 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 			{
 				dst.push_back(floor.m_spMap);
 			}
-			for (const auto& wall : roomWallList[i])
+			for (const auto& spWall : roomWallList[i])
 			{
-				dst.push_back(wall);
+				dst.push_back(spWall);
 			}
 		}
 

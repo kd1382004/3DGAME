@@ -96,9 +96,9 @@ inline int GetJsonConsumableID(const nlohmann::json& _item)
 }
 
 //JSONのアイテム1件から番号を返す
-//"consumable" の配列だけ名前で探し、それ以外(素材・武器)は今まで通り "id" を使う
+//"potions" の配列だけ名前で探し、それ以外(素材・武器)は今まで通り "id" を使う
 // _item ... JSONの1件
-// _key ... その1件が入っていた配列の名前("consumable" / "materials" など)
+// _key ... その1件が入っていた配列の名前("potions" / "materials" など)
 //戻り値 ... 番号(使えなければ -1)
 inline int GetJsonItemID(const nlohmann::json& _item, const std::string& _key)
 {

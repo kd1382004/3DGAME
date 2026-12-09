@@ -40,7 +40,7 @@ private:
 	// 商品の種類(JSONのキー)
 	struct Category
 	{
-		const char* m_key = nullptr;		// "consumable" / "materials" / "weapons"
+		const char* m_key = nullptr;		// "potions" / "materials" / "weapons"
 		const char* m_label = nullptr;		// タブに出す名前
 	};
 
@@ -70,12 +70,12 @@ private:
 	//---- 取得 ----
 
 	// 商品のアイコン・名前画像のパス
-	// _key ... 商品の種類のキー("consumable"など)
+	// _key ... 商品の種類のキー("potions"など)
 	// _name ... 商品の名前(画像のフォルダ名)
 	std::string GetIconPath(const std::string& _key, const std::string& _name) const;
 
 	//商品の名前画像のパス
-	// _key ... 商品の種類のキー("consumable"など)
+	// _key ... 商品の種類のキー("potions"など)
 	// _name ... 商品の名前(画像のフォルダ名)
 	//戻り値 ... 名前画像のパス
 	std::string GetNamePath(const std::string& _key, const std::string& _name) const;

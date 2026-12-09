@@ -152,7 +152,7 @@ protected:
 
 	//JSONから持ち物のリストを読み込む
 	// _data ... 読み込んだJSON
-	// _key ... 読むリストのキー("consumable"など)
+	// _key ... 読むリストのキー("potions"など)
 	//戻り値 ... 持ち物のリスト
 	std::vector<Inventory> ReadInventoryList(const nlohmann::json& _data, const std::string& _key);
 

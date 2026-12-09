@@ -89,11 +89,11 @@ void UIMapManager::DrawSprite()
 		m_spUIMap_Map->DrawSprite();
 	}
 
-	for (auto mapTreasureChest : m_UIMap_TreasureChest)
+	for (auto spMapTreasureChest : m_UIMap_TreasureChest)
 	{
-		if (mapTreasureChest)
+		if (spMapTreasureChest)
 		{
-			mapTreasureChest->DrawSprite();
+			spMapTreasureChest->DrawSprite();
 		}
 	}
 
