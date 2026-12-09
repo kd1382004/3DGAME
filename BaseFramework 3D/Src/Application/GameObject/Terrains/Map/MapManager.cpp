@@ -2,30 +2,27 @@
 #include "MapManager.h"									//マップの管理・経路探索
 
 //---- カメラ ----
-#include "../../Camera/CameraBase.h"					//カメラの基底クラス
+#include"../../Camera/CameraBase.h"					//カメラの基底クラス
 
 //---- プレイヤー ----
-#include "../../Character/Player/PlayerBase.h"			//プレイヤー
+#include"../../Character/Player/PlayerBase.h"			//プレイヤー
 
 //---- 敵 ----
-#include "../../Character/Enemy/EnemyBase.h"			//敵の基底クラス
-#include "../../Character/Enemy/EnemyManager.h"			//敵の管理
+#include"../../Character/Enemy/EnemyBase.h"			//敵の基底クラス
+#include"../../Character/Enemy/EnemyManager.h"			//敵の管理
 
 //---- マップ ----
-#include "MapBase.h"									//マップ部品の基底クラス
-#include "MapGenerate/MapGenerate.h"					//ダンジョンのマップ生成
+#include"MapBase.h"									//マップ部品の基底クラス
+#include"MapGenerate/MapGenerate.h"					//ダンジョンのマップ生成
 
 //---- マップオブジェクト ----
 #include"../MapObj/TreasureChest/TreasureChest.h"		//宝箱
 #include"../MapObj/MapObjManager.h"						//マップオブジェクトの管理
 
 //---- UI ----
-#include "../../UI/UIManager.h"							//UIの管理
-#include "../../UI/UIMap/UIMapManager.h"				//ミニマップの管理
-#include "../../UI/UIMap/UIMap_Map/UIMap_Map.h"			//ミニマップの地形
-
-//---- 標準ライブラリ ----
-#include <queue>										//キュー(std::queue)
+#include"../../UI/UIManager.h"							//UIの管理
+#include"../../UI/UIMap/UIMapManager.h"				//ミニマップの管理
+#include"../../UI/UIMap/UIMap_Map/UIMap_Map.h"			//ミニマップの地形
 
 namespace
 {
@@ -52,6 +49,24 @@ struct PathQueueItem
 		return m_fCost > _other.m_fCost;
 	}
 };
+
+//=============================================
+// マップの種類
+//=============================================
+
+//マップの種類の名前(フォルダ名・画像名に使う)
+//★マップを増やしたら、ここに case を1行足すだけ
+const char* GetMapTypeName(MapType _type)
+{
+	switch (_type)
+	{
+	case MapType_Dungeon: return "Dungeon";
+	case MapType_Factory: return "Factory";
+	case MapType_Volcano: return "Volcano";
+	case MapType_Mausoleum: return "Mausoleum";
+	default:              return nullptr;	//名前を付け忘れている
+	}
+}
 
 //=============================================
 // 基本の処理

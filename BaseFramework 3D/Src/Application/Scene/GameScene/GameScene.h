@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include"../BaseScene/BaseScene.h"
-#include"../SceneManager.h"
+#include"../BaseScene/BaseScene.h"		//シーンの基底クラス
+#include"../SceneManager.h"		//シーンの管理
 
 
 class CharacterBase;
@@ -132,8 +132,6 @@ private:
 
 	//---- メンバ変数 ----
 
-	//ステータスを持つキャラクターのリスト
-	std::list<std::shared_ptr<CharacterBase>>m_spCharacterStatus;
 
 	//マップの管理
 	std::shared_ptr<MapManager>m_spMapManager;

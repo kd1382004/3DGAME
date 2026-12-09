@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../SceneManager.h"
+#include"../SceneManager.h"		//シーンの管理
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 struct Inventory;

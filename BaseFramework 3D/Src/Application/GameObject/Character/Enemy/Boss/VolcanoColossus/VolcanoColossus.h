@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../Titan/Titan.h"
+#include"../Titan/Titan.h"		//ボス(タイタン・工場)
 
 //ボス(火山の巨神・火山帯)
 //黒曜石の鎧と両肩の火口を持つ巨神。動き・攻撃・ステータスはタイタンと同じ

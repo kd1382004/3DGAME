@@ -5,11 +5,6 @@
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 
-namespace
-{
-	//ImGuiの入力で1回に増える量
-	constexpr float kInputStep = 0.1f;
-}
 
 //=============================================
 // 基本の処理
@@ -105,68 +100,6 @@ void ButtonBase::KeyChosen(bool _choseFlg)
 //=============================================
 // 基本の処理
 //=============================================
-
-//位置・大きさを変えるImGui
-void ButtonBase::ImGUI()
-{
-
-	if (ImGui::TreeNode(U8("座標")))
-	{
-		ImGui::InputFloat(U8("X座標"), &m_pos.x, kInputStep, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("Y座標"), &m_pos.y, kInputStep, 1.0f, "%.2f");
-		ImGui::TreePop();
-	}
-
-	if (ImGui::TreeNode(U8("サイズ")))
-	{
-		ImGui::InputFloat(U8("デフォルト状態"), &m_defScale, kInputStep, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("選択"), &m_hitScale, kInputStep, 1.0f, "%.2f");
-
-
-		ImGui::Checkbox(U8("選択状態"), &m_choseFlg);
-
-		if (m_choseFlg)
-		{
-			m_scale = m_defScale * m_hitScale;
-		}
-		else
-		{
-			m_scale = m_defScale;
-		}
-
-
-		ImGui::TreePop();
-	}
-
-	if (ImGui::Button(U8("読み込み")))
-	{
-
-
-
-		std::ifstream ifs(m_filePath);
-		nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-		m_pos.x = data["pos"]["x"];
-		m_pos.y = data["pos"]["y"];
-
-		m_defScale = data["size"]["m_defScale"];
-		m_hitScale = data["size"]["m_hitScale"];
-	}
-
-
-	if (ImGui::Button(U8("保存")))
-	{
-		nlohmann::json data;
-
-		data["pos"]["x"] = m_pos.x;
-		data["pos"]["y"] = m_pos.y;
-		data["size"]["m_defScale"] = m_defScale;
-		data["size"]["m_hitScale"] = m_hitScale;
-
-		std::ofstream ofs(m_filePath);
-		ofs << data.dump(4);   // 4 = インデント幅（整形）
-	}
-}
 
 //=============================================
 // その他の処理

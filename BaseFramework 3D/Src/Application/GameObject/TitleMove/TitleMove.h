@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../Character/CharacterBase.h"
+#include"../Character/CharacterBase.h"		//キャラクターの基底クラス
 class MapManager;
 
 struct Node; // ノード構造体の前方宣言を追加

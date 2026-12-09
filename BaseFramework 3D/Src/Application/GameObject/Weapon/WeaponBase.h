@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"ComboStep/ComboStep.h"
+#include"ComboStep/ComboStep.h"		//ファイル1つ分の中身
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 
@@ -131,18 +131,7 @@ public:
 
 	// 前提ノードが解放済みか（前提なし(-1)なら true）
 	// _type ... 強化の種類
-	bool IsPreconditionCleared(int _type) const
-	{
-		if (!IsValidType(_type)) { return false; }
-
-		const int pre = m_weaponsStrengtheningInfo[_type].m_preconditionNodeID;
-		if (pre < 0) { return true; }
-
-		const int preIndex = FindIndexByNodeID(pre);
-		if (preIndex < 0) { return false; } // 参照先がない＝データのミス
-
-		return m_weaponsStrengtheningInfo[preIndex].m_lv > 0;
-	}
+	bool IsPreconditionCleared(int _type) const;
 
 	//強化レベルを返す
 	// _type ... 強化の種類
@@ -164,18 +153,7 @@ public:
 
 	// 強化できるか（前提ノード・最大レベル・アイテム数をまとめて判定）
 	// _type ... 強化の種類
-	bool IsWeaponsStrengtheningPossible(int _type)
-	{
-		if (!IsValidType(_type)) { return false; }
-
-		WeaponsStrengtheningInfo& info = m_weaponsStrengtheningInfo[_type];
-		info.m_strengtheningFlg =
-			IsPreconditionCleared(_type) &&
-			info.m_lv < info.m_lvMax &&
-			info.m_strengtheningItemNum >= info.m_nextLvNum;
-
-		return info.m_strengtheningFlg;
-	}
+	bool IsWeaponsStrengtheningPossible(int _type);
 
 	//強化レベルが最大か
 	// _type ... 強化の種類
@@ -219,16 +197,7 @@ public:
 
 	//強化情報の一覧を返す
 	//戻り値 ... 強化情報の一覧
-	const std::vector<WeaponsStrengtheningInfo> GetWeaponsStrengtheningInfoList()
-	{
-		std::vector<WeaponsStrengtheningInfo> list;
-		for (int i = 0; i < WeaponsStrengtheningSize; ++i)
-		{
-			list.push_back(m_weaponsStrengtheningInfo[i]);
-		}
-
-		return list;
-	}
+	const std::vector<WeaponsStrengtheningInfo> GetWeaponsStrengtheningInfoList();
 
 	// 段の倍率（コンボ中でなければ 1 倍）
 	float GetComboDamageRate() const { return m_hasComboStep ? m_comboStepNow.m_damageRate : 1.0f; }
@@ -324,17 +293,7 @@ public:
 	//武器の強化ができたかどうか
 	// _type ... 強化の種類
 	// _lv ... 上げるレベル
-	bool AddWeaponsStrengtheningInfo(int _type, int _lv = 1)
-	{
-		if (!IsWeaponsStrengtheningPossible(_type)) { return false; }
-
-		WeaponsStrengtheningInfo& info = m_weaponsStrengtheningInfo[_type];
-		info.m_lv += _lv;
-		info.m_strengtheningItemNum -= info.m_nextLvNum;
-		GetRequiredItemNum(_type);
-
-		return true;
-	}
+	bool AddWeaponsStrengtheningInfo(int _type, int _lv = 1);
 
 	//強化アイテムの所持数をセットして、強化できるか更新する
 	// _type ... 強化の種類
@@ -348,20 +307,7 @@ public:
 
 	// 種類の順（kStrengtheningKeys の順）で受け取る。並べ替えはしない
 	// _weaponsStrengtheningInfo ... 強化情報の一覧
-	void SetWeaponsStrengtheningInfo(std::vector<WeaponsStrengtheningInfo> _weaponsStrengtheningInfo)
-	{
-		for (int i = 0; i < WeaponsStrengtheningSize; ++i)
-		{
-			if (i < _weaponsStrengtheningInfo.size())
-			{
-				m_weaponsStrengtheningInfo[i] = _weaponsStrengtheningInfo[i];
-			}
-			else
-			{
-				m_weaponsStrengtheningInfo[i] = WeaponsStrengtheningInfo();
-			}
-		}
-	}
+	void SetWeaponsStrengtheningInfo(std::vector<WeaponsStrengtheningInfo> _weaponsStrengtheningInfo);
 
 	//今のアニメーションの進み具合をセット
 	// _percent ... 進み具合(0〜1)
@@ -371,26 +317,7 @@ public:
 
 	// 段が始まったときに呼ぶ。ダメージ・ノックバック・ヒットストップ・当たり判定と軌跡のタイミングに使う
 	// _step ... 始まった段
-	void SetComboStep(const ComboStep& _step)
-	{
-		// コンボ以外の攻撃のための軌跡の値を、最初の1回だけ覚えておく
-		if (!m_hasComboStep)
-		{
-			m_defaultPolyStart = m_animePercentPolyStart;
-			m_defaultPolyEnd = m_animePercentPolyEnd;
-		}
-
-		m_hasComboStep = true;
-		m_comboStepNow = _step;
-
-		// 軌跡のタイミングを段の値にする
-		m_animePercentPolyStart = _step.m_trailStart;
-		m_animePercentPolyEnd = _step.m_trailEnd;
-		m_tPolyFlg = false;
-
-		// 前の段の進行度が残っていると、一瞬だけ判定が出るので 0 に戻す
-		m_animePercentNow = 0.0f;
-	}
+	void SetComboStep(const ComboStep& _step);
 
 	//持ち主のキャラをセット
 	// _spParentChara ... 持ち主
@@ -419,14 +346,7 @@ public:
 
 	// MyNodeID から配列index（=種類）を探す。見つからなければ -1
 	// _nodeID ... ノードID
-	int FindIndexByNodeID(int _nodeID) const
-	{
-		for (int i = 0; i < WeaponsStrengtheningSize; ++i)
-		{
-			if (m_weaponsStrengtheningInfo[i].m_myNodeID == _nodeID) { return i; }
-		}
-		return -1;
-	}
+	int FindIndexByNodeID(int _nodeID) const;
 
 	// コンボが終わった・キャンセルされたときに呼ぶ（コンボ以外の攻撃は今までどおりに戻る）
 	void ClearComboStep()
@@ -445,28 +365,7 @@ public:
 	// ・とどめを刺した一撃は 1.8 倍
 	// _chargeLV ... チャージの段階（0 = ためていない）
 	// _isKill ... この一撃で敵を倒したか
-	float CalcHitStopTime(int _chargeLV, bool _isKill) const
-	{
-		float time = GetComboHitStopTime(0.03f);
-
-		// チャージ攻撃
-		time += _chargeLV * 0.05f;
-
-		// コンボの最後の段（次の段の受付がない段 = acceptStart が 9.9 のまま）
-		if (m_hasComboStep && m_comboStepNow.m_acceptStart >= 9.0f)
-		{
-			time *= 1.6f;
-		}
-
-		// とどめの一撃
-		if (_isKill)
-		{
-			time *= 1.8f;
-		}
-
-		// 長すぎると操作が重く感じるので上限
-		return std::min(time, 0.3f);
-	}
+	float CalcHitStopTime(int _chargeLV, bool _isKill) const;
 
 	// _path のコンボファイルを読んで m_comboList に入れる。失敗したら false（今のコンボはそのまま）
 	bool LoadCombo(const std::string& _path);

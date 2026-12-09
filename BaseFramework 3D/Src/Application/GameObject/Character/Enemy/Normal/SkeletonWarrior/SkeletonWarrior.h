@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../ScrapBot/ScrapBot.h"
+#include"../ScrapBot/ScrapBot.h"		//敵(スクラップボット・工場)
 
 //敵(骸骨兵・黄昏の霊廟)
 //錆びた剣と盾、鉄兜を身に着けた骸骨の兵士。動き・攻撃はスクラップボットと同じ。ステータスは専用のファイル(最初はスクラップボットと同じ値)

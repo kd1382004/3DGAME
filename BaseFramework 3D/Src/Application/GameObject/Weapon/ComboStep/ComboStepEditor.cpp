@@ -4,6 +4,7 @@
 //---- 武器 ----
 #include"ComboStepSaveLoad.h"		//コンボの保存・読み込み
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 namespace
 {

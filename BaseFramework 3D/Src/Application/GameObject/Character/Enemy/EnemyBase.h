@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include"../CharacterBase.h"
-#include"../../Weapon/ComboStep/ComboStep.h"
+#include"../CharacterBase.h"		//キャラクターの基底クラス
+#include"../../Weapon/ComboStep/ComboStep.h"		//ファイル1つ分の中身
 class PlayerBase;
 class MapManager;
 class GameScene;

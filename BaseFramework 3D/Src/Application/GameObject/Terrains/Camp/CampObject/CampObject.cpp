@@ -1,5 +1,5 @@
 ﻿//---- 自分のヘッダー ----
-#include"CampObject.h"								//キャンプの置物
+#include "CampObject.h"								//キャンプの置物
 
 //---- キャンプ ----
 #include"../CampLayoutData/CampLayoutData.h"		//キャンプの配置データ

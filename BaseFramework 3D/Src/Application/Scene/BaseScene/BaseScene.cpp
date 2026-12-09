@@ -15,7 +15,7 @@
 
 //---- 便利機能 ----
 #include"../../Info/FadeDraw/FadeDraw.h"											//画面フェードの描画
-#include"../../GameObject/UI/PauseUI/PauseUI.h"
+#include"../../GameObject/UI/PauseUI/PauseUI.h"		//ポーズメニュー
 //=============================================
 // 基本の処理
 //=============================================

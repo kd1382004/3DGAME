@@ -9,6 +9,10 @@
 
 namespace
 {
+	//数字を出す位置のランダムの幅(横・奥)
+	constexpr float kRandPosXZ = 0.3f;
+	//数字を出す位置のランダムの幅(高さ)
+	constexpr float kRandPosY = 0.2f;
 	//動きをだんだん遅くするときの乗数
 	constexpr float kEaseOutPower = 3.0f;
 	//会心の数字の大きさの倍率
@@ -163,5 +167,34 @@ void HitDamage::DrawSprite()
 
 		//---------- 本体 ----------
 		NumDraw::GetInstance().Draw(damage.m_damage, CAligned, pos, color, size);
+	}
+}
+
+//=============================================
+// 設定
+//=============================================
+
+//ダメージ数字を出す
+// _damage ... ダメージ量
+// _3DPos ... 出す位置(ワールド)
+// _type ... 数字の種類
+void HitDamage::SetDamage(int _damage, Math::Vector3 _3DPos, HitDamageType _type)
+{
+	// 当たった位置から少しだけずらす（連続で当てても数字が重ならないように）
+	float randX = KdRandom::GetFloat(-kRandPosXZ, kRandPosXZ);
+	float randY = KdRandom::GetFloat(-kRandPosY, kRandPosY);
+	float randZ = KdRandom::GetFloat(-kRandPosXZ, kRandPosXZ);
+	_3DPos += { randX, randY, randZ };
+
+	HitDamageDrawInfo damageInfo;
+	damageInfo.m_3DPos = _3DPos;
+	damageInfo.m_damage = _damage;
+	damageInfo.m_type = _type;
+	m_hitDamageList.push_back(damageInfo);
+
+
+	if (m_hitDamageList.size() >= m_maxNum)
+	{
+		m_hitDamageList.erase(m_hitDamageList.begin());
 	}
 }

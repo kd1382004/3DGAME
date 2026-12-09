@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../EffectBase.h"
+#include"../EffectBase.h"		//エフェクトの基底クラス
 //被ダメージ時の画面演出
 class DamageOverlay:public EffectBase
 {

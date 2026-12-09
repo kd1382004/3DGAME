@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include"../CharacterBase.h"
-#include"../../Weapon/ComboStep/ComboStep.h"
+#include"../CharacterBase.h"		//キャラクターの基底クラス
+#include"../../Weapon/ComboStep/ComboStep.h"		//ファイル1つ分の中身
 #include"LockOn/LockOnController.h"		//ロックオン
 
 class CameraBase;
@@ -199,14 +199,7 @@ public:
 
 	//敵に見つかっているかをセット
 	// _flg ... 見つかっているか
-	void SetIsDetectedByEnemy(bool _flg)
-	{
-		m_isDetectedByEnemy = _flg;
-		if (_flg)
-		{
-			m_isDetectedByEnemyNum++;
-		}
-	}
+	void SetIsDetectedByEnemy(bool _flg);
 
 	//エフェクトマネージャー
 	// _spEffectManager ... エフェクトマネージャー

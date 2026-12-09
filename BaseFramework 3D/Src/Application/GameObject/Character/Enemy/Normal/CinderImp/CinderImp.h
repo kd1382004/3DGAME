@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../ScrapBot/ScrapBot.h"
+#include"../ScrapBot/ScrapBot.h"		//敵(スクラップボット・工場)
 
 //敵(燼鬼・火山帯)
 //冷えた溶岩の体に黒曜石の角と爪を持つ小鬼。動き・攻撃はスクラップボットと同じ。ステータスは専用のファイル(最初はスクラップボットと同じ値)

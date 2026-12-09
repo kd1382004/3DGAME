@@ -1,5 +1,5 @@
 ﻿//---- 自分のヘッダー ----
-#include"MouseInfo.h"				//マウス入力
+#include "MouseInfo.h"				//マウス入力
 
 //---- アプリケーション ----
 #include"../../main.h"				//アプリケーション本体(ウィンドウ・FPS管理)

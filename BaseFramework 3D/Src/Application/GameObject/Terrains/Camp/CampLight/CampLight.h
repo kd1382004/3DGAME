@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../CampLayoutData/CampLayoutData.h"
+#include"../CampLayoutData/CampLayoutData.h"		//キャンプの配置データ
 
 //準備シーン(キャンプ)に置くポイントライト
 class CampLight : public KdGameObject

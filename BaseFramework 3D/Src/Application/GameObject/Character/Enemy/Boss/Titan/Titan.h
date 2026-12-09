@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../../EnemyBase.h"
+#include"../../EnemyBase.h"		//敵の基底クラス
 
 //ボス(タイタン)。工場マップのジャイアント枠。巨大なロボット
 class Titan :public EnemyBase

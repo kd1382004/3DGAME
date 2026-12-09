@@ -1,5 +1,5 @@
 ﻿//---- 自分のヘッダー ----
-#include"TreasureChestTableEditor.h"					//宝箱のドロップテーブル編集エディター
+#include "TreasureChestTableEditor.h"					//宝箱のドロップテーブル編集エディター
 
 //---- マップオブジェクト ----
 #include"../../GameObject/Terrains/MapObj/TreasureChest/LootTableManager/LootTableManager.h"		//宝箱のドロップテーブル管理

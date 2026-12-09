@@ -113,7 +113,7 @@ public:
 	//今のシーンのデバッグ描画
 	void DrawDebug();
 
-	//追加
+	//デバッグ用のImGuiの表示(フォグ・環境光と、今のシーンのImGui)
 	void ImGUI();
 
 	//---- 取得 ----

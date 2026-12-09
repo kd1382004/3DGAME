@@ -1,8 +1,7 @@
 ﻿#pragma once
-#include"ComboStep.h"
-#include"ComboStepValidator.h"
-#include"ComboPreviewObject.h"
-#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"ComboStep.h"		//ファイル1つ分の中身
+#include"ComboStepValidator.h"		//コンボデータのチェック
+#include"ComboPreviewObject.h"		//コンボエディターのプレビュー用モデル
 
 //コンボ編集エディター
 class ComboStepEditor

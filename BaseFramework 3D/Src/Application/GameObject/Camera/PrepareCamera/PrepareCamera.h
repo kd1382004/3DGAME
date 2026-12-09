@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include"../CameraBase.h"
-#include"../../Terrains/Camp/CampLayoutData/CampLayoutData.h"
+#include"../CameraBase.h"		//カメラの基底クラス
+#include"../../Terrains/Camp/CampLayoutData/CampLayoutData.h"		//キャンプの配置データ
 
 //////////////////////////////////////////////////////////////
 // 準備画面のカメラ

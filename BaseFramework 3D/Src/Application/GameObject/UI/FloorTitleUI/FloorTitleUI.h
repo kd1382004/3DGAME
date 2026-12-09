@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 //階が変わったときに画面を暗くして「マップ名」と「○階層」を出すUI
 class FloorTitleUI :public UIBase

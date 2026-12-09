@@ -149,8 +149,6 @@ public:
 	//ライトありの描画
 	void DrawLit()		override;
 
-	//ステータスを編集するImGui
-	void ImGUI()override;
 
 	//---- 取得 ----
 
@@ -394,11 +392,7 @@ protected:
 	//角度
 	float m_angle = 0;
 
-	//ステータスエディタを開いているか
-	bool m_statusEditorFlg = false;
 
-	//ステータスエディタに出す名前
-	std::string m_statusEditorName = "キャラクター";
 
 	//地面と当たってるか
 	bool m_groundHit = false;

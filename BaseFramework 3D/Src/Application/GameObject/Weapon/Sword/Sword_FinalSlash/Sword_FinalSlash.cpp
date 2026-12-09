@@ -7,9 +7,6 @@
 //---- キャラクター ----
 #include"../../../Character/CharacterBase.h"			//キャラクターの基底クラス
 
-//---- 便利機能 ----
-#include"../../../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
-
 namespace
 {
 	//溜めの音の大きさの割合

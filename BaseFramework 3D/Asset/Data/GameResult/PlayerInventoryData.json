@@ -1,23 +1,23 @@
 {
-    "money": 835,
+    "money": 445,
     "potions": [
         {
             "ItemBarFlg": true,
             "id": 0,
             "name": "InstantHealPotion",
-            "num": 3
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 1,
             "name": "AttackBoostPotion",
-            "num": 1
+            "num": 3
         },
         {
             "ItemBarFlg": true,
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "num": 3
+            "num": 0
         },
         {
             "ItemBarFlg": false,
@@ -42,7 +42,7 @@
         {
             "id": 0,
             "name": "WeaponStrengthening_Crystal1",
-            "num": 2
+            "num": 7
         },
         {
             "id": 1,

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../PressBot/PressBot.h"
+#include"../PressBot/PressBot.h"		//敵(プレスボット・工場)
 
 //敵(骨の巨躯・黄昏の霊廟)
 //無数の骨が寄り集まった獣の頭の巨躯。動き・攻撃はプレスボットと同じ。ステータスは専用のファイル(最初はプレスボットと同じ値)

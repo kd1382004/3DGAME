@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 //次の階へ進むゲージ
 class NextFloorGaugeUI :public UIBase

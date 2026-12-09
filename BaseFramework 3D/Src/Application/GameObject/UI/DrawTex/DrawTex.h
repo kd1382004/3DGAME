@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 //画像を1枚描くUI
 class DrawTex :public UIBase

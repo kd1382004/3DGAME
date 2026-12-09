@@ -2,7 +2,7 @@
 #include "GameButton.h"								//ゲームシーンへ進むボタン
 
 //---- シーン ----
-#include "../../../Scene/SceneManager.h"			//シーンの管理
+#include"../../../Scene/SceneManager.h"			//シーンの管理
 
 //---- 便利機能 ----
 #include"../../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態

@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../../EnemyAmbush/EnemyAmbush.h"
+#include"../../EnemyAmbush/EnemyAmbush.h"		//敵の待ち伏せ出現
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //敵(スクラップボット)。工場マップのゴブリン枠。小さくてすばしっこいロボット

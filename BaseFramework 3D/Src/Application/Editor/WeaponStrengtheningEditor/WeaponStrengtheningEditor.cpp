@@ -1,11 +1,10 @@
 ﻿//---- 自分のヘッダー ----
-#include"WeaponStrengtheningEditor.h"		//武器強化データ編集エディター
+#include "WeaponStrengtheningEditor.h"		//武器強化データ編集エディター
 
 //---- 武器 ----
 #include"../../GameObject/Weapon/WeaponBase.h"					//武器の基底クラス kStrengtheningKeys / WeaponsStrengtheningSiz
 
 //---- 標準ライブラリ ----
-#include<map>								//連想配列(std::map)
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace

@@ -12,7 +12,6 @@
 //---- 標準ライブラリ ----
 #include <ctime>										//時刻
 #include <cstdlib>										//乱数・数値変換など
-#include <string>										//文字列
 #include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace

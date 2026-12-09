@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../ButtonBase.h"
+#include"../ButtonBase.h"		//ボタンの基底クラス
 
 //ゲームシーンへ進むボタン
 class GameButton:public  ButtonBase

@@ -2,8 +2,6 @@
 #include "NumDraw.h"		//数字の画像描画
 
 //---- 標準ライブラリ ----
-#include <string>			//文字列
-#include <vector>			//可変長配列(std::vector)
 #include <cmath>			//数学関数
 
 //数字を画像で描く

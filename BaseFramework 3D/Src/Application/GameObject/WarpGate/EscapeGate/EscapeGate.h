@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../WarpGateBase.h"
+#include"../WarpGateBase.h"		//ワープゲートの基底クラス
 
 //脱出ゲート
 class EscapeGate:public WarpGateBase

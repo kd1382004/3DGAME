@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 class ItemTexInfo;
 class PlayerBase;

@@ -9,7 +9,6 @@
 #include"CampObject/CampObject.h"									//キャンプの置物
 
 //---- 便利機能 ----
-#include"../../../Info/DeltaTime/DeltaTime.h"						//デルタタイム
 #include"../../../Info/FadeDraw/FadeDraw.h"							//画面フェードの描画
 #include"../../../Info/SE/SEPlayer.h"								//効果音
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数

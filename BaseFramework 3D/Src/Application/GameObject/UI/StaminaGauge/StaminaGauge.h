@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 //スタミナゲージ
 class StaminaGauge :public UIBase

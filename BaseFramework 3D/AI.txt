@@ -51,3 +51,12 @@ PotionTexInfo → ItemTexInfo（消費アイテム・武器強化・素材の画
   1つのファイルでしか使わない定数は、その .cpp の先頭の namespace { } に constexpr で書く（.h には書かない）
   2つ以上のファイルで使う定数は Info/Constant/Constant.h にまとめる（Asset のパスは Info/AssetPath/AssetPath.h）
   .h の中の関数（インライン関数）や配列の大きさで使う定数は、今までどおり .h に置く
+
+ImGui の置き場所
+  デバッグ用の ImGui の関数（ImGUI / DebugImGUI など）は、クラスごとに 〇〇_ImGUI.cpp に分けて書く（宣言は今までどおり 〇〇.h）
+  そのファイルでしか使わない定数は、〇〇_ImGUI.cpp の先頭の namespace { } に書く
+
+インクルードと実装の置き場所
+  自分のヘッダーは #include "〇〇.h"、それ以外は #include"〇〇.h" と書き、後ろに //説明 を付ける
+  ヘッダーでポインタ(shared_ptr / weak_ptr / * / &)としてしか使わないクラスは、#include せずに前方宣言(class 〇〇;)にする
+  5行以上ある関数の中身は .h に書かずに .cpp に書く（.h には宣言だけ）

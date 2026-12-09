@@ -1,7 +1,7 @@
 ﻿#pragma once
-#include"../../UIBase.h"
+#include"../../UIBase.h"		//UIの基底クラス
+struct DisplayFloorInfo;
 
-#include"../../../../Scene/SceneManager.h"
 class ResultDisplay_Score;
 class ResultDisplayBase;
 class ResultDisplay_ConsumableInventory;

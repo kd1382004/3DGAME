@@ -1,5 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "EffectManager.h"		//エフェクトの管理
+#include"EffectBase.h"		//エフェクトの基底クラス
 
 //初期化
 void EffectManager::Init()

@@ -632,6 +632,19 @@ const std::shared_ptr<KdTexture>& ShopDisplay::GetStackTex(int _index, ItemTex _
 		: m_spConsumableTex[_index][static_cast<int>(_tex)];
 }
 
+//持っている消費アイテムの合計を返す
+//戻り値 ... 消費アイテムの合計
+int ShopDisplay::GetConsumableTotal() const
+{
+	//全種類の消費アイテムの数を足す
+	int total = 0;
+	for (int i = 0; i < ConsumableTypeMax; i++)
+	{
+		total += m_consumableHave[i];
+	}
+	return total;
+}
+
 //=============================================
 // その他の処理
 //=============================================

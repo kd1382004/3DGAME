@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include"../UIBase.h"
-#include"InventoryUIContext.h"
+#include"../UIBase.h"		//UIの基底クラス
+#include"InventoryUIContext.h"		//アイテム画面の種類と共通部品
 
 class GameScene;
 class ConsumableUseController;

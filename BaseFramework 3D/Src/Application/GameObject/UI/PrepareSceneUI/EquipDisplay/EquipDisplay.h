@@ -1,6 +1,6 @@
 ﻿#pragma once
-#include"../../UIBase.h"
-#include"../../../../Scene/SceneManager.h"
+#include"../../UIBase.h"		//UIの基底クラス
+#include"../../../../Scene/SceneManager.h"		//シーンの管理
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;

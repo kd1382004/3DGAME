@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../ResultDisplayBase.h"
+#include"../ResultDisplayBase.h"		//リザルト画面の基底クラス
 
 class WeaponBase;
 struct Inventory;

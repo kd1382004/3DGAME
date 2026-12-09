@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../WeaponBase.h"
+#include"../WeaponBase.h"		//武器の基底クラス
 
 //剣
 class Sword :public WeaponBase

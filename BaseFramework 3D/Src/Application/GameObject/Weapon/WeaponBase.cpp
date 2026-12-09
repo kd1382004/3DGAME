@@ -15,6 +15,22 @@
 #include"ComboStep/ComboStepValidator.h"		//コンボデータのチェック
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+namespace
+{
+	//ヒットストップの時間の初期値(コンボの段に設定がないとき)
+	constexpr float kDefaultHitStopTime = 0.03f;
+	//溜め1段で長くなるヒットストップの時間
+	constexpr float kHitStopPerCharge = 0.05f;
+	//最後の段とみなす受付の値(最後の段は 9.9 が入っている)
+	constexpr float kLastStepThreshold = 9.0f;
+	//最後の段のヒットストップの倍率
+	constexpr float kLastStepHitStopRate = 1.6f;
+	//とどめのヒットストップの倍率
+	constexpr float kKillHitStopRate = 1.8f;
+	//ヒットストップの時間の最大
+	constexpr float kHitStopMax = 0.3f;
+}
+
 
 //=============================================
 // 基本の処理
@@ -120,6 +136,49 @@ float WeaponBase::GetAttack()
 	return m_baseWeaponStatus.m_attackPower * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV);
 }
 
+// 前提ノードが解放済みか（前提なし(-1)なら true）
+// _type ... 強化の種類
+bool WeaponBase::IsPreconditionCleared(int _type) const
+{
+	if (!IsValidType(_type)) { return false; }
+
+	const int pre = m_weaponsStrengtheningInfo[_type].m_preconditionNodeID;
+	if (pre < 0) { return true; }
+
+	const int preIndex = FindIndexByNodeID(pre);
+	if (preIndex < 0) { return false; } // 参照先がない＝データのミス
+
+	return m_weaponsStrengtheningInfo[preIndex].m_lv > 0;
+}
+
+// 強化できるか（前提ノード・最大レベル・アイテム数をまとめて判定）
+// _type ... 強化の種類
+bool WeaponBase::IsWeaponsStrengtheningPossible(int _type)
+{
+	if (!IsValidType(_type)) { return false; }
+
+	WeaponsStrengtheningInfo& info = m_weaponsStrengtheningInfo[_type];
+	info.m_strengtheningFlg =
+		IsPreconditionCleared(_type) &&
+		info.m_lv < info.m_lvMax &&
+		info.m_strengtheningItemNum >= info.m_nextLvNum;
+
+	return info.m_strengtheningFlg;
+}
+
+//強化情報の一覧を返す
+//戻り値 ... 強化情報の一覧
+const std::vector<WeaponsStrengtheningInfo> WeaponBase::GetWeaponsStrengtheningInfoList()
+{
+	std::vector<WeaponsStrengtheningInfo> list;
+	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
+	{
+		list.push_back(m_weaponsStrengtheningInfo[i]);
+	}
+
+	return list;
+}
+
 //=============================================
 // 設定
 //=============================================
@@ -150,6 +209,61 @@ void WeaponBase::AddAttackHitCharacterList(std::shared_ptr<CharacterBase> _spCha
 void WeaponBase::AddObjList(std::shared_ptr<MapBase> _spObj)
 {
 	m_objList.push_back(_spObj);
+}
+
+//武器の強化ができたかどうか
+// _type ... 強化の種類
+// _lv ... 上げるレベル
+bool WeaponBase::AddWeaponsStrengtheningInfo(int _type, int _lv)
+{
+	if (!IsWeaponsStrengtheningPossible(_type)) { return false; }
+
+	WeaponsStrengtheningInfo& info = m_weaponsStrengtheningInfo[_type];
+	info.m_lv += _lv;
+	info.m_strengtheningItemNum -= info.m_nextLvNum;
+	GetRequiredItemNum(_type);
+
+	return true;
+}
+
+// 種類の順（kStrengtheningKeys の順）で受け取る。並べ替えはしない
+// _weaponsStrengtheningInfo ... 強化情報の一覧
+void WeaponBase::SetWeaponsStrengtheningInfo(std::vector<WeaponsStrengtheningInfo> _weaponsStrengtheningInfo)
+{
+	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
+	{
+		if (i < _weaponsStrengtheningInfo.size())
+		{
+			m_weaponsStrengtheningInfo[i] = _weaponsStrengtheningInfo[i];
+		}
+		else
+		{
+			m_weaponsStrengtheningInfo[i] = WeaponsStrengtheningInfo();
+		}
+	}
+}
+
+// 段が始まったときに呼ぶ。ダメージ・ノックバック・ヒットストップ・当たり判定と軌跡のタイミングに使う
+// _step ... 始まった段
+void WeaponBase::SetComboStep(const ComboStep& _step)
+{
+	// コンボ以外の攻撃のための軌跡の値を、最初の1回だけ覚えておく
+	if (!m_hasComboStep)
+	{
+		m_defaultPolyStart = m_animePercentPolyStart;
+		m_defaultPolyEnd = m_animePercentPolyEnd;
+	}
+
+	m_hasComboStep = true;
+	m_comboStepNow = _step;
+
+	// 軌跡のタイミングを段の値にする
+	m_animePercentPolyStart = _step.m_trailStart;
+	m_animePercentPolyEnd = _step.m_trailEnd;
+	m_tPolyFlg = false;
+
+	// 前の段の進行度が残っていると、一瞬だけ判定が出るので 0 に戻す
+	m_animePercentNow = 0.0f;
 }
 
 //=============================================
@@ -282,4 +396,45 @@ void WeaponBase::SaveWeaponStatus(const std::string& _filePath)
 
 	std::ofstream ofs(_filePath);
 	ofs << data.dump(4);
+}
+
+// MyNodeID から配列index（=種類）を探す。見つからなければ -1
+// _nodeID ... ノードID
+int WeaponBase::FindIndexByNodeID(int _nodeID) const
+{
+	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
+	{
+		if (m_weaponsStrengtheningInfo[i].m_myNodeID == _nodeID) { return i; }
+	}
+	return -1;
+}
+
+// 当たったときのヒットストップの長さ（強弱をつける）
+// ・元はコンボの段の時間（データの hitStopTime）
+// ・チャージ攻撃はためた段階ぶん長く
+// ・コンボの最後の段(大技)は 1.6 倍
+// ・とどめを刺した一撃は 1.8 倍
+// _chargeLV ... チャージの段階（0 = ためていない）
+// _isKill ... この一撃で敵を倒したか
+float WeaponBase::CalcHitStopTime(int _chargeLV, bool _isKill) const
+{
+	float time = GetComboHitStopTime(kDefaultHitStopTime);
+
+	// チャージ攻撃
+	time += _chargeLV * kHitStopPerCharge;
+
+	// コンボの最後の段（次の段の受付がない段 = acceptStart が 9.9 のまま）
+	if (m_hasComboStep && m_comboStepNow.m_acceptStart >= kLastStepThreshold)
+	{
+		time *= kLastStepHitStopRate;
+	}
+
+	// とどめの一撃
+	if (_isKill)
+	{
+		time *= kKillHitStopRate;
+	}
+
+	// 長すぎると操作が重く感じるので上限
+	return std::min(time, kHitStopMax);
 }

@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 //HPバー
 class HPBar :public UIBase
@@ -64,13 +64,7 @@ public:
 
 	//画面上の座標をセット(バーの左端の位置も計算する)
 	// _pos ... 画面上の座標(バーの中心)
-	void Set2DPos(const Math::Vector2& _pos) {
-		m_2DPos = _pos;
-		m_HPBarBackTex2DPos = { m_2DPos.x - m_HPBarBackTexLength.x / 2.0f * m_size ,m_2DPos.y };
-		m_HPBarTex2DPos = { m_2DPos.x - m_HPBarTexLength.x / 2.0f * m_size ,m_2DPos.y };
-		m_HPBarDelayTex2DPos = { m_2DPos.x - m_HPBarTexLength.x / 2.0f * m_size ,m_2DPos.y };
-		m_HPBarIconFrameTex2DPos = { m_HPBarBackTex2DPos.x - m_HPBarIconFrameTexLength.x / 2.0f * m_size ,m_2DPos.y };
-	}
+	void Set2DPos(const Math::Vector2& _pos);
 
 	//消すときの処理(今は何もしない)
 	void Delete();

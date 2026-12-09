@@ -82,18 +82,8 @@ enum MapType
 };
 
 //マップの種類の名前(フォルダ名・画像名に使う)
-//★マップを増やしたら、ここに case を1行足すだけ
-inline const char* GetMapTypeName(MapType _type)
-{
-	switch (_type)
-	{
-	case MapType_Dungeon: return "Dungeon";
-	case MapType_Factory: return "Factory";
-	case MapType_Volcano: return "Volcano";
-	case MapType_Mausoleum: return "Mausoleum";
-	default:              return nullptr;	//名前を付け忘れている
-	}
-}
+//★マップを増やしたら、MapManager.cpp の GetMapTypeName に case を1行足す
+const char* GetMapTypeName(MapType _type);
 
 
 //マップの管理・経路探索

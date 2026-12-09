@@ -15,7 +15,6 @@
 #include"../UI/KeyGuideUI/KeyGuideUI.h"					//キー表示付きUIの基底クラス
 
 //---- 便利機能 ----
-#include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
 #include"../../Info/SE/SEPlayer.h"				//効果音
 
 namespace

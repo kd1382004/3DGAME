@@ -39,7 +39,7 @@
 #include"../../../Info/KeyInfo/KeyInfo.h"							//キー入力
 #include"../../../Info/SE/SEPlayer.h"								//効果音
 
-#include"../Enemy/EnemyBase.h"
+#include"../Enemy/EnemyBase.h"		//敵の基底クラス
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
@@ -116,7 +116,6 @@ void PlayerBase::Init()
 	m_keyConfigFilePath = kKeyConfigPath;
 	m_charaDefaultStatusFilePath = kPlayerStatusPath;
 
-	m_statusEditorName = "player";
 
 	LoadKeyConfig(m_keyConfigFilePath);
 	SaveKeyConfig(m_keyConfigFilePath);
@@ -750,6 +749,17 @@ void PlayerBase::SetPlayerWeaponInfo(int _info)
 			break;
 		}
 		m_playerAnimeName.m_attackAnime;
+	}
+}
+
+//敵に見つかっているかをセット
+// _flg ... 見つかっているか
+void PlayerBase::SetIsDetectedByEnemy(bool _flg)
+{
+	m_isDetectedByEnemy = _flg;
+	if (_flg)
+	{
+		m_isDetectedByEnemyNum++;
 	}
 }
 

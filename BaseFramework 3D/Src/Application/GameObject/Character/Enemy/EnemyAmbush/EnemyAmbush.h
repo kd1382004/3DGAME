@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../EnemyBase.h"
+#include"../EnemyBase.h"		//敵の基底クラス
 
 //敵の待ち伏せ出現
 class EnemyAmbush :public EnemyBase

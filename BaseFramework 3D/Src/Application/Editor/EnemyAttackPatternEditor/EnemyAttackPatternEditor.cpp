@@ -2,7 +2,7 @@
 #include "EnemyAttackPatternEditor.h"									//敵の攻撃パターン編集エディター
 
 //---- 武器 ----
-#include "../../GameObject/Weapon/ComboStep/ComboStepSaveLoad.h"		//コンボの保存・読み込み
+#include"../../GameObject/Weapon/ComboStep/ComboStepSaveLoad.h"		//コンボの保存・読み込み
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace

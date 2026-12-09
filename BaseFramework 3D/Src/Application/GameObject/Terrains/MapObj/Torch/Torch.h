@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../MapObjBase.h"
+#include"../MapObjBase.h"		//マップオブジェクトの基底クラス
 
 //松明
 class Torch :public MapObjBase

@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../InventoryUIContext.h"
+#include"../InventoryUIContext.h"		//アイテム画面の種類と共通部品
 
 //////////////////////////////////////////////////////////////
 // インベントリ：武器強化（スキルツリー）画面

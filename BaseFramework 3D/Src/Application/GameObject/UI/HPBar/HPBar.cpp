@@ -222,3 +222,14 @@ void HPBar::HPBarDelayPreDraw()
 		m_HPBarTexProgress = 0;
 	}
 }
+
+//画面上の座標をセット(バーの左端の位置も計算する)
+// _pos ... 画面上の座標(バーの中心)
+void HPBar::Set2DPos(const Math::Vector2& _pos)
+{
+	m_2DPos = _pos;
+	m_HPBarBackTex2DPos = { m_2DPos.x - m_HPBarBackTexLength.x / 2.0f * m_size ,m_2DPos.y };
+	m_HPBarTex2DPos = { m_2DPos.x - m_HPBarTexLength.x / 2.0f * m_size ,m_2DPos.y };
+	m_HPBarDelayTex2DPos = { m_2DPos.x - m_HPBarTexLength.x / 2.0f * m_size ,m_2DPos.y };
+	m_HPBarIconFrameTex2DPos = { m_HPBarBackTex2DPos.x - m_HPBarIconFrameTexLength.x / 2.0f * m_size ,m_2DPos.y };
+}

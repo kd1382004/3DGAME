@@ -7,7 +7,6 @@
 
 //---- 便利機能 ----
 #include"../../Info/VOL/VOLInfo.h"									//音量設定
-#include"../../Info/DeltaTime/DeltaTime.h"							//デルタタイム
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 

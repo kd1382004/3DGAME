@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "../CameraBase.h"
+#include"../CameraBase.h"		//カメラの基底クラス
 
 //三人称カメラ
 class TPSCamera : public CameraBase

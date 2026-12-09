@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../PressBot/PressBot.h"
+#include"../PressBot/PressBot.h"		//敵(プレスボット・工場)
 
 //敵(溶岩の剛鬼・火山帯)
 //背中に小さな火口を背負った岩の巨体。動き・攻撃はプレスボットと同じ。ステータスは専用のファイル(最初はプレスボットと同じ値)

@@ -403,6 +403,7 @@
     <ClInclude Include="Src\Application\Info\DeltaTime\DeltaTime.h" />
     <ClInclude Include="Src\Application\Info\FadeDraw\FadeDraw.h" />
     <ClInclude Include="Src\Application\Info\Fader\Fader.h" />
+    <ClInclude Include="Src\Application\Info\FrameProfiler\FrameProfiler.h" />
     <ClInclude Include="Src\Application\Info\ItemTexInfo\ItemTexInfo.h" />
     <ClInclude Include="Src\Application\Info\KeyInfo\KeyInfo.h" />
     <ClInclude Include="Src\Application\Info\MouseInfo\MouseInfo.h" />
@@ -476,6 +477,7 @@
     <ClCompile Include="Src\Application\GameObject\Accessory\AccessoryManager.cpp" />
     <ClCompile Include="Src\Application\GameObject\Accessory\Flashlight\Flashlight.cpp" />
     <ClCompile Include="Src\Application\GameObject\Button\ButtonBase.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Button\ButtonBase_ImGUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\Button\GameButton\GameButton.cpp" />
     <ClCompile Include="Src\Application\GameObject\Button\PrepareButton\PrepareButton.cpp" />
     <ClCompile Include="Src\Application\GameObject\Button\TitleButton\TitleButton.cpp" />
@@ -582,6 +584,10 @@
     <ClCompile Include="Src\Application\GameObject\Weapon\Sword\Sword.cpp" />
     <ClCompile Include="Src\Application\GameObject\Weapon\Sword\Sword_FinalSlash\Sword_FinalSlash.cpp" />
     <ClCompile Include="Src\Application\GameObject\Weapon\WeaponBase.cpp" />
+    <ClCompile Include="Src\Application\GameObject\Weapon\ComboStep\ComboPreviewObject.cpp" />
+    <ClCompile Include="Src\Application\Info\DeltaTime\DeltaTime.cpp" />
+    <ClCompile Include="Src\Application\Info\Fader\Fader.cpp" />
+    <ClCompile Include="Src\Application\Info\FrameProfiler\FrameProfiler.cpp" />
     <ClCompile Include="Src\Application\Info\FadeDraw\FadeDraw.cpp" />
     <ClCompile Include="Src\Application\Info\ItemTexInfo\ItemTexInfo.cpp" />
     <ClCompile Include="Src\Application\Info\KeyInfo\KeyInfo.cpp" />
@@ -591,10 +597,14 @@
     <ClCompile Include="Src\Application\main.cpp" />
     <ClCompile Include="Src\Application\Scene\BaseScene\BaseScene.cpp" />
     <ClCompile Include="Src\Application\Scene\GameScene\GameScene.cpp" />
+    <ClCompile Include="Src\Application\Scene\GameScene\GameScene_ImGUI.cpp" />
     <ClCompile Include="Src\Application\Scene\PrepareScene\PrepareScene.cpp" />
+    <ClCompile Include="Src\Application\Scene\PrepareScene\PrepareScene_ImGUI.cpp" />
     <ClCompile Include="Src\Application\Scene\ResultScene\ResultScene.cpp" />
     <ClCompile Include="Src\Application\Scene\SceneManager.cpp" />
+    <ClCompile Include="Src\Application\Scene\SceneManager_ImGUI.cpp" />
     <ClCompile Include="Src\Application\Scene\TitleScene\TitleScene.cpp" />
+    <ClCompile Include="Src\Application\Scene\TitleScene\TitleScene_ImGUI.cpp" />
     <ClCompile Include="Src\Framework\Direct3D\KdMaterial.cpp">
       <SubType>
       </SubType>

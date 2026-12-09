@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 class CameraBase;
 
@@ -71,26 +71,7 @@ public:
 	// _damage ... ダメージ量
 	// _3DPos ... 出す位置(ワールド)
 	// _type ... 数字の種類
-	void SetDamage(int _damage, Math::Vector3 _3DPos, HitDamageType _type= HitDamageType::Normal)
-	{
-		// 当たった位置から少しだけずらす（連続で当てても数字が重ならないように）
-		float randX = KdRandom::GetFloat(-0.3f, 0.3f);
-		float randY = KdRandom::GetFloat(-0.2f, 0.2f);
-		float randZ = KdRandom::GetFloat(-0.3f, 0.3f);
-		_3DPos += { randX, randY, randZ };
-
-		HitDamageDrawInfo damageInfo;
-		damageInfo.m_3DPos = _3DPos;
-		damageInfo.m_damage = _damage;
-		damageInfo.m_type = _type;
-		m_hitDamageList.push_back(damageInfo);
-
-
-		if (m_hitDamageList.size() >= m_maxNum)
-		{
-			m_hitDamageList.erase(m_hitDamageList.begin());
-		}
-	}
+	void SetDamage(int _damage, Math::Vector3 _3DPos, HitDamageType _type= HitDamageType::Normal);
 
 	//カメラをセット
 	// _spCamera ... カメラ

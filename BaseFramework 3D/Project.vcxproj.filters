@@ -448,6 +448,9 @@
     <Filter Include="Src\Application\Info\AssetPath">
       <UniqueIdentifier>{40878c21-a2c8-4f8e-b4bc-eff558bc35ec}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\FrameProfiler">
+      <UniqueIdentifier>{ea786c08-2fd1-4719-803a-91ea932a5d5f}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\Info\Constant">
       <UniqueIdentifier>{b3281475-e897-4117-ad57-e3dedd2de334}</UniqueIdentifier>
     </Filter>
@@ -1226,6 +1229,9 @@
     <ClInclude Include="Src\Application\Info\AssetPath\AssetPath.h">
       <Filter>Src\Application\Info\AssetPath</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\Info\FrameProfiler\FrameProfiler.h">
+      <Filter>Src\Application\Info\FrameProfiler</Filter>
+    </ClInclude>
     <ClInclude Include="Src\Application\Info\Constant\Constant.h">
       <Filter>Src\Application\Info\Constant</Filter>
     </ClInclude>
@@ -1286,6 +1292,9 @@
       <Filter>Src\Application\GameObject\Accessory\Flashlight</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Button\ButtonBase.cpp">
+      <Filter>Src\Application\GameObject\Button</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Button\ButtonBase_ImGUI.cpp">
       <Filter>Src\Application\GameObject\Button</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Button\GameButton\GameButton.cpp">
@@ -1603,6 +1612,18 @@
     <ClCompile Include="Src\Application\GameObject\Weapon\Sword\Sword_FinalSlash\Sword_FinalSlash.cpp">
       <Filter>Src\Application\GameObject\Weapon\Sword\Sword_FinalSlash</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\Weapon\ComboStep\ComboPreviewObject.cpp">
+      <Filter>Src\Application\GameObject\Weapon\ComboStep</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Info\DeltaTime\DeltaTime.cpp">
+      <Filter>Src\Application\Info\DeltaTime</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Info\Fader\Fader.cpp">
+      <Filter>Src\Application\Info\Fader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Info\FrameProfiler\FrameProfiler.cpp">
+      <Filter>Src\Application\Info\FrameProfiler</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Weapon\WeaponBase.cpp">
       <Filter>Src\Application\GameObject\Weapon</Filter>
     </ClCompile>
@@ -1633,7 +1654,13 @@
     <ClCompile Include="Src\Application\Scene\GameScene\GameScene.cpp">
       <Filter>Src\Application\Scene\GameScene</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Application\Scene\GameScene\GameScene_ImGUI.cpp">
+      <Filter>Src\Application\Scene\GameScene</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Application\Scene\PrepareScene\PrepareScene.cpp">
+      <Filter>Src\Application\Scene\PrepareScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\PrepareScene\PrepareScene_ImGUI.cpp">
       <Filter>Src\Application\Scene\PrepareScene</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\Scene\ResultScene\ResultScene.cpp">
@@ -1642,7 +1669,13 @@
     <ClCompile Include="Src\Application\Scene\SceneManager.cpp">
       <Filter>Src\Application\Scene</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Application\Scene\SceneManager_ImGUI.cpp">
+      <Filter>Src\Application\Scene</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Application\Scene\TitleScene\TitleScene.cpp">
+      <Filter>Src\Application\Scene\TitleScene</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Scene\TitleScene\TitleScene_ImGUI.cpp">
       <Filter>Src\Application\Scene\TitleScene</Filter>
     </ClCompile>
   </ItemGroup>

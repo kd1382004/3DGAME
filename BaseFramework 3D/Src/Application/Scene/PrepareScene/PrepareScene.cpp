@@ -2,7 +2,7 @@
 #include "PrepareScene.h"																	//準備シーン
 
 //---- シーン ----
-#include "../SceneManager.h"																//シーンの管理
+#include"../SceneManager.h"																//シーンの管理
 
 //---- キャンプ ----
 #include"../../GameObject/Terrains/Camp/CampManager.h"										//キャンプの管理
@@ -58,65 +58,6 @@ PrepareScene::~PrepareScene()
 //=============================================
 // 基本の処理
 //=============================================
-
-//ImGuiの表示
-void PrepareScene::ImGUI()
-{
-	if (ImGui::Begin(U8("PrepareScene")))
-	{
-		const char* tabName = (m_currentTab == PrepareTab::Shop) ? "Shop" : "Equip";
-		ImGui::Text(U8("現在のタブ : %s"), tabName);
-
-		if (ImGui::Button(U8("ショップ"))) { ChangeTab(PrepareTab::Shop); }
-		ImGui::SameLine();
-		if (ImGui::Button(U8("装備変更"))) { ChangeTab(PrepareTab::Equip); }
-
-		ImGui::Separator();
-
-		if (ImGui::Button(U8("武器をダガーに"))) { m_selectWeapon = PlayerWeaponInfo::PlayerWeaponInfo_Dagger; }
-		if (ImGui::Button(U8("武器を剣に"))) { m_selectWeapon = PlayerWeaponInfo::PlayerWeaponInfo_Sword; }
-
-		ImGui::Separator();
-
-		if (ImGui::Button(U8("Gameへ")))
-		{
-			SceneManager::Instance().SetNextScene(SceneManager::SceneType::Game);
-		}
-
-		ImGui::Separator();
-
-		// ショップの値段を決めるEditor
-		ImGui::Checkbox(U8("ショップの値段"), &m_shopEditorOpenFlg);
-
-		// キャラの初期ステータスを決めるEditor
-		ImGui::Checkbox(U8("キャラの初期ステータス"), &m_charaStatusEditorOpenFlg);
-
-		// 背景のカメラ・ライトを調整するEditor
-		ImGui::Checkbox(U8("背景(置物・ライト・カメラ)"), &m_layoutEditorOpenFlg);
-	}
-	ImGui::End();
-
-	if (m_shopEditorOpenFlg && m_spShopEditor)
-	{
-		m_spShopEditor->Draw(&m_shopEditorOpenFlg);
-
-		// 保存したら、ショップ画面の値段を読み直す
-		if (m_spShopEditor->PopSaved() && m_spShopDisplay)
-		{
-			m_spShopDisplay->LoadShopData();
-		}
-	}
-
-	if (m_charaStatusEditorOpenFlg && m_spCharaStatusEditor)
-	{
-		m_spCharaStatusEditor->Draw(&m_charaStatusEditorOpenFlg);
-	}
-
-	if (m_layoutEditorOpenFlg && m_spLayoutEditor)
-	{
-		m_spLayoutEditor->Draw(&m_layoutEditorOpenFlg);
-	}
-}
 
 //シーンの初期化
 void PrepareScene::Init()

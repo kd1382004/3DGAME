@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../UIBase.h"
+#include"../UIBase.h"		//UIの基底クラス
 
 class UIMap_Map;
 class UIMap_Player;

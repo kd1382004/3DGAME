@@ -300,3 +300,46 @@ void Dagger_ChargeAttack::GhostTrailUpdate()
 		m_trails.end()
 	);
 }
+
+//=============================================
+// 設定
+//=============================================
+
+//Statusセット
+// _hitNum ... 何体まで当たっていいか
+// _maxDistanceM ... 　どれだけの距離(メートル)飛んでいいか
+// _speed ... 速度
+// _maxDamage ..最大ダメージ
+// _pos ... 出す座標
+// _angle ... 進む角度(度)
+void Dagger_ChargeAttack::SetShockwaveStatus(int _hitNum, float _maxDistanceM, float _speed, float _maxDamage, Math::Vector3 _pos, float _angle)
+{
+	m_shockwaveStatus.m_maxHitNum = _hitNum;
+	m_shockwaveStatus.m_maxDistanceM = _maxDistanceM;
+	m_shockwaveStatus.m_speed = _speed;
+	m_shockwaveStatus.m_maxDamage = _maxDamage;
+	m_pos = _pos;
+	m_angle = _angle;
+
+	m_startPos = m_pos;
+	m_prevTipPos = m_pos;
+
+	Math::Matrix tMat = Math::Matrix::CreateTranslation(m_pos);
+	Math::Matrix r1Mat = Math::Matrix::CreateRotationX(DirectX::XMConvertToRadians(90));
+	Math::Matrix r2Mat = Math::Matrix::CreateRotationY(DirectX::XMConvertToRadians(m_angle));
+	m_mWorld = r1Mat * r2Mat * tMat;
+	m_prevWorldMat = m_mWorld;
+
+	m_isFirstFrame = true;
+}
+
+// ポリゴンスケール（サイズ）の設定 (X: 横幅, Y: 進行方向の長さ)
+// _scale ... 大きさ
+void Dagger_ChargeAttack::SetPolyScale(const Math::Vector2& _scale)
+{
+	m_polyScale = _scale;
+	if (m_spPoly)
+	{
+		m_spPoly->SetScale(m_polyScale);
+	}
+}

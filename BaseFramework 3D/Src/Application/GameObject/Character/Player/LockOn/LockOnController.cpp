@@ -1,10 +1,10 @@
 ﻿//---- 自分のヘッダー ----
-#include "LockOnController.h"
+#include "LockOnController.h"		//ロックオン
 
 //---- 使うもの ----
-#include"../../Enemy/EnemyBase.h"
-#include"../../Enemy/EnemyManager.h"
-#include"../../../Camera/CameraBase.h"
+#include"../../Enemy/EnemyBase.h"		//敵の基底クラス
+#include"../../Enemy/EnemyManager.h"		//敵の管理
+#include"../../../Camera/CameraBase.h"		//カメラの基底クラス
 #include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace

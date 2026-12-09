@@ -5,7 +5,6 @@
 #include"../../Terrains/Map/MapManager.h"		//マップの管理(マップの種類)
 
 //---- 便利機能 ----
-#include"../../../Info/DeltaTime/DeltaTime.h"	//経過時間
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の描画
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 

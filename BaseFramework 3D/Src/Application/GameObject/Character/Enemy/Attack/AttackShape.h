@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../EnemyBase.h"
+#include"../EnemyBase.h"		//敵の基底クラス
 
 class PlayerBase;
 

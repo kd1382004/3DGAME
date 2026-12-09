@@ -280,3 +280,18 @@ bool SaveCampLayout(const CampLayoutData& _layout, const std::string& _filePath)
 	ofs << root.dump(4);
 	return true;
 }
+
+//=============================================
+// その他の処理
+//=============================================
+
+// ワールド行列を作る(拡大 → X → Y → Z回転 → 移動)
+//戻り値 ... ワールド行列
+Math::Matrix CampObjectData::MakeWorld() const
+{
+	return Math::Matrix::CreateScale(m_scale)
+		* Math::Matrix::CreateRotationX(DirectX::XMConvertToRadians(m_rotDeg.x))
+		* Math::Matrix::CreateRotationY(DirectX::XMConvertToRadians(m_rotDeg.y))
+		* Math::Matrix::CreateRotationZ(DirectX::XMConvertToRadians(m_rotDeg.z))
+		* Math::Matrix::CreateTranslation(m_pos);
+}

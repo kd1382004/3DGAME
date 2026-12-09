@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../BaseScene/BaseScene.h"
+#include"../BaseScene/BaseScene.h"		//シーンの基底クラス
 
 
 //リザルトシーン

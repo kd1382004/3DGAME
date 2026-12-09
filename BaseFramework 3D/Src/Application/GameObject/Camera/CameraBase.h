@@ -57,18 +57,7 @@ public:
 
 	//カメラに映る範囲(視錐台)をワールド座標で取得
 	//戻り値 ... 視錐台
-	DirectX::BoundingFrustum GetBoundingFrustum()
-	{
-		// プロジェクション行列からフラスタムを作成
-		DirectX::BoundingFrustum localFrustum;
-		DirectX::BoundingFrustum::CreateFromMatrix(localFrustum, m_spCamera->GetProjMatrix());
-
-		// View の逆行列でワールド空間へ
-		DirectX::XMMATRIX invView = DirectX::XMMatrixInverse(nullptr, m_spCamera->GetCameraViewMatrix());
-		localFrustum.Transform(m_worldFrustum, invView);
-
-		return m_worldFrustum;
-	}
+	DirectX::BoundingFrustum GetBoundingFrustum();
 
 	// 追いかけている相手（プレイヤー）の位置。いなければカメラの位置
 	Math::Vector3 GetTargetPos() const

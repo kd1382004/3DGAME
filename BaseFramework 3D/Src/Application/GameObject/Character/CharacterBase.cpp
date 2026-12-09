@@ -11,15 +11,10 @@
 #include"../UI/StaminaGauge/StaminaGauge.h"		//スタミナゲージ
 
 //---- 便利機能 ----
-#include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
-	//ステータスの入力で1回に増える量
-	constexpr float kStatusInputStep = 0.1f;
-	//速度の入力で1回に増える量
-	constexpr float kSpeedInputStep = 0.01f;
 	//ダメージの数字を出す高さ
 	constexpr float kDamageNumHeight = 2.5f;
 	//防御の計算の基準の値
@@ -109,65 +104,6 @@ Math::Color CharacterBase::GetHitFlashColor(const Math::Color& _baseColor) const
 	const float rate = 1.0f + m_hitFlashPower * t * t;
 
 	return Math::Color(_baseColor.x * rate, _baseColor.y * rate, _baseColor.z * rate, _baseColor.w);
-}
-
-
-//ステータスを編集するImGui
-void CharacterBase::ImGUI()
-{
-	std::string windowName = m_statusEditorName + " : Status";
-	if (ImGui::Begin(windowName.c_str(), nullptr, ImGuiWindowFlags_MenuBar))
-	{
-		if (ImGui::BeginMenuBar()) {
-			if (ImGui::BeginMenu(U8("メニュー")))
-			{
-				ImGui::EndMenu();
-			}
-			ImGui::EndMenuBar();
-		}
-
-
-
-		if (ImGui::TreeNode(U8("HP")))
-		{
-			ImGui::InputFloat(U8("基礎HP"), &m_status.m_HP.m_baseHP, kStatusInputStep, 1.0f, "%.2f");
-			ImGui::TreePop();
-		}
-
-		if (ImGui::TreeNode(U8("Attck")))
-		{
-			ImGui::InputFloat(U8("基礎Attck"), &m_status.m_attack.m_baseAttackPower, kStatusInputStep, 1.0f, "%.2f");
-			ImGui::TreePop();
-		}
-
-		if (ImGui::TreeNode(U8("Defense")))
-		{
-			ImGui::InputFloat(U8("基礎Defense"), &m_status.m_defense.m_baseDefensePower, kStatusInputStep, 1.0f, "%.2f");
-			ImGui::TreePop();
-		}
-
-		if (ImGui::TreeNode(U8("MoveSpeed")))
-		{
-			ImGui::InputFloat(U8("基礎MoveSpeed"), &m_status.m_moveSpeed.m_baseSpeed, kSpeedInputStep, 1.0f, "%.2f");
-			ImGui::InputFloat(U8("歩くときに足す値"), &m_status.m_moveSpeed.m_walkMovePower, kSpeedInputStep, 1.0f, "%.2f");
-			ImGui::Text(U8("歩く速度 : %f\n"), m_status.m_moveSpeed.m_baseSpeed + m_status.m_moveSpeed.m_walkMovePower);
-
-
-
-			ImGui::InputFloat(U8("走るときに足す値"), &m_status.m_moveSpeed.m_runMovePower, kSpeedInputStep, 1.0f, "%.2f");
-			ImGui::Text(U8("走る速度 : %f\n"), m_status.m_moveSpeed.m_baseSpeed + m_status.m_moveSpeed.m_runMovePower);
-			ImGui::TreePop();
-		}
-
-
-
-		if (ImGui::Button(U8("保存")))
-		{
-			SaveCharaStatus(m_charaDefaultStatusFilePath);
-		}
-	}
-
-	ImGui::End();
 }
 
 //=============================================

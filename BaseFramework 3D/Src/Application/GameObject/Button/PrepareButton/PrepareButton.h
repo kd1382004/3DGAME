@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../ButtonBase.h"
+#include"../ButtonBase.h"		//ボタンの基底クラス
 
 // 準備シーン(ショップ・装備変更)へ移動するボタン
 class PrepareButton :public  ButtonBase

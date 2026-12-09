@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../ButtonBase.h"
+#include"../ButtonBase.h"		//ボタンの基底クラス
 
 //タイトルシーンへ戻るボタン
 class TitleButton :public ButtonBase

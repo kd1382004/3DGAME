@@ -1,8 +1,8 @@
 ﻿#pragma once
-#include"../../UIBase.h"
-#include"../../../../Scene/SceneManager.h"
-#include"../../../Consumable/ConsumableType.h"
-#include"../../../../Info/NumDraw/NumDraw.h"
+#include"../../UIBase.h"		//UIの基底クラス
+#include"../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../Consumable/ConsumableType.h"		//消費アイテムの種類
+#include"../../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;
@@ -51,16 +51,7 @@ public:
 
 	//持っている消費アイテムの合計を返す
 	//戻り値 ... 消費アイテムの合計
-	int GetConsumableTotal() const
-	{
-		//全種類の消費アイテムの数を足す
-		int total = 0;
-		for (int i = 0; i < ConsumableTypeMax; i++)
-		{
-			total += m_consumableHave[i];
-		}
-		return total;
-	}
+	int GetConsumableTotal() const;
 
 	//---- 設定 ----
 

@@ -21,14 +21,7 @@ struct CampObjectData
 
 	// ワールド行列を作る(拡大 → X → Y → Z回転 → 移動)
 	//戻り値 ... ワールド行列
-	Math::Matrix MakeWorld() const
-	{
-		return Math::Matrix::CreateScale(m_scale)
-			* Math::Matrix::CreateRotationX(DirectX::XMConvertToRadians(m_rotDeg.x))
-			* Math::Matrix::CreateRotationY(DirectX::XMConvertToRadians(m_rotDeg.y))
-			* Math::Matrix::CreateRotationZ(DirectX::XMConvertToRadians(m_rotDeg.z))
-			* Math::Matrix::CreateTranslation(m_pos);
-	}
+	Math::Matrix MakeWorld() const;
 };
 
 // 点光源1個分

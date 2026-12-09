@@ -15,7 +15,6 @@
 //---- 便利機能 ----
 #include"../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
-#include"../../../Info/DeltaTime/DeltaTime.h"							//デルタタイム
 #include"../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 
 namespace

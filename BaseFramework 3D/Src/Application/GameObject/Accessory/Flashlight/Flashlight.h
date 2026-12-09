@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../AccessoryBase.h"
+#include"../AccessoryBase.h"		//アクセサリーの基底クラス
 
 
 //懐中電灯の設定
@@ -54,8 +54,6 @@ public:
 	//光る部分の描画
 	void DrawBright() override;
 
-	//ライトの設定を変えるImGui
-	void DrawImGui();
 
 private:
 

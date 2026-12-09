@@ -13,14 +13,6 @@ namespace
 	constexpr float kFovMaxMargin = 0.05f;
 	//影の近クリップ
 	constexpr float kShadowNear = 0.1f;
-	//ImGuiの半径の最小
-	constexpr float kRadiusMin = 10.0f;
-	//ImGuiの半径の最大
-	constexpr float kRadiusMax = 500.0f;
-	//ImGuiの角度の最小
-	constexpr float kAngleMin = 5.0f;
-	//ImGuiの角度の最大
-	constexpr float kAngleMax = 90.0f;
 }
 
 //初期化
@@ -122,15 +114,3 @@ void Flashlight::DrawBright()
 	//KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spFlashlightModel, m_mWorld);
 }
 
-//ライトの設定を変えるImGui
-void Flashlight::DrawImGui()
-{
-	if (ImGui::CollapsingHeader("Flashlight"))
-	{
-		ImGui::ColorEdit3("Color", &m_flashlightconfig.m_color.x);
-
-		ImGui::SliderFloat("Radius", &m_flashlightconfig.m_radius, kRadiusMin, kRadiusMax);
-
-		ImGui::SliderFloat("Angle", &m_flashlightconfig.m_angle, kAngleMin, kAngleMax);
-	}
-}

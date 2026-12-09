@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../MapBase.h"
+#include"../MapBase.h"		//マップ部品の基底クラス
 
 //壁
 class WallBase:public MapBase

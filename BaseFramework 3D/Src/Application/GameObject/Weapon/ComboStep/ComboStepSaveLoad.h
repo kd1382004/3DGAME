@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include "ComboStep.h"
+#include"ComboStep.h"		//ファイル1つ分の中身
 
 // ファイル1つ分の中身
 struct ComboFileData

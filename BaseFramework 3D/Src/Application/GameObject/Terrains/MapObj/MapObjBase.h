@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../../../Info/Fader/Fader.h"
+#include"../../../Info/Fader/Fader.h"		//出現・消失の進み具合
 
 class CameraBase;
 class GameScene;

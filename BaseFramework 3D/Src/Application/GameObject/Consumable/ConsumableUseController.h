@@ -1,5 +1,4 @@
 ﻿#pragma once
-#include"ConsumableType.h"
 
 class PlayerBase;
 

@@ -63,3 +63,22 @@ void FadeDraw::Init()
 		m_spTex->Load(kFadeTexPath);
 	}
 }
+
+//=============================================
+// 設定
+//=============================================
+
+// _type ... フェードの種類
+// _time ... ↑を何秒で終わらせるか
+// _color ... フェードの色
+void FadeDraw::SetFadeType(FadeType _type, float _time, Math::Color _color)
+{
+	m_fadeType = _type;
+	m_fadeFlg = true;
+	//色(透明度は Update で決める)
+	m_color.x = _color.x;
+	m_color.y = _color.y;
+	m_color.z = _color.z;
+	m_time = _time;
+	m_nowTime = 0.0f;
+}
