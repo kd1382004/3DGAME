@@ -15,6 +15,7 @@
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/VOL/VOLInfo.h"									//音量設定
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //初期化
 void ResultDisplay::Init()
@@ -239,7 +240,7 @@ void ResultDisplay::ArrowUpdate()
 				if (prevIndex != m_currentDisplayIndex)
 				{
 					{
-						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/PageTurn.wav", false);
+						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kPageTurnSEPath, false);
 						if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 					}
 				}
@@ -277,7 +278,7 @@ void ResultDisplay::ArrowUpdate()
 				if (prevIndex != m_currentDisplayIndex)
 				{
 					{
-						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/PageTurn.wav", false);
+						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kPageTurnSEPath, false);
 						if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 					}
 				}

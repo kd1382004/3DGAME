@@ -1,5 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "ShopEditor.h"		//ショップの品ぞろえ編集エディター
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 namespace
 {
@@ -278,7 +279,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 // _name ... 商品の名前(画像のフォルダ名)
 std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& _name) const
 {
-	const std::string item = "Asset/Textures/GameUI/Item/";
+	const std::string item = kItemTexFolderPath;
 	if (_key == "potions")   { return item + "Potion/" + _name + "/Icon.png"; }
 	if (_key == "materials") { return item + "WeaponsStrengtheningItem/" + _name + "/Icon.png"; }
 	if (_key == "weapons")   { return item + "PlayerInventory/WeponStrengtheningIcon/" + _name + "/WeponStrengtheningIcon8.png"; }
@@ -291,7 +292,7 @@ std::string ShopEditor::GetIconPath(const std::string& _key, const std::string& 
 //戻り値 ... 名前画像のパス
 std::string ShopEditor::GetNamePath(const std::string& _key, const std::string& _name) const
 {
-	const std::string item = "Asset/Textures/GameUI/Item/";
+	const std::string item = kItemTexFolderPath;
 	if (_key == "potions")   { return item + "Potion/" + _name + "/SelectNameBase.png"; }
 	if (_key == "materials") { return item + "WeaponsStrengtheningItem/" + _name + "/SelectNameBase.png"; }
 	if (_key == "weapons")   { return item + "WeaponsStrengthening/" + _name + "/Icon/SelectNameBase.png"; }

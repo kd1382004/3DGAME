@@ -2,6 +2,7 @@
 #include"ComboStep.h"
 #include"ComboStepValidator.h"
 #include"ComboPreviewObject.h"
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //コンボ編集エディター
 class ComboStepEditor
@@ -134,7 +135,7 @@ private:
 	std::vector<ComboStepIssue> m_issues;
 
 	// 動作確認用の固定パス（後で「開く」「名前を付けて保存」で選べるようにする）
-	const std::string kTestPath = "Asset/Data/ObjeData/Combo/Player/Sword.json";
+	const std::string kTestPath = kSwordComboPath;
 
 	//モデルのパス
 	std::string m_charaModelPath;

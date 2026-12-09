@@ -13,6 +13,7 @@
 //---- 標準ライブラリ ----
 #include <cmath>									//数学関数
 #include <algorithm>								//並べ替え・検索などのアルゴリズム
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -21,7 +22,7 @@
 //初期化
 void Dagger::Init()
 {
-	m_weaponStatusFilePath = "Asset/Data/ObjeData/Weapon/Dagger/BaseWeaponStatus.json";
+	m_weaponStatusFilePath = kDaggerBaseStatusPath;
 	m_comboFileName = "Dagger.json";   // フォルダーは持ち主（PlayerBase）が決める
 	WeaponBase::Init();
 
@@ -46,7 +47,7 @@ void Dagger::Init()
 	}
 
 	//軌跡(刃の先から根元まで。剣と同じ仕組み)
-	InitTrail("Asset/Textures/Weapon/Daerre/jet.png", 20);
+	InitTrail(kWeaponTrailTexPath, 20);
 
 	m_chargeTimeMax = 3;
 

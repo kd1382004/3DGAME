@@ -21,7 +21,7 @@
 void Titan::Init()
 {
 	m_charaDefaultStatusFilePath = kTitanStatusPath;
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Titan.json";
+	m_patternFilePath = kTitanAttackPatternPath;
 	m_rootMotionNodeName = "root";	//ジャンプ攻撃などで動く一番上の骨
 	m_flinchRate = 0.5f;
 	m_attackWaitMax = 3;

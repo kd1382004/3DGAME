@@ -21,6 +21,7 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //初期化
 void PlayerStatusInventoryUI::Init()
@@ -56,7 +57,7 @@ void PlayerStatusInventoryUI::Init()
 		{
 			m_playerStatusInfo[i].m_spNameTex = std::make_shared<KdTexture>();
 
-			std::string filePath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusName";
+			std::string filePath = kPlayerStatusNameFolderPath;
 			filePath += std::to_string(i) + ".png";
 			m_playerStatusInfo[i].m_spNameTex->Load(filePath);
 		}
@@ -65,7 +66,7 @@ void PlayerStatusInventoryUI::Init()
 		{
 			m_playerStatusInfo[i].m_spIconTex = std::make_shared<KdTexture>();
 
-			std::string filePath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusIcon";
+			std::string filePath = kPlayerStatusIconFolderPath;
 			filePath += std::to_string(i) + ".png";
 			m_playerStatusInfo[i].m_spIconTex->Load(filePath);
 		}
@@ -75,7 +76,7 @@ void PlayerStatusInventoryUI::Init()
 	if (!m_spPlayerStatusInfoBackTex)
 	{
 		m_spPlayerStatusInfoBackTex = std::make_shared<KdTexture>();
-		m_spPlayerStatusInfoBackTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/back.png");
+		m_spPlayerStatusInfoBackTex->Load(kPlayerStatusBackTexPath);
 	}
 
 	if (!m_spStatusCamera)

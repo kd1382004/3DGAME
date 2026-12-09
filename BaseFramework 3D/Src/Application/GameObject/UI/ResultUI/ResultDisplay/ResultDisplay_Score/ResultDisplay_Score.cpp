@@ -7,6 +7,7 @@
 //---- 便利機能 ----
 #include"../../../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../../../Info/SE/SEPlayer.h"			//効果音
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -63,7 +64,7 @@ void ResultDisplay_Score::Init()
 	if (!m_spHierarchyTex)
 	{
 		m_spHierarchyTex = std::make_shared<KdTexture>();
-		m_spHierarchyTex->Load("Asset/Textures/GameUI/Result/ResultDisplay_Score/HierarchyTex.png");
+		m_spHierarchyTex->Load(kFloorHierarchyTexPath);
 	}
 }
 

@@ -13,6 +13,7 @@
 //---- 便利機能 ----
 #include"../../../Info/VOL/VOLInfo.h"				//音量設定
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -89,7 +90,7 @@ void EscapeGate::Update()
 		{
 			// ワープの音
 			{
-				std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/WarpGate/Warp.wav", false);
+				std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kWarpSEPath, false);
 				if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 			}
 

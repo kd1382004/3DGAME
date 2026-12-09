@@ -9,6 +9,7 @@
 #include"../../../../Info/MouseInfo/MouseInfo.h"			//マウス入力
 #include"../../../../Info/KeyInfo/KeyInfo.h"				//キー入力
 #include"../../../../Info/SE/SEPlayer.h"					//効果音
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -614,7 +615,7 @@ void ShopDisplay::LoadTex()
 	const std::string shop = "Asset/Textures/GameUI/Prepare/Shop/";
 	const std::string equip = "Asset/Textures/GameUI/Prepare/Equip/";
 	const std::string menu = "Asset/Textures/GameUI/Prepare/Menu/";
-	const std::string item = "Asset/Textures/GameUI/Item/";
+	const std::string item = kItemTexFolderPath;
 
 	// ShopTexの順
 	const std::string path[static_cast<int>(ShopTex::TexSize)] =

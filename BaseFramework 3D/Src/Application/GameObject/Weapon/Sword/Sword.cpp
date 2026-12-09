@@ -9,6 +9,7 @@
 
 //---- 武器 ----
 #include"Sword_FinalSlash/Sword_FinalSlash.h"		//剣の必殺技
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -17,7 +18,7 @@
 //初期化
 void Sword::Init()
 {
-	m_weaponStatusFilePath = "Asset/Data/ObjeData/Weapon/Sword/BaseWeaponStatus.json";
+	m_weaponStatusFilePath = kSwordBaseStatusPath;
 	m_comboFileName = "Sword.json";   // フォルダーは持ち主（PlayerBase）が決める
 	WeaponBase::Init();
 
@@ -47,7 +48,7 @@ void Sword::Init()
 	}
 
 	//軌跡(剣先から鍔まで)
-	InitTrail("Asset/Textures/Weapon/Daerre/jet.png", 20);
+	InitTrail(kWeaponTrailTexPath, 20);
 
 	m_chargeTimeMax = 3;
 

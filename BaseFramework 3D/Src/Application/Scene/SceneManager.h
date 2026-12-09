@@ -252,7 +252,7 @@ private:
 	Math::Vector4 m_defaultAmbient = { 1,1,1,1 };
 
 	//フォグとアンビエントの設定のファイルのパス
-	std::string m_fogAmbientJsonFilePath = "Asset/Data/ObjeData/FogAmbient/FogAmbientJsonSave.json";
+	std::string m_fogAmbientJsonFilePath = kFogAmbientPath;
 
 	//プレイヤーの武器
 	PlayerWeaponInfo m_playerWeaponInfo = PlayerWeaponInfo::PlayerWeaponInfo_Dagger;

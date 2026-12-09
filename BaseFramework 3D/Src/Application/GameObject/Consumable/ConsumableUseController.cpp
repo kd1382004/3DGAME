@@ -19,6 +19,7 @@
 
 //---- 便利機能 ----
 #include"../../Info/VOL/VOLInfo.h"									//音量設定
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //消費アイテムを使う(番号で効果を分ける。中の表で呼ぶ関数を決める)
 // _consumableID ... 使う消費アイテムの番号
@@ -117,7 +118,7 @@ void ConsumableUseController::UseMapScroll()
 	// 今いる階のミニマップを全部表示する(次の階ではまた最初から)
 	spUIManager->SetMinimapRevealAll(true);
 
-	PlayUseSE("Asset/Sound/SE/UI/PageTurn.wav");
+	PlayUseSE(kPageTurnSEPath);
 }
 
 //スタミナ系消費アイテムを使ったときのエフェクト

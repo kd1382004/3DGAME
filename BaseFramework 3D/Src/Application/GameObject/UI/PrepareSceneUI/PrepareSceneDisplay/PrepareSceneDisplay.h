@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include"../../UIBase.h"
 #include"../../../../Scene/SceneManager.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;
 
@@ -186,16 +187,16 @@ private:
 		"Asset/Textures/GameUI/Prepare/Menu/Text/NowEquip.png",
 		"Asset/Textures/GameUI/Prepare/Menu/Text/Money.png",
 		"Asset/Textures/GameUI/Prepare/Menu/Text/LastRecord.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Weapon.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Potion.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Sword.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Dagger.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Escape.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Lost.png",
+		kMenuWeaponTextTexPath,
+		kMenuConsumableTextTexPath,
+		kMenuSwordTextTexPath,
+		kMenuDaggerTextTexPath,
+		kMenuEscapeTextTexPath,
+		kMenuLostTextTexPath,
 		"Asset/Textures/GameUI/Prepare/Menu/Text/Best.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Floor.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Count.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Gold.png",
+		kMenuFloorTextTexPath,
+		kMenuCountTextTexPath,
+		kMenuGoldTextTexPath,
 		"Asset/Textures/GameUI/Prepare/Menu/Text/Reached.png",
 		"Asset/Textures/GameUI/Prepare/Menu/Text/ResultLabel.png",
 	};
@@ -206,8 +207,8 @@ private:
 	//武器アイコンのパス(PlayerWeaponInfoの順)
 	const std::string m_weaponIconTexPath[2] =
 	{
-		"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Dagger/WeponStrengtheningIcon8.png",	// PlayerWeaponInfo_Dagger
-		"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Sword/WeponStrengtheningIcon8.png",	// PlayerWeaponInfo_Sword
+		kDaggerStrengtheningIconTexPath,	// PlayerWeaponInfo_Dagger
+		kSwordStrengtheningIconTexPath,	// PlayerWeaponInfo_Sword
 	};
 
 	//武器アイコンの位置(左端・上下中央を基準)

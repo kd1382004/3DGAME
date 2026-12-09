@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include"ComboStep/ComboStep.h"
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 
 class CharacterBase;
@@ -477,7 +478,7 @@ protected:
 	//軌跡を作る(各武器の Init で呼ぶ)
 	// _texPath ... 軌跡の画像
 	// _length ... 何フレーム分の軌跡を残すか(大きいほど長く尾を引く)
-	void InitTrail(const std::string& _texPath = "Asset/Textures/Weapon/Daerre/jet.png", UINT _length = 20);
+	void InitTrail(const std::string& _texPath = kWeaponTrailTexPath, UINT _length = 20);
 
 	//軌跡に今の刃の位置を1つ足す(各武器の Update で呼ぶ)
 	// _tip ... 刃の先(ワールド)

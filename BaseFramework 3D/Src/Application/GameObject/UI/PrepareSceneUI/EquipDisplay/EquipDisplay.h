@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include"../../UIBase.h"
 #include"../../../../Scene/SceneManager.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;
 
@@ -106,7 +107,7 @@ private:
 		"Asset/Textures/GameUI/Prepare/Equip/Text/EquipTitle.png",
 		"Asset/Textures/GameUI/Prepare/Equip/Text/Equipped.png",
 		"Asset/Textures/GameUI/Prepare/Equip/Text/ClickEquip.png",
-		"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotIcon.png",
+		kStrengtheningNotIconTexPath,
 		"Asset/Textures/GameUI/Prepare/Equip/Scroll/ScrollTrackH.png",
 		"Asset/Textures/GameUI/Prepare/Equip/Scroll/ScrollThumbLeftH.png",
 		"Asset/Textures/GameUI/Prepare/Equip/Scroll/ScrollThumbMidH.png",
@@ -125,12 +126,12 @@ private:
 	const std::string m_weaponTexPath[PlayerWeaponInfoSize][static_cast<int>(WeaponTex::WeaponTexSize)] =
 	{
 		{	// PlayerWeaponInfo_Dagger
-			"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Dagger/WeponStrengtheningIcon8.png",
+			kDaggerStrengtheningIconTexPath,
 			"Asset/Textures/GameUI/Item/WeaponsStrengthening/Dagger/Icon/SelectNameBase.png",
 			"Asset/Textures/GameUI/Item/WeaponsStrengthening/Dagger/Icon/SelectExplanationBase.png",
 		},
 		{	// PlayerWeaponInfo_Sword
-			"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Sword/WeponStrengtheningIcon8.png",
+			kSwordStrengtheningIconTexPath,
 			"Asset/Textures/GameUI/Item/WeaponsStrengthening/Sword/Icon/SelectNameBase.png",
 			"Asset/Textures/GameUI/Item/WeaponsStrengthening/Sword/Icon/SelectExplanationBase.png",
 		},

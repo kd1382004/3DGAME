@@ -11,6 +11,7 @@
 #include"../../../../../Info/MouseInfo/MouseInfo.h"								//マウス入力
 #include"../../../../../Info/KeyInfo/KeyInfo.h"									//キー入力
 #include"../../../../../Info/NumDraw/NumDraw.h"									//数字の画像描画
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 
@@ -29,17 +30,17 @@ void ResultDisplay_ConsumableInventory::Init()
 		};
 
 	//---------- 背景・タイトル ----------
-	loadTex(m_spConsumableSelectTex, "Asset/Textures/GameUI/Item/Potion/PotionSelect.png");
+	loadTex(m_spConsumableSelectTex, kConsumableSelectTexPath);
 	loadTex(m_spConsumableTitleTex, "Asset/Textures/GameUI/Result/ResultDisplay_PotionInventory/PotionTiyel.png");
-	loadTex(m_spConsumableBackTex, "Asset/Textures/GameUI/Result/ResultDisplay_PotionInventory/BagBackTex2.png");
-	loadTex(m_spConsumableBack2Tex, "Asset/Textures/GameUI/Result/ResultDisplay_PotionInventory/back.png");
+	loadTex(m_spConsumableBackTex, kResultBagBackTexPath);
+	loadTex(m_spConsumableBack2Tex, kResultBagBack2TexPath);
 
 	m_consumableTitleTexPos = { 0,250 };
 	m_consumableBackTexPos = { 200,-70 };
 	m_consumableBack2TexPos = { -150,m_consumableBackTexPos.y };
 
 	//---------- スクロールバーの画像（インベントリと同じもの） ----------
-	const std::string scrollPath = "Asset/Textures/GameUI/Item/PlayerInventory/Scroll/";
+	const std::string scrollPath = kInventoryScrollFolderPath;
 
 	loadTex(m_spScrollTrackTex, scrollPath + "ScrollTrack.png");
 

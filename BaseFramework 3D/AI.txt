@@ -36,6 +36,7 @@ PotionTexInfo → ItemTexInfo（消費アイテム・武器強化・素材の画
   Info/PauseUI → GameObject/UI/PauseUI
   GameObject/Weapon/WeaponStrengtheningEditor → Editor/WeaponStrengtheningEditor
   TreasureChestTableEditor → Editor/TreasureChestTableEditor
+  雑魚敵（Goblin / Golem / ScrapBot / PressBot / CinderImp / SkeletonWarrior / MagmaBrute / BoneBehemoth）を Boss と同じように1つのフォルダにまとめた：GameObject/Character/Enemy/○○ → GameObject/Character/Enemy/Normal/○○、Asset/Data/ObjeData/Character/Enemy/○○ → Asset/Data/ObjeData/Character/Enemy/Normal/○○（ボスの Boss と対になる「ふつうの敵」なので Normal）
 メンバ名のルール違反を修正：m_SlotSetKey → m_slotSetKey、m_SlotRegisterTex → m_spSlotRegisterTex など、m_TabActiveFlg → m_tabActiveFlg
 消したソース（どこからも使われていない・プロジェクトに入っていない）
   Particle、PlayerState、ButtonManager、TreasureChestManager、FPSCamera、Terrains/Map/FloorBase/WallBase（WallBase/WallBase と重複）

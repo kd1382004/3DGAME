@@ -27,6 +27,7 @@
 #include"../../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 namespace
 {
@@ -58,7 +59,7 @@ void PlayerInventoryUI::Init()
 	if (!m_spGoldTex)
 	{
 		m_spGoldTex = std::make_shared<KdTexture>();
-		m_spGoldTex->Load("Asset/Textures/GameUI/Prepare/Menu/Text/Gold.png");
+		m_spGoldTex->Load(kMenuGoldTextTexPath);
 	}
 
 	m_playerInventoryUIFlg = false;
@@ -125,7 +126,7 @@ void PlayerInventoryUI::Init()
 	if (!m_spContext->m_spConsumableSelectTex)
 	{
 		m_spContext->m_spConsumableSelectTex = std::make_shared<KdTexture>();
-		m_spContext->m_spConsumableSelectTex->Load("Asset/Textures/GameUI/Item/Potion/PotionSelect.png");
+		m_spContext->m_spConsumableSelectTex->Load(kConsumableSelectTexPath);
 	}
 
 	m_layerPriority = 1;
@@ -150,7 +151,7 @@ void PlayerInventoryUI::Init()
 		switch (i)
 		{
 		case PlayerInventoryUI::ConsumableInventory:
-			m_inventoryTypeChange[i].m_spIconTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
+			m_inventoryTypeChange[i].m_spIconTex->Load(kInventoryTypeConsumableTexPath);
 			m_inventoryTypeChange[i].m_ID = ConsumableInventory;
 			break;
 		case PlayerInventoryUI::WeaponInventory:
@@ -495,7 +496,7 @@ void PlayerInventoryUI::InventoryTypeChangeUpdate()
 				if (m_nowInventoryType != icon.m_ID)
 				{
 					{
-						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/PageTurn.wav", false);
+						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kPageTurnSEPath, false);
 						if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 					}
 				}

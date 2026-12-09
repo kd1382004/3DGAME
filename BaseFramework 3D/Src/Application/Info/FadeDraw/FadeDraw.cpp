@@ -1,5 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "FadeDraw.h"		//画面フェードの描画
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //フェードを進める
 void FadeDraw::Update()
@@ -59,6 +60,6 @@ void FadeDraw::Init()
 	if (!m_spTex)
 	{
 		m_spTex = std::make_shared<KdTexture>();
-		m_spTex->Load("Asset/Textures/FadeDraw/FadeDraw.png");
+		m_spTex->Load(kFadeTexPath);
 	}
 }

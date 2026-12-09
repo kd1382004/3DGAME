@@ -7,6 +7,7 @@
 //---- 便利機能 ----
 #include"../../../Info/DeltaTime/DeltaTime.h"	//経過時間
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の描画
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //初期化
 void FloorTitleUI::Init()
@@ -15,14 +16,14 @@ void FloorTitleUI::Init()
 	if (!m_spBlackTex)
 	{
 		m_spBlackTex = std::make_shared<KdTexture>();
-		m_spBlackTex->Load("Asset/Textures/FadeDraw/FadeDraw.png");
+		m_spBlackTex->Load(kFadeTexPath);
 	}
 
 	//「階層」の文字
 	if (!m_spFloorTex)
 	{
 		m_spFloorTex = std::make_shared<KdTexture>();
-		m_spFloorTex->Load("Asset/Textures/GameUI/Result/ResultDisplay_Score/HierarchyTex.png");
+		m_spFloorTex->Load(kFloorHierarchyTexPath);
 	}
 
 	//マップ名(MapType の数だけ、名前からパスを作る)

@@ -71,7 +71,7 @@ private:
 	std::vector<MasterItem> m_materials;
 
 	//消費アイテムの名前一覧のパス
-	const std::string m_consumableMasterPath = "Asset/Data/ObjeData/Item/Potions/PotionsName.json";
+	const std::string m_consumableMasterPath = kConsumableNamePath;
 
 	//武器強化素材の名前一覧のパス
 	const std::string m_materialMasterPath = kWeaponsStrengtheningItemNamePath;

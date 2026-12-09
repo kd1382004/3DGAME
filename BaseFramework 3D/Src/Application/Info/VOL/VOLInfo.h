@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //音量設定
 class VOLInfo
@@ -69,7 +70,7 @@ private:
 	float m_BGMVol = 0;
 
 	//音量を保存するファイルのパス
-	std::string m_path = "Asset/Data/Vol/Volume.json";
+	std::string m_path = kVolumePath;
 
 	//---- コンストラクタ・デストラクタ ----
 

@@ -2,11 +2,11 @@
 #include "PressBot.h"							//敵(プレスボット)
 
 //---- シーン ----
-#include"../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../../../Scene/SceneManager.h"		//シーンの管理
 
 //---- カメラ ----
-#include"../../../Camera/CameraBase.h"			//カメラの基底クラス
-#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -21,7 +21,7 @@ void PressBot::Init()
 	m_drawEmissive = { 1.0f, 1.0f, 1.0f };
 	m_wanderRadius = 50;
 	m_charaDefaultStatusFilePath = GetStatusPath();
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/PressBot.json";
+	m_patternFilePath = kPressBotAttackPatternPath;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

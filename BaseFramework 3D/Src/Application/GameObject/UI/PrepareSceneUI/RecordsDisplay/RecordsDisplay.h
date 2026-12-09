@@ -1,6 +1,7 @@
 ﻿#pragma once
 #include"../../UIBase.h"
 #include"../../../../Scene/SceneManager.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;
 
@@ -145,14 +146,14 @@ private:
 		"Asset/Textures/GameUI/Prepare/Records/Text/NumSlash.png",
 		"Asset/Textures/GameUI/Prepare/Records/Text/MoneyLabel.png",
 
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Floor.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Escape.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Lost.png",
+		kMenuFloorTextTexPath,
+		kMenuEscapeTextTexPath,
+		kMenuLostTextTexPath,
 		"Asset/Textures/GameUI/Prepare/Menu/Text/Body.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Count.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Gold.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Weapon.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Potion.png",
+		kMenuCountTextTexPath,
+		kMenuGoldTextTexPath,
+		kMenuWeaponTextTexPath,
+		kMenuConsumableTextTexPath,
 	};
 
 	//武器アイコン(PlayerWeaponInfoの順)
@@ -161,8 +162,8 @@ private:
 	//武器アイコンのパス(PlayerWeaponInfoの順。メニュー画面と同じ)
 	const std::string m_weaponIconTexPath[PlayerWeaponInfoSize] =
 	{
-		"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Dagger/WeponStrengtheningIcon8.png",
-		"Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Sword/WeponStrengtheningIcon8.png",
+		kDaggerStrengtheningIconTexPath,
+		kSwordStrengtheningIconTexPath,
 	};
 
 	//武器の名前(PlayerWeaponInfoの順)
@@ -171,8 +172,8 @@ private:
 	//武器の名前のパス(PlayerWeaponInfoの順。メニュー画面と同じ)
 	const std::string m_weaponNameTexPath[PlayerWeaponInfoSize] =
 	{
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Dagger.png",
-		"Asset/Textures/GameUI/Prepare/Menu/Text/Sword.png",
+		kMenuDaggerTextTexPath,
+		kMenuSwordTextTexPath,
 	};
 
 	//---- レイアウト(特に書いていなければ、画像の真ん中の位置) ----

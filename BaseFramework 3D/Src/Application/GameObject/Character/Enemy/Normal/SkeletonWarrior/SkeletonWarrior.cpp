@@ -1,17 +1,18 @@
 ﻿//---- 自分のヘッダー ----
-#include "BoneBehemoth.h"			//敵(骨の巨躯・黄昏の霊廟)
+#include "SkeletonWarrior.h"			//敵(骸骨兵・黄昏の霊廟)
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
 //=============================================
 
 //初期化
-void BoneBehemoth::Init()
+void SkeletonWarrior::Init()
 {
-	PressBot::Init();
+	ScrapBot::Init();
 
 	//この敵専用の攻撃パターン(モーションの長さ・当たるタイミング・戦い方は元の敵と別)
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/BoneBehemoth.json";
+	m_patternFilePath = kSkeletonWarriorAttackPatternPath;
 	LoadAttackPatterns();
 
 	//骨の体なので、石のヒットエフェクトと音にする

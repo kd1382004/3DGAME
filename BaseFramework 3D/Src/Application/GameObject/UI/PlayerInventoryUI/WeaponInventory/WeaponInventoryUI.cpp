@@ -22,6 +22,7 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -46,24 +47,24 @@ void WeaponInventoryUI::Init()
 	{
 		m_weaponsStrengtheningButtonTex2DPos = m_spContext->m_useTex2DPos;
 		m_spPreconditionNodeTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Not.png");
+		m_spPreconditionNodeTex->Load(kStrengtheningNotTexPath);
 	}
 
 	if (!m_spPreconditionNodeIconTex)
 	{
 		m_spPreconditionNodeIconTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeIconTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotIcon.png");
+		m_spPreconditionNodeIconTex->Load(kStrengtheningNotIconTexPath);
 	}
 
 	if (!m_spPreconditionNodeExplanationTex)
 	{
 		m_spPreconditionNodeExplanationTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeExplanationTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotSelectExplanationBase.png");
+		m_spPreconditionNodeExplanationTex->Load(kStrengtheningNotSelectExplanationTexPath);
 	}
 	if (!m_spPreconditionNodeNameTex)
 	{
 		m_spPreconditionNodeNameTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeNameTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotSelectNameBase.png");
+		m_spPreconditionNodeNameTex->Load(kStrengtheningNotSelectNameTexPath);
 	}
 
 	if (!m_spLvMaxButtonTex)
@@ -75,7 +76,7 @@ void WeaponInventoryUI::Init()
 	if (!m_spLVTex)
 	{
 		m_spLVTex = std::make_shared<KdTexture>();
-		m_spLVTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/LV.png");
+		m_spLVTex->Load(kStrengtheningLVTexPath);
 		Math::Vector2 pos = m_spContext->m_back2Tex2DPos;
 		pos.y += 147;	// 数字の枠の真ん中（数字と同じ高さ）
 		pos.x -= 80;
@@ -86,13 +87,13 @@ void WeaponInventoryUI::Init()
 	if (!m_spLineTex)
 	{
 		m_spLineTex = std::make_shared<KdTexture>();
-		m_spLineTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Line.png");
+		m_spLineTex->Load(kStrengtheningLineTexPath);
 	}
 
 	if (!m_spNumSlashTex)
 	{
 		m_spNumSlashTex = std::make_shared<KdTexture>();
-		m_spNumSlashTex->Load("Asset/Textures/Num/NumSlash.png");
+		m_spNumSlashTex->Load(kNumSlashTexPath);
 	}
 
 
@@ -161,7 +162,7 @@ void WeaponInventoryUI::Init()
 		if (!m_weaponsStrengtheningInfo[i].m_spIconTex)
 		{
 			m_weaponsStrengtheningInfo[i].m_spIconTex = std::make_shared<KdTexture>();
-			std::string filePath = "Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon";
+			std::string filePath = kStrengtheningIconFolderPath;
 			switch (i)
 			{
 			case WeaponInventoryUI::WeaponsStrengthening_Characteristic:
@@ -710,7 +711,7 @@ void WeaponInventoryUI::WeaponsStrengtheningButtonHit()
 
 				// 強化できない音
 				{
-					std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/Strengthen_Fail.wav", false);
+					std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kStrengthenFailSEPath, false);
 					if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 				}
 				return;
@@ -747,7 +748,7 @@ void WeaponInventoryUI::WeaponsStrengtheningButtonHit()
 
 				// 素材が足りない音
 				{
-					std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/Strengthen_Fail.wav", false);
+					std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kStrengthenFailSEPath, false);
 					if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 				}
 			}

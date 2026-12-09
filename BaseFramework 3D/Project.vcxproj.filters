@@ -124,10 +124,13 @@
     <Filter Include="Src\Application\GameObject\Character\Enemy">
       <UniqueIdentifier>{91008ba2-1edf-454c-8a0f-c1d57b6a1aff}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal">
+      <UniqueIdentifier>{55bf4e44-cb2c-4b7a-8e3e-4533a05cd9f9}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\GameObject\Character\Enemy\Attack">
       <UniqueIdentifier>{890852ef-e90a-4779-956b-221e4938d336}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\BoneBehemoth">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\BoneBehemoth">
       <UniqueIdentifier>{9e047126-772b-422e-912d-416b61b3f9c4}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Application\GameObject\Character\Enemy\Boss">
@@ -145,7 +148,7 @@
     <Filter Include="Src\Application\GameObject\Character\Enemy\Boss\VolcanoColossus">
       <UniqueIdentifier>{b9540879-2ac4-4c07-92c8-eb16dc04929d}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\CinderImp">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\CinderImp">
       <UniqueIdentifier>{009daada-601a-4872-a1a3-1367886cb8f3}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Application\GameObject\Character\Enemy\EnemyAmbush">
@@ -154,22 +157,22 @@
     <Filter Include="Src\Application\GameObject\Character\Enemy\EnemyCrowdController">
       <UniqueIdentifier>{226cadb0-515e-48fa-b6da-11cffabcdcc6}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\Goblin">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\Goblin">
       <UniqueIdentifier>{ff82b1af-fba1-4a5d-9b3b-d718285bbb6f}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\Golem">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\Golem">
       <UniqueIdentifier>{70abc824-48cb-4bcc-ae34-573bfda7d940}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\MagmaBrute">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\MagmaBrute">
       <UniqueIdentifier>{c48d8369-9f12-4a5c-94ea-0fdb69b13bf8}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\PressBot">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\PressBot">
       <UniqueIdentifier>{1a606716-4818-40fc-919d-81285fbc059b}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\ScrapBot">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\ScrapBot">
       <UniqueIdentifier>{109ccc8e-addb-4efe-851a-8414ed9c1eeb}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Src\Application\GameObject\Character\Enemy\SkeletonWarrior">
+    <Filter Include="Src\Application\GameObject\Character\Enemy\Normal\SkeletonWarrior">
       <UniqueIdentifier>{d9831044-c3a1-4552-a567-fe4f78c40d94}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Application\GameObject\Character\Player">
@@ -875,8 +878,8 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Attack\AttackShape.h">
       <Filter>Src\Application\GameObject\Character\Enemy\Attack</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\BoneBehemoth\BoneBehemoth.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\BoneBehemoth</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\BoneBehemoth\BoneBehemoth.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\BoneBehemoth</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Boss\Giant\Giant.h">
       <Filter>Src\Application\GameObject\Character\Enemy\Boss\Giant</Filter>
@@ -890,8 +893,8 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\Boss\VolcanoColossus\VolcanoColossus.h">
       <Filter>Src\Application\GameObject\Character\Enemy\Boss\VolcanoColossus</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\CinderImp\CinderImp.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\CinderImp</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\CinderImp\CinderImp.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\CinderImp</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\EnemyAmbush\EnemyAmbush.h">
       <Filter>Src\Application\GameObject\Character\Enemy\EnemyAmbush</Filter>
@@ -905,23 +908,23 @@
     <ClInclude Include="Src\Application\GameObject\Character\Enemy\EnemyManager.h">
       <Filter>Src\Application\GameObject\Character\Enemy</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Goblin\Goblin.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\Goblin</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\Goblin\Goblin.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\Goblin</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Golem\Golem.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\Golem</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\Golem\Golem.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\Golem</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\MagmaBrute\MagmaBrute.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\MagmaBrute</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\MagmaBrute\MagmaBrute.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\MagmaBrute</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\PressBot\PressBot.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\PressBot</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\PressBot\PressBot.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\PressBot</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\ScrapBot\ScrapBot.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\ScrapBot</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\ScrapBot\ScrapBot.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\ScrapBot</Filter>
     </ClInclude>
-    <ClInclude Include="Src\Application\GameObject\Character\Enemy\SkeletonWarrior\SkeletonWarrior.h">
-      <Filter>Src\Application\GameObject\Character\Enemy\SkeletonWarrior</Filter>
+    <ClInclude Include="Src\Application\GameObject\Character\Enemy\Normal\SkeletonWarrior\SkeletonWarrior.h">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\SkeletonWarrior</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\Character\Player\Action\NextFloorAction\NextFloorAction.h">
       <Filter>Src\Application\GameObject\Character\Player\Action\NextFloorAction</Filter>
@@ -1303,8 +1306,8 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Attack\AttackShape.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy\Attack</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\BoneBehemoth\BoneBehemoth.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\BoneBehemoth</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\BoneBehemoth\BoneBehemoth.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\BoneBehemoth</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Boss\Giant\Giant.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy\Boss\Giant</Filter>
@@ -1318,8 +1321,8 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\Boss\VolcanoColossus\VolcanoColossus.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy\Boss\VolcanoColossus</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\CinderImp\CinderImp.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\CinderImp</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\CinderImp\CinderImp.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\CinderImp</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\EnemyAmbush\EnemyAmbush.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy\EnemyAmbush</Filter>
@@ -1333,23 +1336,23 @@
     <ClCompile Include="Src\Application\GameObject\Character\Enemy\EnemyManager.cpp">
       <Filter>Src\Application\GameObject\Character\Enemy</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Goblin\Goblin.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\Goblin</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\Goblin\Goblin.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\Goblin</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Golem\Golem.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\Golem</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\Golem\Golem.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\Golem</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\MagmaBrute\MagmaBrute.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\MagmaBrute</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\MagmaBrute\MagmaBrute.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\MagmaBrute</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\PressBot\PressBot.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\PressBot</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\PressBot\PressBot.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\PressBot</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\ScrapBot\ScrapBot.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\ScrapBot</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\ScrapBot\ScrapBot.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\ScrapBot</Filter>
     </ClCompile>
-    <ClCompile Include="Src\Application\GameObject\Character\Enemy\SkeletonWarrior\SkeletonWarrior.cpp">
-      <Filter>Src\Application\GameObject\Character\Enemy\SkeletonWarrior</Filter>
+    <ClCompile Include="Src\Application\GameObject\Character\Enemy\Normal\SkeletonWarrior\SkeletonWarrior.cpp">
+      <Filter>Src\Application\GameObject\Character\Enemy\Normal\SkeletonWarrior</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Character\Player\Action\NextFloorAction\NextFloorAction.cpp">
       <Filter>Src\Application\GameObject\Character\Player\Action\NextFloorAction</Filter>

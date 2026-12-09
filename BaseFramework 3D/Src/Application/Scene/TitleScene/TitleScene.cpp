@@ -39,6 +39,7 @@
 //---- データのリセット ----
 #include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"	//プレイヤーの所持品
 #include"../../GameObject/Weapon/WeaponBase.h"								//武器の強化情報
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //タイトルの BGM の音量の倍率(作ったときと毎フレームで同じ値を使う)
 namespace { constexpr float kTitleBGMVolRate = 0.5f; }
@@ -475,7 +476,7 @@ void TitleScene::Init()
 void TitleScene::SetObjectList()
 {
 	nlohmann::json root;
-	std::ifstream ifs("Asset/Data/ObjeData/TitelObjeData/TitelObjeListData/TitelObjeListData.json");
+	std::ifstream ifs(kTitleObjectListPath);
 	ifs >> root;
 
 	for (auto& item : root["objects"]) {

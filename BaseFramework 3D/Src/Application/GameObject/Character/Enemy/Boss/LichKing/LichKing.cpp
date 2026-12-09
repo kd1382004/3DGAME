@@ -1,5 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "LichKing.h"			//ボス(死霊の王・黄昏の霊廟)
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -11,7 +12,7 @@ void LichKing::Init()
 	Titan::Init();
 
 	//この敵専用の攻撃パターン(モーションの長さ・当たるタイミング・戦い方は元の敵と別)
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/LichKing.json";
+	m_patternFilePath = kLichKingAttackPatternPath;
 	LoadAttackPatterns();
 
 	//骨の体なので、石のヒットエフェクトと音にする

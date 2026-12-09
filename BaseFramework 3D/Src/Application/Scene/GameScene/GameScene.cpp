@@ -62,6 +62,7 @@
 #include"../../Info/FrameProfiler/FrameProfiler.h"		//処理時間の計測(チャンク比較用)
 #include"../../../Application/Info/DebugInfo/DebugInfo.h"															//デバッグ用の状態
 #include"../../Info/SE/SEPlayer.h"																			//効果音
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -337,7 +338,7 @@ void GameScene::Init()
 
 	std::shared_ptr<KeyGuideUI>spUIBase2 = std::make_shared<KeyGuideUI>();
 	std::shared_ptr<KdTexture>spTex = std::make_shared<KdTexture>();
-	spTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/inventoryType/Potion.png");
+	spTex->Load(kInventoryTypeConsumableTexPath);
 	spUIBase2->SetTex(spTex);
 	spUIBase2->Set2DPos({ 580, 300 });
 	spUIBase2->SetDrawKey('B');

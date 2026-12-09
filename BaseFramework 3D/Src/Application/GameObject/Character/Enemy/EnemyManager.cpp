@@ -6,17 +6,17 @@
 
 //---- 敵 ----
 #include"EnemyBase.h"									//敵の基底クラス
-#include"Goblin/Goblin.h"							//敵(ゴブリン)
-#include"Golem/Golem.h"									//敵(ゴーレム)
+#include"Normal/Goblin/Goblin.h"							//敵(ゴブリン)
+#include"Normal/Golem/Golem.h"									//敵(ゴーレム)
 #include"Boss/Giant/Giant.h"							//ボス(巨人)
-#include"ScrapBot/ScrapBot.h"						//敵(スクラップボット・工場)
-#include"PressBot/PressBot.h"						//敵(プレスボット・工場)
+#include"Normal/ScrapBot/ScrapBot.h"						//敵(スクラップボット・工場)
+#include"Normal/PressBot/PressBot.h"						//敵(プレスボット・工場)
 #include"Boss/Titan/Titan.h"							//ボス(タイタン・工場)
-#include"CinderImp/CinderImp.h"						//敵(燼鬼・火山帯)
-#include"MagmaBrute/MagmaBrute.h"						//敵(溶岩の剛鬼・火山帯)
+#include"Normal/CinderImp/CinderImp.h"						//敵(燼鬼・火山帯)
+#include"Normal/MagmaBrute/MagmaBrute.h"						//敵(溶岩の剛鬼・火山帯)
 #include"Boss/VolcanoColossus/VolcanoColossus.h"		//ボス(火山の巨神・火山帯)
-#include"SkeletonWarrior/SkeletonWarrior.h"			//敵(骸骨兵・黄昏の霊廟)
-#include"BoneBehemoth/BoneBehemoth.h"				//敵(骨の巨躯・黄昏の霊廟)
+#include"Normal/SkeletonWarrior/SkeletonWarrior.h"			//敵(骸骨兵・黄昏の霊廟)
+#include"Normal/BoneBehemoth/BoneBehemoth.h"				//敵(骨の巨躯・黄昏の霊廟)
 #include"Boss/LichKing/LichKing.h"					//ボス(死霊の王・黄昏の霊廟)
 
 //---- マップ ----

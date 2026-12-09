@@ -18,6 +18,7 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 
@@ -29,7 +30,7 @@ void ConsumableInventoryUI::Init()
 	m_iconDimensions = { 40,40 };
 
 	//---------- スクロールバーの画像 ----------
-	const std::string scrollPath = "Asset/Textures/GameUI/Item/PlayerInventory/Scroll/";
+	const std::string scrollPath = kInventoryScrollFolderPath;
 
 	auto loadTex = [](std::shared_ptr<KdTexture>& _spTex, const std::string& _path)
 		{
@@ -114,7 +115,7 @@ void ConsumableInventoryUI::Init()
 	loadTex(m_spSlotRegisterTex, "Asset/Textures/GameUI/Item/PlayerInventory/SlotRegisterTex.png");
 	loadTex(m_spSlotUnregisterTex, "Asset/Textures/GameUI/Item/PlayerInventory/SlotUnregisterTex.png");
 	loadTex(m_spSlotFullTex, "Asset/Textures/GameUI/Item/PlayerInventory/SlotFullTex.png");
-	loadTex(m_spNumSlashTex, "Asset/Textures/Num/NumSlash.png");
+	loadTex(m_spNumSlashTex, kNumSlashTexPath);
 
 
 	m_slotTexPos = m_spContext->m_useTex2DPos;
@@ -568,7 +569,7 @@ void ConsumableInventoryUI::CategoryUpdate()
 
 					// ページをめくる音
 					{
-						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/UI/PageTurn.wav", false);
+						std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play(kPageTurnSEPath, false);
 						if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 					}
 				}

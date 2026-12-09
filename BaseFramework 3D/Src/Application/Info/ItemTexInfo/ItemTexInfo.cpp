@@ -193,7 +193,7 @@ void ItemTexInfo::Load()
 	{
 		std::vector<Texs> inventoryList;
 
-		std::ifstream ifs("Asset/Data/ObjeData/Item/WeaponsStrengthening/WeaponsStrengtheningName.json");
+		std::ifstream ifs(kWeaponsStrengtheningNamePath);
 		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
 
 		for (auto& item : jsonData["inventory"])

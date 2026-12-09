@@ -10,6 +10,7 @@
 //---- アプリ・シーン ----
 #include"../../../main.h"							//アプリ本体
 #include"../../../Scene/SceneManager.h"				//シーンの管理
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //初期化
 void PauseUI::Init()
@@ -978,7 +979,7 @@ void PauseUI::TexLoad()
 	if (!m_spBlackTex)
 	{
 		m_spBlackTex = std::make_shared<KdTexture>();
-		m_spBlackTex->Load("Asset/Textures/FadeDraw/FadeDraw.png");
+		m_spBlackTex->Load(kFadeTexPath);
 	}
 }
 

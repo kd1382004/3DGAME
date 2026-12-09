@@ -1,42 +1,38 @@
 ﻿//---- 自分のヘッダー ----
-#include "ScrapBot.h"							//敵(スクラップボット)
+#include "Goblin.h"						//敵(ゴブリン)
 
 //---- シーン ----
-#include"../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../../../Scene/SceneManager.h"		//シーンの管理
 
 //---- カメラ ----
-#include"../../../Camera/CameraBase.h"			//カメラの基底クラス
-#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
 //=============================================
 
 //初期化
-void ScrapBot::Init()
+void Goblin::Init()
 {
 	EnemyAmbush::Init();
-
-	//体の光る溝・目などを光らせる
-	m_drawEmissive = { 1.0f, 1.0f, 1.0f };
 	m_wanderRadius = 20;
-	m_charaDefaultStatusFilePath = GetStatusPath();
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/ScrapBot.json";
+	m_charaDefaultStatusFilePath = kGoblinStatusPath;
+	m_patternFilePath = kGoblinAttackPatternPath;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();
-		m_spCharaModel->SetModelData(GetModelPath());
+		m_spCharaModel->SetModelData("Asset/Models/Character/Enemy/Goblin/goblin-FINAL.gltf");
 		//アニメータの準備
-		//(効果音はまだ専用のものがないので、ゴブリンのものを仮で使っている)
 		m_spAnimator = std::make_shared<KdAnimator>();
-		m_spAnimator->SetAnimation(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_idleAnime), true);
+		m_spAnimator->SetAnimation(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_idleAnime), true);
 
 
 
 		if (!m_pCollider)
 		{
 			m_pCollider = std::make_unique<KdCollider>();
-			m_pCollider->RegisterCollisionShape("ScrapBot", m_spCharaModel, KdCollider::TypeBump | KdCollider::TypeCameraOcclusion | KdCollider::TypeDamage);
+			m_pCollider->RegisterCollisionShape("Goblin", m_spCharaModel, KdCollider::TypeBump | KdCollider::TypeCameraOcclusion | KdCollider::TypeDamage);
 		}
 
 		//if (!m_pDebugWire)
@@ -52,7 +48,7 @@ void ScrapBot::Init()
 
 		if (!m_spWalk3DSE)
 		{
-			m_spWalk3DSE = KdAudioManager::Instance().Play3D(GetWalkSEPath(), m_pos, false);
+			m_spWalk3DSE = KdAudioManager::Instance().Play3D(kGoblinWalkSEPath, m_pos, false);
 			if (m_spWalk3DSE)
 			{
 				m_spWalk3DSE->Stop();
@@ -62,18 +58,18 @@ void ScrapBot::Init()
 		if (!m_spDash3DSE)
 		{
 			// 走る音（ゴブリンの足音のピッチを上げて走る音にする）
-			m_spDash3DSE = KdAudioManager::Instance().Play3D(GetRunSEPath(), m_pos, false);
+			m_spDash3DSE = KdAudioManager::Instance().Play3D(kGoblinWalkSEPath, m_pos, false);
 			if (m_spDash3DSE)
 			{
 				m_spDash3DSE->Stop();
-				m_spDash3DSE->SetPitch(GetRunSEPitch());
+				m_spDash3DSE->SetPitch(0.4f);
 				m_spDash3DSE->SetCurveDistanceScaler(20.0f);
 			}
 		}
 		if (!m_spCrying3DSE)
 		{
 			// 攻撃時の叫び声SE
-			m_spCrying3DSE = KdAudioManager::Instance().Play3D(GetCrySEPath(), m_pos, false);
+			m_spCrying3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Enemy/Goblin/CryingSound.wav", m_pos, false);
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();
@@ -83,14 +79,14 @@ void ScrapBot::Init()
 	}
 	m_playerChaseDir = 2;
 	m_playerChaseResumeDir = 2.5f;
-	m_material = EnemyMaterial::Metal;	//ロボットなので金属のヒットエフェクトと音
+	m_material = EnemyMaterial::Flesh;
 
 	m_attackWaitNowMax = m_attackWaitMax;
 	LoadAttackPatterns();
 }
 
 //更新
-void ScrapBot::Update()
+void Goblin::Update()
 {
 	if (m_isDead)
 	{
@@ -154,14 +150,14 @@ void ScrapBot::Update()
 }
 
 //更新前の処理
-void ScrapBot::PreUpdate()
+void Goblin::PreUpdate()
 {
 	EnemyBase::PreUpdate();
 	HPPosPostUpdate();
 }
 
 //解放
-void ScrapBot::Release()
+void Goblin::Release()
 {
 	EnemyBase::Release();
 
@@ -190,7 +186,7 @@ void ScrapBot::Release()
 //=============================================
 
 // 3D足音SE更新
-void ScrapBot::UpdateFootstepSE()
+void Goblin::UpdateFootstepSE()
 {
 	if (m_isDead || m_attackFlg)
 	{
@@ -253,7 +249,7 @@ void ScrapBot::UpdateFootstepSE()
 }
 
 //今の状態に合わせてアニメーションを変える
-void ScrapBot::ChangeAnime()
+void Goblin::ChangeAnime()
 {
 	if (!m_spAnimator) { return; }
 
@@ -268,18 +264,18 @@ void ScrapBot::ChangeAnime()
 	switch (m_enemyAnimeMode)
 	{
 	case EnemyBase::EnemyAnimeMode_Idle:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_idleAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_idleAnime), 0.2f, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Walk:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_walkAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_walkAnime), 0.2f, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Run:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_runAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_runAnime), 0.2f, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Attack:
 		break;
 	case EnemyBase::EnemyAnimeMode_Die:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_dieAnime), 0.2f, false);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_dieAnime), 0.2f, false);
 		break;
 	default:
 		break;
@@ -288,8 +284,8 @@ void ScrapBot::ChangeAnime()
 	m_animeChangeFlg = false;
 }
 
-//パターンを始めたときの処理(起動音)
-void ScrapBot::OnPatternStart()
+//パターンを始めたときの処理(叫び声)
+void Goblin::OnPatternStart()
 {
 	//攻撃時の叫び声
 	if (m_spCrying3DSE)

@@ -21,7 +21,7 @@
 void Giant::Init()
 {
 	m_charaDefaultStatusFilePath = kGiantStatusPath;
-	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Giant.json";
+	m_patternFilePath = kGiantAttackPatternPath;
 	m_rootMotionNodeName = "mixamorigHips";
 	m_flinchRate = 0.5f;
 	m_attackWaitMax = 3;

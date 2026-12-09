@@ -28,6 +28,7 @@
 #include"../../UI/UIManager.h"								//UIの管理
 #include"../../UI/HPBar/HPBar.h"							//HPバー
 #include"../../UI/AttackGauge/AttackGauge.h"					//攻撃(溜め)ゲージ
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -478,7 +479,7 @@ void EnemyBase::OnAttackHit(float _damage, float _knockbackDistance, const Math:
 	}
 
 	// 当たった音（質感ごと。武器の当たる音に重ねて鳴らす）
-	PlayMaterialSE("Asset/Sound/SE/Hit/", 0.7f);
+	PlayMaterialSE(kHitSEFolderPath, 0.7f);
 
 
 

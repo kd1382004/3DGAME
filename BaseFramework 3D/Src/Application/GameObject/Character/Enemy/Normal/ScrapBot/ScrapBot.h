@@ -1,7 +1,7 @@
 ﻿#pragma once
 
-#include"../EnemyAmbush/EnemyAmbush.h"
-#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../EnemyAmbush/EnemyAmbush.h"
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //敵(スクラップボット)。工場マップのゴブリン枠。小さくてすばしっこいロボット
 class ScrapBot :public EnemyAmbush

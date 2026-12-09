@@ -17,6 +17,7 @@
 #include"../../../../../Info/NumDraw/NumDraw.h"									//数字の画像描画
 #include"../../../../../Info/MouseInfo/MouseInfo.h"								//マウス入力
 #include"../../../../../Info/KeyInfo/KeyInfo.h"									//キー入力
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -28,14 +29,14 @@ void ResultDisplay_WeaponInventory::Init()
 	if (!m_spWeaponsStrengtheningBackTex)
 	{
 		m_spWeaponsStrengtheningBackTex = std::make_shared<KdTexture>();
-		m_spWeaponsStrengtheningBackTex->Load("Asset/Textures/GameUI/Result/ResultDisplay_PotionInventory/BagBackTex2.png");
+		m_spWeaponsStrengtheningBackTex->Load(kResultBagBackTexPath);
 		m_weaponsStrengtheningTexPos = { 200,-70 };
 
 	}
 	if (!m_spWeaponsStrengtheningBack2Tex)
 	{
 		m_spWeaponsStrengtheningBack2Tex = std::make_shared<KdTexture>();
-		m_spWeaponsStrengtheningBack2Tex->Load("Asset/Textures/GameUI/Result/ResultDisplay_PotionInventory/back.png");
+		m_spWeaponsStrengtheningBack2Tex->Load(kResultBagBack2TexPath);
 	}
 
 	if (!m_spWeaponsStrengtheningTitleTex)
@@ -59,30 +60,30 @@ void ResultDisplay_WeaponInventory::Init()
 	if (!m_spPreconditionNodeTex)
 	{
 		m_spPreconditionNodeTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Not.png");
+		m_spPreconditionNodeTex->Load(kStrengtheningNotTexPath);
 	}
 
 	if (!m_spPreconditionNodeIconTex)
 	{
 		m_spPreconditionNodeIconTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeIconTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotIcon.png");
+		m_spPreconditionNodeIconTex->Load(kStrengtheningNotIconTexPath);
 	}
 
 	if (!m_spPreconditionNodeExplanationTex)
 	{
 		m_spPreconditionNodeExplanationTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeExplanationTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotSelectExplanationBase.png");
+		m_spPreconditionNodeExplanationTex->Load(kStrengtheningNotSelectExplanationTexPath);
 	}
 	if (!m_spPreconditionNodeNameTex)
 	{
 		m_spPreconditionNodeNameTex = std::make_shared<KdTexture>();
-		m_spPreconditionNodeNameTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/NotSelectNameBase.png");
+		m_spPreconditionNodeNameTex->Load(kStrengtheningNotSelectNameTexPath);
 	}
 
 	if (!m_spLVTex)
 	{
 		m_spLVTex = std::make_shared<KdTexture>();
-		m_spLVTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/LV.png");
+		m_spLVTex->Load(kStrengtheningLVTexPath);
 		Math::Vector2 pos = { 112,11 };	// 右の枠の上の暗い帯（数字の枠）の左端・真ん中
 		m_LVTex2DPos = pos;
 
@@ -92,7 +93,7 @@ void ResultDisplay_WeaponInventory::Init()
 	if (!m_spLineTex)
 	{
 		m_spLineTex = std::make_shared<KdTexture>();
-		m_spLineTex->Load("Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon/Line.png");
+		m_spLineTex->Load(kStrengtheningLineTexPath);
 	}
 
 	float rad = DirectX::XMConvertToRadians(90.0f); // 0°,90°,180°,270°
@@ -160,7 +161,7 @@ void ResultDisplay_WeaponInventory::Init()
 		if (!m_weaponsStrengtheningInfo[i].m_spIconTex)
 		{
 			m_weaponsStrengtheningInfo[i].m_spIconTex = std::make_shared<KdTexture>();
-			std::string filePath = "Asset/Textures/GameUI/Item/PlayerInventory/WeponStrengtheningIcon";
+			std::string filePath = kStrengtheningIconFolderPath;
 			switch (i)
 			{
 			case ResultDisplay_WeaponInventory::WeaponsStrengthening_Characteristic:

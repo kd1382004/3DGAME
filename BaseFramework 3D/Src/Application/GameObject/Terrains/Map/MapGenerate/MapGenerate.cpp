@@ -11,6 +11,7 @@
 //---- マップオブジェクト ----
 #include"../../MapObj/MapObjManager.h"		//マップオブジェクトの管理
 #include"../../MapObj/Torch/Torch.h"		//松明
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -20,7 +21,7 @@
 //部屋サイズの設定ファイルと、床・坂・壁・階段のモデルを読み込む
 MapGenerate::MapGenerate()
 {
-	m_roomSizPath = "Asset/Data/ObjeData/Terrains/Map/MapSiz.json";
+	m_roomSizPath = kMapRoomSizePath;
 
 	LoadRoomSize(m_roomSizPath);
 }
@@ -1046,7 +1047,7 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 void MapGenerate::LoadModelByMapType(MapType _type)
 {
 	//例: "Asset/Models/Terrains/Map/" + "Dungeon"
-	const std::string basePath = "Asset/Models/Terrains/Map/" + GetMapModelFolder(_type);
+	const std::string basePath = kMapModelFolderPath + GetMapModelFolder(_type);
 
 	LoadModel(m_spFloorModel, basePath + "/Floor/Base.gltf");
 	LoadModel(m_spSlopeModel, basePath + "/Slope/Slope.gltf");

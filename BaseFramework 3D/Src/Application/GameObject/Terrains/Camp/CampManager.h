@@ -3,6 +3,7 @@
 #include"../../../Scene/SceneManager.h"		//武器の種類(PlayerWeaponInfo)
 #include"CampLayoutData/CampLayoutData.h"	//キャンプの配置データ
 #include"MerchantReaction.h"					//商人の反応
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareCamera;
 class CampObject;
@@ -181,10 +182,10 @@ private:
 	//---- メンバ変数 ----
 
 	//置物とライトの配置データのパス(エディタの「配置を保存」で上書きする)
-	const std::string m_layoutFilePath = "Asset/Data/ObjeData/PrepareObjeData/CampLayout.json";
+	const std::string m_layoutFilePath = kCampLayoutPath;
 
 	//エディタで調整した値(カメラ・ライトの明るさ・出発演出)のパス
-	const std::string m_tuneFilePath = "Asset/Data/ObjeData/PrepareObjeData/CampLayoutTune.json";
+	const std::string m_tuneFilePath = kCampLayoutTunePath;
 
 	//キャンプの配置データ
 	CampLayoutData m_layout;

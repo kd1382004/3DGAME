@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=====================================================
 // コンボエディターのプレビュー用モデル
@@ -268,7 +269,7 @@ private:
 		{
 			// Sword::Init と同じ設定
 			m_spTrail = std::make_shared<KdTrailPolygon>();
-			m_spTrail->SetMaterial("Asset/Textures/Weapon/Daerre/jet.png");
+			m_spTrail->SetMaterial(kWeaponTrailTexPath);
 			m_spTrail->SetPattern(KdTrailPolygon::Trail_Pattern::eBillboard);
 		}
 

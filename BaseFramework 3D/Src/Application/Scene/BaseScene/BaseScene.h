@@ -99,26 +99,26 @@ protected:
 	const std::string m_inventoryFilePath = kPlayerInventoryDataPath;
 
 	//リザルト画面用の持ち物のファイルのパス
-	const std::string m_inventoryGameResultFilePath = "Asset/Data/GameResult/PlayerInventoryData.json";
+	const std::string m_inventoryGameResultFilePath = kGameResultInventoryDataPath;
 
 	//パス
-	const std::string m_weaponStrengtheningFilePath = "Asset/Data/PlayerData/PlayerWeaponStrengtheningData.json";
+	const std::string m_weaponStrengtheningFilePath = kPlayerWeaponStrengtheningDataPath;
 
 	//リザルト画面用の武器の強化情報のファイルのパス
-	const std::string m_weaponStrengtheningGameResultFilePath = "Asset/Data/GameResult/PlayerWeaponStrengtheningData.json";
+	const std::string m_weaponStrengtheningGameResultFilePath = kGameResultWeaponStrengtheningDataPath;
 
 	//武器の強化のマスターデータのファイルのパス
-	const std::string m_weaponStrengtheningMSDateFilePath = "Asset/Data/ObjeData/Weapon/MsWeaponsStrengtheningInfo.json";
+	const std::string m_weaponStrengtheningMSDateFilePath = kWeaponsStrengtheningMasterPath;
 
 	//プレイヤーのステータスの保存
 	//パス
-	const std::string m_playerStatusFilePath = "Asset/Data/PlayerData/PlayerStatusData.json";
+	const std::string m_playerStatusFilePath = kPlayerStatusDataPath;
 
 	//リザルト画面用のプレイヤーのステータスのファイルのパス
-	const std::string m_playerStatusGameResultFilePath = "Asset/Data/GameResult/PlayerStatusData.json";
+	const std::string m_playerStatusGameResultFilePath = kGameResultPlayerStatusDataPath;
 
 	//パス
-	const std::string m_gameRecordFilePath = "Asset/Data/PlayerData/GameRecordData.json";
+	const std::string m_gameRecordFilePath = kGameRecordDataPath;
 
 	//ショップの値段・最初の在庫数のファイルのパス
 	const std::string m_shopMasterFilePath = kShopMasterDataPath;

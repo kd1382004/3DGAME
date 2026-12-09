@@ -59,7 +59,7 @@ PlayerBase::~PlayerBase()
 //初期化
 void PlayerBase::Init()
 {
-	m_keyConfigFilePath = "Asset/Data/KeyConfig/KeyConfig.json";
+	m_keyConfigFilePath = kKeyConfigPath;
 	m_charaDefaultStatusFilePath = kPlayerStatusPath;
 
 	m_statusEditorName = "player";
@@ -86,7 +86,7 @@ void PlayerBase::Init()
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();
-		m_spCharaModel->SetModelData("Asset/Models/Character/Player/Rogue.gltf");
+		m_spCharaModel->SetModelData(kPlayerModelPath);
 
 		//アニメータの準備
 		m_spAnimator = std::make_shared<KdAnimator>();
