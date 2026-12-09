@@ -7,7 +7,10 @@
 //---- 標準ライブラリ ----
 #include<set>											//集合(std::set)
 #include<cstdio>										//printf系の入出力
+
+//---- 便利機能 ----
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
@@ -115,15 +118,14 @@ void TreasureChestTableEditor::Draw(bool* _open)
 //戻り値 ... 読めたらtrue
 bool TreasureChestTableEditor::Load()
 {
-	std::ifstream file(m_filePath);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(m_filePath, data))
 	{
-		m_message = U8("読み込み失敗: ファイルが開けません");
+		m_message = U8("読み込み失敗: ファイルが開けないか、JSONが壊れています");
 		return false;
 	}
 
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded() || !data.is_object())
+	if (!data.is_object())
 	{
 		m_message = U8("読み込み失敗: JSONが壊れています");
 		return false;
@@ -174,15 +176,11 @@ bool TreasureChestTableEditor::Save()
 		}
 	}
 
-	std::ofstream file(m_filePath);
-	if (!file)
+	if (!JsonUtil::SaveJson(m_filePath, m_data, 4))
 	{
 		m_message = U8("保存失敗: ファイルが開けません");
 		return false;
 	}
-
-	file << m_data.dump(1, '\t'); // タブインデントで保存
-	file.close();
 
 	// ゲーム中の宝箱が使うテーブルを読み直す
 	LootTableManager::GetShared()->Load(m_filePath);
@@ -536,11 +534,10 @@ std::vector<TreasureChestTableEditor::MasterItem> TreasureChestTableEditor::Load
 {
 	std::vector<MasterItem> list;
 
-	std::ifstream file(_filePath);
-	if (!file) { return list; }
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data)) { return list; }
 
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded() || !data.contains("inventory") || !data["inventory"].is_array()) { return list; }
+	if (!data.contains("inventory") || !data["inventory"].is_array()) { return list; }
 
 	for (const auto& itemData : data["inventory"])
 	{

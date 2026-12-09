@@ -1,21 +1,17 @@
 ﻿//---- 自分のヘッダー ----
 #include "ComboStepSaveLoad.h"		//コンボの保存・読み込み
 
+//---- 便利機能 ----
+#include"../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 // _path のファイルを読んで outData に入れる。失敗したら false（outData は変わらない）
 // _outData ... 読み込んだデータを入れる先
 bool ComboStepSaveLoad::Load(const std::string& _path, ComboFileData& _outData)
 {
-	std::ifstream file(_path);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_path, data))
 	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] コンボファイルが開けません : %s\n"), _path.c_str());
-		return false;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] コンボファイルのJSONが壊れています : %s\n"), _path.c_str());
+		KdDebugGUI::Instance().AddLog(U8("[Error] コンボファイルが開けないか、JSONが壊れています : %s\n"), _path.c_str());
 		return false;
 	}
 

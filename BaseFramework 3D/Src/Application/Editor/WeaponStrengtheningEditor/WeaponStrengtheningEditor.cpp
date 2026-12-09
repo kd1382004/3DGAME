@@ -4,8 +4,9 @@
 //---- 武器 ----
 #include"../../GameObject/Weapon/WeaponBase.h"					//武器の基底クラス kStrengtheningKeys / WeaponsStrengtheningSiz
 
-//---- 標準ライブラリ ----
+//---- 便利機能 ----
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
@@ -97,17 +98,10 @@ void WeaponStrengtheningEditor::Draw(bool* _open)
 //戻り値 ... 読めたらtrue
 bool WeaponStrengtheningEditor::Load()
 {
-	std::ifstream file(m_filePath);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(m_filePath, data))
 	{
-		m_message = U8("読み込み失敗: ファイルが開けません");
-		return false;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded())
-	{
-		m_message = U8("読み込み失敗: JSONが壊れています");
+		m_message = U8("読み込み失敗: ファイルが開けないか、JSONが壊れています");
 		return false;
 	}
 
@@ -132,14 +126,12 @@ bool WeaponStrengtheningEditor::Save()
 		}
 	}
 
-	std::ofstream file(m_filePath);
-	if (!file)
+	if (!JsonUtil::SaveJson(m_filePath, m_data, 4))
 	{
 		m_message = U8("保存失敗: ファイルが開けません");
 		return false;
 	}
 
-	file << m_data.dump(1, '\t'); // タブインデントで保存
 	m_dirty = false;
 	m_message = U8("保存しました");
 	return true;
