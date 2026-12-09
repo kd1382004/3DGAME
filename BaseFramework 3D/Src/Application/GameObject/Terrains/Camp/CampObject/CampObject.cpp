@@ -6,6 +6,9 @@
 
 namespace
 {
+	//アニメを進める速さ
+	constexpr float kAnimeSpeed = 100.0f;
+
 	//エディタで選んでいる間の色(少し明るいオレンジ)
 	const Math::Color kHighlightColor = { 1.5f, 1.25f, 0.6f, 1.0f };
 }
@@ -24,7 +27,7 @@ void CampObject::Init()
 void CampObject::Update()
 {
 	if (!m_spAnimator || !m_spModel) { return; }
-	m_spAnimator->AdvanceTime(m_spModel->WorkNodes(), 100.0f);
+	m_spAnimator->AdvanceTime(m_spModel->WorkNodes(), kAnimeSpeed);
 	m_spModel->CalcNodeMatrices();
 
 

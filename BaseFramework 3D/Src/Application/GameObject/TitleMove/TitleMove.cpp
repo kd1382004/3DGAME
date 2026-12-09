@@ -6,6 +6,15 @@
 
 //---- マップ ----
 #include "../Terrains/Map/MapManager.h"		//マップの管理・経路探索
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//逆向きとみなす内積
+	constexpr float kTurnBackDot = 0.2f;
+	//カメラが向きを変える速さ(1秒あたりの角度)
+	constexpr float kCameraTurnSpeed = 60.0f;
+}
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -97,8 +106,8 @@ void TitleMove::Update()
 			float dot = 1.0f;
 
 			if (
-				m_moveVec.LengthSquared() > 0.0001f &&
-				toNode.LengthSquared() > 0.0001f)
+				m_moveVec.LengthSquared() > kMinLengthSq &&
+				toNode.LengthSquared() > kMinLengthSq)
 			{
 				Math::Vector3 dirToNode = toNode;
 				dirToNode.Normalize();
@@ -113,7 +122,7 @@ void TitleMove::Update()
 				(dist < m_nodeNearDistance);
 
 			bool isPassed =
-				(m_pathIndex > 0 && dot < -0.2f);
+				(m_pathIndex > 0 && dot < -kTurnBackDot);
 
 			if (isNear || isPassed)
 			{
@@ -141,7 +150,7 @@ void TitleMove::Update()
 
 			moveDir.y = 0;
 
-			if (moveDir.LengthSquared() > 0.0001f)
+			if (moveDir.LengthSquared() > kMinLengthSq)
 			{
 				moveDir.Normalize();
 				m_moveVec = moveDir;
@@ -185,12 +194,12 @@ void TitleMove::Update()
 	{
 		const Math::Vector3& moveVec = m_moveVec;
 		// 移動ベクトルがある時のみ回転（停止時は直前の向きをキープ）
-		if (moveVec.LengthSquared() > 0.0001f)
+		if (moveVec.LengthSquared() > kMinLengthSq)
 		{
 			// XZ平面の進行方向からYaw角度(度数法)を算出
 			float targetYaw = DirectX::XMConvertToDegrees(std::atan2(moveVec.x, moveVec.z));
 			// 第2引数で最大回転速度（度/秒）を指定して回転
-			isFacing = spCamera->RotateTowardsY(targetYaw, 60.0f);
+			isFacing = spCamera->RotateTowardsY(targetYaw, kCameraTurnSpeed);
 		}
 	}
 

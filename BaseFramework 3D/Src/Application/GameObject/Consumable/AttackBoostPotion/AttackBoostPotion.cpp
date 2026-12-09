@@ -5,6 +5,12 @@
 #include"../../Character/Player/PlayerBase.h"								//プレイヤー
 #include"../../Character/Player/PlayerBuffManager/PlayerBuffManager.h"		//プレイヤーのバフ管理
 
+namespace
+{
+	//攻撃力アップの割合(基礎攻撃力に対して)
+	constexpr double kAttackBoostRate = 0.1;
+}
+
 
 //攻撃力増加(永久的)
 // _ID ... 消費アイテムID
@@ -13,7 +19,7 @@ void AttackBoostPotion::UseAttackBoostPotion(int _ID)
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayerBase.lock();
 	if (spPlayer)
 	{
-		int boost = spPlayer->GetAttackBase() * 0.1;
+		int boost = spPlayer->GetAttackBase() * kAttackBoostRate;
 
 		std::shared_ptr<PlayerBuffManager>spPlayerBuffManager = spPlayer->GetPlayerBuffManager();
 		if (spPlayerBuffManager)

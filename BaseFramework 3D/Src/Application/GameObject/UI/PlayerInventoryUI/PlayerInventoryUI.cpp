@@ -28,9 +28,23 @@
 #include"../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//数字の大きさ(数字の枠の高さ50に収まる大きさ。14 × 2.5 = 35)
+	constexpr float kNumScale = 2.5f;
+	//数字が下に動く量
+	constexpr float kNumMoveY = 10.0f;
+	//数字が大きくなる量
+	constexpr float kNumScaleUp = 0.6f;
+	//白から赤にするときに減らす量
+	constexpr float kRedFade = 0.6f;
+	//白から金にするときに減らす量(緑)
+	constexpr float kGoldFadeG = 0.15f;
+	//白から金にするときに減らす量(青)
+	constexpr float kGoldFadeB = 0.7f;
+
 	// 所持金の表示位置(画面中央が0,0・上がプラス。種類アイコンと同じ高さ)
 	const Math::Vector2 kCoinPos     = { 138.0f, 225.0f };	// 金貨のアイコンの中心(左端122)
 	const Math::Vector2 kMoneyNumPos = { 246.0f, 225.0f };	// 数字の右端
@@ -270,7 +284,7 @@ void PlayerInventoryUI::DrawSprite()
 
 		// 数字が変わるときはちょっと跳ねる(色も変わる)
 		Math::Color numColor = kWhiteColor;
-		float numScale = 2.5f;	// 数字の枠（高さ50）に収まる大きさ（14 × 2.5 = 35）
+		float numScale = kNumScale;	// 数字の枠（高さ50）に収まる大きさ（14 × 2.5 = 35）
 		if (m_spContext->m_useEffectTimer > 0.0f && (m_nowInventoryType == ConsumableInventory || m_nowInventoryType == WeaponInventory))
 		{
 			
@@ -279,17 +293,17 @@ void PlayerInventoryUI::DrawSprite()
 			{
 			// 上に跳ねる
 			case UseEffectType::Bounce:
-				pos.y += 10.0f * t;
-				numScale += 0.6f * t;
+				pos.y += kNumMoveY * t;
+				numScale += kNumScaleUp * t;
 
 
 				switch (m_nowInventoryType)
 				{
 				case PlayerInventoryUI::ConsumableInventory:
-					numColor = { 1.0f, 1.0f - 0.6f * t, 1.0f - 0.6f * t, 1.0f };   // 白→赤→白
+					numColor = { 1.0f, 1.0f - kRedFade * t, 1.0f - kRedFade * t, 1.0f };   // 白→赤→白
 					break;
 				case PlayerInventoryUI::WeaponInventory:
-					numColor = { 1.0f, 1.0f - 0.15f * t, 1.0f - 0.7f * t, 1.0f };   // 白→金→白
+					numColor = { 1.0f, 1.0f - kGoldFadeG * t, 1.0f - kGoldFadeB * t, 1.0f };   // 白→金→白
 					break;
 				default:
 					break;
@@ -303,16 +317,16 @@ void PlayerInventoryUI::DrawSprite()
 				float p = 1.0f - m_spContext->m_useEffectTimer / m_spContext->m_useEffectTime;
 
 				// だんだん弱くなる揺れ幅（最初が一番大きい）
-				float amp = 6.0f * (1.0f - p);
+				float amp = kShakeAmp * (1.0f - p);
 
 				// 左右に3往復
-				pos.x += sinf(p * DirectX::XM_PI * 6.0f) * amp;
-				numColor = { 1.0f, 1.0f - 0.6f * (1.0f - p), 1.0f - 0.6f * (1.0f - p), 1.0f };   // 赤→白に戻る
+				pos.x += sinf(p * DirectX::XM_PI * kShakeCount) * amp;
+				numColor = { 1.0f, 1.0f - kRedFade * (1.0f - p), 1.0f - kRedFade * (1.0f - p), 1.0f };   // 赤→白に戻る
 				break;
 			}
 		}
 		// 右の枠の幅に収める(縦は跳ねる演出で大きくなるので制限しない)
-		NumDraw::GetInstance().Draw(m_spContext->m_num, RAligned, pos, numColor, numScale, false, -1, { 170.0f, 0.0f });
+		NumDraw::GetInstance().Draw(m_spContext->m_num, RAligned, pos, numColor, numScale, false, -1, { kNumFitWidth, 0.0f });
 
 		if (m_spContext->m_spSelectExplanationTex)
 		{

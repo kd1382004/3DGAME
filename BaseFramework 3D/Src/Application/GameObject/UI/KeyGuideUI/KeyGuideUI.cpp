@@ -3,6 +3,8 @@
 
 //---- 便利機能 ----
 #include"../../../Info/KeyInfo/KeyInfo.h"		//キー入力
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //更新(キーの点滅)
 void KeyGuideUI::Update()
@@ -14,9 +16,9 @@ void KeyGuideUI::Update()
 		m_addAlpha *= -1;
 	}
 
-	if (m_alpha < 0.3)
+	if (m_alpha < kMinAlpha)
 	{
-		m_alpha = 0.3;
+		m_alpha = kMinAlpha;
 		m_addAlpha *= -1;
 	}
 }

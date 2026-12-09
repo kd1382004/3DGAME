@@ -9,6 +9,17 @@
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の描画
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//マップ名を出す高さ(画面の中心から上へ)
+	constexpr float kMapNamePosY = 150.0f;
+	//文字が出る・消えるのにかける時間(秒)
+	constexpr float kTextFade = 0.5f;
+
+	//階数の数字の大きさ
+	constexpr float kFloorNumSize = 7.0f;
+}
+
 //初期化
 void FloorTitleUI::Init()
 {
@@ -87,6 +98,6 @@ void FloorTitleUI::DrawSprite()
 			KdShaderManager::Instance().m_spriteShader.DrawTex(spNameTex, 0, static_cast<int>(kMapNamePosY), nullptr, &numCol);
 		}
 	}
-	NumDraw::GetInstance().Draw(m_floor, RAligned, { -10, 0 }, numCol, 7.0f);
+	NumDraw::GetInstance().Draw(m_floor, RAligned, { -10, 0 }, numCol, kFloorNumSize);
 	KdShaderManager::Instance().m_spriteShader.DrawTex(m_spFloorTex, -10, 0, nullptr, &numCol, { 0,0.5 });
 }

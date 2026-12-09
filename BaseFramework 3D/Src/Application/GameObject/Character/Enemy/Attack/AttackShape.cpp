@@ -4,6 +4,12 @@
 //---- プレイヤー ----
 #include"../../Player/PlayerBase.h"		//プレイヤー
 
+namespace
+{
+	//攻撃の予告の色(赤)
+	constexpr double kWarnColorR = 0.5;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -82,13 +88,13 @@ void AttackShape::DrawWarn()
 
 	if (m_shape == AttackHitShape::Circle)
 	{
-		EffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius, { 0.5,0,0 });
+		EffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius, { kWarnColorR,0,0 });
 		EffectShaderManager::Instance().WriteCBCircleEffect(m_pos, m_radius * m_warnPercent, { 1,0,0 });
 	}
 	else if (m_shape == AttackHitShape::Box)
 	{
 		const float rad = DirectX::XMConvertToRadians(m_angleY);
-		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize, rad, { 0.5,0,0 });
-		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize * m_warnPercent, rad, { 0.5,0,0 });
+		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize, rad, { kWarnColorR,0,0 });
+		EffectShaderManager::Instance().WriteCBBoxEffect(m_pos, m_boxSize * m_warnPercent, rad, { kWarnColorR,0,0 });
 	}
 }

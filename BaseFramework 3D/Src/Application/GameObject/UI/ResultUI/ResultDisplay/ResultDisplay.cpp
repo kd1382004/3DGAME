@@ -16,6 +16,30 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//Lost(失敗のハンコ)の演出の時間
+	constexpr float kLostDelayTime = 0.4f;	// ページを開いてからハンコが出始めるまで
+	constexpr float kLostFallTime = 0.15f;	// 大きいところから押されるまで
+	constexpr float kLostBounceTime = 0.15f;	// 押した後に少し跳ね返る時間
+	constexpr float kLostShakeTime = 0.25f;	// 押した瞬間の揺れの長さ
+
+	constexpr float kLostStartScale = 2.5f;	// 押す前の大きさ（倍）
+	constexpr float kLostBounceScale = 0.08f;	// 跳ね返りの大きさ（1 + この値 まで膨らむ）
+	constexpr float kLostShakePower = 6.0f;	// 揺れの強さ（ピクセル）
+
+	// ロストのハンコの透明度（少し透けさせて、インクが染みた感じにする）
+	constexpr float kLostStampAlpha = 0.85f;
+	// 押すたびに付けるブレの幅（度）。基本の傾き ± この値の範囲で決まる
+	constexpr float kLostStampAngleRange = 10.0f;
+
+	//ロストの揺れの速さ(横)
+	constexpr float kLostShakeSpeedX = 90.0f;
+	//ロストの揺れの速さ(縦)
+	constexpr float kLostShakeSpeedY = 70.0f;
+}
 
 //初期化
 void ResultDisplay::Init()
@@ -200,9 +224,9 @@ void ResultDisplay::ArrowUpdate()
 		m_addArrowAlpha *= -1;
 	}
 
-	if (m_arrowAlpha < 0.3)
+	if (m_arrowAlpha < kMinAlpha)
 	{
-		m_arrowAlpha = 0.3;
+		m_arrowAlpha = kMinAlpha;
 		m_addArrowAlpha *= -1;
 	}
 
@@ -411,8 +435,8 @@ void ResultDisplay::LostDraw()
 	{
 		float p = m_lostShakeTimer / kLostShakeTime;		// 1 → 0
 		float amp = kLostShakePower * p;
-		shake.x = sinf(m_lostShakeTimer * 90.0f) * amp;
-		shake.y = cosf(m_lostShakeTimer * 70.0f) * amp;
+		shake.x = sinf(m_lostShakeTimer * kLostShakeSpeedX) * amp;
+		shake.y = cosf(m_lostShakeTimer * kLostShakeSpeedY) * amp;
 	}
 
 	const float w = (float)m_spLostTex->GetWidth() * scale;
@@ -426,7 +450,7 @@ void ResultDisplay::LostDraw()
 	// 押した瞬間の光（同じ画像を加算で重ねる）
 	if (flash > 0.0f)
 	{
-		Math::Color flashCol = { 1,1,1,flash * 0.8f };
+		Math::Color flashCol = { 1,1,1,flash * kFlashAlphaRate };
 		KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spLostTex, pos.x, pos.y, w, h, nullptr, &flashCol, { 0.5,1 }, m_lostStampAngle);
 		KdShaderManager::Instance().ChangeBlendState(KdBlendState::Alpha);

@@ -7,6 +7,15 @@
 //---- カメラ ----
 #include"../../../../Camera/CameraBase.h"			//カメラの基底クラス
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//効果音が聞こえる距離
+	constexpr float kSEDistance = 20.0f;
+	//プレイヤーを追いかけ直す距離
+	constexpr float kChaseResumeDist = 2.5f;
+}
 
 //=============================================
 // 基本の処理
@@ -56,7 +65,7 @@ void ScrapBot::Init()
 			if (m_spWalk3DSE)
 			{
 				m_spWalk3DSE->Stop();
-				m_spWalk3DSE->SetCurveDistanceScaler(20.0f);
+				m_spWalk3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 		if (!m_spDash3DSE)
@@ -67,7 +76,7 @@ void ScrapBot::Init()
 			{
 				m_spDash3DSE->Stop();
 				m_spDash3DSE->SetPitch(GetRunSEPitch());
-				m_spDash3DSE->SetCurveDistanceScaler(20.0f);
+				m_spDash3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 		if (!m_spCrying3DSE)
@@ -77,12 +86,12 @@ void ScrapBot::Init()
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();
-				m_spCrying3DSE->SetCurveDistanceScaler(20.0f);
+				m_spCrying3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 	}
 	m_playerChaseDir = 2;
-	m_playerChaseResumeDir = 2.5f;
+	m_playerChaseResumeDir = kChaseResumeDist;
 	m_material = EnemyMaterial::Metal;	//ロボットなので金属のヒットエフェクトと音
 
 	m_attackWaitNowMax = m_attackWaitMax;
@@ -213,7 +222,7 @@ void ScrapBot::UpdateFootstepSE()
 		if (m_spDash3DSE)
 		{
 			m_spDash3DSE->SetPos(m_pos);
-			m_spDash3DSE->SetVolume(seVol * 0.3);
+			m_spDash3DSE->SetVolume(seVol * kMoveSEVolRate);
 			if (!m_spDash3DSE->IsPlaying())
 			{
 				m_spDash3DSE->Play();
@@ -231,7 +240,7 @@ void ScrapBot::UpdateFootstepSE()
 		if (m_spWalk3DSE)
 		{
 			m_spWalk3DSE->SetPos(m_pos);
-			m_spWalk3DSE->SetVolume(seVol * 0.3);
+			m_spWalk3DSE->SetVolume(seVol * kMoveSEVolRate);
 			if (!m_spWalk3DSE->IsPlaying())
 			{
 				m_spWalk3DSE->Play();
@@ -268,18 +277,18 @@ void ScrapBot::ChangeAnime()
 	switch (m_enemyAnimeMode)
 	{
 	case EnemyBase::EnemyAnimeMode_Idle:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_idleAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_idleAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Walk:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_walkAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_walkAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Run:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_runAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_runAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Attack:
 		break;
 	case EnemyBase::EnemyAnimeMode_Die:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_dieAnime), 0.2f, false);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_scrapBotAnimeName.m_dieAnime), kAnimeBlendTime, false);
 		break;
 	default:
 		break;

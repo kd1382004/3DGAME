@@ -5,6 +5,12 @@
 #include"../../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 
+namespace
+{
+	//音量バーの緑の強さ
+	constexpr double kVolBarGreen = 0.7;
+}
+
 //初期化
 void VOLUI::Init()
 {
@@ -184,7 +190,7 @@ void VOLUI::DrawSprite()
 			{
 				// 画像の y は上が 0 なので、下の cutH ぶんを切り取る
 				Math::Rectangle rec = { 0, texH - cutH, texW, cutH };
-				Math::Color color = { 0,0.7,0,1 };
+				Math::Color color = { 0,kVolBarGreen,0,1 };
 				KdShaderManager::Instance().m_spriteShader.DrawTex(m_volInfo[i].m_spVolValTex, m_volInfo[i].m_volValPos.x, m_volInfo[i].m_volValPos.y, (int)texW, (int)cutH, &rec, &color, { 0.5,0 });
 			}
 		}

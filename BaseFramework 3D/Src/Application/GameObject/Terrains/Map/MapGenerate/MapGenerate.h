@@ -274,17 +274,7 @@ private:
 
 	//---- 部屋 ----
 
-	//部屋IDの初期値
-	static const int kInitialRoomID = 1;
-
-	//最低限の部屋の数
-	//プレイヤースポーン部屋,階段部屋,その他の3つが最低限必要な数
-	static const int kMinRoomNum = 3;
-
 	//---- 部屋の置き方 ----
-
-	//区画分割で部屋を置く確率(%)。外れたらランダム配置にする
-	static const int kAreaLayoutRate = 50;
 
 	//---- 高さ(階層) ----
 
@@ -295,12 +285,6 @@ private:
 	static const int kHeightLevelMax = kHeightLevel + 5;
 
 	//---- 通路の段差 ----
-
-	//段差の場所が足りないときに、通路の形を作り直す最大回数
-	static const int kSlopeRetryMax = 5;
-
-	//段差どうしを何マス以上離すか(2未満だと続けて上がって坂にならない)
-	static const int kSlopeMinGap = 2;
 
 	//---- チャンク ----
 
@@ -314,22 +298,12 @@ private:
 	//※ kHeightLevel を使うので、kHeightLevel より後ろに置く
 	static const int kAreaPadding = (kHeightLevel + 2 + 1) / 2;
 
-	//区画数を選ぶときに、余る区画(交差点になる区画)をどれだけ嫌うか
-	static constexpr float kAreaAspectWeight = 0.05f;
-
 	//---- 小さな輪 ----
 
 	//部屋＋交差点の数に対して、足す輪の数の割合
 	static constexpr float kLoopRatio = 0.25f;	// ※未使用(下の階層版 kLoopRatioShallow/Deep に移行)
 
-	//木の上で何本の通路をたどれば行ける2部屋までを、輪の候補にするか
-	//3なら2×2区画の四角い輪になる
-	static const int kLoopMaxTreeDist = 3;
-
 	//---- くねくね通路 ----
-
-	//通路の直線1本の最低マス数(部屋から出るときと入る前の直線にも使う)
-	static const int kWiggleMinRun = 2;
 
 	//部屋がまっすぐ並んでいるときに、わざと寄り道する確率(%)
 	static const int kWiggleBumpRate = 70;	// ※未使用(階層版に移行)
@@ -337,19 +311,10 @@ private:
 	//寄り道で横にずれる最大マス数
 	static const int kWiggleBumpMax = 5;	// ※未使用(階層版に移行)
 
-	//出口・入口の位置を選び直す最大回数
-	static const int kEdgeRetryMax = 10;
-
 	//---- T字路 ----
 
 	//輪の辺をT字路にする確率(%)
 	static const int kTJunctionRate = 60;	// ※未使用(階層版に移行)
-
-	//T字路の合流点を、どの部屋からも何マス以上離すか
-	static const int kTMinFromRoom = 3;
-
-	//T字路の合流点を、部屋Aの中心から何マス以上離すか
-	static const int kTMinDistFromA = 6;
 
 	//---- 通路の複雑さ(階層で変える) ----
 

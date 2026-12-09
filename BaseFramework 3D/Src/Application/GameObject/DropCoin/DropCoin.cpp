@@ -8,6 +8,8 @@
 //---- 便利機能 ----
 #include"../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../Info/DeltaTime/DeltaTime.h"							//デルタタイム
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //初期化
 void DropCoin::Init()
@@ -34,7 +36,7 @@ void DropCoin::Update()
 
 	// くるくる回す
 	m_rotY += m_rotSpeed * dt;
-	if (m_rotY >= 360.0f) { m_rotY -= 360.0f; }
+	if (m_rotY >= kDegreePerTurn) { m_rotY -= kDegreePerTurn; }
 
 	switch (m_dropCoinState)
 	{
@@ -96,7 +98,7 @@ void DropCoin::PopUpdate()
 
 		float deg = KdRandom::GetFloat(0, 360);
 		float rad = DirectX::XMConvertToRadians(deg);
-		float side = m_popSideSpeed * KdRandom::GetFloat(0.3f, 1.0f);
+		float side = m_popSideSpeed * KdRandom::GetFloat(kPopSideRandMin, 1.0f);
 
 		m_vel.x = cos(rad) * side;
 		m_vel.y = KdRandom::GetFloat(1, m_popUpSpeed);

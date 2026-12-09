@@ -13,6 +13,44 @@
 #include"../../MapObj/Torch/Torch.h"		//松明
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//部屋IDの初期値
+	constexpr int kInitialRoomID = 1;
+
+	//最低限の部屋の数
+	//プレイヤースポーン部屋,階段部屋,その他の3つが最低限必要な数
+	constexpr int kMinRoomNum = 3;
+	//区画分割で部屋を置く確率(%)。外れたらランダム配置にする
+	constexpr int kAreaLayoutRate = 50;
+	//段差の場所が足りないときに、通路の形を作り直す最大回数
+	constexpr int kSlopeRetryMax = 5;
+
+	//段差どうしを何マス以上離すか(2未満だと続けて上がって坂にならない)
+	constexpr int kSlopeMinGap = 2;
+	//区画数を選ぶときに、余る区画(交差点になる区画)をどれだけ嫌うか
+	constexpr float kAreaAspectWeight = 0.05f;
+	//木の上で何本の通路をたどれば行ける2部屋までを、輪の候補にするか
+	//3なら2×2区画の四角い輪になる
+	constexpr int kLoopMaxTreeDist = 3;
+	//通路の直線1本の最低マス数(部屋から出るときと入る前の直線にも使う)
+	constexpr int kWiggleMinRun = 2;
+	//出口・入口の位置を選び直す最大回数
+	constexpr int kEdgeRetryMax = 10;
+	//T字路の合流点を、どの部屋からも何マス以上離すか
+	constexpr int kTMinFromRoom = 3;
+
+	//T字路の合流点を、部屋Aの中心から何マス以上離すか
+	constexpr int kTMinDistFromA = 6;
+
+	//下の壁の向き(度)
+	constexpr float kWallAngleDown = 180.0f;
+	//左の壁の向き(度)
+	constexpr float kWallAngleLeft = 270.0f;
+	//右の壁の向き(度)
+	constexpr float kWallAngleRight = 90.0f;
+}
+
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -607,9 +645,9 @@ std::vector<std::vector<bool>> MapGenerate::Generate(Math::Vector2 _mapSize, int
 				// 上、下、左、右の定義
 				std::vector<WallDirectionInfo> wallDirs = {
 				{  0, -1, { 0.0f, 0.0f,  halfTile },   0.0f, true }, // 上 (0度)
-				{  0,  1, { 0.0f, 0.0f, -halfTile }, 180.0f, true }, // 下 (180度)
-				{ -1,  0, {-halfTile, 0.0f, 0.0f  }, 270.0f, true }, // 左 (270度)
-				{  1,  0, { halfTile, 0.0f, 0.0f  }, 90.0f, true }, // 右 (90度)
+				{  0,  1, { 0.0f, 0.0f, -halfTile }, kWallAngleDown, true }, // 下 (180度)
+				{ -1,  0, {-halfTile, 0.0f, 0.0f  }, kWallAngleLeft, true }, // 左 (270度)
+				{  1,  0, { halfTile, 0.0f, 0.0f  }, kWallAngleRight, true }, // 右 (90度)
 				};
 
 				bool isStairsRoom = (roomIDVector[y][x] == setStairsRoomID);
@@ -979,9 +1017,9 @@ std::vector<std::vector<bool>> MapGenerate::GenerateBoss(Math::Vector2 _mapSize,
 			// 上、下、左、右の定義
 			std::vector<WallDirectionInfo> wallDirs = {
 			{  0, -1, { 0.0f, 0.0f,  halfTile },   0.0f, true }, // 上 (0度)
-			{  0,  1, { 0.0f, 0.0f, -halfTile }, 180.0f, true }, // 下 (180度)
-			{ -1,  0, {-halfTile, 0.0f, 0.0f  }, 270.0f, true }, // 左 (270度)
-			{  1,  0, { halfTile, 0.0f, 0.0f  }, 90.0f, true }, // 右 (90度)
+			{  0,  1, { 0.0f, 0.0f, -halfTile }, kWallAngleDown, true }, // 下 (180度)
+			{ -1,  0, {-halfTile, 0.0f, 0.0f  }, kWallAngleLeft, true }, // 左 (270度)
+			{  1,  0, { halfTile, 0.0f, 0.0f  }, kWallAngleRight, true }, // 右 (90度)
 			};
 
 			//階段の設定位置をランダムにしたいから配列シャッフル

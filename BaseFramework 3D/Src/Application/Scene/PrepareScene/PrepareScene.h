@@ -99,8 +99,6 @@ private:
 
 	//音
 	std::shared_ptr<KdSoundInstance> m_spPrepareBGM;
-	//BGMの音量の倍率
-	static constexpr float kPrepareBGMVolRate = 0.5f;
 
 	//今開いているタブ
 	PrepareTab m_currentTab = PrepareTab::None;

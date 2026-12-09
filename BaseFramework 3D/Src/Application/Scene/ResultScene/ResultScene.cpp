@@ -25,6 +25,12 @@
 #include"../../Info/DebugInfo/DebugInfo.h"											//デバッグ用の状態
 #include"../../Info/MouseInfo/MouseInfo.h"											//マウス入力
 
+namespace
+{
+	//リザルトのBGMの大きさの割合
+	constexpr float kBGMVolRate = 0.3f;
+}
+
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -117,7 +123,7 @@ void ResultScene::Init()
 			m_spPlayerDeadBGM = KdAudioManager::Instance().Play("Asset/Sound/BGM/Result/PlayerDeadBGM.wav", true);
 			if (m_spPlayerDeadBGM)
 			{
-				m_spPlayerDeadBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * 0.3);
+				m_spPlayerDeadBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBGMVolRate);
 			}
 		}
 	}
@@ -128,7 +134,7 @@ void ResultScene::Init()
 			m_spEscapeBGM = KdAudioManager::Instance().Play("Asset/Sound/BGM/Result/EscapeBGM.wav", true);
 			if (m_spEscapeBGM)
 			{
-				m_spEscapeBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * 0.3);
+				m_spEscapeBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBGMVolRate);
 			}
 		}
 	}
@@ -144,11 +150,11 @@ void ResultScene::ApplyBGMVolume()
 	//倍率は鳴らし始めたときと同じ(0.3)
 	if (m_spPlayerDeadBGM)
 	{
-		m_spPlayerDeadBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * 0.3f);
+		m_spPlayerDeadBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBGMVolRate);
 	}
 	if (m_spEscapeBGM)
 	{
-		m_spEscapeBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * 0.3f);
+		m_spEscapeBGM->SetVolume(VOLInfo::Instance().GetMSBGMVol() * kBGMVolRate);
 	}
 }
 

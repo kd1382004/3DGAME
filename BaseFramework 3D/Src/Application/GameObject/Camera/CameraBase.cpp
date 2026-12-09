@@ -3,6 +3,44 @@
 
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	// 全部の揺れにかける全体倍率
+	constexpr float kShakeGain = 2.0f;
+
+	// 位置の揺れの倍率
+	constexpr float kShakePosScale = 1.0f;
+
+	// 強さ 1.0 のときの最大角度（度）。ヨー：左右、ピッチ：上下、ロール：傾き
+	constexpr float kShakeYawDeg = 2.0f;
+	constexpr float kShakePitchDeg = 1.5f;
+	constexpr float kShakeRollDeg = 1.0f;
+
+	// 減衰の指
+	constexpr float kShakeDecayExp = 1.5f;
+
+	// 1秒間に揺れの向きを引き直す回数（Hz）
+	constexpr float kShakeFrequency = 20.0f;
+	//ズームで一番寄るまでにかける時間の割合(0〜1)
+	constexpr float kFovPunchAttackRate = 0.2f;
+	//ズームで狭める角度の最大(度)
+	constexpr float kFovPunchMaxAmount = 12.0f;
+
+	//向き終わったとみなす角度の差
+	constexpr float kToleranceDeg = 0.1f;
+	//回避カメラが寄り終わる割合
+	constexpr float kEvasionInRate = 0.7f;
+	//回避カメラが戻る時間の割合
+	constexpr float kEvasionOutRate = 0.3f;
+	//マウスの感度
+	constexpr float kMouseSensitivity = 0.15f;
+	//上下に向ける角度の限界
+	constexpr float kPitchLimit = 45.f;
+	//縦揺れの強さの割合(少し弱く)
+	constexpr float kShakeYRate = 0.7f;
+}
 
 //初期化
 void CameraBase::Init()
@@ -188,11 +226,11 @@ bool CameraBase::RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec)
 	float diff = _targetYawDeg - m_degAng.y;
 
 	// 許容誤差（度数法）
-	float toleranceDeg = 0.1f;
+	float toleranceDeg = kToleranceDeg;
 
 	// -180度 〜 +180度の範囲に正規化（最短ルートで旋回）
-	while (diff > 180.0f)  diff -= 360.0f;
-	while (diff < -180.0f) diff += 360.0f;
+	while (diff > kHalfTurnDeg)  diff -= kDegreePerTurn;
+	while (diff < -kHalfTurnDeg) diff += kDegreePerTurn;
 
 	// 1フレームあたりの最大回転量
 	float maxStep = _maxSpeedDegPerSec * DeltaTime::Instance().GetGameDeltaTime();
@@ -210,8 +248,8 @@ bool CameraBase::RotateTowardsY(float _targetYawDeg, float _maxSpeedDegPerSec)
 	}
 
 	// 0 〜 360度に収める
-	if (m_degAng.y >= 360.0f) m_degAng.y -= 360.0f;
-	if (m_degAng.y < 0.0f)    m_degAng.y += 360.0f;
+	if (m_degAng.y >= kDegreePerTurn) m_degAng.y -= kDegreePerTurn;
+	if (m_degAng.y < 0.0f)    m_degAng.y += kDegreePerTurn;
 
 	return isRotateFinished;
 }
@@ -264,7 +302,7 @@ void CameraBase::EvasionCamera()
 		m_spCamera->SetProjectionMatrix(m_fov);
 	}
 	// 0.5〜0.7：近距離維持
-	else if (t < 0.7f)
+	else if (t < kEvasionInRate)
 	{
 		m_cameraPos = m_cameraEvasionPos;
 		m_fov = m_evasionFov;
@@ -273,7 +311,7 @@ void CameraBase::EvasionCamera()
 	// 0.7〜1.0：ゆっくり戻る
 	else
 	{
-		float k = (t - 0.7f) / 0.3f;
+		float k = (t - kEvasionInRate) / kEvasionOutRate;
 		m_cameraPos = Math::Vector3::Lerp(m_cameraEvasionPos, m_cameraDefaultPos, k);
 
 		// FOV補間
@@ -310,11 +348,11 @@ void CameraBase::UpdateRotateByMouse()
 	MouseInfo::Instance().SetMousePosFixMousePos();
 
 	// 実際にカメラを回転させる処理(0.15はただの補正値)
-	m_degAng.x += mouseMove.y * 0.15f;
-	m_degAng.y += mouseMove.x * 0.15f;
+	m_degAng.x += mouseMove.y * kMouseSensitivity;
+	m_degAng.y += mouseMove.x * kMouseSensitivity;
 
 	// 回転制御
-	m_degAng.x = std::clamp(m_degAng.x, -45.f, 45.f);
+	m_degAng.x = std::clamp(m_degAng.x, -kPitchLimit, kPitchLimit);
 }
 
 //カメラの揺れの更新
@@ -383,14 +421,14 @@ void CameraBase::ShakeUpdate()
 	float s = m_shakeNoiseTimer / noiseInterval;
 
 	// スムーズステップ(出発と到着で減速する3次曲線)。折り返しでカクッとならないようにする
-	s = s * s * (3.0f - 2.0f * s);
+	s = s * s * (kSmoothStepA - 2.0f * s);
 
 	// 今のノイズの値(x：左右、y：上下、z：傾き。どれも -1〜1)
 	const Math::Vector3 noise = Math::Vector3::Lerp(m_shakeNoiseFrom, m_shakeNoiseTo, s);
 
 	//---------- 位置の揺れ(PreDraw で右方向・上方向にずらす) ----------
 	m_shakeOffset.x = noise.x * nowPower * kShakePosScale;			// 横揺れ
-	m_shakeOffset.y = noise.y * nowPower * kShakePosScale * 0.7f;	// 縦揺れは少し弱く
+	m_shakeOffset.y = noise.y * nowPower * kShakePosScale * kShakeYRate;	// 縦揺れは少し弱く
 	m_shakeOffset.z = 0.0f;
 
 	//---------- 向きの揺れ(度。PreDraw でカメラ自身の軸で回す) ----------
@@ -453,11 +491,11 @@ void CameraBase::UpdateRotateByLockOn()
 	//追いかけている相手(プレイヤー)から敵への向き(水平)
 	Math::Vector3 toEnemy = spLockOn->GetPos() - GetTargetPos();
 	toEnemy.y = 0.0f;
-	if (toEnemy.LengthSquared() < 0.0001f) { return; }
+	if (toEnemy.LengthSquared() < kMinLengthSq) { return; }
 
 	//目標の左右の角度(度)。プレイヤーの m_angle と同じ atan2(x, z)
 	float targetYaw = DirectX::XMConvertToDegrees(std::atan2(toEnemy.x, toEnemy.z));
-	if (targetYaw < 0.0f) { targetYaw += 360.0f; }
+	if (targetYaw < 0.0f) { targetYaw += kDegreePerTurn; }
 
 	//今ある関数で、最短の向きに少しずつ回す
 	RotateTowardsY(targetYaw, m_lockOnTurnSpeed);

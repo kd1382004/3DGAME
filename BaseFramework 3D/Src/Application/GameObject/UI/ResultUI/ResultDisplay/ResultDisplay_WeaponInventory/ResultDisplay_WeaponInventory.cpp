@@ -18,6 +18,25 @@
 #include"../../../../../Info/MouseInfo/MouseInfo.h"								//マウス入力
 #include"../../../../../Info/KeyInfo/KeyInfo.h"									//キー入力
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//光の透明度の最大
+	constexpr float kGlowAlphaMax = 0.4f;
+	//光の透明度の最小
+	constexpr float kGlowAlphaMin = 0.05f;
+	//選んだときの大きさの倍率
+	constexpr double kSelectScaleUp = 1.3;
+	//点滅のタイマーが1フレームで進む量
+	constexpr float kPulseStep = 0.01f;
+	//個数の数字の大きさ
+	constexpr double kItemNumSize = 1.5;
+	//個数の数字を収める幅
+	constexpr float kItemNumFitWidth = 30.0f;
+	//LVの数字の大きさ
+	constexpr float kLVNumSize = 2.5f;
+}
 
 //=============================================
 // 基本の処理
@@ -52,8 +71,8 @@ void ResultDisplay_WeaponInventory::Init()
 
 	//インベントリ(PlayerInventoryUI)と同じ並べ方。リザルトは画面が狭いので全体を縮小する（1にするとインベントリと同じ大きさ）
 	const float layoutScale = 0.5f;
-	float weaponsStrengtheningOffset = 150.0f * layoutScale;
-	float vecL = 150.0f * layoutScale;
+	float weaponsStrengtheningOffset = kStrengtheningOffset * layoutScale;
+	float vecL = kVecLength * layoutScale;
 
 	m_weaponsStrengtheningButtonTex2DPos = { m_weaponsStrengtheningTexPos.x, -210 };
 
@@ -96,7 +115,7 @@ void ResultDisplay_WeaponInventory::Init()
 		m_spLineTex->Load(kStrengtheningLineTexPath);
 	}
 
-	float rad = DirectX::XMConvertToRadians(90.0f); // 0°,90°,180°,270°
+	float rad = DirectX::XMConvertToRadians(kRightAngleDeg); // 0°,90°,180°,270°
 
 	m_selectWeaponsStrengtheningIconSize = { 64 * layoutScale,64 * layoutScale };
 
@@ -131,7 +150,7 @@ void ResultDisplay_WeaponInventory::Init()
 			pos.y += addY;
 			break;
 		case ResultDisplay_WeaponInventory::WeaponsStrengthening_Characteristic1:
-			rad = DirectX::XMConvertToRadians(45.0f);
+			rad = DirectX::XMConvertToRadians(kDiagonalDeg);
 			pos.x = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.x + sin(rad) * vecL;
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
@@ -141,7 +160,7 @@ void ResultDisplay_WeaponInventory::Init()
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
 		case ResultDisplay_WeaponInventory::WeaponsStrengthening_Characteristic3:
-			rad = DirectX::XMConvertToRadians(-45.0f);
+			rad = DirectX::XMConvertToRadians(-kDiagonalDeg);
 			pos.x = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.x + sin(rad) * vecL;
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
@@ -253,14 +272,14 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 		float rad = atan2f(dy, dx);
 
 		// 度数法（-180 ～ +180）
-		float deg = rad * 180.0f / 3.14159265f;
+		float deg = rad * kHalfTurnDeg / kPi;
 
 
 		Math::Vector2 pivot = { 0,0.5 };
 		Math::Vector2 size = { 0,20 };
 		size.x = sqrtf(dx * dx + dy * dy);
 		Math::Color col = kWhiteColor;
-		float defaultScale = 0.8;
+		float defaultScale = kDefaultScale;
 		float scale = 1;
 
 		int preconditionNodeIDIndex = m_weaponsStrengtheningInfo[i].m_preconditionNodeIndex;
@@ -272,8 +291,8 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 
 		if (m_weaponsStrengtheningInfo[preconditionNodeIDIndex].m_lv == 0)
 		{
-			col = { 1,1,1,0.5 };
-			defaultScale = 0.5;
+			col = { 1,1,1,kLockedAlpha };
+			defaultScale = kLockedScale;
 		}
 
 		KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
@@ -293,7 +312,7 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 				{
 					float t = (float)j / glowNum;           // 0～1
 					float scale = 1.0f + t * (glowMax - 1.0f);
-					float alpha = 0.4f * (1.0f - t) + 0.05f;
+					float alpha = kGlowAlphaMax * (1.0f - t) + kGlowAlphaMin;
 					scale *= defaultScale;
 					Math::Color glowCol = { col.x, col.y, col.z, col.w * alpha };
 
@@ -313,20 +332,20 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 		float choseSizUp = 1;
 		if (m_weaponsStrengtheningInfo[i].m_chooseFlg)
 		{
-			choseSizUp = 1.3;
+			choseSizUp = kSelectScaleUp;
 		}
 		// 前提ノードが未解放ならグレー表示
 		const int preIndex = m_weaponsStrengtheningInfo[i].m_preconditionNodeIndex;
 		if (preIndex >= 0 && m_weaponsStrengtheningInfo[preIndex].m_lv == 0)
 		{
 			m_weaponsStrengtheningInfo[i].m_strengtheningFlg = false;
-			iconCol = { 0.5,0.5,0.5,1 };
+			iconCol = { kLockedGray,kLockedGray,kLockedGray,1 };
 			preconditionNodeIconFlg = true;
 		}
 
 		if (m_weaponsStrengtheningInfo[i].m_lv == 0)
 		{
-			iconCol = { 0.5,0.5,0.5,1 };
+			iconCol = { kLockedGray,kLockedGray,kLockedGray,1 };
 		}
 
 
@@ -336,12 +355,12 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 
 
 		// 時間経過による点滅（パルス）アニメーション
-		m_weaponsStrengtheningInfo[i].m_timer += 0.01f;
+		m_weaponsStrengtheningInfo[i].m_timer += kPulseStep;
 
 		float pulse = (sinf(m_weaponsStrengtheningInfo[i].m_timer) + 1.0f) * 0.5f;
 
 		// ★ 大きくなって小さくなるスケール
-		float scale = 1.0f + pulse * 0.25f;
+		float scale = 1.0f + pulse * kPulseScale;
 
 		// 青(0,0,1) → 白(1,1,1) → 青(0,0,1)
 		float r = pulse;
@@ -403,7 +422,7 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 						color = kRedColor;
 					}
 					// アイコン(60px)の半分の幅に収める
-					NumDraw::GetInstance().Draw(m_weaponsStrengtheningIconInfoList[itemIndex].m_num, Aligned::RAligned, pos, color, 1.5, false, -1, { 30.0f, 0.0f });
+					NumDraw::GetInstance().Draw(m_weaponsStrengtheningIconInfoList[itemIndex].m_num, Aligned::RAligned, pos, color, kItemNumSize, false, -1, { kItemNumFitWidth, 0.0f });
 				}
 				{
 					//レヴェルアップに必要なアイテムの数
@@ -411,7 +430,7 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 					pos.y -= 50;
 					pos.x += 5;
 					// アイコン(60px)の半分の幅に収める
-					NumDraw::GetInstance().Draw(m_selectWeaponsStrengtheningNextLVNum, Aligned::LAligned, pos, kWhiteColor, 1.5, false, -1, { 30.0f, 0.0f });
+					NumDraw::GetInstance().Draw(m_selectWeaponsStrengtheningNextLVNum, Aligned::LAligned, pos, kWhiteColor, kItemNumSize, false, -1, { kItemNumFitWidth, 0.0f });
 				}
 			}
 		}
@@ -449,7 +468,7 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 		int num = m_weaponsStrengtheningInfo[m_selectWeaponsStrengtheningID].m_lv;
 		Math::Vector2 pos = m_LVTex2DPos;
 		pos.x = 285;	// 枠の右端より少し内側に右揃え
-		NumDraw::GetInstance().Draw(num, Aligned::RAligned, pos, kWhiteColor, 2.5f);
+		NumDraw::GetInstance().Draw(num, Aligned::RAligned, pos, kWhiteColor, kLVNumSize);
 	}
 }
 

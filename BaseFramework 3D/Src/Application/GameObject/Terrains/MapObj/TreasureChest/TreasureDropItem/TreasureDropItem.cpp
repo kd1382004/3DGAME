@@ -11,6 +11,13 @@
 //---- 便利機能 ----
 #include"../../../../../Info/VOL/VOLInfo.h"										//音量設定
 #include"../../../../../Info/DeltaTime/DeltaTime.h"								//デルタタイム
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//光の明るさが変わる速さ
+	constexpr float kPulseSpeed = 6.0f;
+}
 
 //初期化
 void TreasureDropItem::Init()
@@ -36,7 +43,7 @@ void TreasureDropItem::Update()
 	const float dt = DeltaTime::Instance().GetGameDeltaTime();
 	m_time += dt;
 	m_rotY += m_rotSpeed * dt;
-	if (m_rotY >= 360.0f) { m_rotY -= 360.0f; }
+	if (m_rotY >= kDegreePerTurn) { m_rotY -= kDegreePerTurn; }
 
 	switch (m_dropStateMode)
 	{
@@ -68,7 +75,7 @@ void TreasureDropItem::DrawEffect()
 	if (m_spDropItemModel)
 	{
 		// ふわっと明滅させて光らせる
-		float pulse = (sinf(m_time * 6.0f) + 1.0f) * 0.5f;
+		float pulse = (sinf(m_time * kPulseSpeed) + 1.0f) * 0.5f;
 		Math::Color emi = { 1.0f + pulse, 1.0f + pulse, 1.0f + pulse, 1.0f };
 		KdShaderManager::Instance().m_StandardShader.DrawModel(*m_spDropItemModel, m_mWorld, emi);
 	}
@@ -87,7 +94,7 @@ void TreasureDropItem::PopUpdate()
 
 		static std::mt19937 mt{ std::random_device{}() };
 		std::uniform_real_distribution<float> angle(0.0f, DirectX::XM_2PI);
-		std::uniform_real_distribution<float> side(0.3f, 1.0f);
+		std::uniform_real_distribution<float> side(kPopSideRandMin, 1.0f);
 
 		float a = angle(mt);
 		float s = m_popSideSpeed * side(mt);

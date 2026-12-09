@@ -7,6 +7,26 @@
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 
+namespace
+{
+	//動きをだんだん遅くするときの乗数
+	constexpr float kEaseOutPower = 3.0f;
+	//会心の数字の大きさの倍率
+	constexpr float kCriticalScale = 1.3f;
+	//とどめの数字の大きさの倍率
+	constexpr float kKillScale = 1.6f;
+	//プレイヤーが受けたダメージの数字の大きさの倍率
+	constexpr float kPlayerDamageScale = 1.2f;
+	//数字の影の透明度の割合
+	constexpr float kShadowAlphaRate = 0.6f;
+	//会心の数字の色(オレンジ)
+	const Math::Color kCriticalColor = { 1.0f, 0.6f, 0.2f, 1.0f };
+	//とどめの数字の色(金色)
+	const Math::Color kKillColor = { 1.0f, 0.85f, 0.3f, 1.0f };
+	//プレイヤーが受けたダメージの数字の色(赤)
+	const Math::Color kPlayerDamageColor = { 1.0f, 0.25f, 0.25f, 1.0f };
+}
+
 //初期化
 void HitDamage::Init()
 {
@@ -57,7 +77,7 @@ void HitDamage::Update()
 				float t = damage.m_timer / m_popTime;
 
 				// 最初速く、最後ゆっくり（1 - (1-t)^3）
-				float ease = 1.0f - powf(1.0f - t, 3.0f);
+				float ease = 1.0f - powf(1.0f - t, kEaseOutPower);
 
 				// m_popScale → 1 に縮める
 				damage.m_scale = m_popScale + (1.0f - m_popScale) * ease;
@@ -113,16 +133,16 @@ void HitDamage::DrawSprite()
 			typeScale = 1.0f;
 			break;
 		case HitDamageType::Critical:	// 会心：オレンジ
-			color = { 1.0f, 0.6f, 0.2f, 1.0f };
-			typeScale = 1.3f;
+			color = kCriticalColor;
+			typeScale = kCriticalScale;
 			break;
 		case HitDamageType::Kill:		// とどめ：金色
-			color = { 1.0f, 0.85f, 0.3f, 1.0f };
-			typeScale = 1.6f;
+			color = kKillColor;
+			typeScale = kKillScale;
 			break;
 		case HitDamageType::Player:		// プレイヤーが受けた：赤
-			color = { 1.0f, 0.25f, 0.25f, 1.0f };
-			typeScale = 1.2f;
+			color = kPlayerDamageColor;
+			typeScale = kPlayerDamageScale;
 			break;
 		}
 		color.w = damage.m_alpha;
@@ -138,7 +158,7 @@ void HitDamage::DrawSprite()
 		//---------- 影（先に描く） ----------
 		// ずらす量は文字の 1 ドット分（大きい数字でも影が見えるように）
 		float shadowOff = size;
-		Math::Color shadowColor = { 0.0f, 0.0f, 0.0f, damage.m_alpha * 0.6f };
+		Math::Color shadowColor = { 0.0f, 0.0f, 0.0f, damage.m_alpha * kShadowAlphaRate };
 		NumDraw::GetInstance().Draw(damage.m_damage, CAligned, { pos.x + shadowOff, pos.y - shadowOff }, shadowColor, size);
 
 		//---------- 本体 ----------

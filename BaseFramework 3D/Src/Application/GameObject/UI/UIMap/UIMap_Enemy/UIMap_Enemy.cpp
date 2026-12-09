@@ -3,6 +3,8 @@
 
 //---- UI ----
 #include"../UIMap_Map/UIMap_Map.h"		//ミニマップの地形
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -31,7 +33,7 @@ void UIMap_EnemyManage::DrawSprite()
 
 		if (!posL.m_drawFlg) { continue; }
 		Math::Vector2 pos = Change2DPos(posL.m_pos);
-		Math::Color col = { 1,1,1,0.6 };
+		Math::Color col = { 1,1,1,kMapIconAlpha };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spEnemyTex, m_basePos.x + pos.x * m_size, m_basePos.y + pos.y * m_size, nullptr, &col, { 0.5,0.5 }, posL.m_angle);
 	}
 }

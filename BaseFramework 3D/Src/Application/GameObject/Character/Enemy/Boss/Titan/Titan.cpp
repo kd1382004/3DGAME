@@ -12,6 +12,17 @@
 #include"../../../../UI/HPBar/HPBar.h"						//HPバー
 #include"../../../../UI/AttackGauge/AttackGauge.h"			//攻撃(溜め)ゲージ
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//プレイヤーの近くで止まる距離(体が大きいので少し遠く)
+	constexpr float kChaseStopDist = 5.5f;
+	//プレイヤーを追いかけ直す距離
+	constexpr float kChaseResumeDist = 6.0f;
+	//効果音が聞こえる距離
+	constexpr float kSEDistance = 30.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -23,7 +34,7 @@ void Titan::Init()
 	m_charaDefaultStatusFilePath = kTitanStatusPath;
 	m_patternFilePath = kTitanAttackPatternPath;
 	m_rootMotionNodeName = "root";	//ジャンプ攻撃などで動く一番上の骨
-	m_flinchRate = 0.5f;
+	m_flinchRate = kFlinchRate;
 	m_attackWaitMax = 3;
 	if (!m_spCharaModel)
 	{
@@ -46,8 +57,8 @@ void Titan::Init()
 		EnemyBase::Init();
 		m_playerChaseFlg = true;
 		m_attackFlg = false;
-		m_playerChaseDir = 5.5f;		//体が大きいので、少し遠くで止まる
-		m_playerChaseResumeDir = 6.0f;
+		m_playerChaseDir = kChaseStopDist;		//体が大きいので、少し遠くで止まる
+		m_playerChaseResumeDir = kChaseResumeDist;
 
 		//効果音は専用のものがまだないので、ジャイアントのものを仮で使う
 		if (!m_spRun3DSE)
@@ -56,7 +67,7 @@ void Titan::Init()
 			if (m_spRun3DSE)
 			{
 				m_spRun3DSE->Stop();
-				m_spRun3DSE->SetCurveDistanceScaler(30.0f);
+				m_spRun3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 		if (!m_spCrying3DSE)
@@ -65,7 +76,7 @@ void Titan::Init()
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();
-				m_spCrying3DSE->SetCurveDistanceScaler(30.0f);
+				m_spCrying3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 	}
@@ -269,19 +280,19 @@ void Titan::ChangeAnime()
 	switch (m_enemyAnimeMode)
 	{
 	case EnemyBase::EnemyAnimeMode_Idle:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_idleAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_idleAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Walk:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_walkAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_walkAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Run:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_runAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_runAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Attack:
 		//攻撃のアニメは段を始めるとき(EnemyBase::StartStep)に切り替える
 		break;
 	case EnemyBase::EnemyAnimeMode_Die:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_dieAnime), 0.2f, false);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_titanAnimeName.m_dieAnime), kAnimeBlendTime, false);
 		break;
 	default:
 		break;

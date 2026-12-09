@@ -29,6 +29,17 @@
 #include"../../Info/KeyInfo/KeyInfo.h"														//キー入力
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//BGMの音量の倍率
+	constexpr float kPrepareBGMVolRate = 0.5f;
+
+	//出発ボタンの位置X
+	constexpr float kGameButtonPosX = 445.0f;
+	//出発ボタンの位置Y(下へずらす量)
+	constexpr float kGameButtonPosY = 305.0f;
+}
+
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -161,7 +172,7 @@ void PrepareScene::Init()
 	m_spGameButton = std::make_shared<GameButton>();
 	m_spGameButton->SetTexPath("Asset/Textures/Button/GameButton/DepartButton.png");
 	m_spGameButton->Init();
-	m_spGameButton->SetPos({ 445.0f, -305.0f, 0.0f });
+	m_spGameButton->SetPos({ kGameButtonPosX, -kGameButtonPosY, 0.0f });
 	m_spGameButton->SetOnPush([this]() { StartDepart(); });
 	m_objList.push_back(m_spGameButton);
 

@@ -46,3 +46,8 @@ PotionTexInfo → ItemTexInfo（消費アイテム・武器強化・素材の画
   中身が空だった PlayerBase::AimToNearestEnemy
 .cpp の関数の上にも、.h と同じ説明コメントを付けました。
 プロジェクト（vcxproj / filters）のフォルダ分けは、実際のフォルダと同じになるように作り直しました。
+
+定数の置き場所
+  1つのファイルでしか使わない定数は、その .cpp の先頭の namespace { } に constexpr で書く（.h には書かない）
+  2つ以上のファイルで使う定数は Info/Constant/Constant.h にまとめる（Asset のパスは Info/AssetPath/AssetPath.h）
+  .h の中の関数（インライン関数）や配列の大きさで使う定数は、今までどおり .h に置く

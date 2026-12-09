@@ -9,6 +9,27 @@
 
 //---- マップ ----
 #include"../../../Terrains/Map/MapBase.h"			//マップ部品の基底クラス
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//衝撃波のふっとばし距離
+	constexpr float kKnockbackDistance = 5.0f;
+	//衝撃波ののけぞり時間
+	constexpr float kHitStunTime = 0.05f;
+	//ヒットストップの時間
+	constexpr float kHitStopTime = 0.15f;
+	//カメラを揺らす時間
+	constexpr float kShakeTime = 0.08f;
+	//カメラを揺らす強さ
+	constexpr float kShakePower = 0.04f;
+	//1体に当たるごとにダメージが減る割合
+	constexpr double kDamageDecayRate = 0.9;
+	//残像が消えるまでの秒数
+	constexpr float kTrailLifeTime = 0.2f;
+	//残像の透明度を出すときの倍率(1÷消えるまでの秒数)
+	constexpr float kTrailFadeRate = 5.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -110,21 +131,21 @@ void Dagger_ChargeAttack::Update()
 
 			spGameObj->OnAttackHit(
 				m_shockwaveStatus.m_maxDamage,
-				5.0f,
+				kKnockbackDistance,
 				dir,
-				0.05f,
+				kHitStunTime,
 				false,
 				1.0f,
 				results.empty() ? nullptr : &results.front().m_hitPos	// 当たった位置
 			);
 
 			// 溜め攻撃(大技)なので大きく止める(何体に当たっても長い方が残る)
-			DeltaTime::Instance().HitStop(0.15f);
+			DeltaTime::Instance().HitStop(kHitStopTime);
 
 			// 当たったら弱く揺らす（何体に当たっても、強い揺れは上書きしない）
 			if (std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock())
 			{
-				spCamera->Shake(0.08f, 0.04f);
+				spCamera->Shake(kShakeTime, kShakePower);
 			}
 
 			m_shockwaveStatus.m_maxHitNum--;
@@ -135,7 +156,7 @@ void Dagger_ChargeAttack::Update()
 			}
 
 
-			m_shockwaveStatus.m_maxDamage *= 0.9;
+			m_shockwaveStatus.m_maxDamage *= kDamageDecayRate;
 		}
 	}
 
@@ -143,7 +164,7 @@ void Dagger_ChargeAttack::Update()
 	{
 		Math::Vector3 moveVec = m_pos - m_prevTipPos;
 		// 移動量が 0 より大きい時（レイの方向ベクトルが存在する時）のみ判定
-		if (moveVec.LengthSquared() > 0.0001f)
+		if (moveVec.LengthSquared() > kMinLengthSq)
 		{
 			KdCollider::RayInfo mapRay(
 				KdCollider::TypeGround | KdCollider::TypeBump,
@@ -260,7 +281,7 @@ void Dagger_ChargeAttack::GhostTrailUpdate()
 		GhostTrail trail;
 		trail.m_pos = m_pos;
 		trail.m_alpha = 1.0f;      // 最初は不透明
-		trail.m_lifeTime = 0.2f;   // 0.2秒で消える
+		trail.m_lifeTime = kTrailLifeTime;   // 0.2秒で消える
 
 		m_trails.push_back(trail);
 	}
@@ -269,7 +290,7 @@ void Dagger_ChargeAttack::GhostTrailUpdate()
 	for (auto& t : m_trails)
 	{
 		t.m_lifeTime -= deltaTime;
-		t.m_alpha = t.m_lifeTime * 5.0f; // 徐々に透明に
+		t.m_alpha = t.m_lifeTime * kTrailFadeRate; // 徐々に透明に
 	}
 
 	// 寿命が尽きた残像を削除

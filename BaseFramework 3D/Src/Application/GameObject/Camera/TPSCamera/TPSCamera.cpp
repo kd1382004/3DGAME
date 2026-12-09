@@ -1,6 +1,16 @@
 ﻿//---- 自分のヘッダー ----
 #include "TPSCamera.h"		//三人称カメラ
 
+namespace
+{
+	//いつものカメラの高さ
+	constexpr float kCameraDefaultHeight = 3.5f;
+	//いつものカメラの後ろへの距離
+	constexpr float kCameraDefaultBack = 10.0f;
+	//回避中のカメラの高さ
+	constexpr double kCameraEvasionHeight = 2.5;
+}
+
 //初期化
 void TPSCamera::Init()
 {
@@ -8,12 +18,12 @@ void TPSCamera::Init()
 	CameraBase::Init();
 
 	// 注視点
-	m_cameraDefaultPos = { 0, 3.5f, -10.0f };
+	m_cameraDefaultPos = { 0, kCameraDefaultHeight, -kCameraDefaultBack };
 	m_cameraPos = m_cameraDefaultPos;
 	m_mLocalPos = Math::Matrix::CreateTranslation(m_cameraPos);
 
 
-	m_cameraEvasionPos = { 0,2.5,-4 };
+	m_cameraEvasionPos = { 0,kCameraEvasionHeight,-4 };
 
 	m_ImGUIName = "TPSCamera";
 }

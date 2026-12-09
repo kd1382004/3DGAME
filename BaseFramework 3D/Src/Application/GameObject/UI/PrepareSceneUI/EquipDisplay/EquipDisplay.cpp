@@ -9,6 +9,14 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"			//キー入力
 #include"../../../../Info/SE/SEPlayer.h"				//効果音
 
+namespace
+{
+	//装備した音の大きさ
+	constexpr float kEquipSEVol = 0.8f;
+	//説明の画像の大きさ
+	constexpr float kDetailScale = 2.0f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -62,7 +70,7 @@ void EquipDisplay::Update()
 				//今と違う武器を選んだときだけ装備の音を鳴らす
 				if (SceneManager::Instance().GetPlayerWeaponInfo() != static_cast<PlayerWeaponInfo>(weapon))
 				{
-					SEPlayer::Play2D("Asset/Sound/SE/UI/Equip.wav", 0.8f);
+					SEPlayer::Play2D("Asset/Sound/SE/UI/Equip.wav", kEquipSEVol);
 				}
 				SceneManager::Instance().SetPlayerWeaponInfo(static_cast<PlayerWeaponInfo>(weapon));
 			}
@@ -458,9 +466,9 @@ void EquipDisplay::DrawDetail()
 	if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { return; }
 
 	// 名前と説明は武器ごとに大きさが違うので、左上を基準に描く
-	DrawTex(m_spWeaponTex[weapon][static_cast<int>(WeaponTex::Icon)],        m_detailIconPos, 2.0f);
+	DrawTex(m_spWeaponTex[weapon][static_cast<int>(WeaponTex::Icon)],        m_detailIconPos, kDetailScale);
 	DrawTex(m_spWeaponTex[weapon][static_cast<int>(WeaponTex::Name)],        m_detailNamePos, 1.0f, m_pivotLeftTop);
-	DrawTex(m_spWeaponTex[weapon][static_cast<int>(WeaponTex::Explanation)], m_detailExplPos, 2.0f, m_pivotLeftTop);
+	DrawTex(m_spWeaponTex[weapon][static_cast<int>(WeaponTex::Explanation)], m_detailExplPos, kDetailScale, m_pivotLeftTop);
 
 	// 操作説明(パネルの下)
 	DrawTex(m_spTex[static_cast<int>(EquipTex::ClickEquip)], m_clickEquipPos);

@@ -12,6 +12,17 @@
 #include"../../../../../Info/KeyInfo/KeyInfo.h"									//キー入力
 #include"../../../../../Info/NumDraw/NumDraw.h"									//数字の画像描画
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//背景の画像がないときの幅
+	constexpr float kBack2DefaultW = 360.0f;
+	//個数の数字の大きさ
+	constexpr float kItemNumSize = 2.5f;
+	//背景の画像がないときの高さ
+	constexpr float kBack2DefaultH = 368.0f;
+}
 
 //=============================================
 // 
@@ -61,10 +72,10 @@ void ResultDisplay_ConsumableInventory::Init()
 	const float gridBottom = gridTop - (m_slotRows * step - m_slotSpacing);
 	const float gridRight = m_slotBasePos.x - m_iconDimensions.m_w / 2 + m_slotCols * (m_iconDimensions.m_w + m_slotSpacing) - m_slotSpacing;
 
-	const float back2Width = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetWidth() : 360.0f;
-	const float panelInnerRight = m_consumableBack2TexPos.x + back2Width / 2 - 26.0f;	// 鋲の内側の右端
+	const float back2Width = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetWidth() : kBack2DefaultW;
+	const float panelInnerRight = m_consumableBack2TexPos.x + back2Width / 2 - kRivetMargin;	// 鋲の内側の右端
 
-	m_scrollTrackSize.x = m_spScrollTrackTex ? (float)m_spScrollTrackTex->GetWidth() : 16.0f;
+	m_scrollTrackSize.x = m_spScrollTrackTex ? (float)m_spScrollTrackTex->GetWidth() : kScrollTrackDefaultW;
 	m_scrollTrackSize.y = gridTop - gridBottom;
 
 	// マスの右端と、鋲の内側の右端の真ん中に置く
@@ -73,11 +84,11 @@ void ResultDisplay_ConsumableInventory::Init()
 
 	//---------- つまみ ----------
 	m_scrollThumbSize.x = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetWidth() : m_scrollTrackSize.x;
-	m_scrollThumbCapH = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetHeight() : 6.0f;
+	m_scrollThumbCapH = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetHeight() : kScrollThumbCapDefaultH;
 
 	// 一番短くても「上の端＋3本線＋下の端」が入る長さ
-	const float gripH = m_spScrollThumbGripTex ? (float)m_spScrollThumbGripTex->GetHeight() : 7.0f;
-	m_scrollThumbMinH = m_scrollThumbCapH * 2 + gripH + 2.0f;
+	const float gripH = m_spScrollThumbGripTex ? (float)m_spScrollThumbGripTex->GetHeight() : kScrollGripDefaultH;
+	m_scrollThumbMinH = m_scrollThumbCapH * 2 + gripH + kThumbMinMargin;
 
 	// 最初は溝の内側いっぱい（ScrollBarCalcThumb で毎フレーム決め直す）
 	m_scrollThumbPos = m_scrollTrackPos;
@@ -125,7 +136,7 @@ void ResultDisplay_ConsumableInventory::DrawSprite()
 	if (m_spConsumableSelectTex)
 	{
 		const float step = m_iconDimensions.m_w + m_slotSpacing;	// アイコン ＋ すき間
-		Math::Color slotCol = { 0, 0, 0, 0.25f };				// うっすら暗いマス
+		Math::Color slotCol = kSlotColor;				// うっすら暗いマス
 
 		for (int y = 0; y < m_slotRows; y++)
 		{
@@ -168,7 +179,7 @@ void ResultDisplay_ConsumableInventory::DrawSprite()
 			KdShaderManager::Instance().m_spriteShader.DrawTex(tex.m_spNameTex, 200, 85);
 		}
 		// 所持数（右の枠の上の暗い帯に収まる大きさ・位置）
-		NumDraw::GetInstance().Draw(tex.m_num, RAligned, { 285,11 }, kWhiteColor, 2.5f, false, -1, { 170.0f, 0.0f });	// 右の枠の幅に収める
+		NumDraw::GetInstance().Draw(tex.m_num, RAligned, { 285,11 }, kWhiteColor, kItemNumSize, false, -1, { kNumFitWidth, 0.0f });	// 右の枠の幅に収める
 		break;
 	}
 
@@ -439,8 +450,8 @@ void ResultDisplay_ConsumableInventory::ScrollBarUpdate()
 
 	//---------- マウスホイール ----------
 	// 左の枠（アイテム一覧）の上にマウスがあるときだけホイールを効かせる
-	const float back2Width = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetWidth() : 360.0f;
-	const float back2Height = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetHeight() : 368.0f;
+	const float back2Width = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetWidth() : kBack2DefaultW;
+	const float back2Height = m_spConsumableBack2Tex ? (float)m_spConsumableBack2Tex->GetHeight() : kBack2DefaultH;
 	const float panelLeft = m_consumableBack2TexPos.x - back2Width / 2;
 	const float panelRight = m_consumableBack2TexPos.x + back2Width / 2;
 	const float panelTop = m_consumableBack2TexPos.y + back2Height / 2;

@@ -448,6 +448,9 @@
     <Filter Include="Src\Application\Info\AssetPath">
       <UniqueIdentifier>{40878c21-a2c8-4f8e-b4bc-eff558bc35ec}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\Constant">
+      <UniqueIdentifier>{b3281475-e897-4117-ad57-e3dedd2de334}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\Info\VOL">
       <UniqueIdentifier>{70af1110-0a6d-47e6-b19e-82db1003a745}</UniqueIdentifier>
     </Filter>
@@ -1222,6 +1225,9 @@
     </ClInclude>
     <ClInclude Include="Src\Application\Info\AssetPath\AssetPath.h">
       <Filter>Src\Application\Info\AssetPath</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\Constant\Constant.h">
+      <Filter>Src\Application\Info\Constant</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\Info\VOL\VOLInfo.h">
       <Filter>Src\Application\Info\VOL</Filter>

@@ -4,6 +4,12 @@
 //---- マップ ----
 #include"../../../Terrains/Map/MapGenerate/MapGenerate.h"		//ダンジョンのマップ生成
 
+namespace
+{
+	//ミニマップのマスの透明度
+	constexpr double kMapTileAlpha = 0.6;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -39,7 +45,7 @@ void UIMap_Map::DrawSprite()
 
 	if (!m_spMapTex) { return; }
 
-	Math::Color col = { 1,1,1,0.6 };
+	Math::Color col = { 1,1,1,kMapTileAlpha };
 	KdShaderManager::Instance().m_spriteShader.DrawTex(m_rtPack.m_RTTexture, 0, 0, 1280, 720,nullptr, &col);
 
 	if (!m_spMapStairsTex) { return; }

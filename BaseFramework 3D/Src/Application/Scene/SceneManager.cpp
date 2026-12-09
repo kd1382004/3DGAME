@@ -14,6 +14,14 @@
 #include"../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../GameObject/UI/PauseUI/PauseUI.h"
 
+namespace
+{
+	//ImGuiの色の入力で1回に増える量
+	constexpr float kColorInputStep = 0.01f;
+	//フォグの濃さの初期値
+	constexpr float kDefaultFogDensity = 0.02f;
+}
+
 
 //=============================================
 // 基本の処理
@@ -138,10 +146,10 @@ void SceneManager::ImGUI()
 	//FOGImGUI
 	if (ImGui::TreeNode(U8("FOG")))
 	{
-		ImGui::InputFloat(U8("R"), &m_fogColor.x, 0.01f, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("G"), &m_fogColor.y, 0.01f, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("B"), &m_fogColor.z, 0.01f, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("m_FOGdensity"), &m_fogDensity, 0.01f, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("R"), &m_fogColor.x, kColorInputStep, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("G"), &m_fogColor.y, kColorInputStep, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("B"), &m_fogColor.z, kColorInputStep, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("m_FOGdensity"), &m_fogDensity, kColorInputStep, 1.0f, "%.2f");
 		ImGui::Checkbox(U8("Fog"), &m_fogFlg);
 
 		if (ImGui::Button(U8("変更")))
@@ -163,10 +171,10 @@ void SceneManager::ImGUI()
 	//FOGImGUI
 	if (ImGui::TreeNode(U8("ambient")))
 	{
-		ImGui::InputFloat(U8("X"), &m_ambient.x, 0.01f, 1.0f, "%.3f");
-		ImGui::InputFloat(U8("Y"), &m_ambient.y, 0.01f, 1.0f, "%.3f");
-		ImGui::InputFloat(U8("Z"), &m_ambient.z, 0.01f, 1.0f, "%.3f");
-		ImGui::InputFloat(U8("W"), &m_ambient.w, 0.01f, 1.0f, "%.3f");
+		ImGui::InputFloat(U8("X"), &m_ambient.x, kColorInputStep, 1.0f, "%.3f");
+		ImGui::InputFloat(U8("Y"), &m_ambient.y, kColorInputStep, 1.0f, "%.3f");
+		ImGui::InputFloat(U8("Z"), &m_ambient.z, kColorInputStep, 1.0f, "%.3f");
+		ImGui::InputFloat(U8("W"), &m_ambient.w, kColorInputStep, 1.0f, "%.3f");
 		ImGui::TreePop();
 
 		if (ImGui::Button(U8("変更")))
@@ -447,7 +455,7 @@ void SceneManager::FogAmbientJsonLoad()
 		auto fog = data["Fog"];
 		Math::Vector4 col = getArray(fog, "Color", 3);
 		m_fogColor = { col.x, col.y, col.z };
-		m_fogDensity = getFloat(fog, "Density", 0.02f);
+		m_fogDensity = getFloat(fog, "Density", kDefaultFogDensity);
 	}
 
 	// Ambient

@@ -5,6 +5,12 @@
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 
+namespace
+{
+	//ImGuiの入力で1回に増える量
+	constexpr float kInputStep = 0.1f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -106,15 +112,15 @@ void ButtonBase::ImGUI()
 
 	if (ImGui::TreeNode(U8("座標")))
 	{
-		ImGui::InputFloat(U8("X座標"), &m_pos.x, 0.1f, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("Y座標"), &m_pos.y, 0.1f, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("X座標"), &m_pos.x, kInputStep, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("Y座標"), &m_pos.y, kInputStep, 1.0f, "%.2f");
 		ImGui::TreePop();
 	}
 
 	if (ImGui::TreeNode(U8("サイズ")))
 	{
-		ImGui::InputFloat(U8("デフォルト状態"), &m_defScale, 0.1f, 1.0f, "%.2f");
-		ImGui::InputFloat(U8("選択"), &m_hitScale, 0.1f, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("デフォルト状態"), &m_defScale, kInputStep, 1.0f, "%.2f");
+		ImGui::InputFloat(U8("選択"), &m_hitScale, kInputStep, 1.0f, "%.2f");
 
 
 		ImGui::Checkbox(U8("選択状態"), &m_choseFlg);

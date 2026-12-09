@@ -8,6 +8,13 @@
 #include"../../../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../../../Info/SE/SEPlayer.h"			//効果音
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//スコアの音の大きさ
+	constexpr float kScoreSEVol = 0.8f;
+}
 
 //=============================================
 // 基本の処理
@@ -75,7 +82,7 @@ void ResultDisplay_Score::Update()
 	if (!m_scoreSEPlayed && m_displayFloorInfo.m_displayFloor > 0)
 	{
 		m_scoreSEPlayed = true;
-		SEPlayer::Play2D("Asset/Sound/SE/UI/ResultScore.wav", 0.8f);
+		SEPlayer::Play2D("Asset/Sound/SE/UI/ResultScore.wav", kScoreSEVol);
 	}
 }
 
@@ -162,11 +169,11 @@ void ResultDisplay_Score::DrawSprite()
 		Math::Color color = {};
 		if (i % 2 == 0)
 		{
-			color = { 1,1,1,0.3f };
+			color = { 1,1,1,kNoDataAlpha };
 		}
 		else
 		{
-			color = { 0.5,0.5,0.5,0.3f };
+			color = { kNoDataGray,kNoDataGray,kNoDataGray,kNoDataAlpha };
 		}
 
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBackTex, m_base2DPos.x - padX, m_base2DPos.y - i * 100, sizX, sizY, nullptr, &color, pivot);

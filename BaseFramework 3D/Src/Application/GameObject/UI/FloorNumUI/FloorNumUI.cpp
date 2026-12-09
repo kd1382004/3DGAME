@@ -7,6 +7,24 @@
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"			//数字の描画
 
+namespace
+{
+	//表示位置(数字の右端)
+	const Math::Vector2 kPos = { -590.0f, 300.0f };
+
+	//数字の大きさ(元の画像は1文字 9×14)
+	constexpr float kNumSize = 2.0f;
+
+	//数字と「階」の文字のすき間
+	constexpr float kTextGap = 4.0f;
+
+	//下線と文字のすき間
+	constexpr float kLineGap = 4.0f;
+
+	//下線を数字の左端よりどれだけ左から始めるか
+	constexpr float kLineExtend = 6.0f;
+}
+
 //初期化
 void FloorNumUI::Init()
 {

@@ -1,9 +1,19 @@
 ﻿//---- 自分のヘッダー ----
 #include "ShopEditor.h"		//ショップの品ぞろえ編集エディター
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//種類を選ぶ欄の幅
+	constexpr float kCategoryComboWidth = 120.0f;
+	//値段の入力欄の幅
+	constexpr float kPriceInputWidth = 100.0f;
+	//在庫の入力欄の幅
+	constexpr float kStockInputWidth = 80.0f;
+	//ふつうの値段の色
+	const ImVec4 kNormalTextColor = ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
+
 	// タブの順番(ショップ画面と同じ)
 	const char* kCategoryKey[]   = { "potions", "materials", "weapons" };
 	const char* kCategoryLabel[] = { U8("消耗品"), U8("素材"), U8("武器") };
@@ -49,7 +59,7 @@ void ShopEditor::Draw(bool* _open)
 	if (m_dirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f), U8("* 未保存"));
+		ImGui::TextColored(kUnsavedColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -58,7 +68,7 @@ void ShopEditor::Draw(bool* _open)
 	}
 
 	// ---- 売値を一括で決める ----
-	ImGui::SetNextItemWidth(120.0f);
+	ImGui::SetNextItemWidth(kCategoryComboWidth);
 	ImGui::SliderInt(U8("売値 = 買値の %"), &m_sellRate, 0, 100);
 	ImGui::SameLine();
 	if (ImGui::Button(U8("全部の売値に反映")))
@@ -80,7 +90,7 @@ void ShopEditor::Draw(bool* _open)
 	const std::vector<std::string> errors = Validate();
 	for (const std::string& error : errors)
 	{
-		ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", error.c_str());
+		ImGui::TextColored(kErrorColor, "%s", error.c_str());
 	}
 
 	if (!m_data.is_object() || m_data.empty())
@@ -216,7 +226,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 		// ---- 買値 ----
 		ImGui::TableNextColumn();
 		int buyPrice = item.value("buyPrice", 0);
-		ImGui::SetNextItemWidth(100.0f);
+		ImGui::SetNextItemWidth(kPriceInputWidth);
 		if (ImGui::InputInt("##buy", &buyPrice, 10, 100))
 		{
 			item["buyPrice"] = std::max(0, buyPrice);
@@ -226,7 +236,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 		// ---- 売値 ----
 		ImGui::TableNextColumn();
 		int sellPrice = item.value("sellPrice", 0);
-		ImGui::SetNextItemWidth(100.0f);
+		ImGui::SetNextItemWidth(kPriceInputWidth);
 		if (ImGui::InputInt("##sell", &sellPrice, 5, 50))
 		{
 			item["sellPrice"] = std::max(0, sellPrice);
@@ -246,7 +256,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 		{
 			const int rate = sell * 100 / buy;
 			// 売値が買値より高いと、買って売るだけでお金が増えてしまう
-			const ImVec4 color = (sell > buy) ? ImVec4(1.0f, 0.3f, 0.3f, 1.0f) : ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
+			const ImVec4 color = (sell > buy) ? kErrorColor : kNormalTextColor;
 			ImGui::TextColored(color, "%d %%", rate);
 		}
 		else
@@ -257,7 +267,7 @@ void ShopEditor::DrawCategory(const Category& _category)
 		// ---- 規定数(在庫が売り切れたらここまで補充) ----
 		ImGui::TableNextColumn();
 		int startStock = item.value("startStock", 0);
-		ImGui::SetNextItemWidth(80.0f);
+		ImGui::SetNextItemWidth(kStockInputWidth);
 		if (ImGui::InputInt("##stock", &startStock, 1, 5))
 		{
 			item["startStock"] = std::max(0, startStock);

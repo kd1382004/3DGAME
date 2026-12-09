@@ -12,9 +12,73 @@
 #include"../../GameObject/Terrains/Camp/CampLayoutData/CampLayoutData.h"		//キャンプの配置データ
 #include"../../GameObject/Terrains/Camp/CampLight/CampLight.h"					//キャンプのライト
 #include"../../GameObject/Terrains/Camp/CampObject/CampObject.h"				//キャンプの置物
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//位置をドラッグで変える速さ
+	constexpr float kPosDragSpeed = 0.02f;
+	//画角をドラッグで変える速さ
+	constexpr float kFovDragSpeed = 0.1f;
+	//画角の最小
+	constexpr float kFovMin = 15.0f;
+	//画角の最大
+	constexpr float kFovMax = 90.0f;
+	//広い入力欄の幅
+	constexpr float kWideItemWidth = 260.0f;
+	//入力欄の幅
+	constexpr float kItemWidth = 200.0f;
+	//置物の一覧の幅
+	constexpr float kObjectListWidth = 200.0f;
+	//大きさをドラッグで変える速さ
+	constexpr float kScaleDragSpeed = 0.01f;
+	//大きさの最小
+	constexpr float kScaleMin = 0.01f;
+	//大きさの最大
+	constexpr float kScaleMax = 100.0f;
+	//新しいライトの色(緑)
+	constexpr float kNewLightColorG = 0.7f;
+	//新しいライトの色(青)
+	constexpr float kNewLightColorB = 0.4f;
+	//新しいライトの明るさ
+	constexpr float kNewLightIntensity = 10.0f;
+	//新しいライトの半径
+	constexpr float kNewLightRadius = 8.0f;
+	//明るさをドラッグで変える速さ
+	constexpr float kIntensityDragSpeed = 0.1f;
+	//明るさの最大
+	constexpr float kIntensityMax = 60.0f;
+	//半径をドラッグで変える速さ
+	constexpr float kRadiusDragSpeed = 0.05f;
+	//半径の最大
+	constexpr float kRadiusMax = 40.0f;
+	//時間をドラッグで変える速さ
+	constexpr float kTimeDragSpeed = 0.02f;
+	//時間の最小
+	constexpr float kTimeMin = 0.1f;
+	//歩く時間の最大
+	constexpr float kWalkTimeMax = 10.0f;
+	//暗転の時間の最大
+	constexpr float kFadeTimeMax = 5.0f;
+	//エフェクトの大きさの最小
+	constexpr float kEffectScaleMin = 0.05f;
+	//エフェクトの大きさの最大
+	constexpr float kEffectScaleMax = 10.0f;
+	//マウスで動かすときの距離
+	constexpr float kMouseDragDist = 10.0f;
+	//マウスの動きを上下の移動にする倍率
+	constexpr float kMouseDragRate = 0.0015f;
+	//回転の1回の角度
+	constexpr float kRotStep = 15.0f;
+	//レイが水平とみなす最小の傾き
+	constexpr float kMinRayDirY = 0.0001f;
+	//回転をドラッグで変える速さ
+	constexpr float kRotDragSpeed = 0.5f;
+	//新しく置くものの高さ
+	constexpr float kNewObjectHeight = 2.0f;
+	//削除ボタンの色
+	const ImVec4 kDeleteButtonColor = { 0.6f, 0.2f, 0.2f, 1.0f };
+
 	// カメラの名前と、そのカメラを使うタブ(表示する順番)
 	struct CameraTab
 	{
@@ -273,9 +337,9 @@ void PrepareLayoutEditor::CameraImGui()
 		}
 
 		bool changed = false;
-		changed |= ImGui::DragFloat3(U8("位置"),   &cam.m_pos.x,    0.02f);
-		changed |= ImGui::DragFloat3(U8("注視点"), &cam.m_target.x, 0.02f);
-		changed |= ImGui::DragFloat(U8("画角(縦・度)"), &cam.m_fovY, 0.1f, 15.0f, 90.0f, "%.1f");
+		changed |= ImGui::DragFloat3(U8("位置"),   &cam.m_pos.x,    kPosDragSpeed);
+		changed |= ImGui::DragFloat3(U8("注視点"), &cam.m_target.x, kPosDragSpeed);
+		changed |= ImGui::DragFloat(U8("画角(縦・度)"), &cam.m_fovY, kFovDragSpeed, kFovMin, kFovMax, "%.1f");
 
 		if (changed)
 		{
@@ -308,7 +372,7 @@ void PrepareLayoutEditor::ObjectImGui()
 	{
 		m_addModelIndex = std::clamp(m_addModelIndex, 0, static_cast<int>(m_modelPaths.size()) - 1);
 
-		ImGui::SetNextItemWidth(260.0f);
+		ImGui::SetNextItemWidth(kWideItemWidth);
 		if (ImGui::BeginCombo(U8("##AddModel"), ModelBaseName(m_modelPaths[m_addModelIndex]).c_str()))
 		{
 			for (int i = 0; i < static_cast<int>(m_modelPaths.size()); ++i)
@@ -343,10 +407,10 @@ void PrepareLayoutEditor::ObjectImGui()
 
 	//---- 左 : 一覧 ----
 	ImGui::BeginGroup();
-	ImGui::SetNextItemWidth(200.0f);
+	ImGui::SetNextItemWidth(kItemWidth);
 	ImGui::InputTextWithHint("##ObjFilter", U8("名前で絞り込み"), &m_objectFilter);
 
-	ImGui::BeginChild("ObjectList", { 200.0f, 0.0f }, true);
+	ImGui::BeginChild("ObjectList", { kObjectListWidth, 0.0f }, true);
 	for (int i = 0; i < static_cast<int>(objects.size()); ++i)
 	{
 		const auto& spObj = objects[i];
@@ -395,7 +459,7 @@ void PrepareLayoutEditor::ObjectImGui()
 		return;
 	}
 	ImGui::SameLine();
-	ImGui::PushStyleColor(ImGuiCol_Button, { 0.6f, 0.2f, 0.2f, 1.0f });
+	ImGui::PushStyleColor(ImGuiCol_Button, kDeleteButtonColor);
 	if (ImGui::Button(U8("削除")))
 	{
 		spCamp->RemoveCampObject(spObj);
@@ -459,13 +523,13 @@ void PrepareLayoutEditor::ObjectImGui()
 
 	//---- 位置・回転・拡大 ----
 	bool moved = false;
-	moved |= ImGui::DragFloat3(U8("位置"),     &d.m_pos.x,    0.02f);
-	moved |= ImGui::DragFloat3(U8("回転(度)"), &d.m_rotDeg.x, 0.5f);
+	moved |= ImGui::DragFloat3(U8("位置"),     &d.m_pos.x,    kPosDragSpeed);
+	moved |= ImGui::DragFloat3(U8("回転(度)"), &d.m_rotDeg.x, kRotDragSpeed);
 
 	// 拡大はまとめて変えることが多いので、そろえるボタンも付ける
-	moved |= ImGui::DragFloat3(U8("拡大"), &d.m_scale.x, 0.01f, 0.01f, 100.0f);
+	moved |= ImGui::DragFloat3(U8("拡大"), &d.m_scale.x, kScaleDragSpeed, kScaleMin, kScaleMax);
 	float uniform = d.m_scale.x;
-	if (ImGui::DragFloat(U8("拡大(全部そろえる)"), &uniform, 0.01f, 0.01f, 100.0f))
+	if (ImGui::DragFloat(U8("拡大(全部そろえる)"), &uniform, kScaleDragSpeed, kScaleMin, kScaleMax))
 	{
 		d.m_scale = { uniform, uniform, uniform };
 		moved = true;
@@ -499,10 +563,10 @@ void PrepareLayoutEditor::LightImGui()
 		// カメラが見ている所の少し上に置く
 		CampLightData d;
 		d.m_name      = MakeUniqueLightName("Light");
-		d.m_pos       = GetCameraGroundPos() + Math::Vector3(0.0f, 2.0f, 0.0f);
-		d.m_color     = { 1.0f, 0.7f, 0.4f };
-		d.m_intensity = 10.0f;
-		d.m_radius    = 8.0f;
+		d.m_pos       = GetCameraGroundPos() + Math::Vector3(0.0f, kNewObjectHeight, 0.0f);
+		d.m_color     = { 1.0f, kNewLightColorG, kNewLightColorB };
+		d.m_intensity = kNewLightIntensity;
+		d.m_radius    = kNewLightRadius;
 
 		spCamp->AddCampLight(d);
 		m_selectLight = static_cast<int>(spCamp->GetCampLights().size()) - 1;
@@ -527,18 +591,18 @@ void PrepareLayoutEditor::LightImGui()
 
 		if (open)
 		{
-			if (ImGui::DragFloat3(U8("位置"), &d.m_pos.x, 0.02f))                          { m_layoutDirty = true; }
+			if (ImGui::DragFloat3(U8("位置"), &d.m_pos.x, kPosDragSpeed))                          { m_layoutDirty = true; }
 			if (ImGui::ColorEdit3(U8("色"), &d.m_color.x))                                  { m_tuneDirty = true; }
-			if (ImGui::DragFloat(U8("明るさ"), &d.m_intensity, 0.1f, 0.0f, 60.0f, "%.1f"))  { m_tuneDirty = true; }
-			if (ImGui::DragFloat(U8("半径"),   &d.m_radius,    0.05f, 0.0f, 40.0f, "%.2f")) { m_tuneDirty = true; }
+			if (ImGui::DragFloat(U8("明るさ"), &d.m_intensity, kIntensityDragSpeed, 0.0f, kIntensityMax, "%.1f"))  { m_tuneDirty = true; }
+			if (ImGui::DragFloat(U8("半径"),   &d.m_radius,    kRadiusDragSpeed, 0.0f, kRadiusMax, "%.2f")) { m_tuneDirty = true; }
 
 			if (ImGui::Button(U8("カメラの見ている所へ")))
 			{
-				d.m_pos = GetCameraGroundPos() + Math::Vector3(0.0f, 2.0f, 0.0f);
+				d.m_pos = GetCameraGroundPos() + Math::Vector3(0.0f, kNewObjectHeight, 0.0f);
 				m_layoutDirty = true;
 			}
 			ImGui::SameLine();
-			ImGui::PushStyleColor(ImGuiCol_Button, { 0.6f, 0.2f, 0.2f, 1.0f });
+			ImGui::PushStyleColor(ImGuiCol_Button, kDeleteButtonColor);
 			const bool remove = ImGui::Button(U8("削除"));
 			ImGui::PopStyleColor();
 
@@ -578,7 +642,7 @@ void PrepareLayoutEditor::DepartImGui()
 
 	bool changed = false;
 
-	if (ImGui::DragFloat3(U8("行き先"), &d.m_target.x, 0.02f))
+	if (ImGui::DragFloat3(U8("行き先"), &d.m_target.x, kPosDragSpeed))
 	{
 		d.m_hasTarget = true;
 		changed = true;
@@ -595,21 +659,21 @@ void PrepareLayoutEditor::DepartImGui()
 		}
 	}
 
-	changed |= ImGui::DragFloat(U8("歩く時間(秒)"),        &d.m_walkTime,      0.02f, 0.1f, 10.0f, "%.2f");
+	changed |= ImGui::DragFloat(U8("歩く時間(秒)"),        &d.m_walkTime,      kTimeDragSpeed, kTimeMin, kWalkTimeMax, "%.2f");
 	changed |= ImGui::SliderFloat(U8("暗転を始める割合"),  &d.m_fadeStartRate, 0.0f,  1.0f,        "%.2f");
-	changed |= ImGui::DragFloat(U8("暗転の時間(秒)"),      &d.m_fadeTime,      0.02f, 0.1f, 5.0f,  "%.2f");
+	changed |= ImGui::DragFloat(U8("暗転の時間(秒)"),      &d.m_fadeTime,      kTimeDragSpeed, kTimeMin, kFadeTimeMax,  "%.2f");
 
 	//---- 入口の奥のエフェクト ----
 	ImGui::Separator();
 	ImGui::Text(U8("入口の奥のエフェクト (Stairs/Stairs.efkefc)"));
 
 	bool effectChanged = false;
-	if (ImGui::DragFloat3(U8("エフェクトの位置"), &d.m_effectPos.x, 0.02f))
+	if (ImGui::DragFloat3(U8("エフェクトの位置"), &d.m_effectPos.x, kPosDragSpeed))
 	{
 		d.m_hasEffectPos = true;
 		effectChanged = true;
 	}
-	effectChanged |= ImGui::DragFloat(U8("エフェクトの大きさ"), &d.m_effectScale, 0.01f, 0.05f, 10.0f, "%.2f");
+	effectChanged |= ImGui::DragFloat(U8("エフェクトの大きさ"), &d.m_effectScale, kScaleDragSpeed, kEffectScaleMin, kEffectScaleMax, "%.2f");
 
 	if (effectChanged)
 	{
@@ -713,14 +777,14 @@ void PrepareLayoutEditor::UpdateMouse()
 		{
 			// 上下 : マウスを上に動かすと上がる。カメラから遠いほど大きく動かす
 			const float dy = m_dragLastMousePos.y - io.MousePos.y;
-			float dist = 10.0f;
+			float dist = kMouseDragDist;
 			if (const auto& spCam = spCamp->GetCamera())
 			{
 				if (spCam->GetCamera()) { dist = (spCam->GetCamera()->GetCameraMatrix().Translation() - d.m_pos).Length(); }
 			}
 			if (dy != 0.0f)
 			{
-				d.m_pos.y += dy * dist * 0.0015f;
+				d.m_pos.y += dy * dist * kMouseDragRate;
 				moved = true;
 			}
 
@@ -786,13 +850,13 @@ void PrepareLayoutEditor::UpdateMouse()
 	//---- ホイールで回す ----
 	if (io.MouseWheel != 0.0f)
 	{
-		const float step = io.KeyShift ? 1.0f : 15.0f;
+		const float step = io.KeyShift ? 1.0f : kRotStep;
 		float& rotY = spSelect->WorkData().m_rotDeg.y;
 		rotY += (io.MouseWheel > 0.0f ? step : -step);
 
 		// -180〜180 に収める
-		while (rotY >  180.0f) { rotY -= 360.0f; }
-		while (rotY < -180.0f) { rotY += 360.0f; }
+		while (rotY >  kHalfTurnDeg) { rotY -= kDegreePerTurn; }
+		while (rotY < -kHalfTurnDeg) { rotY += kDegreePerTurn; }
 
 		spCamp->OnCampObjectMoved(spSelect);
 		m_layoutDirty = true;
@@ -899,7 +963,7 @@ bool PrepareLayoutEditor::MouseOnPlaneY(float _y, Math::Vector3& _out) const
 	if (!MakeMouseRay(rayPos, rayDir, range)) { return false; }
 
 	// 水平に近いレイは遠くへ飛びすぎるので使わない
-	if (std::abs(rayDir.y) < 0.0001f) { return false; }
+	if (std::abs(rayDir.y) < kMinRayDirY) { return false; }
 
 	const float t = (_y - rayPos.y) / rayDir.y;
 	if (t <= 0.0f) { return false; }	// カメラの後ろ

@@ -29,6 +29,46 @@
 #include"../../UI/HPBar/HPBar.h"							//HPバー
 #include"../../UI/AttackGauge/AttackGauge.h"					//攻撃(溜め)ゲージ
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//標準の予兆の光のエフェクト(イベントの名前が空のときに使う)
+	const std::string kDefaultGlowEffectPath = "WarnGlow/WarnGlow.efkefc";
+
+	//気づいた声の大きさ
+	constexpr float kNoticeSEVol = 0.9f;
+	//当たった音の大きさ
+	constexpr float kHitSEVol = 0.7f;
+	//倒されたときのエフェクトの大きさ
+	constexpr float kDeathEffectSize = 3.0f;
+	//LV1つで増えるコインの割合
+	constexpr float kCoinUpPerLV = 0.15f;
+	//LV1つで増えるHPの割合
+	constexpr float kHPUpPerLV = 0.20f;
+	//LV1つで増える攻撃力の割合
+	constexpr float kEnemyAttackUpPerLV = 0.1f;
+	//LV1つで増える防御力
+	constexpr float kDefenseUpPerLV = 0.3f;
+	//ルートモーションを止める時間(クロスフェード0.1〜0.2秒より少し長く)
+	constexpr float kRootMotionCancelTime = 0.4f;
+	//横のレイを出す角度の割合
+	constexpr float kRayAngleRate = 0.7f;
+	//壁までの距離の最小
+	constexpr float kMinHitDist = 0.1f;
+	//道を探し直す間隔(秒)
+	constexpr float kRepathTime = 0.3f;
+	//効果音が聞こえる距離
+	constexpr float kSEDistance = 20.0f;
+	//カメラが揺れる距離
+	constexpr float kShakeDistance = 30.0f;
+	//予兆の光の時間の初期値
+	constexpr float kDefaultGlowTime = 0.3f;
+	//移動の長さの最小
+	constexpr float kMinMoveLength = 0.01f;
+	//攻撃イベントのエフェクトの大きさ
+	constexpr float kEventEffectSize = 2.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -313,7 +353,7 @@ void EnemyBase::SearchPlayer()
 				//見つけた瞬間だけ「気づいた」音
 				if (!m_playerChaseFlg && !m_isDead)
 				{
-					PlayMaterialSE("Asset/Sound/SE/Enemy/Notice/", 0.9f);
+					PlayMaterialSE("Asset/Sound/SE/Enemy/Notice/", kNoticeSEVol);
 				}
 
 				m_playerChaseFlg = true;
@@ -464,13 +504,13 @@ void EnemyBase::OnAttackHit(float _damage, float _knockbackDistance, const Math:
 	switch (m_material)
 	{
 	case EnemyMaterial::Flesh:
-		KdEffekseerManager::GetInstance().Play("Hit/Material/Flesh/Hit_Flesh.efkefc", effectPos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Hit/Material/Flesh/Hit_Flesh.efkefc", effectPos, kHitEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Stone:
-		KdEffekseerManager::GetInstance().Play("Hit/Material/Stone/Hit_Stone.efkefc", effectPos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Hit/Material/Stone/Hit_Stone.efkefc", effectPos, kHitEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Metal:
-		KdEffekseerManager::GetInstance().Play("Hit/Material/Metal/Hit_Metal.efkefc", effectPos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Hit/Material/Metal/Hit_Metal.efkefc", effectPos, kHitEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Num:
 		break;
@@ -479,7 +519,7 @@ void EnemyBase::OnAttackHit(float _damage, float _knockbackDistance, const Math:
 	}
 
 	// 当たった音（質感ごと。武器の当たる音に重ねて鳴らす）
-	PlayMaterialSE(kHitSEFolderPath, 0.7f);
+	PlayMaterialSE(kHitSEFolderPath, kHitSEVol);
 
 
 
@@ -550,13 +590,13 @@ void EnemyBase::SetDead()
 	switch (m_material)
 	{
 	case EnemyMaterial::Flesh:
-		KdEffekseerManager::GetInstance().Play("Death/Flesh/Death_Flesh.efkefc", m_pos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Death/Flesh/Death_Flesh.efkefc", m_pos, kDeathEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Stone:
-		KdEffekseerManager::GetInstance().Play("Death/Stone/Death_Stone.efkefc", m_pos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Death/Stone/Death_Stone.efkefc", m_pos, kDeathEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Metal:
-		KdEffekseerManager::GetInstance().Play("Death/Metal/Death_Metal.efkefc", m_pos, 3.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("Death/Metal/Death_Metal.efkefc", m_pos, kDeathEffectSize, 1.0f, false);
 		break;
 	case EnemyMaterial::Num:
 		break;
@@ -572,7 +612,7 @@ void EnemyBase::SetDead()
 	//---- コインを落とす処理 ----
 
 	// LV1 で m_coin、1上がるごとに +15%
-	float coinScale = 1.0f + (m_status.m_LV - 1) * 0.15f;
+	float coinScale = 1.0f + (m_status.m_LV - 1) * kCoinUpPerLV;
 	int totalCoin = static_cast<int>(std::round(m_coin * coinScale));  // 合計額
 
 	// 0コインなら何も出さない
@@ -618,9 +658,9 @@ void EnemyBase::ApplyLevelStatus()
 	if (m_status.m_LV <= 1) { return; }
 
 	// 階層（LV）ごとにステータスを強化
-	float hpScale = 1.0f + (m_status.m_LV - 1) * 0.20f;
-	float attackScale = 1.0f + (m_status.m_LV - 1) * 0.1f;
-	float defenseAdd = static_cast<float>(m_status.m_LV - 1) * 0.3f;
+	float hpScale = 1.0f + (m_status.m_LV - 1) * kHPUpPerLV;
+	float attackScale = 1.0f + (m_status.m_LV - 1) * kEnemyAttackUpPerLV;
+	float defenseAdd = static_cast<float>(m_status.m_LV - 1) * kDefenseUpPerLV;
 
 	m_status.m_HP.m_maxHP = std::round(m_baseStatus.m_HP.m_baseHP * hpScale);
 	m_status.m_HP.m_nowHP = m_status.m_HP.m_maxHP;
@@ -650,7 +690,7 @@ void EnemyBase::EnemyAnimeModeUpdate()
 		const AttackStepExtra* extra = m_attackFlg ? GetNowStepExtra() : nullptr;
 		if (extra && extra->m_cancelRootMotion)
 		{
-			m_rootMotionCancelTimer = 0.4f;		// クロスフェード(0.1〜0.2秒)より少し長く
+			m_rootMotionCancelTimer = kRootMotionCancelTime;		// クロスフェード(0.1〜0.2秒)より少し長く
 		}
 		else if (m_rootMotionCancelTimer > 0.0f)
 		{
@@ -719,7 +759,7 @@ float EnemyBase::CalcSightLightDistance(const Math::Vector3& _eyePos, const Math
 	rayDirs.push_back(_dir); // 正面
 
 	// 左右の視野端へのレイ（壁に対して斜めの時にも突き抜けを防ぐ）
-	float rad = DirectX::XMConvertToRadians(_halfAngleDeg * 0.7f);
+	float rad = DirectX::XMConvertToRadians(_halfAngleDeg * kRayAngleRate);
 	Math::Matrix rotL = Math::Matrix::CreateRotationY(rad);
 	Math::Matrix rotR = Math::Matrix::CreateRotationY(-rad);
 	rayDirs.push_back(Math::Vector3::TransformNormal(_dir, rotL));
@@ -754,7 +794,7 @@ float EnemyBase::CalcSightLightDistance(const Math::Vector3& _eyePos, const Math
 		}
 	}
 
-	return std::max(0.1f, hitDist);
+	return std::max(kMinHitDist, hitDist);
 }
 
 //出現位置に戻る
@@ -779,7 +819,7 @@ void EnemyBase::ReturnSpawnPos()
 		// 経路が空、末尾到達、またはタイマー満了で経路再計算
 		if (m_repathTimer <= 0.0f || m_path.empty() || m_pathIndex >= m_path.size())
 		{
-			m_repathTimer = 0.3f;
+			m_repathTimer = kRepathTime;
 			Node* start = spMapManager->WorldToNode(m_pos);
 			Node* goal = spMapManager->WorldToNode(m_spawnPos);
 
@@ -809,7 +849,7 @@ void EnemyBase::ReturnSpawnPos()
 			// 1. 距離が近い
 			bool nearF = false;
 
-			if (toNode.Length() < 0.5f)
+			if (toNode.Length() < kArriveDist)
 			{
 				nearF = true;
 			}
@@ -835,7 +875,7 @@ void EnemyBase::ReturnSpawnPos()
 				}
 			}
 
-			if (dir.LengthSquared() > 0.0001f)
+			if (dir.LengthSquared() > kMinLengthSq)
 			{
 				dir.Normalize();
 				m_moveVec = dir; // 進行方向を更新
@@ -845,7 +885,7 @@ void EnemyBase::ReturnSpawnPos()
 		else
 		{
 			// ノードが見つからない場合はスポーン地点に向かって直線移動（フォールバック）
-			if (toSpawn.LengthSquared() > 0.0001f)
+			if (toSpawn.LengthSquared() > kMinLengthSq)
 			{
 				toSpawn.Normalize();
 				m_moveVec = toSpawn;
@@ -898,7 +938,7 @@ void EnemyBase::PlayMaterialSE(const std::string& _folder, float _volRate)
 	std::shared_ptr<KdSoundInstance3D> spSE = KdAudioManager::Instance().Play3D(_folder + file, m_pos, false);
 	if (spSE)
 	{
-		spSE->SetCurveDistanceScaler(20.0f);
+		spSE->SetCurveDistanceScaler(kSEDistance);
 		spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * _volRate);
 	}
 }
@@ -942,7 +982,7 @@ bool EnemyBase::LoadAttackPatterns()
 		pattern.m_comboFilePath = j.value("m_comboFilePath", std::string());
 		pattern.m_minLV = j.value("m_minLV", 1);
 		pattern.m_minDistance = j.value("m_minDistance", 0.0f);
-		pattern.m_maxDistance = j.value("m_maxDistance", 5.0f);
+		pattern.m_maxDistance = j.value("m_maxDistance", kDefaultMaxDistance);
 		pattern.m_weight = j.value("m_weight", 1.0f);
 		pattern.m_cooldown = j.value("m_cooldown", 0.0f);
 		pattern.m_waitAfter = j.value("m_waitAfter", 0.0f);
@@ -1216,13 +1256,13 @@ void EnemyBase::FaceToPlayer()
 	dir.y = 0;
 
 	//プレイヤーと同じ位置なら向きを変えない
-	if (dir.LengthSquared() < 0.0001f) { return; }
+	if (dir.LengthSquared() < kMinLengthSq) { return; }
 
 	dir.Normalize();
 
 	//前が (sin, 0, cos) になる角度(度)
 	m_angle = DirectX::XMConvertToDegrees(atan2(dir.x, dir.z));
-	if (m_angle < 0.0f) { m_angle += 360.0f; }
+	if (m_angle < 0.0f) { m_angle += kDegreePerTurn; }
 
 	//AngleUpdate が古い向きに戻さないように
 	m_moveVec = dir;
@@ -1238,7 +1278,7 @@ void EnemyBase::UpdateStepForward(float _progress)
 	// 踏み込み：段の最初から当たり判定が始まるまでに、m_stepForward だけ前へ進む
 	if (step->m_stepForward <= 0.0f) { return; }
 
-	const float endRate = std::max(step->m_hitStart, 0.05f);
+	const float endRate = std::max(step->m_hitStart, kStepEndRateMin);
 	const float target = step->m_stepForward * std::clamp(_progress / endRate, 0.0f, 1.0f);
 	const float delta = target - m_stepForwardDone;
 	if (delta <= 0.0f) { return; }
@@ -1360,7 +1400,7 @@ void EnemyBase::StartStep(int _stepIndex)
 	{
 		//連続攻撃で同じアニメが続くときも、必ず最初から再生し直す
 		//(やり直さないと前の段の途中から続きになり、進行度が最初から終盤になる。突進なら一瞬で着地点へ飛んで見える)
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(step->m_animeName), 0.1f, false, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(step->m_animeName), kAttackBlendTime, false, true);
 	}
 
 	//イベントを「まだ出していない」に戻す
@@ -1575,7 +1615,7 @@ void EnemyBase::UpdateStepEvents(float _progress)
 		case AttackEventType::Effect:
 			if (!ev.m_name.empty())
 			{
-				KdEffekseerManager::GetInstance().Play(ev.m_name, center, 2.0f, 1.0f, false);
+				KdEffekseerManager::GetInstance().Play(ev.m_name, center, kEventEffectSize, 1.0f, false);
 			}
 			break;
 		case AttackEventType::Sound:
@@ -1584,13 +1624,13 @@ void EnemyBase::UpdateStepEvents(float _progress)
 				std::shared_ptr<KdSoundInstance3D> spSE = KdAudioManager::Instance().Play3D(ev.m_name, center, false);
 				if (spSE)
 				{
-					spSE->SetCurveDistanceScaler(20.0f);
+					spSE->SetCurveDistanceScaler(kSEDistance);
 					spSE->SetVolume(VOLInfo::Instance().GetMSSEVol());
 				}
 			}
 			break;
 		case AttackEventType::CameraShake:
-			CameraShakeAt(center, ev.m_time, ev.m_power, 30.0f);
+			CameraShakeAt(center, ev.m_time, ev.m_power, kShakeDistance);
 			break;
 		case AttackEventType::Glow:
 			StartGlow(ev);
@@ -1627,7 +1667,7 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 	float time = _ev.m_time;
 	if (time <= 0.0f)
 	{
-		time = 0.3f;
+		time = kDefaultGlowTime;
 	}
 
 
@@ -1751,7 +1791,7 @@ void EnemyBase::UpdateStepLeap(float _progress)
 	//m_moveStart〜m_moveEnd の間に、跳んだ位置から着地点へ動く(高さは重力に任せる)
 	if (_progress < extra->m_moveStart) { return; }
 
-	const float moveLength = std::max(extra->m_moveEnd - extra->m_moveStart, 0.01f);
+	const float moveLength = std::max(extra->m_moveEnd - extra->m_moveStart, kMinMoveLength);
 	const float t = std::clamp((_progress - extra->m_moveStart) / moveLength, 0.0f, 1.0f);
 
 	Math::Vector3 pos = m_leapStartPos + (m_leapTargetPos - m_leapStartPos) * t;
@@ -1761,11 +1801,11 @@ void EnemyBase::UpdateStepLeap(float _progress)
 	//着地点の方を向く
 	Math::Vector3 dir = m_leapTargetPos - m_leapStartPos;
 	dir.y = 0;
-	if (dir.LengthSquared() > 0.0001f)
+	if (dir.LengthSquared() > kMinLengthSq)
 	{
 		dir.Normalize();
 		m_moveVec = dir;
 		m_angle = DirectX::XMConvertToDegrees(atan2(dir.x, dir.z));
-		if (m_angle < 0.0f) { m_angle += 360.0f; }
+		if (m_angle < 0.0f) { m_angle += kDegreePerTurn; }
 	}
 }

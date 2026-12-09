@@ -43,9 +43,6 @@ protected:
 
 	//---- 定数 ----
 
-	//次の階に行くまでの長押しフレーム数
-	static const int kNextFloorCountMax = 60;
-
 	//---- メンバ変数 ----
 
 	//ゲームシーン

@@ -10,6 +10,42 @@
 //---- 便利機能 ----
 #include"../../../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
 
+namespace
+{
+	//溜めの音の大きさの割合
+	constexpr float kChargeSEVolRate = 0.7f;
+	//ヒットストップの時間
+	constexpr double kHitStopTime = 0.25;
+	//カメラを揺らす時間
+	constexpr float kShakeTime = 0.6f;
+	//稲妻の傾きのランダムの幅(度)
+	constexpr float kBoltRollRange = 10.0f;
+	//溜めで線が太くなる量
+	constexpr float kLineWidthChargeAdd = 0.3f;
+	//線の透明度の最小(0.3 → 0.8)
+	constexpr float kLineAlphaMin = 0.3f;
+	//光の太さの倍率(溜め中)
+	constexpr float kGlowWidthRate = 3.5f;
+	//稲妻の透明度
+	constexpr float kBoltAlpha = 0.4f;
+	//稲妻の太さの倍率
+	constexpr float kBoltWidthRate = 3.0f;
+	//消えるときの線の太さの倍率
+	constexpr float kLineWidthEnd = 1.2f;
+	//光の太さの倍率(放ったあと)
+	constexpr float kBurstGlowWidthRate = 4.5f;
+	//消えるときの輪の大きさの倍率
+	constexpr float kHaloScaleEnd = 1.3f;
+	//輪の透明度
+	constexpr float kHaloAlpha = 0.8f;
+	//線の太さの倍率の基準
+	constexpr float kLineWidthBase = 0.5f;
+	//溜めで濃くなる線の透明度
+	constexpr float kLineAlphaAdd = 0.5f;
+	//光の透明度の最大
+	constexpr float kGlowAlphaMax = 0.5f;
+}
+
 //=============================================
 // 
 //=============================================
@@ -297,7 +333,7 @@ void Sword_FinalSlash::SetSlashStatus(const DirectX::BoundingOrientedBox& _obb, 
 	m_spChargeSE = KdAudioManager::Instance().Play("Asset/Sound/SE/Wepon/Sword/FinalSlash/Charge.wav", false);
 	if (m_spChargeSE)
 	{
-		m_spChargeSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.7f);
+		m_spChargeSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kChargeSEVolRate);
 	}
 
 }
@@ -350,13 +386,13 @@ void Sword_FinalSlash::Burst()
 	if (hitFlg)
 	{
 		//必殺技なので大きく止める
-		DeltaTime::Instance().HitStop(0.25);
+		DeltaTime::Instance().HitStop(kHitStopTime);
 	}
 
 	// 弾けた瞬間に画面を大きく揺らす（当たらなくても揺らす）
 	if (std::shared_ptr<CameraBase> spCamera = m_wpCamera.lock())
 	{
-		spCamera->Shake(0.6f, 1);
+		spCamera->Shake(kShakeTime, 1);
 	}
 
 }
@@ -374,7 +410,7 @@ void Sword_FinalSlash::RandomizeBolts()
 		m_boltIndices[i] = (m_boltIndices[i] + KdRandom::GetInt(1, kBoltTexNum - 1)) % kBoltTexNum;
 
 		// 基本の角度からのずれ（基本の角度は描くときに足す）
-		m_boltRollDegs[i] = KdRandom::GetFloat(-10.0f, 10.0f);
+		m_boltRollDegs[i] = KdRandom::GetFloat(-kBoltRollRange, kBoltRollRange);
 
 		// 半分の確率で左右反転
 		m_boltFlipFlgs[i] = (KdRandom::GetInt(0, 1) == 1);
@@ -395,26 +431,26 @@ Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 	{
 		//---------- 溜め（m_chargeRate：0〜1） ----------
 		// 線の太さ：0.5 → 0.8 倍
-		param.m_lineWidthRate = 0.5f + 0.3f * m_chargeRate;
+		param.m_lineWidthRate = kLineWidthBase + kLineWidthChargeAdd * m_chargeRate;
 		param.m_lineLengthRate = 1.0f;
 
 		// 色（RGB は暗い赤、A は透明度）
 		param.m_lineColor = m_chargeColor;
-		param.m_lineColor.A(0.3f + 0.5f * m_chargeRate);			// 0.3 → 0.8
+		param.m_lineColor.A(kLineAlphaMin + kLineAlphaAdd * m_chargeRate);			// 0.3 → 0.8
 
-		param.m_glowWidthRate = param.m_lineWidthRate * 3.5f;
+		param.m_glowWidthRate = param.m_lineWidthRate * kGlowWidthRate;
 		param.m_glowColor = m_chargeColor;
-		param.m_glowColor.A(0.5f * m_chargeRate);					// 0 → 0.5
+		param.m_glowColor.A(kGlowAlphaMax * m_chargeRate);					// 0 → 0.5
 
 		// 稲妻はチラ見せ中だけ、薄く
 		param.m_drawBolt = m_boltPeekFlg;
-		param.m_boltColor = { 1.0f, 1.0f, 1.0f, 0.4f };
+		param.m_boltColor = { 1.0f, 1.0f, 1.0f, kBoltAlpha };
 
 		// 溜めではもやは出さない
 		param.m_drawHalo = false;
 
 		param.m_boltNum = 1;
-		param.m_boltWidthRate = 3.0f;
+		param.m_boltWidthRate = kBoltWidthRate;
 		param.m_boltLengthRate = 1.0f;
 	}
 	else
@@ -427,7 +463,7 @@ Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 		const float remain = 1.0f - m_fadeRate;
 
 		// 線の太さ：弾けた瞬間は m_burstWidthRate、そのあと 1.6 → 1.2 倍に細く
-		param.m_lineWidthRate = isBurstFlash ? m_burstWidthRate : std::lerp(m_burstWidthRate, 1.2f, m_fadeRate);
+		param.m_lineWidthRate = isBurstFlash ? m_burstWidthRate : std::lerp(m_burstWidthRate, kLineWidthEnd, m_fadeRate);
 
 		// 線の長さ：1.0 → m_fadeLengthRate 倍に伸びる
 		param.m_lineLengthRate = std::lerp(1.0f, m_fadeLengthRate, m_fadeRate);
@@ -437,7 +473,7 @@ Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 		param.m_lineColor.A(isBurstFlash ? 1.0f : remain);
 
 		// 光：線の 4.5 倍の太さ。線より早く消える（2乗）
-		param.m_glowWidthRate = param.m_lineWidthRate * 4.5f;
+		param.m_glowWidthRate = param.m_lineWidthRate * kBurstGlowWidthRate;
 		param.m_glowColor = m_burstColor;
 		param.m_glowColor.A(isBurstFlash ? 1.0f : remain * remain);
 
@@ -447,8 +483,8 @@ Sword_FinalSlash::DrawParam Sword_FinalSlash::CalcDrawParam() const
 
 		// 黒いもや：弾けた瞬間から少し広がりながら引いていく
 		param.m_drawHalo = true;
-		param.m_haloScale = m_darkHaloScale * std::lerp(1.0f, 1.3f, m_fadeRate);
-		param.m_haloColor = { 1.0f, 1.0f, 1.0f, 0.8f * (isBurstFlash ? 1.0f : remain) };
+		param.m_haloScale = m_darkHaloScale * std::lerp(1.0f, kHaloScaleEnd, m_fadeRate);
+		param.m_haloColor = { 1.0f, 1.0f, 1.0f, kHaloAlpha * (isBurstFlash ? 1.0f : remain) };
 
 		param.m_boltNum = 5;
 		param.m_boltWidthRate = m_burstBoltWidthRate;

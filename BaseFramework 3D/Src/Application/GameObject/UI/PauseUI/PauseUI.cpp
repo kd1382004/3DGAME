@@ -11,6 +11,15 @@
 #include"../../../main.h"							//アプリ本体
 #include"../../../Scene/SceneManager.h"				//シーンの管理
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//ポーズ画面の暗い背景の透明度
+	constexpr float kBackAlpha = 0.8f;
+	//%の数字をずらす量
+	constexpr float kPercentOffsetX = 3.0f;
+}
 
 //初期化
 void PauseUI::Init()
@@ -47,7 +56,7 @@ void PauseUI::DrawSprite()
 	//後ろを暗くする
 	if (m_spBlackTex)
 	{
-		Math::Color color = { 0, 0, 0, 0.8f };
+		Math::Color color = { 0, 0, 0, kBackAlpha };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBlackTex, 0, 0, 1280, 720, nullptr, &color);
 	}
 
@@ -364,7 +373,7 @@ void PauseUI::VolumePageDraw()
 	}
 
 	//数字(右端そろえ)
-	NumDraw::GetInstance().Draw((long)std::lround(masterVol * 100.0f), RAligned, { m_masterPercentPos.x - 3.0f, m_masterPercentPos.y }, { 1,1,1,1 }, 2.0f);
+	NumDraw::GetInstance().Draw((long)std::lround(masterVol * kPercentRate), RAligned, { m_masterPercentPos.x - kPercentOffsetX, m_masterPercentPos.y }, { 1,1,1,1 }, 2.0f);
 
 	//「%」(左端そろえ)
 	if (m_spPercentTex)
@@ -420,7 +429,7 @@ void PauseUI::VolumePageDraw()
 	}
 
 	//数字(右端そろえ)
-	NumDraw::GetInstance().Draw((long)std::lround(BGMVol * 100.0f), RAligned, { m_BGMPercentPos.x - 3.0f, m_BGMPercentPos.y }, { 1,1,1,1 }, 2.0f);
+	NumDraw::GetInstance().Draw((long)std::lround(BGMVol * kPercentRate), RAligned, { m_BGMPercentPos.x - kPercentOffsetX, m_BGMPercentPos.y }, { 1,1,1,1 }, 2.0f);
 
 	//「%」(左端そろえ)
 	if (m_spPercentTex)
@@ -475,7 +484,7 @@ void PauseUI::VolumePageDraw()
 		KdShaderManager::Instance().m_spriteShader.DrawTex(spSEThumbTex, thumbX, m_SESliderPos.y);
 	}
 	//数字(右端そろえ)
-	NumDraw::GetInstance().Draw((long)std::lround(SEVol * 100.0f), RAligned, { m_SEPercentPos.x - 3.0f, m_SEPercentPos.y }, { 1,1,1,1 }, 2.0f);
+	NumDraw::GetInstance().Draw((long)std::lround(SEVol * kPercentRate), RAligned, { m_SEPercentPos.x - kPercentOffsetX, m_SEPercentPos.y }, { 1,1,1,1 }, 2.0f);
 
 	//「%」(左端そろえ)
 	if (m_spPercentTex)

@@ -241,9 +241,6 @@ private:
 	float         m_departStepTimer = 0.0f;					//次の足音までの秒数
 	Math::Vector3 m_departStartPos  = Math::Vector3::Zero;	//歩き始めた位置
 
-	//足音の間隔(秒)。走るアニメーションに合わせる
-	static constexpr float kDepartStepInterval = 0.32f;
-
 	//---- その他の処理 ----
 
 	//焚き火の炎と音を出す

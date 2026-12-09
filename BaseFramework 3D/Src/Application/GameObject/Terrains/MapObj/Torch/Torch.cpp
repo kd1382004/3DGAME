@@ -4,6 +4,30 @@
 //---- カメラ ----
 #include"../../../Camera/CameraBase.h"		//カメラの基底クラス
 
+namespace
+{
+	//火の音が聞こえる距離
+	constexpr float kFireSEDistance = 20.0f;
+	//炎のエフェクトを後ろへずらす量
+	constexpr float kEffectBack = 0.7f;
+	//ゆらぎの1つめの速さ
+	constexpr float kFlickerSpeed1 = 7.0f;
+	//ゆらぎの1つめの強さ
+	constexpr float kFlickerPower1 = 0.6f;
+	//ゆらぎの2つめの速さ
+	constexpr float kFlickerSpeed2 = 13.0f;
+	//ゆらぎの2つめのずれ
+	constexpr float kFlickerPhase2 = 1.3f;
+	//ゆらぎの2つめの強さ
+	constexpr float kFlickerPower2 = 0.3f;
+	//ゆらぎの3つめの速さ
+	constexpr float kFlickerSpeed3 = 23.0f;
+	//ゆらぎの3つめのずれ
+	constexpr float kFlickerPhase3 = 2.7f;
+	//ゆらぎの3つめの強さ
+	constexpr float kFlickerPower3 = 0.1f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -63,11 +87,11 @@ void Torch::Init()
 		{
 			m_spFireSE->SetVolume(VOLInfo::Instance().GetMSSEVol());
 			m_spFireSE->Stop();
-			m_spFireSE->SetCurveDistanceScaler(20.0f);
+			m_spFireSE->SetCurveDistanceScaler(kFireSEDistance);
 		}
 	}
 
-	m_effectLocalPos = { 0.0f, 1.0f,-0.7f };
+	m_effectLocalPos = { 0.0f, 1.0f,-kEffectBack };
 
 
 	m_effectLocalColor = { 24, 10, 2 };
@@ -81,9 +105,9 @@ void Torch::Update()
 	m_flickerTime += DeltaTime::Instance().GetGameDeltaTime() * m_flickerSpeed;
 
 	// 周期の違う波を重ねて、規則的に見えないようにする
-	float wave = std::sin(m_flickerTime * 7.0f) * 0.6f
-		+ std::sin(m_flickerTime * 13.0f + 1.3f) * 0.3f
-		+ std::sin(m_flickerTime * 23.0f + 2.7f) * 0.1f;
+	float wave = std::sin(m_flickerTime * kFlickerSpeed1) * kFlickerPower1
+		+ std::sin(m_flickerTime * kFlickerSpeed2 + kFlickerPhase2) * kFlickerPower2
+		+ std::sin(m_flickerTime * kFlickerSpeed3 + kFlickerPhase3) * kFlickerPower3;
 
 	m_drawRadius = m_radius * (1.0f + wave * m_flickerAmount);
 

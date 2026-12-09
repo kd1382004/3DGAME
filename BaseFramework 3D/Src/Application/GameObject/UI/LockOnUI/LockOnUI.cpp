@@ -5,6 +5,13 @@
 #include"../../Character/Player/PlayerBase.h"		//プレイヤー
 #include"../../Character/Enemy/EnemyBase.h"			//敵の基底クラス
 #include"../../Camera/CameraBase.h"					//カメラの基底クラス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//1秒に何度回すか
+	constexpr float kRotSpeed = 90.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -27,7 +34,7 @@ void LockOnUI::Init()
 void LockOnUI::Update()
 {
 	m_rot += kRotSpeed * DeltaTime::Instance().GetGameDeltaTime();
-	if (m_rot >= 360.0f) { m_rot -= 360.0f; }
+	if (m_rot >= kDegreePerTurn) { m_rot -= kDegreePerTurn; }
 }
 
 //2Dの描画

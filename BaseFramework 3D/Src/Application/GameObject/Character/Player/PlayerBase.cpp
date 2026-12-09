@@ -41,6 +41,60 @@
 
 #include"../Enemy/EnemyBase.h"
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//回避の加速が終わる割合(0〜1)
+	constexpr float kEvasionAccelEnd = 0.3f;
+
+	//回避の最高速度が終わる割合(0〜1)
+	constexpr float kEvasionMaxSpeedEnd = 0.8f;
+	//無敵中に点滅する間隔(秒。この時間ごとに見える・消えるを切り替える)
+	constexpr float kDamageBlinkInterval = 0.04f;
+	//この秒数より長く空中にいたら着地の音を鳴らす
+	constexpr float kLandSEAirTime = 0.3f;
+	//心音を鳴らし始める HP の割合
+	constexpr float kHeartbeatHPRate = 0.25f;
+	//スタミナ回復力アップのエフェクトのパス
+	constexpr const char* kStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
+	//ダメージの大きさ(最大HPに対する割合)に合わせてカメラを揺らす(最小〜最大)
+	constexpr float kDamageShakeMinRatio = 0.05f;
+	constexpr float kDamageShakeMaxRatio = 0.40f;
+	constexpr float kDamageShakeMinPower = 0.25f;
+	constexpr float kDamageShakeMaxPower = 0.90f;
+	constexpr float kDamageShakeMinTime = 0.20f;
+	constexpr float kDamageShakeMaxTime = 0.50f;
+	constexpr float kDamageShakeCurve = 0.7f;
+
+	//被弾のアニメに切り替えるときに混ぜる時間
+	constexpr float kHitAnimeCrossFade = 0.05;
+	//被弾のアニメのこの割合までは動けない
+	constexpr float kHitAnimeLockRate = 0.5;
+
+	//ダメージの大きさに合わせて画面をズームする(最小〜最大)
+	constexpr float kDamageFovMinAmount = 2;
+	constexpr float kDamageFovMaxAmount = 8;
+	constexpr float kDamageFovMinTime = 0.18f;
+	constexpr float kDamageFovMaxTime = 0.35f;
+
+	//やられたときのスローの速さ
+	constexpr double kDeathSlowTimeScale = 0.1;
+	//ダメージのエフェクトの大きさ
+	constexpr float kDamageEffectSize = 3.0f;
+	//着地の音の大きさ
+	constexpr float kLandSEVol = 0.8f;
+	//スタミナ切れの音の大きさ
+	constexpr float kStaminaOutSEVol = 0.8f;
+	//止まっているときの速さ(0にしないための小さい値)
+	constexpr double kStopSpeed = 0.00000001;
+	//エフェクトを出す高さ
+	constexpr float kEffectOffsetY = 0.5f;
+	//ジャスト回避のエフェクトの大きさ
+	constexpr float kJustEvadeEffectSize = 2.0f;
+	//心臓の音の間隔の割合の最小
+	constexpr float kHeartbeatRateMin = 0.5f;
+}
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -328,7 +382,7 @@ void PlayerBase::PostUpdate()
 
 	if (m_isAttackBoostActive)
 	{
-		Math::Vector3 pos = m_pos + Math::Vector3{ 0, 0.5f, 0 };
+		Math::Vector3 pos = m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 };
 
 		auto spEffect = m_wpAttackBoostEffect.lock();
 		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
@@ -345,7 +399,7 @@ void PlayerBase::PostUpdate()
 
 	if (m_isStaminaRegenBoostActive)
 	{
-		Math::Vector3 pos = m_pos + Math::Vector3{ 0, 0.5f, 0 };
+		Math::Vector3 pos = m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 };
 
 		auto spEffect = m_wpStaminaRegenBoostEffect.lock();
 		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
@@ -618,7 +672,7 @@ void PlayerBase::AddMaxHP(int _boost, bool _flg)
 void PlayerBase::SetDead()
 {
 	m_nowPlayerAnimeMode = PlayerAnimeMode::DeathAnime;
-	m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), 0.2f, false);
+	m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), kAnimeBlendTime, false);
 
 	// 倒れた音（2回呼ばれても1回だけ鳴らす）
 	if (!m_isDead)
@@ -748,7 +802,7 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		m_justEvadeDone = true;
 
 		//スロー
-		DeltaTime::Instance().SetTimeScale(0.1);
+		DeltaTime::Instance().SetTimeScale(kDeathSlowTimeScale);
 		DeltaTime::Instance().SetSlowTimer(1);
 
 		//カメラ(視野を広げる)
@@ -759,7 +813,7 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		}
 
 		//エフェクト(体の真ん中あたりに出す)
-		KdEffekseerManager::GetInstance().Play("JustEvade/JustEvade.efkefc", m_pos + Math::Vector3(0.0f, 1.0f, 0.0f), 2.0f, 1.0f, false);
+		KdEffekseerManager::GetInstance().Play("JustEvade/JustEvade.efkefc", m_pos + Math::Vector3(0.0f, 1.0f, 0.0f), kJustEvadeEffectSize, 1.0f, false);
 
 		//成功の音
 		SEPlayer::Play2D("Asset/Sound/SE/Player/JustEvade.wav", 1.0f);
@@ -832,7 +886,7 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		m_spDamageSE->Play();
 	}
 
-	KdEffekseerManager::GetInstance().Play("PlayerDamage/PlayerDamage.efkefc", m_pos, 3.0f, 1.0f, false);
+	KdEffekseerManager::GetInstance().Play("PlayerDamage/PlayerDamage.efkefc", m_pos, kDamageEffectSize, 1.0f, false);
 
 	if (m_status.m_HP.m_maxHP == 0) { return; }
 	float ratio = realDamage / m_status.m_HP.m_maxHP;
@@ -933,8 +987,8 @@ void PlayerBase::ApplySoundVolume()
 	if (maxHP <= 0.0f) { return; }
 
 	// HPが減るほど大きく(0.5 〜 1.0)
-	float rate = 1.0f - (nowHP / (maxHP * kHeartbeatHPRate)) * 0.5f;
-	rate = std::clamp(rate, 0.5f, 1.0f);
+	float rate = 1.0f - (nowHP / (maxHP * kHeartbeatHPRate)) * kHeartbeatRateMin;
+	rate = std::clamp(rate, kHeartbeatRateMin, 1.0f);
 	m_spHeartbeatSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * rate);
 }
 
@@ -951,7 +1005,7 @@ void PlayerBase::UpdateStatusSE()
 	{
 		if (m_airTime >= kLandSEAirTime && !m_isDead)
 		{
-			SEPlayer::Play2D("Asset/Sound/SE/Player/Land.wav", 0.8f);
+			SEPlayer::Play2D("Asset/Sound/SE/Player/Land.wav", kLandSEVol);
 		}
 		m_airTime = 0.0f;
 	}
@@ -960,7 +1014,7 @@ void PlayerBase::UpdateStatusSE()
 	const float staminaNow = m_status.m_stamina.m_staminaNow;
 	if (m_prevStamina > 1.0f && staminaNow <= 1.0f && !m_isDead)
 	{
-		SEPlayer::Play2D("Asset/Sound/SE/Player/StaminaOut.wav", 0.8f);
+		SEPlayer::Play2D("Asset/Sound/SE/Player/StaminaOut.wav", kStaminaOutSEVol);
 	}
 	m_prevStamina = staminaNow;
 
@@ -997,7 +1051,7 @@ void PlayerBase::PlayAttackBoostEffect()
 	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpAttackBoostEffect = KdEffekseerManager::GetInstance().Play(
-		"AttackBoost/AttackBoost.efkefc", m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
+		"AttackBoost/AttackBoost.efkefc", m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 }, 1.0f, 1.0f, false);
 }
 
 //攻撃力アップのエフェクトを止める
@@ -1021,7 +1075,7 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
 
 	m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, 0.5f, 0 }, 1.0f, 1.0f, false);
+		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 }, 1.0f, 1.0f, false);
 }
 
 //スタミナ回復力アップのエフェクトを止める
@@ -1103,11 +1157,11 @@ void PlayerBase::WeaponUpdate()
 				{
 					Math::Vector3 dir = *target - GetPos();
 					dir.y = 0.0f;
-					if (dir.LengthSquared() > 0.0001f)
+					if (dir.LengthSquared() > kMinLengthSq)
 					{
 						dir.Normalize();
 						float angle = DirectX::XMConvertToDegrees(std::atan2(dir.x, dir.z));
-						if (angle < 0.0f) { angle += 360.0f; }
+						if (angle < 0.0f) { angle += kDegreePerTurn; }
 						m_angle = angle;
 						// m_moveVec = dir; // 移動にも反映したい場合だけ有効にする
 					}
@@ -1471,7 +1525,7 @@ void PlayerBase::MoveNowSpeedDecision()
 		m_nowPlayerAnimeMode = PlayerBase::RunAnime;
 		break;
 	case PlayerBase::MoveStop:
-		m_status.m_moveSpeed.m_nowSpeed = 0.00000001;
+		m_status.m_moveSpeed.m_nowSpeed = kStopSpeed;
 		m_nowPlayerAnimeMode = PlayerBase::RunAnime;
 		break;
 	default:
@@ -1574,28 +1628,28 @@ void PlayerBase::PlayerAnimeModeUpdate()
 		switch (m_nowPlayerAnimeMode)
 		{
 		case PlayerBase::IdleAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_idleAnime), 0.2f, true);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_idleAnime), kAnimeBlendTime, true);
 			break;
 		case PlayerBase::WalkAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_walkAnime), 0.2f, true);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_walkAnime), kAnimeBlendTime, true);
 			break;
 		case PlayerBase::RunAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_runAnime), 0.2f, true);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_runAnime), kAnimeBlendTime, true);
 			break;
 		case PlayerBase::PickUpAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_pickUpAnime), 0.2f, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_pickUpAnime), kAnimeBlendTime, false);
 			break;
 		case PlayerBase::SwordAttackAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_attackAnime), 0.1f, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_attackAnime), kAttackBlendTime, false);
 			break;
 		case PlayerBase::PunchAttackAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_punchAttackAnime), 0.1f, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_punchAttackAnime), kAttackBlendTime, false);
 			break;
 		case PlayerBase::RollAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_evasionAnime), 0.1f, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_evasionAnime), kAttackBlendTime, false);
 			break;
 		case PlayerBase::DeathAnime:
-			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), 0.2f, false);
+			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_deathAnime), kAnimeBlendTime, false);
 			break;
 		case PlayerBase::HitAnime:
 			m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_hitAnime), kHitAnimeCrossFade, false);
@@ -1722,7 +1776,7 @@ void PlayerBase::EvasionUpdate()
 				CancelCombo();
 
 				// 攻撃アニメが終わっていなくても、すぐに回避アニメへ切り替える
-				m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_evasionAnime), 0.1f, false);
+				m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_playerAnimeName.m_evasionAnime), kAttackBlendTime, false);
 				m_oldPlayerAnimeMode = PlayerBase::RollAnime;
 			}
 
@@ -1775,11 +1829,11 @@ void PlayerBase::StartComboStep(int _step)
 		{
 			Math::Vector3 dir = *target - GetPos();
 			dir.y = 0.0f;
-			if (dir.LengthSquared() > 0.0001f)
+			if (dir.LengthSquared() > kMinLengthSq)
 			{
 				dir.Normalize();
 				float angle = DirectX::XMConvertToDegrees(std::atan2(dir.x, dir.z));
-				if (angle < 0.0f) { angle += 360.0f; }
+				if (angle < 0.0f) { angle += kDegreePerTurn; }
 				m_angle = angle;
 			}
 		}
@@ -1797,7 +1851,7 @@ void PlayerBase::ComboUpdate()
 	// 踏み込み：段の最初から当たり判定が始まるまでに、stepForward だけ前へ進む
 	if (c.m_stepForward > 0.0f)
 	{
-		const float endRate = std::max(c.m_hitStart, 0.05f);
+		const float endRate = std::max(c.m_hitStart, kStepEndRateMin);
 		const float target = c.m_stepForward * std::clamp(progress / endRate, 0.0f, 1.0f);
 		const float delta = target - m_stepForwardDone;
 		if (delta > 0.0f)

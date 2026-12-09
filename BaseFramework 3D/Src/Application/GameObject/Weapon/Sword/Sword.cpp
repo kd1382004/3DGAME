@@ -10,6 +10,53 @@
 //---- 武器 ----
 #include"Sword_FinalSlash/Sword_FinalSlash.h"		//剣の必殺技
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//当たり判定の幅
+	constexpr float kHitBoxWidth = 0.26f;
+	//当たり判定の厚み
+	constexpr float kHitBoxDepth = 0.07f;
+	//軌跡を出し始めるアニメの割合
+	constexpr double kPolyStartRate = 0.33;
+	//コンボ強化で上がるダメージの割合の基準
+	constexpr float kComboDamageUpBase = 0.1f;
+	//コンボ強化のLV1つで上がるダメージの割合
+	constexpr float kComboDamageUpPerLV = 0.1f;
+	//コンボ強化で上がる速さの基準
+	constexpr float kComboSpeedUpBase = 0.1f;
+	//コンボ強化のLV1つで上がる速さ
+	constexpr float kComboSpeedUpPerLV = 0.01f;
+	//コンボの速さの上限(元の速さに対して)
+	constexpr double kComboSpeedMaxRate = 1.5;
+	//大技のダメージの倍率の基準
+	constexpr float kFinalDamageBase = 1.5f;
+	//コンボ1つで上がる大技のダメージの倍率
+	constexpr float kFinalDamagePerCombo = 0.3f;
+	//大技の大きさの倍率の基準
+	constexpr float kFinalSizeBase = 1.3f;
+	//LV1つで大きくなる大技の倍率
+	constexpr float kFinalSizePerLV = 0.15f;
+	//コンボ1つで大きくなる大技の倍率
+	constexpr float kFinalSizePerCombo = 0.1f;
+	//大技の溜め時間の最小
+	constexpr float kFinalChargeTimeMin = 0.15f;
+	//大技の溜め時間の基準
+	constexpr float kFinalChargeTimeBase = 0.35f;
+	//LV1つで短くなる大技の溜め時間
+	constexpr float kFinalChargeTimePerLV = 0.05f;
+	//コンボ1つで短くなる大技の溜め時間
+	constexpr float kFinalChargeTimePerCombo = 0.02f;
+	//大技の当たり判定の厚みの最小(薄すぎると当たらないので)
+	constexpr float kFinalMinThickness = 0.3f;
+	//軌跡を出し終わるアニメの割合
+	constexpr double kPolyEndRate = 0.5;
+	//LV1つで上がる大技のダメージの倍率
+	constexpr float kFinalDamagePerLV = 0.5f;
+	//大技のふっとばしの倍率
+	constexpr float kFinalKnockbackRate = 2.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -39,7 +86,7 @@ void Sword::Init()
 		// 切っ先の頂点
 		const float tipEnd = m_tipLocalPos.y;
 		m_hitBoxLocalOffset = { 0.0f, (m_baseLocalPos.y + tipEnd) * 0.5f, 0.0f };
-		m_hitBoxExtents = { 0.26f, (tipEnd - m_baseLocalPos.y) * 0.5f, 0.07f };
+		m_hitBoxExtents = { kHitBoxWidth, (tipEnd - m_baseLocalPos.y) * 0.5f, kHitBoxDepth };
 	}
 
 	if (!m_pDebugWire)
@@ -77,8 +124,8 @@ void Sword::Init()
 		}
 	}
 
-	m_animePercentPolyStart = 0.33;
-	m_animePercentPolyEnd = 0.5;
+	m_animePercentPolyStart = kPolyStartRate;
+	m_animePercentPolyEnd = kPolyEndRate;
 }
 
 //更新
@@ -168,16 +215,16 @@ void Sword::Update()
 		std::list<KdCollider::CollisionResult> results;
 		if (spGameObj->Intersects(box, &results))
 		{
-			m_defenseIgnore = 1.0f - std::pow(0.85f, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
+			m_defenseIgnore = 1.0f - std::pow(kDefenseIgnoreBase, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
 
 
 			m_hitCharactersList.push_back(spGameObj);
 			//攻撃の強化：1段階ごとに +20%(強化なしで1.0倍、Lv5で2.0倍)
-			const float strengthenRate = 1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f;
-			float damage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + (m_chargeLV * 0.2f)) * strengthenRate;
+			const float strengthenRate = 1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV;
+			float damage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + (m_chargeLV * kChargeAttackUp)) * strengthenRate;
 			damage *= GetComboDamageRate();   // コンボの段のダメージ倍率
 			Math::Vector3 dir = currTipPos - m_prevTipPos;
-			if (dir.LengthSquared() < 0.0001f) dir = Math::Vector3::Forward;
+			if (dir.LengthSquared() < kMinLengthSq) dir = Math::Vector3::Forward;
 
 			// 当てる前に生きていたか（とどめの判定用）
 			const bool wasAlive = !spGameObj->GetIsDead();
@@ -195,7 +242,7 @@ void Sword::Update()
 			{
 				Math::Vector3 bladeDir = currTipPos - currBasePos;
 				const float bladeLen = bladeDir.Length();
-				if (bladeLen > 0.0001f)
+				if (bladeLen > kMinLengthSq)
 				{
 					bladeDir /= bladeLen;
 
@@ -213,7 +260,7 @@ void Sword::Update()
 				}
 			}
 
-			KdEffekseerManager::GetInstance().Play("Hit/Weapon/Sword/Hit_Sword.efkefc", effectPos, 3.0f, 1.0f, false);
+			KdEffekseerManager::GetInstance().Play("Hit/Weapon/Sword/Hit_Sword.efkefc", effectPos, kHitEffectSize, 1.0f, false);
 
 			spGameObj->OnAttackHit(
 				damage,
@@ -233,8 +280,8 @@ void Sword::Update()
 			// 画面を揺らす（ヒットストップが長い段・チャージ攻撃ほど強く）
 			if (std::shared_ptr<CharacterBase> spParent = m_wpParentChara.lock())
 			{
-				const float shakeTime = 0.08f + hitStopTime * 2.0f;
-				const float shakePower = hitStopTime * 1.6f + m_chargeLV * 0.03f;
+				const float shakeTime = kShakeTimeBase + hitStopTime * kShakeTimePerHitStop;
+				const float shakePower = hitStopTime * kShakePowerRate + m_chargeLV * kShakePowerPerCharge;
 				spParent->CameraShake(shakeTime, shakePower);
 			}
 
@@ -313,12 +360,12 @@ const std::vector<ComboStep>& Sword::GetComboList()
 			if (lv > 0)
 			{
 				float fi = (float)i;
-				step.m_damageRate += (0.1f + 0.1f * lv) * fi;
-				step.m_speed += (0.1f + 0.01f * lv) * fi;
+				step.m_damageRate += (kComboDamageUpBase + kComboDamageUpPerLV * lv) * fi;
+				step.m_speed += (kComboSpeedUpBase + kComboSpeedUpPerLV * lv) * fi;
 
-				if (step.m_speed >= base.m_speed * 1.5)
+				if (step.m_speed >= base.m_speed * kComboSpeedMaxRate)
 				{
-					step.m_speed = base.m_speed * 1.5;
+					step.m_speed = base.m_speed * kComboSpeedMaxRate;
 				}
 			}
 		}
@@ -338,7 +385,7 @@ void Sword::SetNowChargeTime(float _time)
 	m_chargeTime = _time;
 	m_chargeTimeMaxFlg = false;
 
-	if (m_chargeTime < m_chargeTimeMax / 3.0f)
+	if (m_chargeTime < m_chargeTimeMax / kChargeStepNum)
 	{
 		//chargeレベル0
 		auto spEffect = m_wpChargeLV0Effect.lock();
@@ -357,7 +404,7 @@ void Sword::SetNowChargeTime(float _time)
 
 		m_chargeLV = 0;
 	}
-	else if (m_chargeTime < m_chargeTimeMax / 3.0f * 2)
+	else if (m_chargeTime < m_chargeTimeMax / kChargeStepNum * 2)
 	{
 		//レベル0を止める
 		auto spEffect0 = m_wpChargeLV0Effect.lock();
@@ -445,7 +492,7 @@ void Sword::SetNowChargeTime(float _time)
 		// 2. チャージ進行度 (0.0 ～ 1.0) に応じたピッチ上昇量 (最大 +0.4f)
 		float progress = (m_chargeTimeMax > 0.0f) ? (m_chargeTime / m_chargeTimeMax) : 0.0f;
 		progress = std::clamp(progress, 0.0f, 1.0f);
-		float progressPitch = progress * 0.4f;
+		float progressPitch = progress * kChargePitchUp;
 
 		// 総合ピッチ (-1.0f ～ 1.0f の範囲に制限)
 		float finalPitch = std::clamp(basePitch + progressPitch, -1.0f, 1.0f);
@@ -510,7 +557,7 @@ void Sword::ChargeAttackPlay()
 	if (m_chargeLV > 0 && m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_lv > 0)
 	{
 		//チャージ攻撃：(武器倍率 + チャージ段階×0.2) × 強化倍率(1段階ごとに +20%)
-		m_chargeAttackMaxDamage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + m_chargeLV * 0.2f) * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f);
+		m_chargeAttackMaxDamage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + m_chargeLV * kChargeAttackUp) * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV);
 
 	}
 
@@ -596,17 +643,17 @@ void Sword::SpawnFinalSlash(int _lv)
 
 	//---------- Lv と段数で変わる値 ----------
 	// ダメージ倍率：Lv で +0.5、段数が1つ伸びるごとに +0.3
-	const float damageRate = 1.5f + 0.5f * (_lv - 1) + 0.3f * comboBonus;
+	const float damageRate = kFinalDamageBase + kFinalDamagePerLV * (_lv - 1) + kFinalDamagePerCombo * comboBonus;
 
 	// 判定の大きさ：Lv で +0.15、段数が1つ伸びるごとに +0.1
-	const float sizeRate = 1.3f + 0.15f * (_lv - 1) + 0.1f * comboBonus;
+	const float sizeRate = kFinalSizeBase + kFinalSizePerLV * (_lv - 1) + kFinalSizePerCombo * comboBonus;
 
 	// 溜めの短さ：Lv で -0.05、段数が1つ伸びるごとに -0.02（下限 0.15秒）
-	const float chargeTime = std::max(0.15f, 0.35f - 0.05f * (_lv - 1) - 0.02f * comboBonus);
+	const float chargeTime = std::max(kFinalChargeTimeMin, kFinalChargeTimeBase - kFinalChargeTimePerLV * (_lv - 1) - kFinalChargeTimePerCombo * comboBonus);
 
 	//---------- 判定の大きさ：今の剣の箱を大きくする ----------
 	Math::Vector3 extents = m_hitBoxExtents * sizeRate;
-	extents.z = std::max(extents.z, 0.3f);	// 薄すぎると当たらないので厚みを足す
+	extents.z = std::max(extents.z, kFinalMinThickness);	// 薄すぎると当たらないので厚みを足す
 
 	//---------- 位置：プレイヤーの正面に固定 ----------
 	const float frontDist = 1.5f;	// プレイヤーから前に出す距離（m）
@@ -640,18 +687,18 @@ void Sword::SpawnFinalSlash(int _lv)
 	//---------- ダメージ：通常の当たりと同じ式 × 倍率 ----------
 	//攻撃の強化：1段階ごとに +20%
 	float damage = m_characterAttackPower * m_baseWeaponStatus.m_attackPower
-		* (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f);
+		* (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV);
 	damage *= damageRate;
 
 	// ノックバックの向き：プレイヤーの正面
 	const Math::Vector3 dir = forward;
 
-	m_defenseIgnore = 1.0f - std::pow(0.85f, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
+	m_defenseIgnore = 1.0f - std::pow(kDefenseIgnoreBase, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
 
 	//---------- 作ってシーンに追加 ----------
 	auto spSlash = std::make_shared<Sword_FinalSlash>();
 	spSlash->Init();
-	spSlash->SetSlashStatus(worldOBB, damage, m_baseWeaponStatus.m_knockback * 2.0f, dir, m_defenseIgnore, chargeTime);
+	spSlash->SetSlashStatus(worldOBB, damage, m_baseWeaponStatus.m_knockback * kFinalKnockbackRate, dir, m_defenseIgnore, chargeTime);
 	spSlash->SetAttackHitCharacterList(m_attackHitCharacterList);
 	if (std::shared_ptr<CharacterBase> spParent = m_wpParentChara.lock())
 	{

@@ -7,6 +7,12 @@
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"					//数字の画像描画
 
+namespace
+{
+	//表示の時間が減る速さ
+	constexpr double kShowTimeSpeed = 0.5;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -83,7 +89,7 @@ void ItemGetUIController::Update()
 		item.m_namePos.x += m_iconWH.x;
 
 		//表示時間管理
-		item.m_showTime -= 0.5 * delta;
+		item.m_showTime -= kShowTimeSpeed * delta;
 
 		if (item.m_showTime < 0)
 		{

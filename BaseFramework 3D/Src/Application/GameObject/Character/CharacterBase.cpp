@@ -12,6 +12,27 @@
 
 //---- 便利機能 ----
 #include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//ステータスの入力で1回に増える量
+	constexpr float kStatusInputStep = 0.1f;
+	//速度の入力で1回に増える量
+	constexpr float kSpeedInputStep = 0.01f;
+	//ダメージの数字を出す高さ
+	constexpr float kDamageNumHeight = 2.5f;
+	//防御の計算の基準の値
+	constexpr float kDefenseBase = 100.0f;
+	//向きを変える速さ
+	constexpr float kTurnSpeed = 10.0f;
+	//動いたとみなす最小の距離
+	constexpr float kMinMoveDist = 0.00001f;
+	//胴体の横のレイを出す位置の割合(半径に対して)
+	constexpr float kSideRayRate = 0.8f;
+	//1回で動いたとみなす横の距離の最大(ワープで上の階まで行かないように)
+	constexpr float kMaxMoveXZ = 2.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -109,31 +130,31 @@ void CharacterBase::ImGUI()
 
 		if (ImGui::TreeNode(U8("HP")))
 		{
-			ImGui::InputFloat(U8("基礎HP"), &m_status.m_HP.m_baseHP, 0.1f, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("基礎HP"), &m_status.m_HP.m_baseHP, kStatusInputStep, 1.0f, "%.2f");
 			ImGui::TreePop();
 		}
 
 		if (ImGui::TreeNode(U8("Attck")))
 		{
-			ImGui::InputFloat(U8("基礎Attck"), &m_status.m_attack.m_baseAttackPower, 0.1f, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("基礎Attck"), &m_status.m_attack.m_baseAttackPower, kStatusInputStep, 1.0f, "%.2f");
 			ImGui::TreePop();
 		}
 
 		if (ImGui::TreeNode(U8("Defense")))
 		{
-			ImGui::InputFloat(U8("基礎Defense"), &m_status.m_defense.m_baseDefensePower, 0.1f, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("基礎Defense"), &m_status.m_defense.m_baseDefensePower, kStatusInputStep, 1.0f, "%.2f");
 			ImGui::TreePop();
 		}
 
 		if (ImGui::TreeNode(U8("MoveSpeed")))
 		{
-			ImGui::InputFloat(U8("基礎MoveSpeed"), &m_status.m_moveSpeed.m_baseSpeed, 0.01f, 1.0f, "%.2f");
-			ImGui::InputFloat(U8("歩くときに足す値"), &m_status.m_moveSpeed.m_walkMovePower, 0.01f, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("基礎MoveSpeed"), &m_status.m_moveSpeed.m_baseSpeed, kSpeedInputStep, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("歩くときに足す値"), &m_status.m_moveSpeed.m_walkMovePower, kSpeedInputStep, 1.0f, "%.2f");
 			ImGui::Text(U8("歩く速度 : %f\n"), m_status.m_moveSpeed.m_baseSpeed + m_status.m_moveSpeed.m_walkMovePower);
 
 
 
-			ImGui::InputFloat(U8("走るときに足す値"), &m_status.m_moveSpeed.m_runMovePower, 0.01f, 1.0f, "%.2f");
+			ImGui::InputFloat(U8("走るときに足す値"), &m_status.m_moveSpeed.m_runMovePower, kSpeedInputStep, 1.0f, "%.2f");
 			ImGui::Text(U8("走る速度 : %f\n"), m_status.m_moveSpeed.m_baseSpeed + m_status.m_moveSpeed.m_runMovePower);
 			ImGui::TreePop();
 		}
@@ -392,7 +413,7 @@ void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const M
 		else if (_isCritical)	{ type = HitDamageType::Critical; }	// 会心
 
 		// 出す位置：当たった位置。分からないときはキャラの頭の上
-		Math::Vector3 damagePos = _hitPos ? *_hitPos : m_pos + Math::Vector3(0.0f, 2.5f, 0.0f);
+		Math::Vector3 damagePos = _hitPos ? *_hitPos : m_pos + Math::Vector3(0.0f, kDamageNumHeight, 0.0f);
 
 		spHitDamage->SetDamage(damage, damagePos, type);
 	}
@@ -458,7 +479,7 @@ float CharacterBase::DamageCalculationFormula(float _damage, float _ignoreRate)
 	_ignoreRate = std::clamp(_ignoreRate, 0.0f, 1.0f);
 
 	float effectiveDefense = m_status.m_defense.m_nowDefense * (1.0f - _ignoreRate);
-	float defense = 100.0f / (100.0f + effectiveDefense);
+	float defense = kDefenseBase / (kDefenseBase + effectiveDefense);
 	float returnDamage = _damage * defense;
 
 	return returnDamage;
@@ -538,18 +559,18 @@ void CharacterBase::AngleUpdate()
 	if (angle >= 0.5)
 	{
 		// 1フレームあたりの最大回転角度（目標との差が小さければその分だけ回す）
-		float turnSpeed = 10.0f;
+		float turnSpeed = kTurnSpeed;
 		float stepAngle = std::min(angle, turnSpeed);
 		Math::Vector3 cross = nowDir.Cross(toDir);
 		if (cross.y >= 0)
 		{
 			m_angle += stepAngle;
-			if (m_angle >= 360.0f) { m_angle -= 360.0f; }
+			if (m_angle >= kDegreePerTurn) { m_angle -= kDegreePerTurn; }
 		}
 		else
 		{
 			m_angle -= stepAngle;
-			if (m_angle < 0.0f) { m_angle += 360.0f; }
+			if (m_angle < 0.0f) { m_angle += kDegreePerTurn; }
 		}
 	}
 }
@@ -604,7 +625,7 @@ bool CharacterBase::RaycastFromTo(Math::Vector3 _nextPos)
 {
 	Math::Vector3 moveVec = _nextPos - m_pos;
 	float moveDist = moveVec.Length();
-	if (moveDist <= 0.00001f) { return false; }
+	if (moveDist <= kMinMoveDist) { return false; }
 
 	Math::Vector3 moveDir = moveVec / moveDist;
 
@@ -616,7 +637,7 @@ bool CharacterBase::RaycastFromTo(Math::Vector3 _nextPos)
 
 	// 移動方向に対する横方向ベクトル
 	Math::Vector3 sideDir = Math::Vector3::Up.Cross(moveDir);
-	if (sideDir.LengthSquared() < 0.0001f)
+	if (sideDir.LengthSquared() < kMinLengthSq)
 	{
 		sideDir = Math::Vector3::Right;
 	}
@@ -634,8 +655,8 @@ bool CharacterBase::RaycastFromTo(Math::Vector3 _nextPos)
 
 	RayConfig rayConfigs[] = {
 		{ Math::Vector3(0.0f, bodyHeight, 0.0f), true },                                 // 胴体中央
-		{ Math::Vector3(0.0f, bodyHeight, 0.0f) - sideDir * (charRadius * 0.8f), false }, // 胴体左
-		{ Math::Vector3(0.0f, bodyHeight, 0.0f) + sideDir * (charRadius * 0.8f), false }, // 胴体右
+		{ Math::Vector3(0.0f, bodyHeight, 0.0f) - sideDir * (charRadius * kSideRayRate), false }, // 胴体左
+		{ Math::Vector3(0.0f, bodyHeight, 0.0f) + sideDir * (charRadius * kSideRayRate), false }, // 胴体右
 		{ Math::Vector3(0.0f, footHeight, 0.0f), true }                                  // 足元
 	};
 
@@ -794,7 +815,7 @@ void CharacterBase::CollisionUpdate()
 	float moveXZ = moveDiff.Length();
 
 	// ワープなどで大きく飛んだときに、始点が上の階まで行かないようにする
-	moveXZ = std::min(moveXZ, 2.0f);
+	moveXZ = std::min(moveXZ, kMaxMoveXZ);
 
 	// 段差登りの許容範囲(45度の坂なら、横に動いた分だけ地面が高くなる)
 	float startUp = enableStepHigh + moveXZ;

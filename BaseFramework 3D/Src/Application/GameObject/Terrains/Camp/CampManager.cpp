@@ -12,9 +12,18 @@
 #include"../../../Info/DeltaTime/DeltaTime.h"						//デルタタイム
 #include"../../../Info/FadeDraw/FadeDraw.h"							//画面フェードの描画
 #include"../../../Info/SE/SEPlayer.h"								//効果音
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//足音の間隔(秒)。走るアニメーションに合わせる
+	constexpr float kDepartStepInterval = 0.32f;
+
+	//出発の足音の大きさ
+	constexpr float kDepartStepSEVol = 0.7f;
+	//出発の風の音の大きさ
+	constexpr float kDepartWhooshSEVol = 0.9f;
+
 	//武器立ての置物の名前の先頭と、武器の種類の対応
 	//武器を増やしたら、ここに1行足す
 	struct RackWeaponName
@@ -207,7 +216,7 @@ void CampManager::StartDepart()
 	// 行き先の方を向かせる
 	Math::Vector3 dir = m_layout.m_depart.m_target - m_departStartPos;
 	dir.y = 0.0f;
-	if (dir.LengthSquared() > 0.0001f)
+	if (dir.LengthSquared() > kMinLengthSq)
 	{
 		spPlayer->WorkData().m_rotDeg.y = DirectX::XMConvertToDegrees(atan2(dir.x, dir.z));
 		spPlayer->ApplyData();
@@ -242,7 +251,7 @@ bool CampManager::UpdateDepart()
 			if (m_departStepTimer <= 0.0f)
 			{
 				m_departStepTimer += kDepartStepInterval;
-				SEPlayer::Play2D("Asset/Sound/SE/Prepare/DepartStep.wav", 0.7f);
+				SEPlayer::Play2D("Asset/Sound/SE/Prepare/DepartStep.wav", kDepartStepSEVol);
 			}
 		}
 	}
@@ -257,7 +266,7 @@ bool CampManager::UpdateDepart()
 			m_departState = DepartState::Fade;
 
 			//入口に吸い込まれる音
-			SEPlayer::Play2D("Asset/Sound/SE/Prepare/DepartWhoosh.wav", 0.9f);
+			SEPlayer::Play2D("Asset/Sound/SE/Prepare/DepartWhoosh.wav", kDepartWhooshSEVol);
 
 			// FadeDraw はこのフレームから時間を進めるので、こちらも同じフレームから数える
 			m_departFadeTimer = DeltaTime::Instance().GetRealDeltaTime();

@@ -7,6 +7,17 @@
 //---- カメラ ----
 #include"../../../../Camera/CameraBase.h"			//カメラの基底クラス
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//効果音が聞こえる距離
+	constexpr float kSEDistance = 20.0f;
+	//走る音の高さ
+	constexpr float kDashSEPitch = 0.4f;
+	//プレイヤーを追いかけ直す距離
+	constexpr float kChaseResumeDist = 2.5f;
+}
 
 //=============================================
 // 基本の処理
@@ -52,7 +63,7 @@ void Goblin::Init()
 			if (m_spWalk3DSE)
 			{
 				m_spWalk3DSE->Stop();
-				m_spWalk3DSE->SetCurveDistanceScaler(20.0f);
+				m_spWalk3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 		if (!m_spDash3DSE)
@@ -62,8 +73,8 @@ void Goblin::Init()
 			if (m_spDash3DSE)
 			{
 				m_spDash3DSE->Stop();
-				m_spDash3DSE->SetPitch(0.4f);
-				m_spDash3DSE->SetCurveDistanceScaler(20.0f);
+				m_spDash3DSE->SetPitch(kDashSEPitch);
+				m_spDash3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 		if (!m_spCrying3DSE)
@@ -73,12 +84,12 @@ void Goblin::Init()
 			if (m_spCrying3DSE)
 			{
 				m_spCrying3DSE->Stop();
-				m_spCrying3DSE->SetCurveDistanceScaler(20.0f);
+				m_spCrying3DSE->SetCurveDistanceScaler(kSEDistance);
 			}
 		}
 	}
 	m_playerChaseDir = 2;
-	m_playerChaseResumeDir = 2.5f;
+	m_playerChaseResumeDir = kChaseResumeDist;
 	m_material = EnemyMaterial::Flesh;
 
 	m_attackWaitNowMax = m_attackWaitMax;
@@ -209,7 +220,7 @@ void Goblin::UpdateFootstepSE()
 		if (m_spDash3DSE)
 		{
 			m_spDash3DSE->SetPos(m_pos);
-			m_spDash3DSE->SetVolume(seVol * 0.3);
+			m_spDash3DSE->SetVolume(seVol * kMoveSEVolRate);
 			if (!m_spDash3DSE->IsPlaying())
 			{
 				m_spDash3DSE->Play();
@@ -227,7 +238,7 @@ void Goblin::UpdateFootstepSE()
 		if (m_spWalk3DSE)
 		{
 			m_spWalk3DSE->SetPos(m_pos);
-			m_spWalk3DSE->SetVolume(seVol * 0.3);
+			m_spWalk3DSE->SetVolume(seVol * kMoveSEVolRate);
 			if (!m_spWalk3DSE->IsPlaying())
 			{
 				m_spWalk3DSE->Play();
@@ -264,18 +275,18 @@ void Goblin::ChangeAnime()
 	switch (m_enemyAnimeMode)
 	{
 	case EnemyBase::EnemyAnimeMode_Idle:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_idleAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_idleAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Walk:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_walkAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_walkAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Run:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_runAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_runAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Attack:
 		break;
 	case EnemyBase::EnemyAnimeMode_Die:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_dieAnime), 0.2f, false);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_goblinAnimeName.m_dieAnime), kAnimeBlendTime, false);
 		break;
 	default:
 		break;

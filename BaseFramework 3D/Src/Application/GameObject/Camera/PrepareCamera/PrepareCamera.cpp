@@ -1,5 +1,7 @@
 ﻿//---- 自分のヘッダー ----
 #include "PrepareCamera.h"		//準備シーン用カメラ
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -18,7 +20,7 @@ void PrepareCamera::Update()
 
 	// 0〜1 の割合。ゆっくり始まってゆっくり止まるようにする
 	float t = m_moveTimer / m_moveTime;
-	t = t * t * (3.0f - 2.0f * t);
+	t = t * t * (kSmoothStepA - 2.0f * t);
 
 	m_now.m_pos = Math::Vector3::Lerp(m_from.m_pos, to.m_pos, t);
 	m_now.m_target = Math::Vector3::Lerp(m_from.m_target, to.m_target, t);

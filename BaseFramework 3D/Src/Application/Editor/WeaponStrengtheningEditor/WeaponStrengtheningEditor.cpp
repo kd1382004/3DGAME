@@ -6,6 +6,19 @@
 
 //---- 標準ライブラリ ----
 #include<map>								//連想配列(std::map)
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//伸び率の入力の最大
+	constexpr float kGrowthRateMax = 3.0f;
+	//広い入力欄の幅
+	constexpr float kWideItemWidth = 100.0f;
+	//入力欄の幅
+	constexpr float kItemWidth = 80.0f;
+	//ドラッグで変わる速さ
+	constexpr float kDragSpeed = 0.01f;
+}
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -41,7 +54,7 @@ void WeaponStrengtheningEditor::Draw(bool* _open)
 	if (m_dirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f), U8("* 未保存"));
+		ImGui::TextColored(kUnsavedColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -177,7 +190,7 @@ void WeaponStrengtheningEditor::DrawWeapon(nlohmann::json& _weapon)
 		ImGui::TableNextColumn(); EditInt(item, "LvMax", 0, 99);
 		ImGui::TableNextColumn(); EditInt(item, "strengtheningItem_ID", 0, 999);
 		ImGui::TableNextColumn(); EditInt(item, "InitialNextLvNum", 1, 9999);
-		ImGui::TableNextColumn(); EditFloat(item, "GrowthRate", 1.0f, 3.0f);
+		ImGui::TableNextColumn(); EditFloat(item, "GrowthRate", 1.0f, kGrowthRateMax);
 		ImGui::TableNextColumn(); EditInt(item, "PreconditionNodeID", -1, 999);
 		ImGui::TableNextColumn(); DrawPreview(item);
 
@@ -190,11 +203,11 @@ void WeaponStrengtheningEditor::DrawWeapon(nlohmann::json& _weapon)
 	const std::vector<std::string> errors = Validate(_weapon);
 	if (errors.empty())
 	{
-		ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), U8("前提ノード: OK（-1 = 前提なし）"));
+		ImGui::TextColored(kOkColor, U8("前提ノード: OK（-1 = 前提なし）"));
 	}
 	for (const std::string& e : errors)
 	{
-		ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", e.c_str());
+		ImGui::TextColored(kErrorColor, "%s", e.c_str());
 	}
 }
 
@@ -231,7 +244,7 @@ void WeaponStrengtheningEditor::DrawPreview(const nlohmann::json& _item)
 void WeaponStrengtheningEditor::EditInt(nlohmann::json& _obj, const char* _key, int _min, int _max)
 {
 	int v = _obj.value(_key, 0);
-	ImGui::SetNextItemWidth(100.0f);
+	ImGui::SetNextItemWidth(kWideItemWidth);
 	if (ImGui::InputInt((std::string("##") + _key).c_str(), &v))
 	{
 		_obj[_key] = std::clamp(v, _min, _max);
@@ -247,12 +260,12 @@ void WeaponStrengtheningEditor::EditInt(nlohmann::json& _obj, const char* _key, 
 void WeaponStrengtheningEditor::EditFloat(nlohmann::json& _obj, const char* _key, float _min, float _max)
 {
 	float v = _obj.value(_key, 1.0f);
-	ImGui::SetNextItemWidth(80.0f);
-	if (ImGui::DragFloat((std::string("##") + _key).c_str(), &v, 0.01f, _min, _max, "%.2f",
+	ImGui::SetNextItemWidth(kItemWidth);
+	if (ImGui::DragFloat((std::string("##") + _key).c_str(), &v, kDragSpeed, _min, _max, "%.2f",
 		ImGuiSliderFlags_AlwaysClamp))
 	{
 		// 1.2000000476... のような値で保存されないよう小数2桁に丸める
-		_obj[_key] = std::round(static_cast<double>(v) * 100.0) / 100.0;
+		_obj[_key] = std::round(static_cast<double>(v) * kRoundScale) / kRoundScale;
 		m_dirty = true;
 	}
 }

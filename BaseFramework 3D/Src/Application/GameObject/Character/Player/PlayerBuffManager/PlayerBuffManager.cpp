@@ -10,6 +10,12 @@
 //---- 便利機能 ----
 #include"../../../../Info/SE/SEPlayer.h"		//効果音
 
+namespace
+{
+	//バフが切れた音の大きさ
+	constexpr float kBuffEndSEVol = 0.7f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -43,7 +49,7 @@ void PlayerBuffManager::Update()
 
 	if (buffEnded)
 	{
-		SEPlayer::Play2D("Asset/Sound/SE/Player/BuffEnd.wav", 0.7f);
+		SEPlayer::Play2D("Asset/Sound/SE/Player/BuffEnd.wav", kBuffEndSEVol);
 	}
 }
 

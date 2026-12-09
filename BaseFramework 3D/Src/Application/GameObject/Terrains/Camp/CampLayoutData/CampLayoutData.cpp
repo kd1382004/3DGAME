@@ -1,9 +1,25 @@
 ﻿//---- 自分のヘッダー ----
 #include "CampLayoutData.h"		//キャンプの配置データ
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 
 namespace
 {
+	//点の光の強さから範囲を出すときに割る値
+	constexpr float kPointLightRangeDiv = 40.0f;
+	//点の光の範囲の最小
+	constexpr float kPointLightRangeMin = 3.0f;
+	//点の光の範囲の最大
+	constexpr float kPointLightRangeMax = 30.0f;
+	//スポットライトの強さから範囲を出すときの倍率
+	constexpr float kSpotLightRangeRate = 0.35f;
+	//スポットライトの範囲の最小
+	constexpr float kSpotLightRangeMin = 4.0f;
+	//スポットライトの範囲の最大
+	constexpr float kSpotLightRangeMax = 20.0f;
+	//カメラの視野角の初期値
+	constexpr float kDefaultFovY = 40.0f;
+
 	//---- Blender の Power(ワット)からゲーム用の値を作る ----
 	// 決まった変換式は無いので、松明(色{24,10,2}・半径25)に近い見た目になるよう決めた目安
 	//  焚き火 2200W → 明るさ 30 / 半径 16
@@ -16,7 +32,7 @@ namespace
 	//戻り値 ... 明るさ
 	float PowerToIntensity(float _power)
 	{
-		return std::clamp(_power / 40.0f, 3.0f, 30.0f);
+		return std::clamp(_power / kPointLightRangeDiv, kPointLightRangeMin, kPointLightRangeMax);
 	}
 
 	// 光が届く半径
@@ -24,7 +40,7 @@ namespace
 	//戻り値 ... 半径
 	float PowerToRadius(float _power)
 	{
-		return std::clamp(std::sqrt(_power) * 0.35f, 4.0f, 20.0f);
+		return std::clamp(std::sqrt(_power) * kSpotLightRangeRate, kSpotLightRangeMin, kSpotLightRangeMax);
 	}
 }
 
@@ -89,7 +105,7 @@ CampLayoutData LoadCampLayout(const std::string& _filePath)
 			CampCameraData d;
 			if (cam.contains("Pos"))    { d.m_pos    = ConvPos(JsonToVec3(cam["Pos"])); }
 			if (cam.contains("Target")) { d.m_target = ConvPos(JsonToVec3(cam["Target"])); }
-			d.m_fovY = cam.value("FovY", 40.0f);
+			d.m_fovY = cam.value("FovY", kDefaultFovY);
 
 			result.m_cameras[item.key()] = d;
 		}
@@ -133,7 +149,7 @@ namespace
 
 			Math::Vector3 dir = d.m_target - playerPos;
 			dir.y = 0.0f;
-			if (hasPlayer && dir.LengthSquared() > 0.0001f)
+			if (hasPlayer && dir.LengthSquared() > kMinLengthSq)
 			{
 				dir.Normalize();
 				d.m_effectPos = d.m_target + dir * kEffectBackDist;

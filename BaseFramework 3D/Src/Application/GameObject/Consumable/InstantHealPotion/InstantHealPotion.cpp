@@ -4,6 +4,12 @@
 //---- プレイヤー ----
 #include"../../Character/Player/PlayerBase.h"		//プレイヤー
 
+namespace
+{
+	//回復する割合(最大HPに対して)
+	constexpr double kHealRate = 0.1;
+}
+
 
 //HP即回復
 void InstantHealPotion::UseInstantHeal()
@@ -12,7 +18,7 @@ void InstantHealPotion::UseInstantHeal()
 	if (spPlayer)
 	{
 		int maxHP = spPlayer->GetMaxHP();
-		int heal = maxHP * 0.1;
+		int heal = maxHP * kHealRate;
 		spPlayer->HPHeal(heal);
 	}
 }

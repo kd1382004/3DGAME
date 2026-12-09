@@ -3,6 +3,13 @@
 
 //---- 便利機能 ----
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//LVの数字を収める幅の割合
+	constexpr float kLVNumWidthRate = 0.8f;
+}
 
 //=============================================
 // 基本の処理
@@ -121,7 +128,7 @@ void HPBar::DrawSprite()
 			Math::Color memoryColor = { 0,0,0,1 };
 			if ((rate >= m_HPBarTexPercent))
 			{
-				memoryColor = { 0,0,0,0.4 };
+				memoryColor = { 0,0,0,kMemoryAlpha };
 			}
 
 			//x の位置に目盛りを描く(バーと同じく左端・上下中央を基準)
@@ -139,7 +146,7 @@ void HPBar::DrawSprite()
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spHPBarIconFrameTex, m_HPBarIconFrameTex2DPos.x, m_HPBarIconFrameTex2DPos.y, m_HPBarIconFrameTexLength.x * m_size, m_HPBarIconFrameTexLength.y * m_size, &m_HPBarIconFrameTexRect, &kWhiteColor, pivot);
 
 		// アイコンの枠の内側(8割)に収める
-		NumDraw::GetInstance().Draw(m_LV, CAligned, m_HPBarIconFrameTex2DPos, kWhiteColor, m_size, false, -1, { m_HPBarIconFrameTexLength.x * m_size * 0.8f, m_HPBarIconFrameTexLength.y * m_size * 0.8f });
+		NumDraw::GetInstance().Draw(m_LV, CAligned, m_HPBarIconFrameTex2DPos, kWhiteColor, m_size, false, -1, { m_HPBarIconFrameTexLength.x * m_size * kLVNumWidthRate, m_HPBarIconFrameTexLength.y * m_size * kLVNumWidthRate });
 	}
 }
 

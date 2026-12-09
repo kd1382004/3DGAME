@@ -3,9 +3,59 @@
 
 //---- 武器 ----
 #include "../../GameObject/Weapon/ComboStep/ComboStepSaveLoad.h"		//コンボの保存・読み込み
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//入力欄の幅
+	constexpr float kItemWidth = 120.0f;
+	//整数をドラッグで変える速さ
+	constexpr float kIntDragSpeed = 0.1f;
+	//選ぶ欄の幅
+	constexpr float kComboWidth = 180.0f;
+	//パターン一覧の幅
+	constexpr float kPatternListWidth = 230.0f;
+	//広い入力欄の幅
+	constexpr float kWideItemWidth = 160.0f;
+	//名前の入力欄の幅
+	constexpr float kNameInputWidth = 200.0f;
+	//長い入力欄の幅
+	constexpr float kLongItemWidth = 360.0f;
+	//距離などをドラッグで変える速さ
+	constexpr float kDistDragSpeed = 0.05f;
+	//距離などの最大
+	constexpr float kDistMax = 100.0f;
+	//秒数の最大
+	constexpr float kSecondMax = 60.0f;
+	//狙いを決める・飛ぶのが終わる進行度の初期値
+	constexpr float kDefaultMoveEnd = 0.3f;
+	//判定の大きさの最大
+	constexpr float kHitSizeMax = 50.0f;
+	//箱の大きさの入力欄の幅
+	constexpr float kBoxInputWidth = 240.0f;
+	//イベントの値をドラッグで変える速さ
+	constexpr float kEventDragSpeed = 0.01f;
+	//イベントの強さ・時間の最大
+	constexpr float kEventValueMax = 5.0f;
+	//イベントの時間の初期値
+	constexpr float kDefaultEventTime = 0.3f;
+	//光る時間の最小
+	constexpr float kGlowTimeMin = 0.05f;
+	//光る時間の最大
+	constexpr float kGlowTimeMax = 3.0f;
+	//光の大きさの最小
+	constexpr float kGlowSizeMin = 0.1f;
+	//光の大きさの最大
+	constexpr float kGlowSizeMax = 10.0f;
+	//確認用の入力欄の幅
+	constexpr float kTestItemWidth = 200.0f;
+	//確認用の距離の最大
+	constexpr float kTestDistanceMax = 30.0f;
+	//イベントの進行度の初期値
+	constexpr float kDefaultEventProgress = 0.5f;
+	//イベントの強さの初期値
+	constexpr float kDefaultEventPower = 0.5f;
+
 	// 移動の種類(JSONの値 / 画面に出す名前)
 	const char* kMoveTypeKey[]   = { "None", "Step", "LeapToTarget" };
 	const char* kMoveTypeLabel[] = { U8("なし"), U8("踏み込み(stepForward)"), U8("着地点へ飛ぶ") };
@@ -24,9 +74,6 @@ namespace
 	// よく使う骨の名前(ゴブリン)
 	const char* kBoneNames[] = { "thumb_2_L", "hand_L", "hand_R", "head", "foot_L", "foot_R" };
 	constexpr int kBoneNameNum = 6;
-
-	const ImVec4 kErrorColor = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);
-	const ImVec4 kDirtyColor = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);
 
 	// keys の中から value の番号を探す(なければ0)
 	int FindIndex(const char* const* _keys, int _num, const std::string& _value)
@@ -58,7 +105,7 @@ namespace
 		float _speed, float _min, float _max, const char* _format = "%.2f")
 	{
 		float value = _obj.value(_key, _default);
-		ImGui::SetNextItemWidth(120.0f);
+		ImGui::SetNextItemWidth(kItemWidth);
 		if (ImGui::DragFloat(_label, &value, _speed, _min, _max, _format))
 		{
 			_obj[_key] = std::clamp(value, _min, _max);
@@ -72,8 +119,8 @@ namespace
 		int _min, int _max)
 	{
 		int value = _obj.value(_key, _default);
-		ImGui::SetNextItemWidth(120.0f);
-		if (ImGui::DragInt(_label, &value, 0.1f, _min, _max))
+		ImGui::SetNextItemWidth(kItemWidth);
+		if (ImGui::DragInt(_label, &value, kIntDragSpeed, _min, _max))
 		{
 			_obj[_key] = std::clamp(value, _min, _max);
 			return true;
@@ -87,7 +134,7 @@ namespace
 	{
 		int index = FindIndex(_keys, _num, _obj.value(_key, std::string(_keys[0])));
 		bool changed = false;
-		ImGui::SetNextItemWidth(180.0f);
+		ImGui::SetNextItemWidth(kComboWidth);
 		if (ImGui::BeginCombo(_label, _labels[index]))
 		{
 			for (int i = 0; i < _num; i++)
@@ -156,7 +203,7 @@ void EnemyAttackPatternEditor::Draw(bool* _open)
 	ImGui::Separator();
 
 	// ---- 左:パターン一覧 / 右:選んでいるパターン ----
-	ImGui::BeginChild("PatternList", ImVec2(230.0f, 0.0f), true);
+	ImGui::BeginChild("PatternList", ImVec2(kPatternListWidth, 0.0f), true);
 	DrawPatternList();
 	ImGui::EndChild();
 
@@ -251,7 +298,7 @@ bool EnemyAttackPatternEditor::Save()
 void EnemyAttackPatternEditor::DrawFileBar()
 {
 	// ---- 敵の切り替え ----
-	ImGui::SetNextItemWidth(160.0f);
+	ImGui::SetNextItemWidth(kWideItemWidth);
 	if (ImGui::BeginCombo(U8("敵"), m_nowEnemyName.empty() ? "-" : m_nowEnemyName.c_str()))
 	{
 		for (const std::string& name : m_enemyNames)
@@ -280,7 +327,7 @@ void EnemyAttackPatternEditor::DrawFileBar()
 	if (m_dirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(kDirtyColor, U8("* 未保存"));
+		ImGui::TextColored(kUnsavedColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -289,7 +336,7 @@ void EnemyAttackPatternEditor::DrawFileBar()
 	}
 
 	// ---- 新しい敵のファイルを作る ----
-	ImGui::SetNextItemWidth(160.0f);
+	ImGui::SetNextItemWidth(kWideItemWidth);
 	ImGui::InputText(U8("新しい敵の名前"), m_newEnemyName, sizeof(m_newEnemyName));
 	ImGui::SameLine();
 	if (ImGui::Button(U8("新規作成")))
@@ -339,7 +386,7 @@ void EnemyAttackPatternEditor::DrawPatternList()
 	{
 		const std::string name = patterns[i].value("m_name", std::string());
 		const float weight = std::max(0.0f, patterns[i].value("m_weight", 0.0f));
-		const int percent = (weightSum > 0.0f) ? (int)(weight / weightSum * 100.0f + 0.5f) : 0;
+		const int percent = (weightSum > 0.0f) ? (int)(weight / weightSum * kPercentRate + 0.5f) : 0;
 		const int minLV = patterns[i].value("m_minLV", 1);
 
 		std::string label = name + "  (" + std::to_string(percent) + "%)";
@@ -407,11 +454,11 @@ void EnemyAttackPatternEditor::DrawPatternDetail(nlohmann::json& _pattern)
 	ImGui::PushID(m_selectPatternIndex);
 
 	// ---- 名前 ----
-	if (InputString(U8("パターン名"), _pattern, "m_name", 200.0f)) { m_dirty = true; }
+	if (InputString(U8("パターン名"), _pattern, "m_name", kNameInputWidth)) { m_dirty = true; }
 
 	// ---- コンボファイル(単発アニメの並び) ----
 	const std::string comboPath = _pattern.value("m_comboFilePath", std::string());
-	ImGui::SetNextItemWidth(360.0f);
+	ImGui::SetNextItemWidth(kLongItemWidth);
 	if (ImGui::BeginCombo(U8("コンボファイル"), comboPath.empty() ? "-" : comboPath.c_str()))
 	{
 		for (const std::string& path : m_comboFilePaths)
@@ -430,13 +477,13 @@ void EnemyAttackPatternEditor::DrawPatternDetail(nlohmann::json& _pattern)
 	ImGui::Separator();
 	ImGui::TextUnformatted(U8("使う条件"));
 	if (DragInteger(U8("出始めるLV(この敵のLVがこれ以上で出る)"), _pattern, "m_minLV", 1, 1, 99)) { m_dirty = true; }
-	if (DragNumber(U8("最小距離(m)"), _pattern, "m_minDistance", 0.0f, 0.05f, 0.0f, 100.0f)) { m_dirty = true; }
+	if (DragNumber(U8("最小距離(m)"), _pattern, "m_minDistance", 0.0f, kDistDragSpeed, 0.0f, kDistMax)) { m_dirty = true; }
 	ImGui::SameLine();
-	if (DragNumber(U8("最大距離(m)"), _pattern, "m_maxDistance", 5.0f, 0.05f, 0.0f, 100.0f)) { m_dirty = true; }
-	if (DragNumber(U8("重み(出やすさ)"), _pattern, "m_weight", 1.0f, 0.05f, 0.0f, 100.0f)) { m_dirty = true; }
-	if (DragNumber(U8("クールタイム(秒)"), _pattern, "m_cooldown", 0.0f, 0.05f, 0.0f, 60.0f)) { m_dirty = true; }
+	if (DragNumber(U8("最大距離(m)"), _pattern, "m_maxDistance", kDefaultMaxDistance, kDistDragSpeed, 0.0f, kDistMax)) { m_dirty = true; }
+	if (DragNumber(U8("重み(出やすさ)"), _pattern, "m_weight", 1.0f, kDistDragSpeed, 0.0f, kDistMax)) { m_dirty = true; }
+	if (DragNumber(U8("クールタイム(秒)"), _pattern, "m_cooldown", 0.0f, kDistDragSpeed, 0.0f, kSecondMax)) { m_dirty = true; }
 	ImGui::SameLine();
-	if (DragNumber(U8("終わった後の待ち(秒)"), _pattern, "m_waitAfter", 0.0f, 0.05f, 0.0f, 60.0f)) { m_dirty = true; }
+	if (DragNumber(U8("終わった後の待ち(秒)"), _pattern, "m_waitAfter", 0.0f, kDistDragSpeed, 0.0f, kSecondMax)) { m_dirty = true; }
 	ImGui::TextDisabled(U8("終わった後の待ちが0なら、敵の今までの攻撃待ち時間を使います"));
 
 	// ---- 段ごとの設定 ----
@@ -497,14 +544,14 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	nlohmann::json& hitNodes = _pattern["m_hitNodes"];
 	char buf[128] = {};
 	strncpy_s(buf, hitNodes[_stepIndex].get<std::string>().c_str(), _TRUNCATE);
-	ImGui::SetNextItemWidth(160.0f);
+	ImGui::SetNextItemWidth(kWideItemWidth);
 	if (ImGui::InputText(U8("当たり判定の骨"), buf, sizeof(buf)))
 	{
 		hitNodes[_stepIndex] = std::string(buf);
 		m_dirty = true;
 	}
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(120.0f);
+	ImGui::SetNextItemWidth(kItemWidth);
 	if (ImGui::BeginCombo("##BoneList", U8("よく使う骨"), ImGuiComboFlags_NoArrowButton))
 	{
 		for (int b = 0; b < kBoneNameNum; b++)
@@ -525,10 +572,10 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	if (extra.value("m_moveType", std::string("None")) == "LeapToTarget")
 	{
 		ImGui::Indent();
-		if (DragNumber(U8("狙いを決める進行度"), extra, "m_aimLockEnd", 0.3f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
-		if (DragNumber(U8("飛ぶ開始"), extra, "m_moveStart", 0.0f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
+		if (DragNumber(U8("狙いを決める進行度"), extra, "m_aimLockEnd", kDefaultMoveEnd, kProgressDragSpeed, 0.0f, 1.0f)) { m_dirty = true; }
+		if (DragNumber(U8("飛ぶ開始"), extra, "m_moveStart", 0.0f, kProgressDragSpeed, 0.0f, 1.0f)) { m_dirty = true; }
 		ImGui::SameLine();
-		if (DragNumber(U8("飛ぶ終了"), extra, "m_moveEnd", 0.3f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
+		if (DragNumber(U8("飛ぶ終了"), extra, "m_moveEnd", kDefaultMoveEnd, kProgressDragSpeed, 0.0f, 1.0f)) { m_dirty = true; }
 		ImGui::Unindent();
 	}
 
@@ -544,13 +591,13 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 	ImGui::Indent();
 	if (hitShape == "Bone")
 	{
-		if (DragNumber(U8("判定の球の半径(m)"), extra, "m_hitRadius", 1.0f, 0.05f, 0.0f, 50.0f)) { m_dirty = true; }
+		if (DragNumber(U8("判定の球の半径(m)"), extra, "m_hitRadius", 1.0f, kDistDragSpeed, 0.0f, kHitSizeMax)) { m_dirty = true; }
 	}
 	else if (hitShape == "Circle")
 	{
-		if (DragNumber(U8("円の半径(m)"), extra, "m_hitRadius", 1.0f, 0.05f, 0.0f, 50.0f)) { m_dirty = true; }
+		if (DragNumber(U8("円の半径(m)"), extra, "m_hitRadius", 1.0f, kDistDragSpeed, 0.0f, kHitSizeMax)) { m_dirty = true; }
 		ImGui::SameLine();
-		if (DragNumber(U8("前に出す距離(m)"), extra, "m_hitForward", 0.0f, 0.05f, -50.0f, 50.0f)) { m_dirty = true; }
+		if (DragNumber(U8("前に出す距離(m)"), extra, "m_hitForward", 0.0f, kDistDragSpeed, -kHitSizeMax, kHitSizeMax)) { m_dirty = true; }
 		ImGui::TextDisabled(U8("「着地点へ飛ぶ」のときは着地点に出ます(前に出す距離は使いません)"));
 	}
 	else if (hitShape == "Box")
@@ -561,23 +608,23 @@ void EnemyAttackPatternEditor::DrawStep(nlohmann::json& _pattern, int _stepIndex
 		{
 			for (int i = 0; i < 3; i++) { size[i] = extra["m_hitBoxSize"][i].get<float>(); }
 		}
-		ImGui::SetNextItemWidth(240.0f);
-		if (ImGui::DragFloat3(U8("箱の大きさの半分(横・高さ・奥行き)"), size, 0.05f, 0.0f, 50.0f, "%.2f"))
+		ImGui::SetNextItemWidth(kBoxInputWidth);
+		if (ImGui::DragFloat3(U8("箱の大きさの半分(横・高さ・奥行き)"), size, kDistDragSpeed, 0.0f, kHitSizeMax, "%.2f"))
 		{
 			extra["m_hitBoxSize"] = { size[0], size[1], size[2] };
 			m_dirty = true;
 		}
-		if (DragNumber(U8("前に出す距離(m)"), extra, "m_hitForward", 0.0f, 0.05f, -50.0f, 50.0f)) { m_dirty = true; }
+		if (DragNumber(U8("前に出す距離(m)"), extra, "m_hitForward", 0.0f, kDistDragSpeed, -kHitSizeMax, kHitSizeMax)) { m_dirty = true; }
 	}
 	if (hitShape != "Bone")
 	{
-		if (DragNumber(U8("予告を出す進行度"), extra, "m_warnStart", 0.0f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
+		if (DragNumber(U8("予告を出す進行度"), extra, "m_warnStart", 0.0f, kProgressDragSpeed, 0.0f, 1.0f)) { m_dirty = true; }
 	}
 	ImGui::Unindent();
 
 	DrawEvents(extra);
 
-	if (InputString(U8("特殊処理の名前(普通は空)"), extra, "m_specialType", 160.0f)) { m_dirty = true; }
+	if (InputString(U8("特殊処理の名前(普通は空)"), extra, "m_specialType", kWideItemWidth)) { m_dirty = true; }
 
 	ImGui::TreePop();
 	ImGui::PopID();
@@ -597,7 +644,7 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 	ImGui::SameLine();
 	if (ImGui::SmallButton(U8("イベント追加")))
 	{
-		events.push_back({ { "p", 0.5f }, { "type", "Effect" }, { "name", "" } });
+		events.push_back({ { "p", kDefaultEventProgress }, { "type", "Effect" }, { "name", "" } });
 		m_dirty = true;
 	}
 
@@ -608,7 +655,7 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 		ImGui::PushID(i);
 		ImGui::Indent();
 
-		if (DragNumber(U8("進行度"), ev, "p", 0.5f, 0.005f, 0.0f, 1.0f)) { m_dirty = true; }
+		if (DragNumber(U8("進行度"), ev, "p", kDefaultEventProgress, kProgressDragSpeed, 0.0f, 1.0f)) { m_dirty = true; }
 		ImGui::SameLine();
 		if (SelectKey(U8("種類"), ev, "type", kEventTypeKey, kEventTypeLabel, kEventTypeNum)) { m_dirty = true; }
 		ImGui::SameLine();
@@ -617,16 +664,16 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 		const std::string type = ev.value("type", std::string("Effect"));
 		if (type == "CameraShake")
 		{
-			if (DragNumber(U8("強さ"), ev, "power", 0.5f, 0.01f, 0.0f, 5.0f)) { m_dirty = true; }
+			if (DragNumber(U8("強さ"), ev, "power", kDefaultEventPower, kEventDragSpeed, 0.0f, kEventValueMax)) { m_dirty = true; }
 			ImGui::SameLine();
-			if (DragNumber(U8("時間(秒)"), ev, "time", 0.3f, 0.01f, 0.0f, 5.0f)) { m_dirty = true; }
+			if (DragNumber(U8("時間(秒)"), ev, "time", kDefaultEventTime, kEventDragSpeed, 0.0f, kEventValueMax)) { m_dirty = true; }
 		}
 		else if (type == "Glow")
 		{
 			//どこを光らせるか(空なら当たり判定の骨)
-			if (InputString(U8("骨(空=当たり判定の骨)"), ev, "bone", 160.0f)) { m_dirty = true; }
+			if (InputString(U8("骨(空=当たり判定の骨)"), ev, "bone", kWideItemWidth)) { m_dirty = true; }
 			ImGui::SameLine();
-			ImGui::SetNextItemWidth(120.0f);
+			ImGui::SetNextItemWidth(kItemWidth);
 			if (ImGui::BeginCombo("##GlowBone", U8("よく使う骨"), ImGuiComboFlags_NoArrowButton))
 			{
 				for (int b = 0; b < kBoneNameNum; b++)
@@ -641,16 +688,16 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 			}
 
 			//どれくらい光らせるか
-			if (DragNumber(U8("時間(秒)"), ev, "time", 0.3f, 0.01f, 0.05f, 3.0f)) { m_dirty = true; }
+			if (DragNumber(U8("時間(秒)"), ev, "time", kDefaultEventTime, kEventDragSpeed, kGlowTimeMin, kGlowTimeMax)) { m_dirty = true; }
 			ImGui::SameLine();
-			if (DragNumber(U8("大きさ"), ev, "power", 1.0f, 0.05f, 0.1f, 10.0f)) { m_dirty = true; }
+			if (DragNumber(U8("大きさ"), ev, "power", 1.0f, kDistDragSpeed, kGlowSizeMin, kGlowSizeMax)) { m_dirty = true; }
 
 			//見た目(空なら標準の光)
-			if (InputString(U8("エフェクト(空=標準)"), ev, "name", 360.0f)) { m_dirty = true; }
+			if (InputString(U8("エフェクト(空=標準)"), ev, "name", kLongItemWidth)) { m_dirty = true; }
 		}
 		else
 		{
-			if (InputString(U8("名前"), ev, "name", 360.0f)) { m_dirty = true; }
+			if (InputString(U8("名前"), ev, "name", kLongItemWidth)) { m_dirty = true; }
 		}
 
 		ImGui::Unindent();
@@ -667,10 +714,10 @@ void EnemyAttackPatternEditor::DrawEvents(nlohmann::json& _extra)
 //「この距離とLVならどのパターンがどれくらいの確率で出るか」
 void EnemyAttackPatternEditor::DrawDistanceTest()
 {
-	ImGui::SetNextItemWidth(200.0f);
-	ImGui::SliderFloat(U8("プレイヤーとの距離(確認用)"), &m_testDistance, 0.0f, 30.0f, "%.1f m");
+	ImGui::SetNextItemWidth(kTestItemWidth);
+	ImGui::SliderFloat(U8("プレイヤーとの距離(確認用)"), &m_testDistance, 0.0f, kTestDistanceMax, "%.1f m");
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(120.0f);
+	ImGui::SetNextItemWidth(kItemWidth);
 	ImGui::SliderInt(U8("敵のLV(確認用)"), &m_testLV, 1, 99);
 
 	// この距離とLVで選べるパターン(クールタイムは考えない)
@@ -697,7 +744,7 @@ void EnemyAttackPatternEditor::DrawDistanceTest()
 		const float weight = std::max(0.0f, pattern.value("m_weight", 0.0f));
 		if (!inRange || weight <= 0.0f) { continue; }
 
-		const int percent = (int)(weight / weightSum * 100.0f + 0.5f);
+		const int percent = (int)(weight / weightSum * kPercentRate + 0.5f);
 		text += pattern.value("m_name", std::string()) + " " + std::to_string(percent) + "%  ";
 	}
 	ImGui::TextUnformatted(text.c_str());
@@ -821,7 +868,7 @@ nlohmann::json EnemyAttackPatternEditor::MakeDefaultPattern()
 	pattern["m_comboFilePath"] = "";
 	pattern["m_minLV"] = 1;
 	pattern["m_minDistance"] = 0.0f;
-	pattern["m_maxDistance"] = 5.0f;
+	pattern["m_maxDistance"] = kDefaultMaxDistance;
 	pattern["m_weight"] = 1.0f;
 	pattern["m_cooldown"] = 0.0f;
 	pattern["m_waitAfter"] = 0.0f;
@@ -836,9 +883,9 @@ nlohmann::json EnemyAttackPatternEditor::MakeDefaultExtra()
 {
 	nlohmann::json extra;
 	extra["m_moveType"] = "None";
-	extra["m_aimLockEnd"] = 0.3f;
+	extra["m_aimLockEnd"] = kDefaultMoveEnd;
 	extra["m_moveStart"] = 0.0f;
-	extra["m_moveEnd"] = 0.3f;
+	extra["m_moveEnd"] = kDefaultMoveEnd;
 	extra["m_cancelRootMotion"] = false;
 	extra["m_hitShape"] = "Bone";
 	extra["m_hitRadius"] = 1.0f;

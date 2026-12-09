@@ -14,6 +14,23 @@
 #include <cmath>									//数学関数
 #include <algorithm>								//並べ替え・検索などのアルゴリズム
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//軌跡を出し始めるアニメの割合
+	constexpr double kPolyStartRate = 0.07;
+	//軌跡を出し終わるアニメの割合
+	constexpr double kPolyEndRate = 0.35;
+	//溜め1段・強化1回で伸びる距離の割合
+	constexpr double kChargeDistRate = 0.3;
+	//角度の広がり
+	constexpr float kSpreadAngle = 30.0f;
+	//溜め攻撃でカメラを揺らす時間
+	constexpr float kChargeShakeTime = 0.15f;
+	//溜め攻撃でカメラを揺らす強さ
+	constexpr float kChargeShakePower = 0.1f;
+}
 
 //=============================================
 // 基本の処理
@@ -76,8 +93,8 @@ void Dagger::Init()
 		}
 	}
 
-	m_animePercentPolyStart = 0.07;
-	m_animePercentPolyEnd = 0.35;
+	m_animePercentPolyStart = kPolyStartRate;
+	m_animePercentPolyEnd = kPolyEndRate;
 }
 
 //更新
@@ -152,16 +169,16 @@ void Dagger::Update()
 		std::list<KdCollider::CollisionResult> results;
 		if (spGameObj->Intersects(box, &results))
 		{
-			m_defenseIgnore = 1.0f - std::pow(0.85f, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
+			m_defenseIgnore = 1.0f - std::pow(kDefenseIgnoreBase, m_weaponsStrengtheningInfo[WeaponsStrengthening_DefenseIgnore].m_lv - 1);
 
 
 			m_hitCharactersList.push_back(spGameObj);
 			//攻撃の強化：1段階ごとに +20%(強化なしで1.0倍、Lv5で2.0倍)
-			const float strengthenRate = 1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f;
-			float damage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + (m_chargeLV * 0.2f)) * strengthenRate;
+			const float strengthenRate = 1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV;
+			float damage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + (m_chargeLV * kChargeAttackUp)) * strengthenRate;
 			damage *= GetComboDamageRate();   // コンボの段のダメージ倍率
 			Math::Vector3 dir = currTipPos - m_prevTipPos;
-			if (dir.LengthSquared() < 0.0001f) dir = Math::Vector3::Forward;
+			if (dir.LengthSquared() < kMinLengthSq) dir = Math::Vector3::Forward;
 			// 当てる前に生きていたか（とどめの判定用）
 			const bool wasAlive = !spGameObj->GetIsDead();
 
@@ -179,7 +196,7 @@ void Dagger::Update()
 			{
 				Math::Vector3 bladeDir = currTipPos - currBasePos;
 				const float bladeLen = bladeDir.Length();
-				if (bladeLen > 0.0001f)
+				if (bladeLen > kMinLengthSq)
 				{
 					bladeDir /= bladeLen;
 
@@ -197,7 +214,7 @@ void Dagger::Update()
 				}
 			}
 
-			KdEffekseerManager::GetInstance().Play("Hit/Weapon/Dagger/Hit_Dagger.efkefc", effectPos, 3.0f, 1.0f, false);
+			KdEffekseerManager::GetInstance().Play("Hit/Weapon/Dagger/Hit_Dagger.efkefc", effectPos, kHitEffectSize, 1.0f, false);
 
 			spGameObj->OnAttackHit(
 				damage,
@@ -217,8 +234,8 @@ void Dagger::Update()
 			// 画面を揺らす（ヒットストップが長い段・チャージ攻撃ほど強く）
 			if (std::shared_ptr<CharacterBase> spParent = m_wpParentChara.lock())
 			{
-				const float shakeTime = 0.08f + hitStopTime * 2.0f;
-				const float shakePower = hitStopTime * 1.6f + m_chargeLV * 0.03f;
+				const float shakeTime = kShakeTimeBase + hitStopTime * kShakeTimePerHitStop;
+				const float shakePower = hitStopTime * kShakePowerRate + m_chargeLV * kShakePowerPerCharge;
 				spParent->CameraShake(shakeTime, shakePower);
 			}
 		}
@@ -263,7 +280,7 @@ void Dagger::SetNowChargeTime(float _time)
 	m_chargeTime = _time;
 	m_chargeTimeMaxFlg = false;
 
-	if (m_chargeTime < m_chargeTimeMax / 3.0f)
+	if (m_chargeTime < m_chargeTimeMax / kChargeStepNum)
 	{
 		//chargeレベル0
 		auto spEffect = m_wpChargeLV0Effect.lock();
@@ -282,7 +299,7 @@ void Dagger::SetNowChargeTime(float _time)
 
 		m_chargeLV = 0;
 	}
-	else if (m_chargeTime < m_chargeTimeMax / 3.0f * 2)
+	else if (m_chargeTime < m_chargeTimeMax / kChargeStepNum * 2)
 	{
 		//レベル0を止める
 		auto spEffect0 = m_wpChargeLV0Effect.lock();
@@ -370,7 +387,7 @@ void Dagger::SetNowChargeTime(float _time)
 		// 2. チャージ進行度 (0.0 ～ 1.0) に応じたピッチ上昇量 (最大 +0.4f)
 		float progress = (m_chargeTimeMax > 0.0f) ? (m_chargeTime / m_chargeTimeMax) : 0.0f;
 		progress = std::clamp(progress, 0.0f, 1.0f);
-		float progressPitch = progress * 0.4f;
+		float progressPitch = progress * kChargePitchUp;
 
 		// 総合ピッチ (-1.0f ～ 1.0f の範囲に制限)
 		float finalPitch = std::clamp(basePitch + progressPitch, -1.0f, 1.0f);
@@ -435,7 +452,7 @@ void Dagger::ChargeAttackPlay()
 	if (m_chargeLV > 0 && m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_lv > 0)
 	{
 		//チャージ攻撃：(武器倍率 + チャージ段階×0.2) × 強化倍率(1段階ごとに +20%)
-		m_chargeAttackMaxDamage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + m_chargeLV * 0.2f) * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f);
+		m_chargeAttackMaxDamage = m_characterAttackPower * (m_baseWeaponStatus.m_attackPower + m_chargeLV * kChargeAttackUp) * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV);
 
 		std::shared_ptr<Dagger_ChargeAttack>spDagger_ChargeAttack;
 
@@ -444,14 +461,14 @@ void Dagger::ChargeAttackPlay()
 			spDagger_ChargeAttack = std::make_shared<Dagger_ChargeAttack>();
 			spDagger_ChargeAttack->Init();
 
-			float maxDistanceM = m_maxDistanceM * (m_chargeLV * 0.3) + (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic1].m_lv * 0.3) * 10;
-			float chargeAttackSpeed = m_chargeAttackSpeed * (m_chargeLV * 0.3) + (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic2].m_lv * 0.3);
+			float maxDistanceM = m_maxDistanceM * (m_chargeLV * kChargeDistRate) + (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic1].m_lv * kChargeDistRate) * 10;
+			float chargeAttackSpeed = m_chargeAttackSpeed * (m_chargeLV * kChargeDistRate) + (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic2].m_lv * kChargeDistRate);
 
 			int hitNum = m_hitNum + (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic3].m_lv * 1);
 
 
 
-			float spread = 30.0f; // 角度の広がり
+			float spread = kSpreadAngle; // 角度の広がり
 			float t;
 			if (m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_lv - 1 == 0)
 			{
@@ -475,7 +492,7 @@ void Dagger::ChargeAttackPlay()
 				spDagger_ChargeAttack->SetCamera(spParent->GetCamera());
 
 				// 撃った瞬間に画面を揺らす
-				spParent->CameraShake(0.15f, 0.1f);
+				spParent->CameraShake(kChargeShakeTime, kChargeShakePower);
 			}
 
 			SceneManager::Instance().AddObject(spDagger_ChargeAttack);

@@ -4,6 +4,21 @@
 //---- 敵 ----
 #include"../EnemyBase.h"				//敵の基底クラス
 #include"../EnemyManager.h"				//敵の管理
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//離れる力の強さ
+	constexpr float kSeparationWeight = 0.6f;
+	//よける力の強さ
+	constexpr float kAvoidanceWeight = 1.2f;
+	//近すぎて向きが出せない距離
+	constexpr float kMinDist = 0.001f;
+	//近くの敵を避け始める距離
+	constexpr float kCrowdRadius = 2.0f;
+	//離れる力の強さ
+	constexpr double kSeparationPower = 0.5;
+}
 
 //=============================================
 // 基本の処理
@@ -20,10 +35,10 @@ void EnemyCrowdController::Update(EnemyBase* _enemy, float _dt)
 
 	Math::Vector3 desired =
 		toPlayer * 1.0f
-		+ separation * 0.6f
-		+ avoidance * 1.2f;
+		+ separation * kSeparationWeight
+		+ avoidance * kAvoidanceWeight;
 
-	if (desired.LengthSquared() > 0.0001f)
+	if (desired.LengthSquared() > kMinLengthSq)
 		desired.Normalize();
 
 	_enemy->SetMoveVec(desired);
@@ -38,7 +53,7 @@ void EnemyCrowdController::Update(EnemyBase* _enemy, float _dt)
 Math::Vector3 EnemyCrowdController::CalcSeparation(EnemyBase* _enemy)
 {
 	Math::Vector3 force = { 0,0,0 };
-	float radius = 2.0f;
+	float radius = kCrowdRadius;
 
 	auto& enemies = _enemy->GetEnemyManager()->GetEnemyUpdateList();
 
@@ -50,9 +65,9 @@ Math::Vector3 EnemyCrowdController::CalcSeparation(EnemyBase* _enemy)
 		diff.y = 0;
 
 		float dist = diff.Length();
-		if (dist < radius && dist > 0.001f)
+		if (dist < radius && dist > kMinDist)
 		{
-			force += diff / (dist * dist) * 0.5;
+			force += diff / (dist * dist) * kSeparationPower;
 		}
 	}
 
@@ -89,7 +104,7 @@ Math::Vector3 EnemyCrowdController::CalcAvoidance(EnemyBase* _enemy)
 		float dist = std::sqrt(distSq);
 
 		Math::Vector3 dir;
-		if (dist > 0.001f)
+		if (dist > kMinDist)
 		{
 			dir = diff / dist;
 		}
@@ -121,7 +136,7 @@ Math::Vector3 EnemyCrowdController::CalcToPlayer(EnemyBase* _enemy)
 {
 	Math::Vector3 toPlayer = _enemy->GetPlayerPos() - _enemy->GetPos();
 	toPlayer.y = 0;
-	if (toPlayer.LengthSquared() > 0.0001f)
+	if (toPlayer.LengthSquared() > kMinLengthSq)
 		toPlayer.Normalize();
 
 	return toPlayer;

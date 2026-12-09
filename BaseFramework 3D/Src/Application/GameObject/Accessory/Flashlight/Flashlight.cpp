@@ -1,6 +1,28 @@
 ﻿//---- 自分のヘッダー ----
 #include "Flashlight.h"		//懐中電灯
 
+namespace
+{
+	//上向きとほぼ同じ向きとみなす内積
+	constexpr float kUpParallelDot = 0.99f;
+	//ライトの角度から影の視野角を出すときの余裕の倍率
+	constexpr float kFovMarginRate = 1.3f;
+	//影の視野角の最小
+	constexpr float kFovMin = 0.01f;
+	//影の視野角の最大(πからひく量)
+	constexpr float kFovMaxMargin = 0.05f;
+	//影の近クリップ
+	constexpr float kShadowNear = 0.1f;
+	//ImGuiの半径の最小
+	constexpr float kRadiusMin = 10.0f;
+	//ImGuiの半径の最大
+	constexpr float kRadiusMax = 500.0f;
+	//ImGuiの角度の最小
+	constexpr float kAngleMin = 5.0f;
+	//ImGuiの角度の最大
+	constexpr float kAngleMax = 90.0f;
+}
+
 //初期化
 void Flashlight::Init()
 {
@@ -42,18 +64,18 @@ void Flashlight::PostUpdate()
 
 	// スポットライトの View 行列を作成 (左手系LHを明示的に使用)
 	Math::Vector3 up = Math::Vector3::Up;
-	if (fabsf(dir.Dot(up)) > 0.99f) { up = Math::Vector3::Forward; }
+	if (fabsf(dir.Dot(up)) > kUpParallelDot) { up = Math::Vector3::Forward; }
 	Math::Matrix mView = DirectX::XMMatrixLookAtLH(lightPos, lightPos + dir, up);
 
 	// 視野角（円錐全体が四角錐のシャドウマップにすっぽり収まるよう、少し広めの 1.3 倍にする）
-	float fov = DirectX::XMConvertToRadians(m_flashlightconfig.m_angle * 2.0f * 1.3f);
-	fov = std::clamp(fov, 0.01f, DirectX::XM_PI - 0.05f);
+	float fov = DirectX::XMConvertToRadians(m_flashlightconfig.m_angle * 2.0f * kFovMarginRate);
+	fov = std::clamp(fov, kFovMin, DirectX::XM_PI - kFovMaxMargin);
 
 	// Perspective 射影行列を作成 (近クリップを0.1fにして深度分解能を向上)
 	Math::Matrix mProj = DirectX::XMMatrixPerspectiveFovLH(
 		fov,
 		1.0f,                                     // アスペクト比 1.0 (正方形テクスチャ)
-		0.1f,                                     // 近クリップ
+		kShadowNear,                                     // 近クリップ
 		m_flashlightconfig.m_radius                 // 遠クリップ (照射距離)
 	);
 
@@ -107,8 +129,8 @@ void Flashlight::DrawImGui()
 	{
 		ImGui::ColorEdit3("Color", &m_flashlightconfig.m_color.x);
 
-		ImGui::SliderFloat("Radius", &m_flashlightconfig.m_radius, 10.0f, 500.0f);
+		ImGui::SliderFloat("Radius", &m_flashlightconfig.m_radius, kRadiusMin, kRadiusMax);
 
-		ImGui::SliderFloat("Angle", &m_flashlightconfig.m_angle, 5.0f, 90.0f);
+		ImGui::SliderFloat("Angle", &m_flashlightconfig.m_angle, kAngleMin, kAngleMax);
 	}
 }

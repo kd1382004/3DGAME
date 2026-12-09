@@ -12,6 +12,12 @@
 #include"../../../../../Info/KeyInfo/KeyInfo.h"						//キー入力
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//次の階に行くまでの長押しフレーム数
+	constexpr int kNextFloorCountMax = 60;
+}
+
 //=============================================
 // 基本の処理
 //=============================================

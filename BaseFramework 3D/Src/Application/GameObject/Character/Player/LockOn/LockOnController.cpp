@@ -5,6 +5,20 @@
 #include"../../Enemy/EnemyBase.h"
 #include"../../Enemy/EnemyManager.h"
 #include"../../../Camera/CameraBase.h"
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//ロックできる距離
+	constexpr float kLockRange = 25.0f;
+	//ロックを外す距離(少し長くして、境目でチカチカしないようにする)
+	constexpr float kReleaseRange = 30.0f;
+	//カメラの正面から何度までを候補にするか
+	constexpr float kLockAngle = 60.0f;
+	//選ぶときの重み(角度と近さのどちらを重視するか)
+	constexpr float kAngleWeight = 1.0f;	//角度
+	constexpr float kDistWeight = 0.5f;		//近さ
+}
 
 //狙える敵か(生きていて、距離が範囲内)
 bool LockOnController::IsValid(const std::shared_ptr<EnemyBase>& _spEnemy, const Math::Vector3& _ownerPos, float _range) const
@@ -30,7 +44,7 @@ float LockOnController::GetAngleFromCamera(const std::shared_ptr<EnemyBase>& _sp
 	//プレイヤーから敵への向き(水平)
 	Math::Vector3 toEnemy = _spEnemy->GetPos() - _ownerPos;
 	toEnemy.y = 0.0f;
-	if (toEnemy.LengthSquared() < 0.0001f) { return 0.0f; }
+	if (toEnemy.LengthSquared() < kMinLengthSq) { return 0.0f; }
 	toEnemy.Normalize();
 
 	return DirectX::XMConvertToDegrees(std::acos(std::clamp(camForward.Dot(toEnemy), -1.0f, 1.0f)));

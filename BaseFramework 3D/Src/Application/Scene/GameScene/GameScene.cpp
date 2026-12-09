@@ -63,6 +63,37 @@
 #include"../../../Application/Info/DebugInfo/DebugInfo.h"															//デバッグ用の状態
 #include"../../Info/SE/SEPlayer.h"																			//効果音
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//BGM の音量の倍率(設定の音量 × この値)
+	constexpr float kGameBGMVolRate = 0.4f;	//通常の階
+	constexpr float kBossBGMVolRate = 0.1f;	//ボスの階(わざと小さめ)
+	//工場マップの環境音の音量の倍率
+	constexpr float kFactoryAmbientVolRate = 0.3f;
+	//火山帯マップの環境音の音量の倍率
+	constexpr float kVolcanoAmbientVolRate = 0.3f;
+	//霊廟マップの環境音の音量の倍率
+	constexpr float kMausoleumAmbientVolRate = 0.3f;
+	//暗転・明転にかける時間(秒)
+	constexpr float kFloorFadeTime = 0.5f;
+
+	//マップが広がる量のランダムの最小の割合
+	constexpr float kMapGrowthRandMin = 0.8f;
+	//マップが広がる量のランダムの最大の割合
+	constexpr float kMapGrowthRandMax = 1.2f;
+	//1階ごとにマップが大きくなる倍率
+	constexpr float kMapGrowthRate = 1.01f;
+	//ボスが出てくる音の大きさ
+	constexpr float kBossAppearSEVol = 0.9f;
+	//デバッグで倒すときのダメージの倍率(最大HPに対して)
+	constexpr float kKillDamageRate = 10.0f;
+	//計測する秒数の最大
+	constexpr float kProfileSecMax = 30.0f;
+	//ボスの階の環境光
+	const Math::Vector4 kBossAmbient = { 0.8,0.8,0.8,0.8 };
+}
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -437,8 +468,8 @@ void GameScene::Init()
 
 	//マップの成長率を設定
 	m_mapLinearGrowthPerFloor = 5;
-	m_mapLinearGrowthPerFloorX = 5 * KdRandom::GetFloat(0.8f, 1.2f);
-	m_mapLinearGrowthPerFloorY = 5 * KdRandom::GetFloat(0.8f, 1.2f);
+	m_mapLinearGrowthPerFloorX = 5 * KdRandom::GetFloat(kMapGrowthRandMin, kMapGrowthRandMax);
+	m_mapLinearGrowthPerFloorY = 5 * KdRandom::GetFloat(kMapGrowthRandMin, kMapGrowthRandMax);
 
 
 	//音
@@ -608,7 +639,7 @@ void GameScene::GenerateMap()
 	KdEffekseerManager::GetInstance().StopAllEffect();
 
 	int baseSize = 30;              // 1階のマップサイズ
-	float growth = 1.01f;
+	float growth = kMapGrowthRate;
 
 
 
@@ -745,7 +776,7 @@ void GameScene::GenerateMap()
 		//ボスの登場の音(工場はロボット、それ以外は巨人の雄たけび)
 		SEPlayer::Play2D(m_mapType == MapType::MapType_Factory
 			? "Asset/Sound/SE/Enemy/Boss/Appear_Metal.wav"
-			: "Asset/Sound/SE/Enemy/Boss/Appear_Flesh.wav", 0.9f);
+			: "Asset/Sound/SE/Enemy/Boss/Appear_Flesh.wav", kBossAppearSEVol);
 
 		if (m_spGameBGM)
 		{
@@ -753,7 +784,7 @@ void GameScene::GenerateMap()
 		}
 
 		SceneManager::Instance().SetFogEnable(false);
-		SceneManager::Instance().SetAmbient({ 0.8,0.8,0.8,0.8 });
+		SceneManager::Instance().SetAmbient(kBossAmbient);
 	}
 
 
@@ -1153,7 +1184,7 @@ void GameScene::DebugImGUI()
 
 			//防御無視(1.0)で最大HPより大きいダメージを与える
 			//(普通に倒したときと同じ処理を通すので、撃破数・経験値・ボスのゲートもそのまま動く)
-			const float damage = static_cast<float>(spEnemy->GetMaxHP()) * 10.0f + 1.0f;
+			const float damage = static_cast<float>(spEnemy->GetMaxHP()) * kKillDamageRate + 1.0f;
 			spEnemy->OnAttackHit(damage, 0.0f, Math::Vector3::Zero, 0.0f, false, 1.0f);
 		}
 	}
@@ -1216,7 +1247,7 @@ void GameScene::ChunkProfileImGUI()
 	//---- 計測 ----
 
 	ImGui::Separator();
-	ImGui::SliderFloat(U8("計測する秒数"), &m_profileSec, 1.0f, 30.0f, "%.0f");
+	ImGui::SliderFloat(U8("計測する秒数"), &m_profileSec, 1.0f, kProfileSecMax, "%.0f");
 
 	if (profiler.IsMeasuring())
 	{
@@ -1277,10 +1308,10 @@ void GameScene::ChunkProfileImGUI()
 	if (on.m_valid && off.m_valid && off.m_avgTotalMs > 0.0f)
 	{
 		ImGui::Separator();
-		ImGui::Text(U8("更新+描画の時間 : チャンクありは なしの %.0f%%"), on.m_avgTotalMs / off.m_avgTotalMs * 100.0f);
+		ImGui::Text(U8("更新+描画の時間 : チャンクありは なしの %.0f%%"), on.m_avgTotalMs / off.m_avgTotalMs * kPercentRate);
 		if (off.m_avgUpdateMs > 0.0f)
 		{
-			ImGui::Text(U8("更新の時間 : チャンクありは なしの %.0f%%"), on.m_avgUpdateMs / off.m_avgUpdateMs * 100.0f);
+			ImGui::Text(U8("更新の時間 : チャンクありは なしの %.0f%%"), on.m_avgUpdateMs / off.m_avgUpdateMs * kPercentRate);
 		}
 	}
 

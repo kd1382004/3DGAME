@@ -1,6 +1,14 @@
 ﻿//---- 自分のヘッダー ----
 #include "SkillGauge.h"		//スキルゲージ
 
+namespace
+{
+	//ゲージの最初の割合
+	constexpr double kStartGaugePercent = 0.5;
+	//ゲージの透明度
+	constexpr double kGaugeAlpha = 0.5;
+}
+
 //初期化
 void SkillGauge::Init()
 {
@@ -15,7 +23,7 @@ void SkillGauge::Init()
 		m_size.x = m_spGaugeTexture->GetInfo().Width;
 		m_size.y = m_spGaugeTexture->GetInfo().Height;
 
-		m_gaugePercent = 0.5;
+		m_gaugePercent = kStartGaugePercent;
 	}
 }
 
@@ -30,7 +38,7 @@ void SkillGauge::DrawSprite()
 {
 	Math::Vector2 pivot = { 0.5f, 0.0f };
 
-	Math::Color color = { 1,1,1,0.5 };
+	Math::Color color = { 1,1,1,kGaugeAlpha };
 
 	// ① 白枠を描画
 	KdShaderManager::Instance().m_spriteShader.DrawTex(

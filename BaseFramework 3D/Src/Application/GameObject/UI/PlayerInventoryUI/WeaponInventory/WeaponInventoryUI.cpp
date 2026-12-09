@@ -23,6 +23,41 @@
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//光っているとみなす最小の強さ
+	constexpr float kMinGlow = 0.001f;
+	//線の光の色(緑)
+	constexpr float kGlowColorG = 0.8f;
+	//線の光の色(青)
+	constexpr float kGlowColorB = 0.4f;
+	//線の光の透明度の割合
+	constexpr float kGlowAlphaRate = 0.6f;
+	//線の光の太さの倍率
+	constexpr float kGlowHeightRate = 3.0f;
+	//線の光の太さの基準の割合
+	constexpr float kGlowHeightBase = 0.7f;
+	//光の強さで太くなる割合
+	constexpr float kGlowHeightAdd = 0.3f;
+	//選んだときの大きさの倍率
+	constexpr double kSelectScaleUp = 1.3;
+	//選んだときに大きくなる割合
+	constexpr float kSelectScaleAdd = 0.3f;
+	//強化できるときにオーラが出る速さ
+	constexpr float kAuraFadeInSpeed = 8.0f;
+	//強化できないときにオーラが消える速さ
+	constexpr float kAuraFadeOutSpeed = 2.5f;
+	//オーラを出す最小の透明度
+	constexpr float kMinAuraAlpha = 0.005f;
+	//オーラが消えるときに広がる量
+	constexpr float kAuraFadeSpread = 0.4f;
+	//数字の縦のずれの割合
+	constexpr float kNumGapYRate = 3.0f;
+	//数字の横のすき間
+	constexpr float kNumGapXAdd = 2.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -34,8 +69,8 @@ void WeaponInventoryUI::Init()
 	////////////////////////////////////////////////////////////////////////////
 	//武器強化用
 	Math::Vector2 weaponsStrengtheningBasePos = { m_spContext->m_back1Tex2DPos.x,-200 };
-	float weaponsStrengtheningOffset = 150.0f;
-	float vecL = 150.0f;
+	float weaponsStrengtheningOffset = kStrengtheningOffset;
+	float vecL = kVecLength;
 
 	if (!m_spWeaponsStrengtheningButtonTex)
 	{
@@ -97,7 +132,7 @@ void WeaponInventoryUI::Init()
 	}
 
 
-	float rad = DirectX::XMConvertToRadians(90.0f); // 0°,90°,180°,270°
+	float rad = DirectX::XMConvertToRadians(kRightAngleDeg); // 0°,90°,180°,270°
 
 	m_selectWeaponsStrengtheningIconSize = { 64,64 };
 
@@ -132,7 +167,7 @@ void WeaponInventoryUI::Init()
 			pos.y += addY;
 			break;
 		case WeaponInventoryUI::WeaponsStrengthening_Characteristic1:
-			rad = DirectX::XMConvertToRadians(45.0f);
+			rad = DirectX::XMConvertToRadians(kDiagonalDeg);
 			pos.x = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.x + sin(rad) * vecL;
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
@@ -142,7 +177,7 @@ void WeaponInventoryUI::Init()
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
 		case WeaponInventoryUI::WeaponsStrengthening_Characteristic3:
-			rad = DirectX::XMConvertToRadians(-45.0f);
+			rad = DirectX::XMConvertToRadians(-kDiagonalDeg);
 			pos.x = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.x + sin(rad) * vecL;
 			pos.y = m_weaponsStrengtheningInfo[WeaponsStrengthening_Characteristic].m_iconPos.y + cos(rad) * vecL;
 			break;
@@ -271,14 +306,14 @@ void WeaponInventoryUI::DrawSprite()
 		float rad = atan2f(dy, dx);
 
 		// 度数法（-180 ～ +180）
-		float deg = rad * 180.0f / 3.14159265f;
+		float deg = rad * kHalfTurnDeg / kPi;
 
 
 		Math::Vector2 pivot = { 0,0.5 };
 		Math::Vector2 size = { 0,20 };
 		size.x = sqrtf(dx * dx + dy * dy);
 		Math::Color col = kWhiteColor;
-		float defaultScale = 0.8;
+		float defaultScale = kDefaultScale;
 		float scale = 1;
 
 		int preconditionNodeIDIndex = m_weaponsStrengtheningInfo[i].m_preconditionNodeIndex;
@@ -290,8 +325,8 @@ void WeaponInventoryUI::DrawSprite()
 
 		if (m_weaponsStrengtheningInfo[preconditionNodeIDIndex].m_lv == 0)
 		{
-			col = { 1,1,1,0.5 };
-			defaultScale = 0.5;
+			col = { 1,1,1,kLockedAlpha };
+			defaultScale = kLockedScale;
 		}
 
 		KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
@@ -304,10 +339,10 @@ void WeaponInventoryUI::DrawSprite()
 
 		// 強化されてるなら光らせる（フェード付き）
 		float glow = m_weaponsStrengtheningInfo[i].m_lineGlow;
-		if (glow > 0.001f && m_spLineGlowTex)
+		if (glow > kMinGlow && m_spLineGlowTex)
 		{
-			Math::Color glowCol = { 1.0f, 0.8f, 0.4f, 0.6f * glow };
-			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spLineGlowTex, x1, y1, size.x * glow, size.y * 3.0f * (0.7f + 0.3f * glow), nullptr, &glowCol, pivot, deg);
+			Math::Color glowCol = { 1.0f, kGlowColorG, kGlowColorB, kGlowAlphaRate * glow };
+			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spLineGlowTex, x1, y1, size.x * glow, size.y * kGlowHeightRate * (kGlowHeightBase + kGlowHeightAdd * glow), nullptr, &glowCol, pivot, deg);
 		}
 		KdShaderManager::Instance().ChangeBlendState(KdBlendState::Alpha);
 	}
@@ -320,7 +355,7 @@ void WeaponInventoryUI::DrawSprite()
 		float choseSizUp = 1;
 		if (m_weaponsStrengtheningInfo[i].m_chooseFlg)
 		{
-			choseSizUp = 1.3;
+			choseSizUp = kSelectScaleUp;
 		}
 
 
@@ -331,13 +366,13 @@ void WeaponInventoryUI::DrawSprite()
 		if (preIndex >= 0 && m_weaponsStrengtheningInfo[preIndex].m_lv == 0)
 		{
 			m_weaponsStrengtheningInfo[i].m_strengtheningFlg = false;
-			iconCol = { 0.5,0.5,0.5,1 };
+			iconCol = { kLockedGray,kLockedGray,kLockedGray,1 };
 			preconditionNodeIconFlg = true;
 		}
 
 		if (m_weaponsStrengtheningInfo[i].m_lv == 0)
 		{
-			iconCol = { 0.5,0.5,0.5,1 };
+			iconCol = { kLockedGray,kLockedGray,kLockedGray,1 };
 		}
 
 
@@ -352,8 +387,8 @@ void WeaponInventoryUI::DrawSprite()
 		bool isUseEffect = (t > 0.0f && m_weaponsStrengtheningInfo[i].m_myNodeID == m_spContext->m_useEffectItemID);
 		if (isUseEffect)
 		{
-			w *= 1.0f + 0.3f * t;
-			h *= 1.0f + 0.3f * t;
+			w *= 1.0f + kSelectScaleAdd * t;
+			h *= 1.0f + kSelectScaleAdd * t;
 		}
 
 		// 強化が可能なら光らす
@@ -366,10 +401,10 @@ void WeaponInventoryUI::DrawSprite()
 
 			// 目標に向かってじわっと変化（出るときは速め、消えるときはゆっくり）
 			const float target = canStrengthen ? 1.0f : 0.0f;
-			const float fadeSpeed = canStrengthen ? 8.0f : 2.5f;
+			const float fadeSpeed = canStrengthen ? kAuraFadeInSpeed : kAuraFadeOutSpeed;
 			info.m_auraAlpha += (target - info.m_auraAlpha) * std::min(1.0f, dt * fadeSpeed);
 
-			if (info.m_auraAlpha > 0.005f)
+			if (info.m_auraAlpha > kMinAuraAlpha)
 			{
 				KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
 
@@ -379,8 +414,8 @@ void WeaponInventoryUI::DrawSprite()
 				float pulse = (sinf(info.m_timer) + 1.0f) * 0.5f;
 
 				// 消えていくほどふわっと広がる
-				float fadeSpread = (1.0f - info.m_auraAlpha) * 0.4f;
-				float scale = 1.0f + pulse * 0.25f + fadeSpread;
+				float fadeSpread = (1.0f - info.m_auraAlpha) * kAuraFadeSpread;
+				float scale = 1.0f + pulse * kPulseScale + fadeSpread;
 
 				// 青 → 白 → 青。濃さはオーラの濃さに合わせて薄くする
 				Math::Color auraColor = { pulse, pulse, 1.0f, info.m_auraAlpha };
@@ -408,7 +443,7 @@ void WeaponInventoryUI::DrawSprite()
 		//使われてたら光らす
 		if (isUseEffect)
 		{
-			Math::Color flash = { 1,1,1,t * 0.8f };
+			Math::Color flash = { 1,1,1,t * kFlashAlphaRate };
 			KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
 			KdShaderManager::Instance().m_spriteShader.DrawTex(m_weaponsStrengtheningInfo[i].m_spIconTex, m_weaponsStrengtheningInfo[i].m_iconPos.x, m_weaponsStrengtheningInfo[i].m_iconPos.y, w * choseSizUp, h * choseSizUp, nullptr, &flash);
 			KdShaderManager::Instance().ChangeBlendState(KdBlendState::Alpha);
@@ -431,8 +466,8 @@ void WeaponInventoryUI::DrawSprite()
 				KdShaderManager::Instance().m_spriteShader.DrawTex(m_weaponsStrengtheningIconInfo.m_spIconTex, m_weaponsStrengtheningIconInfo.m_2DPos.x, m_weaponsStrengtheningIconInfo.m_2DPos.y, 60, 60);
 				{
 					const float numScale = 1.5f;
-					const float numGapX = 9.0f * numScale * 0.5f + 2.0f;   // 「/」の半分 ＋ すき間
-					const float numGapY = 3.0f * numScale;
+					const float numGapX = kGlyphWidth * numScale * 0.5f + kNumGapXAdd;   // 「/」の半分 ＋ すき間
+					const float numGapY = kNumGapYRate * numScale;
 					Math::Vector2 basePos = m_weaponsStrengtheningIconInfo.m_2DPos;
 					basePos.y -= 47;
 
@@ -450,7 +485,7 @@ void WeaponInventoryUI::DrawSprite()
 							if (m_spContext->m_useEffectType == UseEffectType::Shake && m_spContext->m_useEffectTimer > 0.0f)
 							{
 								float p = 1.0f - m_spContext->m_useEffectTimer / m_spContext->m_useEffectTime;
-								shakeX = sinf(p * DirectX::XM_PI * 6.0f) * 6.0f * (1.0f - p);
+								shakeX = sinf(p * DirectX::XM_PI * kShakeCount) * kShakeAmp * (1.0f - p);
 								pos.x += shakeX;
 							}
 						}

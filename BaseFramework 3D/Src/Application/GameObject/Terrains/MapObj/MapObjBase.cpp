@@ -3,6 +3,8 @@
 
 //---- シーン ----
 #include"../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 
 //フェード(ディゾルブ)をかけてモデルを描く
@@ -18,7 +20,7 @@ void MapObjBase::DrawModelWithFade(KdModelWork& _model, bool _isEdge)
 
 	if (_isEdge)
 	{
-		float         edgeRange = 0.04f;
+		float         edgeRange = kEdgeRange;
 		Math::Vector3 edgeColor = { SceneManager::Instance().GetFogColor()};
 		shader.SetDissolve(m_fader.GetDissolve(), &edgeRange, &edgeColor);
 	}

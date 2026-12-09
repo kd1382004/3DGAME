@@ -6,6 +6,13 @@
 
 //---- マップ ----
 #include"../../../Terrains/Map/MapManager.h"		//マップの管理・経路探索
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//待ち伏せで止まる時間
+	constexpr float kStayTime = 0.5f;
+}
 
 //=============================================
 // 基本の処理
@@ -118,7 +125,7 @@ void EnemyAmbush::Wander()
 		for (int i = 0; i < 10; i++)
 		{
 			Math::Vector3 nextDir = Math::Vector3(KdRandom::GetFloat(-1.0f, 1.0f), 0.0f, KdRandom::GetFloat(-1.0f, 1.0f));
-			if (nextDir.LengthSquared() > 0.0001f)
+			if (nextDir.LengthSquared() > kMinLengthSq)
 			{
 				nextDir.Normalize();
 			}
@@ -152,7 +159,7 @@ void EnemyAmbush::Wander()
 		}
 
 		// 経路が見つからなかった場合は短時間待機して再試行
-		m_stayTime = 0.5f;
+		m_stayTime = kStayTime;
 	}
 	else
 	{
@@ -169,7 +176,7 @@ void EnemyAmbush::Wander()
 
 			// 進行方向との内積
 			float dot = toNode.Dot(m_moveVec);
-			bool nearF = (toNode.Length() < 0.5f);
+			bool nearF = (toNode.Length() < kArriveDist);
 			bool passed = (m_pathIndex > 0 && dot < 0.0f);
 
 			if (nearF || passed)
@@ -184,7 +191,7 @@ void EnemyAmbush::Wander()
 				}
 			}
 
-			if (toNode.LengthSquared() > 0.0001f)
+			if (toNode.LengthSquared() > kMinLengthSq)
 			{
 				toNode.Normalize();
 				m_moveVec = toNode;

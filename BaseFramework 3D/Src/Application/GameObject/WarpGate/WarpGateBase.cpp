@@ -18,6 +18,38 @@
 #include"../../Info/DeltaTime/DeltaTime.h"		//デルタタイム
 #include"../../Info/SE/SEPlayer.h"				//効果音
 
+namespace
+{
+	//光の明るさが変わる速さ
+	constexpr float kPulseSpeed = 2.5f;
+	//光の強さの基準
+	constexpr float kEmissiveBase = 0.8f;
+	//アニメの時間を戻す秒数(数字が大きくなりすぎないように)
+	constexpr float kAnimTimeLoop = 3600.0f;
+	//外周のルーンの回る速さ
+	constexpr float kOuterRotSpeed = 8.0f;
+	//六芒星の回る速さ(逆回転)
+	constexpr float kStarRotSpeed = 18.0f;
+	//内側の回る速さ
+	constexpr float kInnerRotSpeed = 30.0f;
+	//中心の回る速さ(逆回転)
+	constexpr float kCoreRotSpeed = 45.0f;
+	//浮いている輪の回る速さ
+	constexpr float kHaloRotSpeed = 22.0f;
+	//浮いている輪の高さ
+	constexpr float kHaloBaseY = 0.45f;
+	//浮いている輪の上下の幅
+	constexpr float kHaloFloatAmp = 0.08f;
+	//浮いている輪の上下の速さ
+	constexpr float kHaloFloatSpeed = 1.6f;
+	//うなる音の大きさ
+	constexpr float kHumSEVol = 0.35f;
+	//うなる音が聞こえる距離
+	constexpr float kHumSEDistance = 6.0f;
+	//画面に出すUIの位置の高さ
+	constexpr float kUIOffsetY = 2.0f;
+}
+
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -66,8 +98,8 @@ void WarpGateBase::DrawLit()
 	if (m_spWarpGateWork)
 	{
 		// 光の強さをゆっくり脈打たせる（Emissive はマテリアルの発光色 × この値）
-		float pulse = 0.5f + 0.5f * std::sin(m_animTime * 2.5f);
-		float emi = 0.8f + 0.8f * pulse;
+		float pulse = 0.5f + 0.5f * std::sin(m_animTime * kPulseSpeed);
+		float emi = kEmissiveBase + kEmissiveBase * pulse;
 		KdShaderManager::Instance().m_StandardShader.DrawModel(
 			*m_spWarpGateWork, m_mWorld, kWhiteColor, { emi, emi, emi });
 	}
@@ -110,7 +142,7 @@ void WarpGateBase::UpdateMagicCircleAnime()
 
 	m_animTime += DeltaTime::Instance().GetGameDeltaTime();
 	// 長時間放置しても誤差が溜まらないように戻す（約1時間で一周）
-	if (m_animTime > 3600.0f) { m_animTime -= 3600.0f; }
+	if (m_animTime > kAnimTimeLoop) { m_animTime -= kAnimTimeLoop; }
 
 	// パーツ名（ノード名に含まれる文字列）と回転速度（度/秒）
 	struct Part
@@ -120,11 +152,11 @@ void WarpGateBase::UpdateMagicCircleAnime()
 	};
 	static const Part kParts[] =
 	{
-		{ "Outer",   8.0f },	// 外周のルーン：ゆっくり
-		{ "Star",  -18.0f },	// 六芒星：逆回転
-		{ "Inner",  30.0f },
-		{ "Core",  -45.0f },	// 中心：速め
-		{ "Halo",   22.0f },	// 浮いている輪
+		{ "Outer",   kOuterRotSpeed },	// 外周のルーン：ゆっくり
+		{ "Star",  -kStarRotSpeed },	// 六芒星：逆回転
+		{ "Inner",  kInnerRotSpeed },
+		{ "Core",  -kCoreRotSpeed },	// 中心：速め
+		{ "Halo",   kHaloRotSpeed },	// 浮いている輪
 	};
 
 	for (auto& node : m_spWarpGateWork->WorkNodes())
@@ -139,7 +171,7 @@ void WarpGateBase::UpdateMagicCircleAnime()
 			// 浮いている輪は上下にふわふわ
 			if (std::string_view(part.m_key) == "Halo")
 			{
-				float y = 0.45f + 0.08f * std::sin(m_animTime * 1.6f);
+				float y = kHaloBaseY + kHaloFloatAmp * std::sin(m_animTime * kHaloFloatSpeed);
 				mat *= Math::Matrix::CreateTranslation(0.0f, y, 0.0f);
 			}
 
@@ -161,8 +193,8 @@ void WarpGateBase::UpdateHumSE()
 
 	if (!m_spHum3DSE)
 	{
-		m_spHum3DSE = SEPlayer::Play3D("Asset/Sound/SE/WarpGate/Hum.wav", m_pos, 0.35f, true);
-		if (m_spHum3DSE) { m_spHum3DSE->SetCurveDistanceScaler(6.0f); }
+		m_spHum3DSE = SEPlayer::Play3D("Asset/Sound/SE/WarpGate/Hum.wav", m_pos, kHumSEVol, true);
+		if (m_spHum3DSE) { m_spHum3DSE->SetCurveDistanceScaler(kHumSEDistance); }
 		return;
 	}
 
@@ -179,7 +211,7 @@ void WarpGateBase::ApplySoundVolume()
 
 	if (m_spHum3DSE)
 	{
-		m_spHum3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.35f);
+		m_spHum3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kHumSEVol);
 	}
 }
 
@@ -203,7 +235,7 @@ void WarpGateBase::ShowGuideUI(int _key)
 
 	Math::Vector3 set2DPos;
 	Math::Vector3 set3DPos = GetPos();
-	set3DPos.y += 2.0f;
+	set3DPos.y += kUIOffsetY;
 	spCamera->GetCamera()->ConvertWorldToScreenDetail(set3DPos, set2DPos);
 
 	if (set2DPos.z > 0.0f)

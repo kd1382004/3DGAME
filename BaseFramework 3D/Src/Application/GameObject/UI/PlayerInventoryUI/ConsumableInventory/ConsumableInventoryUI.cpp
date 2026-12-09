@@ -19,6 +19,15 @@
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//選んだときに大きくなる割合
+	constexpr float kSelectScaleUp = 0.3f;
+	//数字の大きさ
+	constexpr double kItemNumSize = 1.5;
+}
 
 //=============================================
 // 
@@ -89,9 +98,9 @@ void ConsumableInventoryUI::Init()
 	const float gridTop = m_slotBasePos.y + m_iconDimensions.m_h / 2;
 	const float gridBottom = gridTop - (m_slotRows * step - m_slotSpacing);
 	const float gridRight = m_slotBasePos.x - m_iconDimensions.m_w / 2 + m_slotCols * (m_iconDimensions.m_w + m_slotSpacing) - m_slotSpacing;
-	const float panelInnerRight = m_spContext->m_back1Tex2DPos.x + m_spContext->m_back1TexWidth / 2 - 26.0f;	// 鋲の内側の右端
+	const float panelInnerRight = m_spContext->m_back1Tex2DPos.x + m_spContext->m_back1TexWidth / 2 - kRivetMargin;	// 鋲の内側の右端
 
-	m_scrollTrackSize.x = m_spScrollTrackTex ? (float)m_spScrollTrackTex->GetWidth() : 16.0f;
+	m_scrollTrackSize.x = m_spScrollTrackTex ? (float)m_spScrollTrackTex->GetWidth() : kScrollTrackDefaultW;
 	m_scrollTrackSize.y = gridTop - gridBottom;
 
 	// マスの右端と、鋲の内側の右端の真ん中に置く
@@ -101,11 +110,11 @@ void ConsumableInventoryUI::Init()
 	//---------- つまみ ----------
 	// 横幅と上下の端の高さは画像から
 	m_scrollThumbSize.x = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetWidth() : m_scrollTrackSize.x;
-	m_scrollThumbCapH = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetHeight() : 6.0f;
+	m_scrollThumbCapH = m_spScrollThumbTopTex ? (float)m_spScrollThumbTopTex->GetHeight() : kScrollThumbCapDefaultH;
 
 	// 一番短くても「上の端＋3本線＋下の端」が入る長さ
-	const float gripH = m_spScrollThumbGripTex ? (float)m_spScrollThumbGripTex->GetHeight() : 7.0f;
-	m_scrollThumbMinH = m_scrollThumbCapH * 2 + gripH + 2.0f;
+	const float gripH = m_spScrollThumbGripTex ? (float)m_spScrollThumbGripTex->GetHeight() : kScrollGripDefaultH;
+	m_scrollThumbMinH = m_scrollThumbCapH * 2 + gripH + kThumbMinMargin;
 
 	// 最初は溝の内側いっぱい（ScrollBarCalcThumb で毎フレーム決め直す）
 	m_scrollThumbPos = m_scrollTrackPos;
@@ -181,7 +190,7 @@ void ConsumableInventoryUI::DrawSprite()
 	CategoryDraw();
 
 	const float step = m_iconDimensions.m_w + m_slotSpacing;       // アイコン ＋ すき間
-	Math::Color slotCol = { 0, 0, 0, 0.25f };         // うっすら暗いマス
+	Math::Color slotCol = kSlotColor;         // うっすら暗いマス
 
 	for (int y = 0; y < m_slotRows; y++)
 	{
@@ -208,8 +217,8 @@ void ConsumableInventoryUI::DrawSprite()
 		bool isUseEffect = (t > 0.0f && tex.m_itemID == m_spContext->m_useEffectItemID);
 		if (isUseEffect)
 		{
-			w *= 1.0f + 0.3f * t;
-			h *= 1.0f + 0.3f * t;
+			w *= 1.0f + kSelectScaleUp * t;
+			h *= 1.0f + kSelectScaleUp * t;
 		}
 
 		KdShaderManager::Instance().m_spriteShader.DrawTex(tex.m_spIconTex, tex.m_2DPos.x, tex.m_2DPos.y, w, h);
@@ -217,7 +226,7 @@ void ConsumableInventoryUI::DrawSprite()
 		// 白く光らせる（同じアイコンを加算で重ねる）
 		if (isUseEffect)
 		{
-			Math::Color flash = { 1,1,1,t * 0.8f };
+			Math::Color flash = { 1,1,1,t * kFlashAlphaRate };
 			KdShaderManager::Instance().ChangeBlendState(KdBlendState::Add);
 			KdShaderManager::Instance().m_spriteShader.DrawTex(tex.m_spIconTex, tex.m_2DPos.x, tex.m_2DPos.y, w, h, nullptr, &flash);
 			KdShaderManager::Instance().ChangeBlendState(KdBlendState::Alpha);
@@ -294,7 +303,7 @@ void ConsumableInventoryUI::DrawSprite()
 
 		listSizPos += {-10, 45};
 		listMaxPos += {10, 41};
-		float numSize = 1.5;
+		float numSize = kItemNumSize;
 		NumDraw::GetInstance().Draw(listSiz, RAligned, listSizPos, kWhiteColor, numSize);
 
 		//「/」

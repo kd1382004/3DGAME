@@ -13,6 +13,44 @@
 #include <ctime>										//時刻
 #include <cstdlib>										//乱数・数値変換など
 #include <string>										//文字列
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//ランキングに出す数
+	constexpr int kRankingNum = 3;
+
+	//数字1文字の高さ
+	constexpr float kGlyphHeight = 14.0f;
+	//カードの1行目の位置(上からの距離)
+	constexpr float kCardLine1Y = 32.0f;
+	//カードの区切り線の位置(上からの距離)
+	constexpr float kCardDividerY = 53.0f;
+	//カードの2行目の位置(上からの距離)
+	constexpr float kCardLine2Y = 80.0f;
+	//詳細のタイトルの位置(上からの距離)
+	constexpr float kDetailTitleY = 48.0f;
+	//詳細の1本目の区切り線の位置(上からの距離)
+	constexpr float kDetailDivider1Y = 72.0f;
+	//詳細の1行目の位置(上からの距離)
+	constexpr float kDetailRow1Y = 108.0f;
+	//詳細の日付の位置(上からの距離)
+	constexpr float kDetailDateY = 144.0f;
+	//詳細の2本目の区切り線の位置(上からの距離)
+	constexpr float kDetailDivider2Y = 168.0f;
+	//詳細の2つ目のまとまりの位置(上からの距離)
+	constexpr float kDetailRow2Y = 204.0f;
+	//詳細の3本目の区切り線の位置(上からの距離)
+	constexpr float kDetailDivider3Y = 336.0f;
+	//持ち物の見出しの位置(上からの距離)
+	constexpr float kCarryLabelY = 372.0f;
+	//持ち物の1行目の位置(上からの距離)
+	constexpr float kCarryRowY = 410.0f;
+	//アイコンと名前のすき間
+	constexpr float kIconGap = 8.0f;
+	//縦の区切り線を上にずらす量
+	constexpr float kDividerOffsetY = 2.0f;
+}
 
 //=============================================
 // 基本の処理
@@ -238,7 +276,7 @@ float RecordsDisplay::GetNumW(long _num, int _digit, bool _separator) const
 	if (_separator) { glyphs += (len - 1) / 3; }
 
 	// 元画像は1文字9px
-	return 9.0f * m_numSize * glyphs;
+	return kGlyphWidth * m_numSize * glyphs;
 }
 
 //画像を描く
@@ -300,8 +338,8 @@ float RecordsDisplay::DrawNumL(long _num, float _x, float _y, const Math::Color&
 float RecordsDisplay::DrawNumSymbol(RecordsTex _tex, float _x, float _y)
 {
 	// 数字1文字と同じ大きさ(9×14pxを拡大)
-	const float w = 9.0f * m_numSize;
-	const float h = 14.0f * m_numSize;
+	const float w = kGlyphWidth * m_numSize;
+	const float h = kGlyphHeight * m_numSize;
 
 	// ドット絵がにじまないよう、ポイントフィルタで描く(NumDrawと同じ)
 	KdShaderManager::Instance().m_spriteShader.Begin(false);
@@ -340,7 +378,7 @@ void RecordsDisplay::DrawTimeR(float _timeSc, float _right, float _y)
 	const int sc = timeSc % 60;		// 秒
 	const int mine = timeSc / 60;	// 分(1時間を超えても分で数える)
 
-	const float numW = 9.0f * m_numSize;
+	const float numW = kGlyphWidth * m_numSize;
 
 	// 右から 秒(2桁) → 「:」 → 分(2桁以上)
 	NumDraw::GetInstance().Draw(sc, RAligned, { _right, _y }, m_numColor, m_numSize, false, 2);
@@ -398,7 +436,7 @@ void RecordsDisplay::DrawCard(int _index)
 	DrawTex(GetTex(RecordsTex::CardPanel), pos);
 
 	//---- 1行目 … 結果(左)と時間(右) ----
-	const float line1Y = top - 32.0f;
+	const float line1Y = top - kCardLine1Y;
 	float x = left + m_cardPad;
 
 	if (_index == 0)
@@ -423,14 +461,14 @@ void RecordsDisplay::DrawCard(int _index)
 	DrawTimeR(info.m_playTimeSc, right - m_cardPad, line1Y);
 
 	//---- 横の点線 ----
-	DrawTex(GetTex(RecordsTex::CardDivider), { left + m_cardPad, top - 53.0f }, m_pivotLeft);
+	DrawTex(GetTex(RecordsTex::CardDivider), { left + m_cardPad, top - kCardDividerY }, m_pivotLeft);
 
 	//---- 2行目 … 武器 | 撃破 | 宝箱 ----
-	const float line2Y = top - 80.0f;
+	const float line2Y = top - kCardLine2Y;
 
 	//縦の点線(武器と撃破の間・撃破と宝箱の間)
-	DrawTex(GetTex(RecordsTex::CardDividerV), { left + m_cardPad + m_colDivider1X, line2Y + 2.0f });
-	DrawTex(GetTex(RecordsTex::CardDividerV), { left + m_cardPad + m_colDivider2X, line2Y + 2.0f });
+	DrawTex(GetTex(RecordsTex::CardDividerV), { left + m_cardPad + m_colDivider1X, line2Y + kDividerOffsetY });
+	DrawTex(GetTex(RecordsTex::CardDividerV), { left + m_cardPad + m_colDivider2X, line2Y + kDividerOffsetY });
 
 	//武器アイコン
 	const int weapon = pResult->m_carryIn.m_weapon;
@@ -469,7 +507,7 @@ void RecordsDisplay::DrawEmptyCard(int _index, const Math::Vector2& _pos, float 
 	DrawTex(GetTex(RecordsTex::CardPanel), _pos);
 
 	//ランキングの枠なら順位(「1位」など)だけ出す
-	const float line1Y = _top - 32.0f;
+	const float line1Y = _top - kCardLine1Y;
 	if (_index >= 1)
 	{
 		const float x = DrawNumL(_index, _left + m_cardPad, line1Y, m_numColor) + m_numGap;
@@ -477,12 +515,12 @@ void RecordsDisplay::DrawEmptyCard(int _index, const Math::Vector2& _pos, float 
 	}
 
 	//横の点線
-	DrawTex(GetTex(RecordsTex::CardDivider), { _left + m_cardPad, _top - 53.0f }, m_pivotLeft);
+	DrawTex(GetTex(RecordsTex::CardDivider), { _left + m_cardPad, _top - kCardDividerY }, m_pivotLeft);
 
 	//縦の点線(武器と撃破の間・撃破と宝箱の間)
-	const float line2Y = _top - 80.0f;
-	DrawTex(GetTex(RecordsTex::CardDividerV), { _left + m_cardPad + m_colDivider1X, line2Y + 2.0f });
-	DrawTex(GetTex(RecordsTex::CardDividerV), { _left + m_cardPad + m_colDivider2X, line2Y + 2.0f });
+	const float line2Y = _top - kCardLine2Y;
+	DrawTex(GetTex(RecordsTex::CardDividerV), { _left + m_cardPad + m_colDivider1X, line2Y + kDividerOffsetY });
+	DrawTex(GetTex(RecordsTex::CardDividerV), { _left + m_cardPad + m_colDivider2X, line2Y + kDividerOffsetY });
 }
 
 //記録の詳細を描く(選んでいる記録)
@@ -500,8 +538,8 @@ void RecordsDisplay::DrawDetail()
 	const float numRight = right - m_detailPad;
 
 	//見出し
-	DrawTexL(GetTex(RecordsTex::DetailTitle), textLeft, top - 48.0f);
-	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - 72.0f }, m_pivotLeft);
+	DrawTexL(GetTex(RecordsTex::DetailTitle), textLeft, top - kDetailTitleY);
+	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - kDetailDivider1Y }, m_pivotLeft);
 
 	//選んでいる記録が無ければ見出しだけ
 	const GameResult* pResult = GetCardResult(m_selectIndex);
@@ -510,7 +548,7 @@ void RecordsDisplay::DrawDetail()
 	const DisplayFloorInfo& info = pResult->m_displayFloorInfo;
 
 	//---- 結果と順位 ----
-	float y = top - 108.0f;
+	float y = top - kDetailRow1Y;
 	float x = DrawNumL(info.m_displayFloor, textLeft, y, m_numColor) + m_numGap;
 	x = DrawTexL(GetTex(RecordsTex::Floor), x, y);
 	DrawTexL(GetTex(pResult->m_playerDead ? RecordsTex::ResultLost : RecordsTex::ResultEscape), x, y);
@@ -523,13 +561,13 @@ void RecordsDisplay::DrawDetail()
 	}
 
 	//日時
-	DrawDateL(pResult->m_playDate, textLeft, top - 144.0f);
+	DrawDateL(pResult->m_playDate, textLeft, top - kDetailDateY);
 
-	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - 168.0f }, m_pivotLeft);
+	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - kDetailDivider2Y }, m_pivotLeft);
 
 	//---- 撃破・宝箱・時間・獲得(文字は左詰め・数字は右詰め) ----
 	const float rowSpace = 36.0f;
-	y = top - 204.0f;
+	y = top - kDetailRow2Y;
 
 	DrawTexL(GetTex(RecordsTex::KillLabel), textLeft, y);
 	DrawNumUnitR(info.m_enemyKillCount, GetTex(RecordsTex::Body), numRight, y);
@@ -546,13 +584,13 @@ void RecordsDisplay::DrawDetail()
 	DrawTexL(GetTex(RecordsTex::GainLabel), textLeft, y);
 	DrawNumUnitR(pResult->m_getMoney, GetTex(RecordsTex::Gold), numRight, y, true);
 
-	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - 336.0f }, m_pivotLeft);
+	DrawTex(GetTex(RecordsTex::DetailDivider), { textLeft, top - kDetailDivider3Y }, m_pivotLeft);
 
 	//---- 持ち込み(EXPLOREの装備・所持金と同じ項目) ----
-	DrawTexL(GetTex(RecordsTex::CarryLabel), textLeft, top - 372.0f);
+	DrawTexL(GetTex(RecordsTex::CarryLabel), textLeft, top - kCarryLabelY);
 
 	const CarryInInfo& carryIn = pResult->m_carryIn;
-	y = top - 410.0f;
+	y = top - kCarryRowY;
 
 	//武器(右端に名前、そのすぐ左にアイコン)
 	DrawTexL(GetTex(RecordsTex::Weapon), textLeft, y);
@@ -561,7 +599,7 @@ void RecordsDisplay::DrawDetail()
 	{
 		const auto& spName = m_spWeaponNameTex[weapon];
 		DrawTex(spName, { numRight, y }, m_pivotRight);
-		const float iconRight = numRight - GetTexW(spName) - 8.0f;
+		const float iconRight = numRight - GetTexW(spName) - kIconGap;
 		DrawTexSize(m_spWeaponIconTex[weapon], { iconRight, y }, m_detailIconSize, m_detailIconSize, m_pivotRight);
 	}
 	y -= rowSpace;

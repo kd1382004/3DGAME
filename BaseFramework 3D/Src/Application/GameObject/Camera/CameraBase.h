@@ -207,23 +207,6 @@ protected:
 	// 始点から終点へ向かってからの時間（秒）
 	float m_shakeNoiseTimer = 0.0f;
 
-	// 全部の揺れにかける全体倍率
-	const float kShakeGain = 2.0f;
-
-	// 位置の揺れの倍率
-	const float kShakePosScale = 1.0f;
-
-	// 強さ 1.0 のときの最大角度（度）。ヨー：左右、ピッチ：上下、ロール：傾き
-	const float kShakeYawDeg = 2.0f;
-	const float kShakePitchDeg = 1.5f;
-	const float kShakeRollDeg = 1.0f;
-
-	// 減衰の指
-	const float kShakeDecayExp = 1.5f;
-
-	// 1秒間に揺れの向きを引き直す回数（Hz）
-	const float kShakeFrequency = 20.0f;
-
 	//---------- ロックオン ----------
 
 	//ロックオンの相手
@@ -236,9 +219,6 @@ protected:
 	float m_fovPunchTimer = 0.0f;
 	float m_fovPunchTime = 0.0f;
 	float m_fovPunchAmount = 0.0f;
-
-	const float kFovPunchAttackRate = 0.2f;
-	const float kFovPunchMaxAmount = 12.0f;
 
 	//---- その他の処理 ----
 

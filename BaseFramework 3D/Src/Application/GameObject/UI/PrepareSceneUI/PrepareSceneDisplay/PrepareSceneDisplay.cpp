@@ -10,6 +10,56 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"				//キー入力
 #include"../../../../Info/NumDraw/NumDraw.h"				//数字の画像描画
 
+namespace
+{
+	//タイトルの位置X(左へずらす量)
+	constexpr float kTitlePosX = 100.0f;
+	//タイトルの位置Y
+	constexpr float kTitlePosY = 299.0f;
+	//項目名を右にずらす量
+	constexpr float kTextIndent = 26.0f;
+	//値を右にずらす量
+	constexpr float kValueIndent = 170.0f;
+	//見出しを右にずらす量
+	constexpr float kHeadingIndent = 20.0f;
+	//見出しの位置(パネルの上からの距離)
+	constexpr float kHeadingY = 48.0f;
+	//装備の1行目の位置(パネルの上からの距離)
+	constexpr float kEquipRow1Y = 100.0f;
+	//武器名を右にずらす量
+	constexpr float kWeaponNameIndent = 34.0f;
+	//装備の2行目の位置(パネルの上からの距離)
+	constexpr float kEquipRow2Y = 146.0f;
+	//個数を右にずらす量
+	constexpr float kCountIndent = 258.0f;
+	//武器のアイコンと文字のすき間
+	constexpr float kWeaponIconGap = 8.0f;
+	//お金の見出しの位置(パネルの上からの距離)
+	constexpr float kMoneyHeadingY = 46.0f;
+	//お金の単位を右にずらす量
+	constexpr float kGoldIndent = 266.0f;
+	//お金の行の位置(パネルの上からの距離)
+	constexpr float kMoneyRowY = 80.0f;
+	//記録の1行目の位置(パネルの上からの距離)
+	constexpr float kRecordRow1Y = 92.0f;
+	//階の文字を右にずらす量
+	constexpr float kFloorIndent = 22.0f;
+	//記録の2行目の位置(パネルの上からの距離)
+	constexpr float kRecordRow2Y = 136.0f;
+	//装備のパネルの高さ
+	constexpr float kEquipPanelH = 180.0f;
+	//お金のパネルの高さ
+	constexpr float kMoneyPanelH = 110.0f;
+	//記録のパネルの高さ
+	constexpr float kRecordPanelH = 170.0f;
+	//階の数字と文字のすき間
+	constexpr float kFloorNumGap = 64.0f;
+	//個数の数字と文字のすき間
+	constexpr float kCountNumGap = 72.0f;
+	//お金の数字と文字のすき間
+	constexpr float kMoneyNumGap = 230.0f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -45,7 +95,7 @@ void PrepareSceneDisplay::Init()
 	}
 
 	//画面タイトル
-	SetTextPos(InfoText::Title, -100.0f, 299.0f);
+	SetTextPos(InfoText::Title, -kTitlePosX, kTitlePosY);
 
 	//パネルの左端X(3枚共通)
 	const float panelLeft = 285.0f;
@@ -60,38 +110,38 @@ void PrepareSceneDisplay::Init()
 	const float recordTop = -90.0f;
 
 	//項目の左端(点線の内側に入れるための余白込み)
-	const float textLeft = panelLeft + 26.0f;
+	const float textLeft = panelLeft + kTextIndent;
 
 	//値(剣・脱出など)の左端
-	const float valueLeft = panelLeft + 170.0f;
+	const float valueLeft = panelLeft + kValueIndent;
 
 	//今の装備パネル(剣とダガーは同じ場所)
-	SetTextPos(InfoText::NowEquip, panelLeft + 20.0f, equipTop - 48.0f);
-	SetTextPos(InfoText::Weapon, textLeft, equipTop - 100.0f);
-	SetTextPos(InfoText::Sword, valueLeft + 34.0f, equipTop - 100.0f);
-	SetTextPos(InfoText::Dagger, valueLeft + 34.0f, equipTop - 100.0f);
-	SetTextPos(InfoText::Consumable, textLeft, equipTop - 146.0f);
-	SetTextPos(InfoText::Count, panelLeft + 258.0f, equipTop - 146.0f);
+	SetTextPos(InfoText::NowEquip, panelLeft + kHeadingIndent, equipTop - kHeadingY);
+	SetTextPos(InfoText::Weapon, textLeft, equipTop - kEquipRow1Y);
+	SetTextPos(InfoText::Sword, valueLeft + kWeaponNameIndent, equipTop - kEquipRow1Y);
+	SetTextPos(InfoText::Dagger, valueLeft + kWeaponNameIndent, equipTop - kEquipRow1Y);
+	SetTextPos(InfoText::Consumable, textLeft, equipTop - kEquipRow2Y);
+	SetTextPos(InfoText::Count, panelLeft + kCountIndent, equipTop - kEquipRow2Y);
 
 	m_weaponIconPos = m_textPos[static_cast<int>(InfoText::Sword)];
-	m_weaponIconPos.x -= m_weaponIconSize + 8.0f;
+	m_weaponIconPos.x -= m_weaponIconSize + kWeaponIconGap;
 
 	//所持金パネル(Gは金額の数字の右)
-	SetTextPos(InfoText::Money, panelLeft + 20.0f, moneyTop - 46.0f);
-	SetTextPos(InfoText::Gold, panelLeft + 266.0f, moneyTop - 80.0f);
+	SetTextPos(InfoText::Money, panelLeft + kHeadingIndent, moneyTop - kMoneyHeadingY);
+	SetTextPos(InfoText::Gold, panelLeft + kGoldIndent, moneyTop - kMoneyRowY);
 
 	//前回の記録パネル(階は到達階の数字の右、脱出とロストは同じ場所)
-	SetTextPos(InfoText::LastRecord, panelLeft + 20.0f, recordTop - 48.0f);
-	SetTextPos(InfoText::Reached, textLeft, recordTop - 92.0f);
-	SetTextPos(InfoText::Floor, valueLeft + 22.0f, recordTop - 92.0f);
-	SetTextPos(InfoText::ResultLabel, textLeft, recordTop - 136.0f);
-	SetTextPos(InfoText::Escape, valueLeft, recordTop - 136.0f);
-	SetTextPos(InfoText::Lost, valueLeft, recordTop - 136.0f);
+	SetTextPos(InfoText::LastRecord, panelLeft + kHeadingIndent, recordTop - kHeadingY);
+	SetTextPos(InfoText::Reached, textLeft, recordTop - kRecordRow1Y);
+	SetTextPos(InfoText::Floor, valueLeft + kFloorIndent, recordTop - kRecordRow1Y);
+	SetTextPos(InfoText::ResultLabel, textLeft, recordTop - kRecordRow2Y);
+	SetTextPos(InfoText::Escape, valueLeft, recordTop - kRecordRow2Y);
+	SetTextPos(InfoText::Lost, valueLeft, recordTop - kRecordRow2Y);
 
 	//パネルの位置(左端・上下中央)= 上端 - 高さの半分
-	m_panelPos[static_cast<int>(InfoPanel::NowEquip)] = { panelLeft, equipTop - 180.0f / 2.0f };
-	m_panelPos[static_cast<int>(InfoPanel::Money)] = { panelLeft, moneyTop - 110.0f / 2.0f };
-	m_panelPos[static_cast<int>(InfoPanel::LastRecord)] = { panelLeft, recordTop - 170.0f / 2.0f };
+	m_panelPos[static_cast<int>(InfoPanel::NowEquip)] = { panelLeft, equipTop - kEquipPanelH / 2.0f };
+	m_panelPos[static_cast<int>(InfoPanel::Money)] = { panelLeft, moneyTop - kMoneyPanelH / 2.0f };
+	m_panelPos[static_cast<int>(InfoPanel::LastRecord)] = { panelLeft, recordTop - kRecordPanelH / 2.0f };
 }
 
 //更新
@@ -235,15 +285,15 @@ void PrepareSceneDisplay::Draw()
 		bool isLost = m_gameRecord.m_latest.m_playerDead;
 
 		//「到達階」の右 〜 「階」の左
-		DrawInfoNum(floor, InfoText::Floor, false, 64.0f);
+		DrawInfoNum(floor, InfoText::Floor, false, kFloorNumGap);
 		DrawInfoText(isLost ? InfoText::Lost : InfoText::Escape);
 	}
 
 	//消費アイテムの数(「消費アイテム」の右 〜 「個」の左)
-	DrawInfoNum(m_consumableNum, InfoText::Count, false, 72.0f);
+	DrawInfoNum(m_consumableNum, InfoText::Count, false, kCountNumGap);
 
 	//所持金は3桁区切り(1,250)。パネルの左端 〜 「G」の左
-	DrawInfoNum(m_money, InfoText::Gold, true, 230.0f);
+	DrawInfoNum(m_money, InfoText::Gold, true, kMoneyNumGap);
 }
 
 //=============================================

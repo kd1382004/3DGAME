@@ -13,6 +13,8 @@
 //---- 便利機能 ----
 #include"../../../../../Info/NumDraw/NumDraw.h"			//数字の画像描画
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -74,7 +76,7 @@ void ResultDisplay_PlayerStatus::Init()
 	if (!m_spStatusCamera)
 	{
 		m_spStatusCamera = std::make_shared<KdCamera>();
-		m_spStatusCamera->SetProjectionMatrix(45.0f, 2000.0f, 0.01f, 1280.0f / 720.0f);
+		m_spStatusCamera->SetProjectionMatrix(kStatusCamFov, kStatusCamFar, kStatusCamNear, kScreenWidth / kScreenHeight);
 	}
 
 
@@ -130,9 +132,9 @@ void ResultDisplay_PlayerStatus::Update()
 
 
 	m_statusCamAngleY += m_statusCamRotateSpeed * DeltaTime::Instance().GetRealDeltaTime();
-	if (m_statusCamAngleY >= 360.0f)
+	if (m_statusCamAngleY >= kDegreePerTurn)
 	{
-		m_statusCamAngleY -= 360.0f;
+		m_statusCamAngleY -= kDegreePerTurn;
 	}
 }
 
@@ -193,7 +195,7 @@ void ResultDisplay_PlayerStatus::DrawSprite()
 
 	if (!m_spRtTargetPack) { return; }
 
-	float scale = 0.25;
+	float scale = kModelScale;
 	Math::Vector2 size = { 1280 * scale ,720 * scale };
 
 	Math::Vector2 pos = { -250,0 };
@@ -210,11 +212,11 @@ void ResultDisplay_PlayerStatus::DrawSprite()
 		Math::Vector2 pivot = { 0,0.5 };
 		if (i % 2 == 0)
 		{
-			color = { 1,1,1,0.3f };
+			color = { 1,1,1,kNoDataAlpha };
 		}
 		else
 		{
-			color = { 0.5,0.5,0.5,0.3f };
+			color = { kNoDataGray,kNoDataGray,kNoDataGray,kNoDataAlpha };
 		}
 
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spPlayerStatusInfoBackTex, backPos.x, backPos.y, backSize.x, backSize.y, nullptr, &color, pivot);

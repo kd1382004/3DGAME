@@ -13,6 +13,8 @@
 //---- 武器 ----
 #include"ComboStep/ComboStepSaveLoad.h"			//コンボの保存・読み込み
 #include"ComboStep/ComboStepValidator.h"		//コンボデータのチェック
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -115,7 +117,7 @@ Math::Matrix WeaponBase::MakeTrailPoint(const Math::Vector3& _tip, const Math::V
 float WeaponBase::GetAttack()
 {
 	//武器倍率 × 強化倍率(1段階ごとに +20%)
-	return m_baseWeaponStatus.m_attackPower * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * 0.2f);
+	return m_baseWeaponStatus.m_attackPower * (1.0f + m_weaponsStrengtheningInfo[WeaponsStrengthening_Attack].m_lv * kAttackUpPerLV);
 }
 
 //=============================================

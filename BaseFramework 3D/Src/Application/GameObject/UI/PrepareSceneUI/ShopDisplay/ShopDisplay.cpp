@@ -11,6 +11,48 @@
 #include"../../../../Info/SE/SEPlayer.h"					//効果音
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//商品一覧のスクロールの左の位置
+	constexpr float kListTrackLeft = 60.0f;
+	//商品一覧のスクロールのY座標
+	constexpr float kListTrackY = 40.0f;
+	//商品一覧のスクロールの幅
+	constexpr float kListTrackW = 640.0f;
+	//持ち物のスクロールの左の位置
+	constexpr float kHaveTrackLeft = 40.0f;
+	//持ち物のスクロールのY座標(下へずらす量)
+	constexpr float kHaveTrackY = 324.0f;
+	//持ち物のスクロールの幅
+	constexpr float kHaveTrackW = 520.0f;
+	//値段の数字とお金の画像のすき間の合計
+	constexpr float kPriceGap = 24.0f;
+	//お金の画像を数字の右にずらす量
+	constexpr float kGoldIconGap = 12.0f;
+	//商品のアイコンの大きさ
+	constexpr float kSlotIconScale = 1.5f;
+	//説明のアイコンの大きさ
+	constexpr float kDetailIconScale = 3.0f;
+	//個数の画像を数字の右にずらす量
+	constexpr float kCountIconGap = 28.0f;
+	//持ち物のアイコンの大きさ
+	constexpr float kHaveIconSize = 40.0f;
+	//×の画像を右にずらす量
+	constexpr float kTimesIconOffsetX = 44.0f;
+	//持ち物の個数を右にずらす量
+	constexpr float kHaveNumOffsetX = 60.0f;
+	//売り買いの音の大きさ
+	constexpr float kShopSEVol = 0.8f;
+	//数字の大きさ
+	constexpr float kShopNumSize = 2.0f;
+	//お金の画像を上にずらす量
+	constexpr float kGoldIconOffsetY = 2.0f;
+	//お金の画像の大きさ
+	constexpr float kGoldIconScale = 0.5f;
+	//武器の説明のアイコンの大きさ
+	constexpr float kWeaponDetailIconScale = 2.0f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -33,15 +75,15 @@ void ShopDisplay::Init()
 	}
 
 	//商品一覧のスクロールの場所(レールの左端のx・真ん中のy・長さ)
-	m_listScroll.m_trackLeft = -60.0f;
-	m_listScroll.m_trackY = 40.0f;
-	m_listScroll.m_trackW = 640.0f;
+	m_listScroll.m_trackLeft = -kListTrackLeft;
+	m_listScroll.m_trackY = kListTrackY;
+	m_listScroll.m_trackW = kListTrackW;
 	m_listScroll.m_visibleNum = m_listVisibleNum;
 
 	//持ち物のスクロールの場所
-	m_haveScroll.m_trackLeft = 40.0f;
-	m_haveScroll.m_trackY = -324.0f;
-	m_haveScroll.m_trackW = 520.0f;
+	m_haveScroll.m_trackLeft = kHaveTrackLeft;
+	m_haveScroll.m_trackY = -kHaveTrackY;
+	m_haveScroll.m_trackW = kHaveTrackW;
 	m_haveScroll.m_visibleNum = m_haveVisibleNum;
 }
 
@@ -250,7 +292,7 @@ void ShopDisplay::DrawPrice(ShopTex _label, long _price, float _centerX)
 	DrawTex(m_spTex[static_cast<int>(_label)], { _centerX, m_priceLabelY });
 
 	//数字(右揃え。桁が変わっても「G」の位置は動かない)
-	DrawNum(_price, RAligned, { _centerX + m_priceNumOffsetX, m_priceNumY }, 2.0f, true, m_priceNumMaxW);
+	DrawNum(_price, RAligned, { _centerX + m_priceNumOffsetX, m_priceNumY }, kShopNumSize, true, m_priceNumMaxW);
 
 	//「G」
 	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { _centerX + m_priceGoldOffsetX, m_priceNumY - 1.0f });
@@ -262,7 +304,7 @@ void ShopDisplay::DrawStock(int _stock)
 {
 	// 「在庫」と、その右に数(右端を買う・売るボタンの右端にそろえる)
 	DrawTex(m_spTex[static_cast<int>(ShopTex::StockLabel)], { m_stockLabelX, GetInfoRowY(0) });
-	DrawNum(std::max(0, _stock), RAligned, { m_stockNumRightX, GetInfoRowY(0) }, 2.0f, false, m_stockNumMaxW);
+	DrawNum(std::max(0, _stock), RAligned, { m_stockNumRightX, GetInfoRowY(0) }, kShopNumSize, false, m_stockNumMaxW);
 }
 
 //ボタンを描く(押せるか・カーソルが乗っているかで画像を変える)
@@ -294,10 +336,10 @@ void ShopDisplay::DrawButton(ShopButton _button, const Math::Vector2& _pos, bool
 // _slotX ... 枠の真ん中のx
 void ShopDisplay::DrawListPrice(int _price, float _slotX)
 {
-	const float numW = GetNumWidth(_price, 2.0f, false, m_listPriceMaxW);
-	const float left = _slotX - (numW + 24.0f) / 2.0f;
-	DrawNum(_price, LAligned, { left, m_slotPriceY }, 2.0f, false, m_listPriceMaxW);
-	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { left + numW + 12.0f, m_slotPriceY + 2.0f }, 0.5f);
+	const float numW = GetNumWidth(_price, kShopNumSize, false, m_listPriceMaxW);
+	const float left = _slotX - (numW + kPriceGap) / 2.0f;
+	DrawNum(_price, LAligned, { left, m_slotPriceY }, kShopNumSize, false, m_listPriceMaxW);
+	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { left + numW + kGoldIconGap, m_slotPriceY + kGoldIconOffsetY }, kGoldIconScale);
 }
 
 //右の欄の項目(「所持」など)を描く
@@ -314,7 +356,7 @@ void ShopDisplay::DrawHeader()
 	//所持金(数字は右揃え、「G」はいつも同じ位置)
 	DrawTex(m_spTex[static_cast<int>(ShopTex::MoneyPanel)], m_moneyPanelPos);
 	DrawTex(m_spTex[static_cast<int>(ShopTex::MoneyLabel)], m_moneyLabelPos);
-	DrawNum(m_money, RAligned, { m_moneyNumRightX, m_moneyNumPos.y }, 2.0f, true, m_moneyNumMaxW);
+	DrawNum(m_money, RAligned, { m_moneyNumRightX, m_moneyNumPos.y }, kShopNumSize, true, m_moneyNumMaxW);
 	DrawTex(m_spTex[static_cast<int>(ShopTex::Gold)], { m_moneyGoldX, m_moneyNumPos.y - 1.0f });
 
 
@@ -343,7 +385,7 @@ void ShopDisplay::DrawList()
 		if (IsStackTab())
 		{
 			// 消耗品・素材のアイコンは40px → 1.5倍(60px)
-			DrawTex(GetStackTex(index, ItemTex::Icon), slotPos, 1.5f);
+			DrawTex(GetStackTex(index, ItemTex::Icon), slotPos, kSlotIconScale);
 
 			if (GetStackItem(index).m_stock <= 0)
 			{
@@ -395,7 +437,7 @@ void ShopDisplay::DrawDetail()
 		const int have = GetStackHave(id);
 
 		// アイコン(40px → 3倍)・名前・説明(名前と説明は長さが違うので左上基準)
-		DrawTex(GetStackTex(id, ItemTex::Icon), m_detailIconPos, 3.0f);
+		DrawTex(GetStackTex(id, ItemTex::Icon), m_detailIconPos, kDetailIconScale);
 		DrawTex(GetStackTex(id, ItemTex::Name), m_detailNamePos, 1.0f, m_pivotLeftTop);
 		DrawTex(GetStackTex(id, ItemTex::Explanation), m_detailExplPos, 1.0f, m_pivotLeftTop);
 
@@ -403,9 +445,9 @@ void ShopDisplay::DrawDetail()
 
 		// 所持 〇 個
 		DrawInfoLabel(ShopTex::HaveLabel, 0);
-		DrawNum(have, LAligned, { m_infoValueX, GetInfoRowY(0) }, 2.0f, false, m_infoHaveNumMaxW);
-		const float haveW = GetNumWidth(have, 2.0f, false, m_infoHaveNumMaxW);
-		DrawTex(m_spTex[static_cast<int>(ShopTex::Count)], { m_infoValueX + haveW + 28.0f, GetInfoRowY(0) + 1.0f });
+		DrawNum(have, LAligned, { m_infoValueX, GetInfoRowY(0) }, kShopNumSize, false, m_infoHaveNumMaxW);
+		const float haveW = GetNumWidth(have, kShopNumSize, false, m_infoHaveNumMaxW);
+		DrawTex(m_spTex[static_cast<int>(ShopTex::Count)], { m_infoValueX + haveW + kCountIconGap, GetInfoRowY(0) + 1.0f });
 
 		// 在庫 〇(同じ行の右側)
 		DrawStock(item.m_stock);
@@ -413,7 +455,7 @@ void ShopDisplay::DrawDetail()
 		// 数量 － 〇 ＋(数字は-と+の真ん中)
 		DrawInfoLabel(ShopTex::CountLabel, 1);
 		DrawButton(ShopButton::Minus, { m_countMinusX, GetInfoRowY(1) }, m_count > 1);
-		DrawNum(m_count, CAligned, { m_countNumX, GetInfoRowY(1) }, 2.0f, false, m_countNumMaxW);
+		DrawNum(m_count, CAligned, { m_countNumX, GetInfoRowY(1) }, kShopNumSize, false, m_countNumMaxW);
 		DrawButton(ShopButton::Plus, { m_countPlusX, GetInfoRowY(1) }, true);
 
 		// 買値・売値 … 数量分の合計
@@ -439,7 +481,7 @@ void ShopDisplay::DrawDetail()
 		const bool owned = m_weaponOwned[id];
 
 		// アイコン(64px → 2倍)・名前・説明
-		DrawTex(m_spWeaponTex[id][static_cast<int>(ItemTex::Icon)], m_detailIconPos, 2.0f);
+		DrawTex(m_spWeaponTex[id][static_cast<int>(ItemTex::Icon)], m_detailIconPos, kWeaponDetailIconScale);
 		DrawTex(m_spWeaponTex[id][static_cast<int>(ItemTex::Name)], m_detailNamePos, 1.0f, m_pivotLeftTop);
 		DrawTex(m_spWeaponTex[id][static_cast<int>(ItemTex::Explanation)], m_detailExplPos, 1.0f, m_pivotLeftTop);
 
@@ -489,11 +531,11 @@ void ShopDisplay::DrawInventory()
 		if (spIcon)
 		{
 			// アイコンは40pxに揃える(武器は64px → 縮める)
-			const float scale = 40.0f / static_cast<float>(spIcon->GetWidth());
+			const float scale = kHaveIconSize / static_cast<float>(spIcon->GetWidth());
 			DrawTex(spIcon, { x, m_haveItemY }, scale);
 		}
-		DrawTex(m_spTex[static_cast<int>(ShopTex::Times)], { x + 44.0f, m_haveItemY });
-		DrawNum(list[index].m_num, LAligned, { x + 60.0f, m_haveItemY }, 2.0f, false, m_haveNumMaxW);
+		DrawTex(m_spTex[static_cast<int>(ShopTex::Times)], { x + kTimesIconOffsetX, m_haveItemY });
+		DrawNum(list[index].m_num, LAligned, { x + kHaveNumOffsetX, m_haveItemY }, kShopNumSize, false, m_haveNumMaxW);
 	}
 
 	ScrollDraw(m_haveScroll, ShopTex::InventoryTrack);
@@ -1094,7 +1136,7 @@ void ShopDisplay::BuySellUpdate()
 	if (success)
 	{
 		//買った・売った音
-		SEPlayer::Play2D(sold ? "Asset/Sound/SE/Shop/Sell.wav" : "Asset/Sound/SE/Shop/Buy.wav", 0.8f);
+		SEPlayer::Play2D(sold ? "Asset/Sound/SE/Shop/Sell.wav" : "Asset/Sound/SE/Shop/Buy.wav", kShopSEVol);
 
 		if (auto spScene = m_wpPrepareScene.lock())
 		{
@@ -1107,7 +1149,7 @@ void ShopDisplay::BuySellUpdate()
 	else if (pushed)
 	{
 		//お金が足りない・在庫が無いなどで失敗した
-		SEPlayer::Play2D("Asset/Sound/SE/Shop/Error.wav", 0.8f);
+		SEPlayer::Play2D("Asset/Sound/SE/Shop/Error.wav", kShopSEVol);
 
 		//お金が足りなかったときだけ、商人が首を振る(在庫切れ・もう持っている武器では振らない)
 		if (noMoney && !sold)

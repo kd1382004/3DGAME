@@ -6,6 +6,8 @@
 
 //---- カメラ ----
 #include"../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -81,7 +83,7 @@ void MapBase::DrawLit()
 	}
 
 	// ディゾルブ
-	float         edgeRange = 0.04f;
+	float         edgeRange = kEdgeRange;
 	Math::Vector3 edgeColor = { SceneManager::Instance().GetFogColor() };
 	KdShaderManager::Instance().m_StandardShader.SetDissolve(m_fader.GetDissolve(), &edgeRange, &edgeColor);
 

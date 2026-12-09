@@ -18,6 +18,51 @@
 #include"../../../Info/DeltaTime/DeltaTime.h"							//デルタタイム
 #include"../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 
+namespace
+{
+	//左右に出す数
+	constexpr int kSideNum = 1;
+
+	//使うキー
+	constexpr int kUseKey = 'R';
+
+	//使ったときにはねる時間(秒)
+	constexpr float kPopTime = 0.25f;
+
+	//取ったときに大きくなる割合
+	constexpr float kPopScale = 0.15f;
+	//背景の高さの割合
+	constexpr float kBackHeightRate = 0.9f;
+	//横のアイテムほど薄くする量
+	constexpr float kSideAlphaFade = 0.2f;
+	//枠の大きさの割合
+	constexpr float kFrameSizeRate = 1.4f;
+	//持っていないときの枠の透明度
+	constexpr float kEmptyFrameAlpha = 0.6f;
+	//キーの画像の大きさの割合
+	constexpr float kKeySizeRate = 0.6f;
+	//キーの画像を上にずらす割合
+	constexpr float kKeyOffsetRate = 0.7f;
+	//数字の大きさの基準になる幅
+	constexpr float kNumBaseSize = 32.0f;
+	//数字を右にずらす割合
+	constexpr float kNumOffsetXRate = 0.65f;
+	//数字を上にずらす割合
+	constexpr float kNumOffsetYRate = 0.45f;
+	//名前の画像の大きさの基準になる幅
+	constexpr float kNameBaseSize = 64.0f;
+	//名前の画像を下にずらす割合
+	constexpr float kNameOffsetRate = 0.7f;
+	//横に流れる速さ
+	constexpr float kSlideSpeed = 15.0f;
+	//流れを止める距離
+	constexpr float kSlideStopDist = 0.001f;
+	//選んでいないときの明るさ
+	constexpr float kUnselectBright = 0.75f;
+	//横に流れる量の最大
+	constexpr float kSlideOffsetMax = 2.0f;
+}
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -62,7 +107,7 @@ void ItemBar::DrawSprite()
 	float pop = 1.0f;
 	if (m_popTimer > 0.0f)
 	{
-		pop = 1.0f + 0.15f * std::sin((m_popTimer / kPopTime) * DirectX::XM_PI);
+		pop = 1.0f + kPopScale * std::sin((m_popTimer / kPopTime) * DirectX::XM_PI);
 	}
 
 	// 帯
@@ -70,7 +115,7 @@ void ItemBar::DrawSprite()
 	{
 		// 大きさはアイコンの間隔と大きさから決める(数値を変えても帯が合うように)
 		const float backW = m_slotSpacing * (kSideNum * 2 + 1) + m_slotSize;
-		const float backH = m_selectSize * 0.9f;
+		const float backH = m_selectSize * kBackHeightRate;
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spBackTex, (int)m_2DPos.x, (int)m_2DPos.y,
 			(int)backW, (int)backH);
 	}
@@ -109,7 +154,7 @@ void ItemBar::DrawSprite()
 			if (k == 0) { size *= pop; }
 
 			// 不透明度:離れるほど薄く、左右に出す数を超えたら消す
-			float alpha = 1.0f - 0.2f * std::min(t, (float)kSideNum);
+			float alpha = 1.0f - kSideAlphaFade * std::min(t, (float)kSideNum);
 			if (t > kSideNum) { alpha *= std::clamp(kSideNum + 1.0f - t, 0.0f, 1.0f); }
 			if (alpha <= 0.0f) { continue; }
 
@@ -120,8 +165,8 @@ void ItemBar::DrawSprite()
 	// 中央の選択枠(動かさずに固定)
 	if (m_spSelectTex)
 	{
-		const float frameSize = m_selectSize * 1.4f * pop;
-		const Math::Color frameColor = { 1, 1, 1, (num > 0) ? 1.0f : 0.6f };
+		const float frameSize = m_selectSize * kFrameSizeRate * pop;
+		const Math::Color frameColor = { 1, 1, 1, (num > 0) ? 1.0f : kEmptyFrameAlpha };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spSelectTex, (int)m_2DPos.x, (int)m_2DPos.y,
 			(int)frameSize, (int)frameSize, nullptr, &frameColor);
 	}
@@ -131,10 +176,10 @@ void ItemBar::DrawSprite()
 	//使うキー(選択枠のすぐ下に出す)
 	{
 		// キーの大きさはアイコンに合わせる
-		const float keySize = m_selectSize * 0.6f;
+		const float keySize = m_selectSize * kKeySizeRate;
 
 		// 選択枠の下端に、キーの上端を合わせる(pivotを上にする)
-		const Math::Vector2 keyPos = { m_2DPos.x, m_2DPos.y - m_selectSize * 0.7f };
+		const Math::Vector2 keyPos = { m_2DPos.x, m_2DPos.y - m_selectSize * kKeyOffsetRate };
 		KeyInfo::Instance().Draw2Dkey(kUseKey, keyPos, { keySize, keySize }, 1.0f, { 0.5f, 1.0f });
 	}
 
@@ -145,9 +190,9 @@ void ItemBar::DrawSprite()
 	{
 		const int count = spPlayer->GetPlayerInventory()->GetConsumableInventoryNum(m_selectID);
 		// 数字の大きさはアイコンに合わせる(元の数字は1文字9×14。アイコン32なら1倍)
-		const float numSize = std::max(1.0f, std::round(m_selectSize / 32.0f));
+		const float numSize = std::max(1.0f, std::round(m_selectSize / kNumBaseSize));
 		NumDraw::GetInstance().Draw(count, RAligned,
-			{ m_2DPos.x + m_selectSize * 0.65f, m_2DPos.y - m_selectSize * 0.45f },
+			{ m_2DPos.x + m_selectSize * kNumOffsetXRate, m_2DPos.y - m_selectSize * kNumOffsetYRate },
 			kWhiteColor, numSize);
 	}
 
@@ -159,12 +204,12 @@ void ItemBar::DrawSprite()
 		if (spNameTex)
 		{
 			// 名前画像(200×53)はバーより大きいので、アイコンの大きさに合わせて縮める
-			const float nameScale = m_selectSize / 64.0f;
+			const float nameScale = m_selectSize / kNameBaseSize;
 			const float nameW = spNameTex->GetWidth() * nameScale;
 			const float nameH = spNameTex->GetHeight() * nameScale;
 
 			// 選択枠のすぐ上に置く
-			const float nameY = m_2DPos.y + m_selectSize * 0.7f + nameH * 0.5f;
+			const float nameY = m_2DPos.y + m_selectSize * kNameOffsetRate + nameH * 0.5f;
 			KdShaderManager::Instance().m_spriteShader.DrawTex(spNameTex, (int)m_2DPos.x, (int)nameY,
 				(int)nameW, (int)nameH);
 		}
@@ -232,13 +277,13 @@ void ItemBar::SelectUpdate()
 	{
 		// 上 → 左のアイテム。並びは右へ流れる
 		index--;
-		m_slideOffset = std::clamp(m_slideOffset - 1.0f, -2.0f, 2.0f);
+		m_slideOffset = std::clamp(m_slideOffset - 1.0f, -kSlideOffsetMax, kSlideOffsetMax);
 	}
 	else
 	{
 		// 下 → 右のアイテム。並びは左へ流れる
 		index++;
-		m_slideOffset = std::clamp(m_slideOffset + 1.0f, -2.0f, 2.0f);
+		m_slideOffset = std::clamp(m_slideOffset + 1.0f, -kSlideOffsetMax, kSlideOffsetMax);
 	}
 
 	// 端まで行ったら反対側に回る
@@ -282,8 +327,8 @@ void ItemBar::EffectUpdate()
 	const float dt = DeltaTime::Instance().GetRealDeltaTime();
 
 	// ずれを0に近づける
-	m_slideOffset -= m_slideOffset * std::min(1.0f, dt * 15.0f);
-	if (std::abs(m_slideOffset) < 0.001f) { m_slideOffset = 0.0f; }
+	m_slideOffset -= m_slideOffset * std::min(1.0f, dt * kSlideSpeed);
+	if (std::abs(m_slideOffset) < kSlideStopDist) { m_slideOffset = 0.0f; }
 
 	// はねる演出
 	if (m_popTimer > 0.0f)
@@ -334,7 +379,7 @@ void ItemBar::DrawSlot(int _ID, float _x, float _size, float _alpha, bool _selec
 	// 左右の小さい枠(中央は選択枠を別に描くので描かない)
 	if (!_select && m_spSlotTex)
 	{
-		const float frameSize = _size * 1.4f;
+		const float frameSize = _size * kFrameSizeRate;
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spSlotTex, (int)_x, (int)m_2DPos.y,
 			(int)frameSize, (int)frameSize, nullptr, &color);
 	}
@@ -346,7 +391,7 @@ void ItemBar::DrawSlot(int _ID, float _x, float _size, float _alpha, bool _selec
 	std::shared_ptr<KdTexture> spIcon = spTexInfo->GetConsumableIcon(_ID);
 	if (!spIcon) { return; }
 
-	const float bright = _select ? 1.0f : 0.75f;
+	const float bright = _select ? 1.0f : kUnselectBright;
 	const Math::Color iconColor = { bright, bright, bright, _alpha };
 	KdShaderManager::Instance().m_spriteShader.DrawTex(spIcon, (int)_x, (int)m_2DPos.y,
 		(int)_size, (int)_size, nullptr, &iconColor);

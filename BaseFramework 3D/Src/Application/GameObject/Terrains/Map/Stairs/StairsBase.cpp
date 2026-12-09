@@ -7,6 +7,16 @@
 //---- 便利機能 ----
 #include"../../../../Info/VOL/VOLInfo.h"				//音量設定
 
+namespace
+{
+	//階段の環境音が聞こえる距離
+	constexpr float kAmbientSEDistance = 15.0f;
+	//階段の環境音の大きさの割合
+	constexpr float kAmbientSEVolRate = 0.6f;
+	//レイを出す位置を上げる量
+	constexpr double kRayStartUp = 0.3;
+}
+
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -83,8 +93,8 @@ void StairsBase::Init()
 		m_spAmbient3DSE = KdAudioManager::Instance().Play3D("Asset/Sound/SE/Stairs/Ambient.wav", worldEffectPos, true);
 		if (m_spAmbient3DSE)
 		{
-			m_spAmbient3DSE->SetCurveDistanceScaler(15.0f);
-			m_spAmbient3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.6f);
+			m_spAmbient3DSE->SetCurveDistanceScaler(kAmbientSEDistance);
+			m_spAmbient3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kAmbientSEVolRate);
 		}
 	}
 
@@ -102,7 +112,7 @@ void StairsBase::Update()
 
 		KdCollider::RayInfo rayInfo;
 		rayInfo.m_pos = playerPos;
-		rayInfo.m_pos.y += 0.3;
+		rayInfo.m_pos.y += kRayStartUp;
 		rayInfo.m_dir = Math::Vector3::Down;
 		rayInfo.m_range = 5;
 		rayInfo.m_type = KdCollider::TypeGround;
@@ -129,7 +139,7 @@ void StairsBase::PostUpdate()
 	{
 		DirectX::SimpleMath::Vector3 sePos = DirectX::SimpleMath::Vector3::Transform(m_effectLocalPos, m_mWorld);
 		m_spAmbient3DSE->SetPos(sePos);
-		m_spAmbient3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.6f);
+		m_spAmbient3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kAmbientSEVolRate);
 	}
 
 	// エフェクトオブジェクトを取得

@@ -80,12 +80,7 @@ private:
 
 	//---- 定数 ----
 
-	//マップ名を出す高さ(画面の中心から上へ)
-	const float kMapNamePosY = 150.0f;
-
 	//表示する時間(秒)
 	const float kShowTime = 1.6f;
 
-	//文字が出る・消えるのにかける時間(秒)
-	const float kTextFade = 0.5f;
 };

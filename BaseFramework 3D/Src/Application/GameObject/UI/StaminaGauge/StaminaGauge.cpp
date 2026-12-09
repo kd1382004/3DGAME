@@ -1,5 +1,14 @@
 ﻿//---- 自分のヘッダー ----
 #include "StaminaGauge.h"		//スタミナゲージ
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//スタミナバーの色(緑)
+	constexpr float kStaminaBarG = 0.9f;
+	//スタミナバーの色(青)
+	constexpr float kStaminaBarB = 0.1f;
+}
 
 //=============================================
 // 基本の処理
@@ -46,7 +55,7 @@ void StaminaGauge::Update()
 //描画前の処理
 void StaminaGauge::PreDraw()
 {
-	m_staminaBarTexColor = Math::Color{ 1.0f,0.9f,0.1f,1.0f };
+	m_staminaBarTexColor = Math::Color{ 1.0f,kStaminaBarG,kStaminaBarB,1.0f };
 	m_staminaBarTexRect = { 0, 0, static_cast<long>(m_staminaBarTexLength.x * m_staminaBarTexPercent), static_cast<long>(m_staminaBarTexLength.y) };
 }
 
@@ -91,7 +100,7 @@ void StaminaGauge::DrawSprite()
 			Math::Color memoryColor = { 0,0,0,1 };
 			if ((rate >= m_staminaBarTexPercent))
 			{
-				memoryColor = { 0,0,0,0.4 };
+				memoryColor = { 0,0,0,kMemoryAlpha };
 			}
 
 			//x の位置に目盛りを描く(バーと同じく左端・上下中央を基準)

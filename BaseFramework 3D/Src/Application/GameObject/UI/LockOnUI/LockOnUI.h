@@ -54,6 +54,4 @@ private:
 	//照準を回す角度(度)
 	float m_rot = 0.0f;
 
-	//1秒に何度回すか
-	const float kRotSpeed = 90.0f;
 };

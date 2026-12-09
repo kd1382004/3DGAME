@@ -41,6 +41,14 @@
 #include"../../GameObject/Weapon/WeaponBase.h"								//武器の強化情報
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+namespace
+{
+	//注意の文字の色(緑)
+	constexpr float kWarnTextG = 0.8f;
+	//注意の文字の色(青)
+	constexpr float kWarnTextB = 0.3f;
+}
+
 //タイトルの BGM の音量の倍率(作ったときと毎フレームで同じ値を使う)
 namespace { constexpr float kTitleBGMVolRate = 0.5f; }
 
@@ -123,7 +131,7 @@ void TitleScene::ImGUI()
 
 	if (!std::filesystem::exists(m_presentationDataDir))
 	{
-		ImGui::TextColored({ 1.0f, 0.8f, 0.3f, 1.0f }, U8("発表用データがまだありません"));
+		ImGui::TextColored({ 1.0f, kWarnTextG, kWarnTextB, 1.0f }, U8("発表用データがまだありません"));
 	}
 
 	if (ResetButton(U8("発表用データをプレイ用に読み込む"), "LoadPresentationData",

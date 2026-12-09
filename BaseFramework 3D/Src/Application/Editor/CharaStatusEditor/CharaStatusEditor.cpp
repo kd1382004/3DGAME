@@ -1,9 +1,17 @@
 ﻿//---- 自分のヘッダー ----
 #include "CharaStatusEditor.h"		//キャラステータス編集エディター
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 namespace
 {
+	//ImGuiの入力で速く増やすときの倍率
+	constexpr float kInputFastRate = 10.0f;
+	//速度の入力で1回に増える量
+	constexpr float kSpeedInputStep = 0.1f;
+	//スタミナの入力で1回に増える量
+	constexpr float kStaminaInputStep = 0.5f;
+
 	// 編集するキャラ(名前・Status.json のパス・プレイヤーか)
 	// キャラを増やしたら、ここに1行足す
 	struct CharaDef
@@ -43,8 +51,6 @@ namespace
 		{ "LV",        U8("レベル")   },
 	};
 
-	const ImVec4 kErrorColor   = ImVec4(1.0f, 0.3f, 0.3f, 1.0f);	// エラーの文字色
-	const ImVec4 kDirtyColor   = ImVec4(1.0f, 0.6f, 0.2f, 1.0f);	// 未保存の文字色
 	constexpr float kInputW    = 140.0f;							// 入力欄の幅
 }
 
@@ -98,7 +104,7 @@ void CharaStatusEditor::Draw(bool* _open)
 	if (anyDirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(kDirtyColor, U8("* 未保存"));
+		ImGui::TextColored(kUnsavedColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -250,7 +256,7 @@ void CharaStatusEditor::DrawChara(CharaFile& _chara)
 			else
 			{
 				float value = GetValue(_chara.m_data, *pField);
-				if (ImGui::InputFloat(pField->m_label, &value, pField->m_step, pField->m_step * 10.0f, "%.2f"))
+				if (ImGui::InputFloat(pField->m_label, &value, pField->m_step, pField->m_step * kInputFastRate, "%.2f"))
 				{
 					SetValue(_chara.m_data, *pField, value);
 					_chara.m_dirty = true;
@@ -400,16 +406,16 @@ const std::vector<CharaStatusEditor::FieldInfo>& CharaStatusEditor::GetFieldList
 		{ "defense", "addDefense",      U8("増加防御力"), U8("バフなどで足される防御力。ふつうは0"),       nullptr, 1.0f, false },
 
 		// 移動速度
-		{ "moveSpeed", "baseSpeed",    U8("基礎速度"),       U8("歩き・ダッシュの元になる速度"),         nullptr, 0.1f, false },
-		{ "moveSpeed", "walkMovePowe", U8("歩きで足す速度"), U8("歩く速度 = 基礎速度 + この値"),         nullptr, 0.1f, false },
-		{ "moveSpeed", "runMovePowe",  U8("走りで足す速度"), U8("走る速度 = 基礎速度 + この値"),         nullptr, 0.1f, false },
+		{ "moveSpeed", "baseSpeed",    U8("基礎速度"),       U8("歩き・ダッシュの元になる速度"),         nullptr, kSpeedInputStep, false },
+		{ "moveSpeed", "walkMovePowe", U8("歩きで足す速度"), U8("歩く速度 = 基礎速度 + この値"),         nullptr, kSpeedInputStep, false },
+		{ "moveSpeed", "runMovePowe",  U8("走りで足す速度"), U8("走る速度 = 基礎速度 + この値"),         nullptr, kSpeedInputStep, false },
 
 		// スタミナ
 		{ "stamina", "staminaMax",             U8("最大スタミナ"),       U8("スタミナの上限"),                              nullptr,      1.0f, false },
 		{ "stamina", "staminaNow",             U8("始めのスタミナ"),     U8("出てきたときのスタミナ。無ければ最大と同じ"),  "staminaMax", 1.0f, false },
-		{ "stamina", "dashStaminaDrainPerSec", U8("ダッシュの消費(秒)"), U8("ダッシュ中に1秒で減る量"),                     nullptr,      0.5f, false },
-		{ "stamina", "staminaRegenPerSec",     U8("自然回復(秒)"),       U8("1秒で回復する量(回復し始めの値)"),             nullptr,      0.1f, false },
-		{ "stamina", "staminaRegenBuff",       U8("回復バフ(秒)"),       U8("バフで足される回復量。ふつうは0"),             nullptr,      0.1f, false },
+		{ "stamina", "dashStaminaDrainPerSec", U8("ダッシュの消費(秒)"), U8("ダッシュ中に1秒で減る量"),                     nullptr,      kStaminaInputStep, false },
+		{ "stamina", "staminaRegenPerSec",     U8("自然回復(秒)"),       U8("1秒で回復する量(回復し始めの値)"),             nullptr,      kSpeedInputStep, false },
+		{ "stamina", "staminaRegenBuff",       U8("回復バフ(秒)"),       U8("バフで足される回復量。ふつうは0"),             nullptr,      kSpeedInputStep, false },
 
 		// レベル
 		{ "LV", "LV", U8("レベル"), U8("始めのレベル(1以上)"), nullptr, 1.0f, true },

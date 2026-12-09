@@ -7,6 +7,33 @@
 //---- 標準ライブラリ ----
 #include<set>											//集合(std::set)
 #include<cstdio>										//printf系の入出力
+#include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//テーブル一覧の幅
+	constexpr float kTableListWidth = 200.0f;
+	//名前の入力欄の幅
+	constexpr float kNameInputWidth = 160.0f;
+	//入力欄の幅
+	constexpr float kItemWidth = 100.0f;
+	//アイテムを足したときの重みの初期値
+	constexpr double kDefaultWeight = 10.0;
+	//割合を%にする倍率
+	constexpr double kPercentRateD = 100.0;
+	//種類を選ぶ欄の幅
+	constexpr float kTypeComboWidth = 110.0f;
+	//アイテムを選ぶ欄の幅
+	constexpr float kItemComboWidth = 280.0f;
+	//重みの入力欄の幅
+	constexpr float kWeightInputWidth = 90.0f;
+	//重みの最大
+	constexpr float kWeightMax = 100000.0f;
+	//重みをドラッグで変える速さ
+	constexpr float kWeightDragSpeed = 0.5f;
+	//注意の文字の色
+	const ImVec4 kWarnColor = ImVec4(1.0f, 0.85f, 0.3f, 1.0f);
+}
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -43,7 +70,7 @@ void TreasureChestTableEditor::Draw(bool* _open)
 	if (m_dirty)
 	{
 		ImGui::SameLine();
-		ImGui::TextColored(ImVec4(1.0f, 0.6f, 0.2f, 1.0f), U8("* 未保存"));
+		ImGui::TextColored(kUnsavedColor, U8("* 未保存"));
 	}
 	if (!m_message.empty())
 	{
@@ -58,7 +85,7 @@ void TreasureChestTableEditor::Draw(bool* _open)
 	if (!m_data.contains("tables") || !m_data["tables"].is_object()) { m_data["tables"] = nlohmann::json::object(); }
 
 	// ---- 左：テーブル一覧 ----
-	ImGui::BeginChild("TableList", ImVec2(200.0f, 0.0f), true);
+	ImGui::BeginChild("TableList", ImVec2(kTableListWidth, 0.0f), true);
 	DrawTableList();
 	ImGui::EndChild();
 
@@ -249,7 +276,7 @@ void TreasureChestTableEditor::DrawTableList()
 void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann::json& _table)
 {
 	// ---- 名前 ----
-	ImGui::SetNextItemWidth(160.0f);
+	ImGui::SetNextItemWidth(kNameInputWidth);
 	ImGui::InputText(U8("名前"), m_renameBuf, sizeof(m_renameBuf));
 	ImGui::SameLine();
 	if (ImGui::Button(U8("名前を変更")))
@@ -278,14 +305,14 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 	int dropMin = _table.value("dropMin", 1);
 	int dropMax = _table.value("dropMax", dropMin);
 
-	ImGui::SetNextItemWidth(100.0f);
+	ImGui::SetNextItemWidth(kItemWidth);
 	if (ImGui::InputInt(U8("最小個数"), &dropMin))
 	{
 		_table["dropMin"] = (std::max)(0, dropMin);
 		m_dirty = true;
 	}
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(100.0f);
+	ImGui::SetNextItemWidth(kItemWidth);
 	if (ImGui::InputInt(U8("最大個数"), &dropMax))
 	{
 		_table["dropMax"] = (std::max)(0, dropMax);
@@ -352,7 +379,7 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 		item["type"] = _type;
 		item["id"] = master.empty() ? 0 : master[0].m_id;
 		item["name"] = master.empty() ? std::string{} : master[0].m_name;
-		item["weight"] = 10.0;
+		item["weight"] = kDefaultWeight;
 		items.push_back(item);
 		m_dirty = true;
 	};
@@ -366,8 +393,8 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 		// 比率は変えずに、重み = 出現率(%) になるようにする
 		for (auto& item : items)
 		{
-			const double w = (std::max)(0.0f, item.value("weight", 0.0f)) / totalWeight * 100.0;
-			item["weight"] = std::round(w * 100.0) / 100.0;
+			const double w = (std::max)(0.0f, item.value("weight", 0.0f)) / totalWeight * kPercentRateD;
+			item["weight"] = std::round(w * kRoundScale) / kRoundScale;
 		}
 		m_dirty = true;
 	}
@@ -379,7 +406,7 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 		const std::pair<int, int> key = { item.value("type", -1), item.value("id", -1) };
 		if (!seen.insert(key).second)
 		{
-			ImGui::TextColored(ImVec4(1.0f, 0.85f, 0.3f, 1.0f),
+			ImGui::TextColored(kWarnColor,
 				U8("注意: %s が2回以上入っています（重みは合算されます）"), FindItemName(key.first, key.second).c_str());
 		}
 	}
@@ -388,11 +415,11 @@ void TreasureChestTableEditor::DrawTable(const std::string& _tableName, nlohmann
 	const std::vector<std::string> errors = Validate(_tableName, _table);
 	if (errors.empty())
 	{
-		ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), "OK");
+		ImGui::TextColored(kOkColor, "OK");
 	}
 	for (const std::string& e : errors)
 	{
-		ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", e.c_str());
+		ImGui::TextColored(kErrorColor, "%s", e.c_str());
 	}
 }
 
@@ -415,7 +442,7 @@ bool TreasureChestTableEditor::DrawItemRow(nlohmann::json& _item, int _index, fl
 	ImGui::TableNextColumn();
 	const char* typeNames[ItemTypeSize] = { U8("ポーション"), U8("強化素材") };
 	int selectType = (type >= 0 && type < ItemTypeSize) ? type : 0;
-	ImGui::SetNextItemWidth(110.0f);
+	ImGui::SetNextItemWidth(kTypeComboWidth);
 	if (ImGui::Combo("##type", &selectType, typeNames, ItemTypeSize) && selectType != type)
 	{
 		// 種類を変えたら、その種類の先頭のアイテムにする
@@ -433,7 +460,7 @@ bool TreasureChestTableEditor::DrawItemRow(nlohmann::json& _item, int _index, fl
 	std::string current = FindItemName(type, id);
 	current = current.empty() ? (U8("? (id ") + std::to_string(id) + ")") : (std::to_string(id) + ": " + current);
 
-	ImGui::SetNextItemWidth(280.0f);
+	ImGui::SetNextItemWidth(kItemComboWidth);
 	if (ImGui::BeginCombo("##item", current.c_str()))
 	{
 		for (const MasterItem& master : GetMaster(type))
@@ -453,18 +480,18 @@ bool TreasureChestTableEditor::DrawItemRow(nlohmann::json& _item, int _index, fl
 	// ---- 重み ----
 	ImGui::TableNextColumn();
 	float weight = _item.value("weight", 0.0f);
-	ImGui::SetNextItemWidth(90.0f);
-	if (ImGui::DragFloat("##weight", &weight, 0.5f, 0.0f, 100000.0f, "%.2f", ImGuiSliderFlags_AlwaysClamp))
+	ImGui::SetNextItemWidth(kWeightInputWidth);
+	if (ImGui::DragFloat("##weight", &weight, kWeightDragSpeed, 0.0f, kWeightMax, "%.2f", ImGuiSliderFlags_AlwaysClamp))
 	{
 		// 10.0000002 のような値で保存されないよう小数2桁に丸める
-		_item["weight"] = std::round(static_cast<double>(weight) * 100.0) / 100.0;
+		_item["weight"] = std::round(static_cast<double>(weight) * kRoundScale) / kRoundScale;
 		m_dirty = true;
 	}
 
 	// ---- 出現率 ----
 	const float rate = (_totalWeight > 0.0f) ? (std::max)(0.0f, weight) / _totalWeight : 0.0f;
 	ImGui::TableNextColumn();
-	ImGui::Text("%.2f%%", rate * 100.0f);
+	ImGui::Text("%.2f%%", rate * kPercentRate);
 
 	// ---- 平均個数/箱 ----
 	ImGui::TableNextColumn();
@@ -649,7 +676,7 @@ nlohmann::json TreasureChestTableEditor::MakeDefaultTable() const
 			item["type"] = type;
 			item["id"] = master.m_id;
 			item["name"] = master.m_name;
-			item["weight"] = 10.0;
+			item["weight"] = kDefaultWeight;
 			table["items"].push_back(item);
 		}
 	}

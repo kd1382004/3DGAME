@@ -3,6 +3,8 @@
 
 //---- UI ----
 #include"../UIMap_Map/UIMap_Map.h"		//ミニマップの地形
+#include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 //=============================================
 // 基本の処理
@@ -32,7 +34,7 @@ void UIMap_TreasureChest::DrawSprite()
 	if (!m_posList.m_drawFlg) { return; }
 	float drawX = m_basePos.x + m_2DPos.x * m_size;
 	float drawY = m_basePos.y + m_2DPos.y * m_size;
-	Math::Color col = { 1,1,1,0.6 };
+	Math::Color col = { 1,1,1,kMapIconAlpha };
 	KdShaderManager::Instance().m_spriteShader.DrawTex(m_spTreasureChestTex, drawX, drawY, nullptr, &col);
 }
 

@@ -202,9 +202,6 @@ private:
 	//枠の高さ
 	const float m_cardH = 110.0f;
 
-	//ランキングに出す数
-	static const int kRankingNum = 3;
-
 	//記録の詳細パネル
 	const Math::Vector2 m_detailPos = { 443.0f, -31.0f };
 

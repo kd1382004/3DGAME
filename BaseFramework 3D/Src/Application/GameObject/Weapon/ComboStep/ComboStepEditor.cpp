@@ -3,6 +3,210 @@
 
 //---- 武器 ----
 #include"ComboStepSaveLoad.h"		//コンボの保存・読み込み
+#include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//元に戻せる回数の最大
+	constexpr size_t kUndoMax = 100;   // 履歴の上限
+	// 1秒で進むフレーム数（PlayerBase::Update の AdvanceTime(…, 100 * m_animeSpeedRate) と同じ）
+	constexpr float kAnimeFramePerSec = 100.0f;
+	// コンボファイルを置く一番上のフォルダー（この下に 持ち主/武器.json）
+	const std::string kComboRoot = "Asset/Data/ObjeData/Combo";
+	// 動作確認用の固定パス（後で「開く」「名前を付けて保存」で選べるようにする）
+	const std::string kTestPath = kSwordComboPath;
+
+	//ウィンドウの位置X
+	constexpr float kWindowPosX = 10.0f;
+	//ウィンドウの位置Y
+	constexpr float kWindowPosY = 40.0f;
+	//右のパネルのために空ける幅
+	constexpr float kRightPanelSpace = 530.0f;
+	//ウィンドウの幅の最小
+	constexpr float kWindowMinW = 400.0f;
+	//ウィンドウの上下に空ける高さ
+	constexpr float kWindowBottomSpace = 80.0f;
+	//ウィンドウの高さの最小
+	constexpr float kWindowMinH = 300.0f;
+	//プレビューの高さ
+	constexpr float kPreviewHeight = 190.0f;
+	//一覧の幅
+	constexpr float kListWidth = 250.0f;
+	//入力欄の幅(ラベルが切れないように)
+	constexpr float kItemWidth = 200.0f;
+	//倍率をドラッグで変える速さ
+	constexpr float kRateDragSpeed = 0.01f;
+	//再生速度の最小
+	constexpr float kSpeedMin = 0.1f;
+	//再生速度の最大
+	constexpr float kSpeedMax = 3.0f;
+	//最後の段の受付・キャンセルの値(1より大きいと最後の段)
+	constexpr float kLastStepTiming = 9.9f;
+	//キャンセルできる進行度の初期値
+	constexpr float kDefaultCancelPoint = 0.8f;
+	//倍率の最大
+	constexpr float kRateMax = 10.0f;
+	//ヒットストップをドラッグで変える速さ
+	constexpr float kHitStopDragSpeed = 0.001f;
+	//踏み込み距離の最大
+	constexpr float kStepForwardMax = 5.0f;
+	//消費スタミナの最大
+	constexpr float kStaminaCostMax = 100.0f;
+	//ポップアップの幅
+	constexpr float kPopupWidth = 420.0f;
+	//ポップアップの高さ
+	constexpr float kPopupHeight = 360.0f;
+	//プレビューを1回進めるフレームレート
+	constexpr float kPreviewFPS = 60.0f;
+	//小さい入力欄の幅
+	constexpr float kSmallItemWidth = 120.0f;
+	//倍速の最小
+	constexpr float kPlaySpeedMin = 0.1f;
+	//中くらいの入力欄の幅
+	constexpr float kMediumItemWidth = 160.0f;
+	//速さの最小
+	constexpr float kMinSpeed = 0.01f;
+	//使う割合の最小
+	constexpr float kMinUsedRate = 0.05f;
+	//タイムラインの幅の最小
+	constexpr float kTimelineMinW = 100.0f;
+	//段の名前の高さ
+	constexpr float kLabelHeight = 18.0f;
+	//再生位置の線の太さ
+	constexpr float kHeadLineWidth = 3.0f;
+	//タイムラインの下に空ける高さ
+	constexpr float kTimelineBottomSpace = 20.0f;
+	//右のパネルの位置X(画面の右からの距離)
+	constexpr float kRightPanelX = 510.0f;
+	//右のパネルの幅
+	constexpr float kRightPanelW = 500.0f;
+	//操作の欄の行の数
+	constexpr float kControlsRowNum = 5.0f;
+	//プレビューの大きさの最小
+	constexpr float kPreviewMinSize = 64.0f;
+	//マウスでカメラを回す速さ
+	constexpr float kCamRotSpeed = 0.4f;
+	//カメラの上下の角度の限界
+	constexpr float kCamPitchLimit = 80.0f;
+	//マウスでカメラの高さを変える速さ
+	constexpr float kCamHeightSpeed = 0.01f;
+	//カメラの高さの最大
+	constexpr float kCamHeightMax = 3.0f;
+	//ホイールでカメラを近づける速さ
+	constexpr float kCamZoomSpeed = 0.25f;
+	//カメラの距離の最大
+	constexpr float kCamDistanceMax = 15.0f;
+	//スライダーの幅
+	constexpr float kSliderWidth = 150.0f;
+	//明るさの最大
+	constexpr float kBrightnessMax = 4.0f;
+	//仮データ1段目の受付の開始
+	constexpr float kStep1AcceptStart = 0.4f;
+	//仮データ1段目のキャンセルできる進行度
+	constexpr float kStep1CancelPoint = 0.7f;
+	//仮データ1段目の当たり判定の開始
+	constexpr float kStep1HitStart = 0.3f;
+	//仮データ1段目の軌跡の開始
+	constexpr float kStep1TrailStart = 0.25f;
+	//仮データ1段目の軌跡の終了
+	constexpr float kStep1TrailEnd = 0.55f;
+	//仮データ1段目のヒットストップ
+	constexpr float kStep1HitStopTime = 0.03f;
+	//仮データ1段目の踏み込み距離
+	constexpr float kStep1StepForward = 0.3f;
+	//仮データ2段目の再生速度
+	constexpr float kStep2Speed = 1.1f;
+	//仮データ2段目の受付の開始
+	constexpr float kStep2AcceptStart = 0.45f;
+	//仮データ2段目のキャンセルできる進行度
+	constexpr float kStep2CancelPoint = 0.75f;
+	//仮データ2段目の回避で切れる進行度
+	constexpr float kStep2EvasionCancel = 0.55f;
+	//仮データ2段目の当たり判定の開始
+	constexpr float kStep2HitStart = 0.35f;
+	//仮データ2段目の当たり判定の終了
+	constexpr float kStep2HitEnd = 0.55f;
+	//仮データ2段目の軌跡の開始
+	constexpr float kStep2TrailStart = 0.3f;
+	//仮データ2段目の軌跡の終了
+	constexpr float kStep2TrailEnd = 0.6f;
+	//仮データ2段目のダメージ倍率
+	constexpr float kStep2DamageRate = 1.2f;
+	//仮データ2段目のヒットストップ
+	constexpr float kStep2HitStopTime = 0.04f;
+	//仮データ2段目の踏み込み距離
+	constexpr float kStep2StepForward = 0.4f;
+	//仮データ2段目の消費スタミナ
+	constexpr float kStep2StaminaCost = 10.0f;
+	//仮データ3段目の再生速度
+	constexpr float kStep3Speed = 0.9f;
+	//仮データ3段目の回避で切れる進行度
+	constexpr float kStep3EvasionCancel = 0.7f;
+	//仮データ3段目の当たり判定の開始
+	constexpr float kStep3HitStart = 0.4f;
+	//仮データ3段目の当たり判定の終了
+	constexpr float kStep3HitEnd = 0.6f;
+	//仮データ3段目の軌跡の開始
+	constexpr float kStep3TrailStart = 0.35f;
+	//仮データ3段目の軌跡の終了
+	constexpr float kStep3TrailEnd = 0.65f;
+	//仮データ3段目のダメージ倍率
+	constexpr float kStep3DamageRate = 1.8f;
+	//仮データ3段目のヒットストップ
+	constexpr float kStep3HitStopTime = 0.08f;
+	//仮データ3段目の踏み込み距離
+	constexpr float kStep3StepForward = 0.8f;
+	//仮データ3段目の消費スタミナ
+	constexpr float kStep3StaminaCost = 15.0f;
+	//先行入力を早めに受け付ける進行度
+	constexpr float kInputEarlyMargin = 0.02f;
+	//受付の開始の初期値
+	constexpr float kDefaultAcceptStart = 0.5f;
+	//ヒットストップの最大
+	constexpr float kHitStopMax = 0.5f;
+	//消費スタミナをドラッグで変える速さ
+	constexpr float kStaminaDragSpeed = 0.5f;
+	//倍速の最大
+	constexpr float kPlaySpeedMax = 2.0f;
+	//キャンセルの線の太さ
+	constexpr float kCancelLineWidth = 2.0f;
+	//カメラの距離の最小
+	constexpr float kCamDistanceMin = 0.5f;
+	//明るさの最小
+	constexpr float kBrightnessMin = 0.5f;
+	//仮データ1段目の回避で切れる進行度
+	constexpr float kStep1EvasionCancel = 0.5f;
+	//仮データ1段目の当たり判定の終了
+	constexpr float kStep1HitEnd = 0.5f;
+	//仮データ3段目のノックバック倍率
+	constexpr float kStep3KnockbackRate = 2.0f;
+	//注意の文字の色
+	const ImVec4 kWarnColor = ImVec4(1.0f, 0.8f, 0.2f, 1.0f);
+	//タイムラインの背景の色
+	const ImVec4 kTimelineBgColor = ImVec4(0.20f, 0.20f, 0.20f, 1.0f);
+	//タイムラインの枠の色
+	const ImVec4 kTimelineBorderColor = ImVec4(0.50f, 0.50f, 0.50f, 1.0f);
+	//タイムラインの当たり判定の色
+	const ImVec4 kTimelineHitColor = ImVec4(0.90f, 0.30f, 0.30f, 0.70f);
+	//タイムラインの軌跡の色
+	const ImVec4 kTimelineTrailColor = ImVec4(0.30f, 0.60f, 1.00f, 0.70f);
+	//タイムラインの受付の色
+	const ImVec4 kTimelineAcceptColor = ImVec4(0.30f, 0.90f, 0.40f, 0.90f);
+	//タイムラインの回避で切れる所の色
+	const ImVec4 kTimelineEvasionColor = ImVec4(1.00f, 0.80f, 0.20f, 0.90f);
+	//タイムラインの再生位置の色
+	const ImVec4 kTimelineHeadColor = ImVec4(1.00f, 0.40f, 1.00f, 1.00f);
+	//説明の軌跡の文字の色
+	const ImVec4 kLegendTrailColor = ImVec4(0.30f, 0.60f, 1.00f, 1.0f);
+	//説明の当たり判定の文字の色
+	const ImVec4 kLegendHitColor = ImVec4(0.90f, 0.30f, 0.30f, 1.0f);
+	//説明の受付の文字の色
+	const ImVec4 kLegendAcceptColor = ImVec4(0.30f, 0.90f, 0.40f, 1.0f);
+	//説明の回避で切れる所の文字の色
+	const ImVec4 kLegendEvasionColor = ImVec4(1.00f, 0.80f, 0.20f, 1.0f);
+	//説明の再生位置の文字の色
+	const ImVec4 kLegendHeadColor = ImVec4(1.00f, 0.40f, 1.00f, 1.0f);
+}
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -50,8 +254,8 @@ void ComboStepEditor::Draw(bool* _open)
 	const ImVec2 display = ImGui::GetIO().DisplaySize;
 	if (m_resetLayout)
 	{
-		ImGui::SetNextWindowPos(ImVec2(10.0f, 40.0f), ImGuiCond_Always);
-		ImGui::SetNextWindowSize(ImVec2(std::max(display.x - 530.0f, 400.0f), std::max(display.y - 80.0f, 300.0f)), ImGuiCond_Always);
+		ImGui::SetNextWindowPos(ImVec2(kWindowPosX, kWindowPosY), ImGuiCond_Always);
+		ImGui::SetNextWindowSize(ImVec2(std::max(display.x - kRightPanelSpace, kWindowMinW), std::max(display.y - kWindowBottomSpace, kWindowMinH)), ImGuiCond_Always);
 	}
 
 	if (!ImGui::Begin(title.c_str(), _open, ImGuiWindowFlags_MenuBar | GetLockFlags()))
@@ -148,7 +352,7 @@ void ComboStepEditor::Draw(bool* _open)
 	DrawFilePopups();
 
 	// 下に空けるプレビューの高さ（「表示」メニューで消したら 0）
-	const float previewHeight = m_showPreview ? 190.0f : 0.0f;
+	const float previewHeight = m_showPreview ? kPreviewHeight : 0.0f;
 
 	// ボタン1行分の高さ
 	const float buttonsHeight = ImGui::GetFrameHeightWithSpacing();
@@ -156,7 +360,7 @@ void ComboStepEditor::Draw(bool* _open)
 	ImGui::BeginGroup();
 
 	// 一覧（ボタンの分だけ下を空ける）
-	if (ImGui::BeginChild("List", ImVec2(250.0f, -(previewHeight + buttonsHeight)), true))
+	if (ImGui::BeginChild("List", ImVec2(kListWidth, -(previewHeight + buttonsHeight)), true))
 	{
 		if (ImGui::BeginTable("Steps", 3, ImGuiTableFlags_RowBg))
 		{
@@ -222,11 +426,11 @@ void ComboStepEditor::Draw(bool* _open)
 				ImGui::TableNextColumn();
 				if (hasError)
 				{
-					ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), U8("エラー"));
+					ImGui::TextColored(kErrorColor, U8("エラー"));
 				}
 				else if (hasWarning)
 				{
-					ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), U8("警告"));
+					ImGui::TextColored(kWarnColor, U8("警告"));
 				}
 
 				ImGui::PopID();
@@ -291,15 +495,15 @@ void ComboStepEditor::Draw(bool* _open)
 
 			if (m_issues.empty())
 			{
-				ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), U8("問題なし"));
+				ImGui::TextColored(kOkColor, U8("問題なし"));
 			}
 			else
 			{
 				for (int k = 0; k < static_cast<int>(m_issues.size()); ++k)
 				{
 					const ComboStepIssue& issue = m_issues[k];
-					const ImVec4 col = issue.m_isError ? ImVec4(1.0f, 0.3f, 0.3f, 1.0f)
-						: ImVec4(1.0f, 0.8f, 0.2f, 1.0f);
+					const ImVec4 col = issue.m_isError ? kErrorColor
+						: kWarnColor;
 
 					ImGui::PushID(k);
 					ImGui::PushStyleColor(ImGuiCol_Text, col);
@@ -327,7 +531,7 @@ void ComboStepEditor::Draw(bool* _open)
 			constexpr ImGuiSliderFlags kClamp = ImGuiSliderFlags_AlwaysClamp;
 
 			ImGui::PushID(m_selected);   // 段が変わったら別の部品として扱う
-			ImGui::PushItemWidth(200.0f); // 部品の幅（ラベルが切れないように）
+			ImGui::PushItemWidth(kItemWidth); // 部品の幅（ラベルが切れないように）
 
 			//==============================
 			ImGui::SeparatorText(U8("基本"));
@@ -345,7 +549,7 @@ void ComboStepEditor::Draw(bool* _open)
 
 			// 再生速度
 			mark(ImGui::DragFloat(U8("再生速度"), &selectSteps.m_speed,
-				0.01f, 0.1f, 3.0f, U8("%.2f 倍"), kClamp));
+				kRateDragSpeed, kSpeedMin, kSpeedMax, U8("%.2f 倍"), kClamp));
 
 			//==============================
 			ImGui::SeparatorText(U8("タイミング（進行度 0〜1）"));
@@ -357,13 +561,13 @@ void ComboStepEditor::Draw(bool* _open)
 			{
 				if (isLast)
 				{
-					selectSteps.m_acceptStart = 9.9f;
-					selectSteps.m_cancelPoint = 9.9f;
+					selectSteps.m_acceptStart = kLastStepTiming;
+					selectSteps.m_cancelPoint = kLastStepTiming;
 				}
 				else
 				{
-					selectSteps.m_acceptStart = 0.5f;
-					selectSteps.m_cancelPoint = 0.8f;
+					selectSteps.m_acceptStart = kDefaultAcceptStart;
+					selectSteps.m_cancelPoint = kDefaultCancelPoint;
 				}
 				MarkEdited();
 			}
@@ -391,31 +595,31 @@ void ComboStepEditor::Draw(bool* _open)
 			// 当たり判定の範囲
 			mark(ImGui::DragFloatRange2(U8("当たり判定"),
 				&selectSteps.m_hitStart, &selectSteps.m_hitEnd,
-				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
+				kProgressDragSpeed, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
 
 			// 軌跡の範囲
 			mark(ImGui::DragFloatRange2(U8("軌跡"),
 				&selectSteps.m_trailStart, &selectSteps.m_trailEnd,
-				0.005f, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
+				kProgressDragSpeed, 0.0f, 1.0f, U8("開始 %.2f"), U8("終了 %.2f"), kClamp));
 
 			//==============================
 			ImGui::SeparatorText(U8("威力・手触り"));
 			//==============================
 
 			mark(ImGui::DragFloat(U8("ダメージ倍率"), &selectSteps.m_damageRate,
-				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), kClamp));
+				kRateDragSpeed, 0.0f, kRateMax, U8("%.2f 倍"), kClamp));
 
 			mark(ImGui::DragFloat(U8("ノックバック倍率"), &selectSteps.m_knockbackRate,
-				0.01f, 0.0f, 10.0f, U8("%.2f 倍"), kClamp));
+				kRateDragSpeed, 0.0f, kRateMax, U8("%.2f 倍"), kClamp));
 
 			mark(ImGui::DragFloat(U8("ヒットストップ"), &selectSteps.m_hitStopTime,
-				0.001f, 0.0f, 0.5f, U8("%.3f 秒"), kClamp));
+				kHitStopDragSpeed, 0.0f, kHitStopMax, U8("%.3f 秒"), kClamp));
 
 			mark(ImGui::DragFloat(U8("踏み込み距離"), &selectSteps.m_stepForward,
-				0.01f, 0.0f, 5.0f, "%.2f m", kClamp));
+				kRateDragSpeed, 0.0f, kStepForwardMax, "%.2f m", kClamp));
 
 			mark(ImGui::DragFloat(U8("消費スタミナ"), &selectSteps.m_staminaCost,
-				0.5f, 0.0f, 100.0f, "%.1f", kClamp));
+				kStaminaDragSpeed, 0.0f, kStaminaCostMax, "%.1f", kClamp));
 
 			ImGui::PopItemWidth();
 			ImGui::PopID();
@@ -468,14 +672,14 @@ void ComboStepEditor::DrawFilePopups()
 		ImGui::OpenPopup(U8("ファイルを開く###ComboOpen"));
 		m_requestOpenPopup = false;
 	}
-	ImGui::SetNextWindowSize(ImVec2(420.0f, 360.0f), ImGuiCond_Appearing);
+	ImGui::SetNextWindowSize(ImVec2(kPopupWidth, kPopupHeight), ImGuiCond_Appearing);
 	if (ImGui::BeginPopupModal(U8("ファイルを開く###ComboOpen")))
 	{
 		ImGui::TextDisabled("%s/", kComboRoot.c_str());
 
 		if (m_isDirty)
 		{
-			ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), U8("未保存の変更があります"));
+			ImGui::TextColored(kWarnColor, U8("未保存の変更があります"));
 		}
 
 		bool doOpen = false;
@@ -540,9 +744,9 @@ void ComboStepEditor::DrawFilePopups()
 	}
 	if (ImGui::BeginPopupModal(U8("名前を付けて保存###ComboSaveAs"), nullptr, ImGuiWindowFlags_AlwaysAutoResize))
 	{
-		ImGui::SetNextItemWidth(200.0f);
+		ImGui::SetNextItemWidth(kItemWidth);
 		ImGui::InputText(U8("持ち主（フォルダー）"), &m_saveAsOwner);
-		ImGui::SetNextItemWidth(200.0f);
+		ImGui::SetNextItemWidth(kItemWidth);
 		ImGui::InputText(U8("武器名（ファイル名）"), &m_saveAsWeapon);
 
 		const std::string path = kComboRoot + "/" + m_saveAsOwner + "/" + m_saveAsWeapon + ".json";
@@ -552,7 +756,7 @@ void ComboStepEditor::DrawFilePopups()
 		std::error_code ec;
 		if (valid && std::filesystem::exists(path, ec))
 		{
-			ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), U8("同じ名前のファイルがあります。上書きします"));
+			ImGui::TextColored(kWarnColor, U8("同じ名前のファイルがあります。上書きします"));
 		}
 
 		ImGui::BeginDisabled(!valid);
@@ -579,7 +783,7 @@ void ComboStepEditor::DrawFilePopups()
 	{
 		if (m_isDirty)
 		{
-			ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), U8("未保存の変更があります"));
+			ImGui::TextColored(kWarnColor, U8("未保存の変更があります"));
 		}
 		ImGui::TextUnformatted(U8("段を1つだけの新しいコンボにします（モデルの設定はそのまま）"));
 
@@ -637,7 +841,7 @@ void ComboStepEditor::DrawFilePopups()
 		for (const ComboStepIssue& issue : m_issues)
 		{
 			if (!issue.m_isError) { continue; }
-			ImGui::TextColored(ImVec4(1.0f, 0.3f, 0.3f, 1.0f), "%s", issue.m_message.c_str());
+			ImGui::TextColored(kErrorColor, "%s", issue.m_message.c_str());
 			if (++shown >= 5) { break; }
 		}
 
@@ -704,7 +908,7 @@ void ComboStepEditor::DrawAnimeNameSelect(ComboStep& _step)
 	const std::string preview = found ? _step.m_animeName
 		: _step.m_animeName + U8("（見つからない）");
 
-	if (!found) { ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 0.3f, 0.3f, 1.0f)); }
+	if (!found) { ImGui::PushStyleColor(ImGuiCol_Text, kErrorColor); }
 	const bool opened = ImGui::BeginCombo(U8("アニメーション名"), preview.c_str());
 	if (!found) { ImGui::PopStyleColor(); }
 
@@ -768,17 +972,17 @@ void ComboStepEditor::DrawPreview()
 	if (ImGui::Button(U8("コマ送り")))
 	{
 		m_preview.m_playing = true;
-		UpdatePreview(1.0f / 60.0f);
+		UpdatePreview(1.0f / kPreviewFPS);
 		m_preview.m_playing = false;
 	}
 	ImGui::EndDisabled();
 	ImGui::EndDisabled();
 
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(120.0f);
-	ImGui::SliderFloat(U8("倍速"), &m_previewPlaySpeed, 0.1f, 2.0f, "%.1f");
+	ImGui::SetNextItemWidth(kSmallItemWidth);
+	ImGui::SliderFloat(U8("倍速"), &m_previewPlaySpeed, kPlaySpeedMin, kPlaySpeedMax, "%.1f");
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(160.0f);
+	ImGui::SetNextItemWidth(kMediumItemWidth);
 	const char* inputModes[] = { U8("自動（最速）"), U8("自動（ギリギリ）"), U8("手動（J キー）") };
 	ImGui::Combo(U8("入力"), &m_previewInputMode, inputModes, IM_ARRAYSIZE(inputModes));
 	ImGui::SameLine();
@@ -813,7 +1017,7 @@ void ComboStepEditor::DrawPreview()
 		ImGui::SameLine();
 		if (progress >= step.m_evasionCancel)
 		{
-			ImGui::TextColored(ImVec4(1.0f, 0.8f, 0.2f, 1.0f), U8("　回避で切れる"));
+			ImGui::TextColored(kWarnColor, U8("　回避で切れる"));
 		}
 		else
 		{
@@ -851,11 +1055,11 @@ void ComboStepEditor::DrawComboTimeline()
 	{
 		const ComboStep& step = m_steps[i];
 		const float length = GetAnimeLength(step.m_animeName);
-		const float speed = std::max(step.m_speed, 0.01f);
+		const float speed = std::max(step.m_speed, kMinSpeed);
 		fullSecs[i] = length / (kAnimeFramePerSec * speed);
 
 		const bool isLast = (i == num - 1) || (step.m_cancelPoint > 1.0f);
-		const float usedRate = isLast ? 1.0f : std::clamp(step.m_cancelPoint, 0.05f, 1.0f);
+		const float usedRate = isLast ? 1.0f : std::clamp(step.m_cancelPoint, kMinUsedRate, 1.0f);
 		secs[i] = fullSecs[i] * usedRate;
 		totalSec += secs[i];
 		if (i > 0) { totalStamina += step.m_staminaCost; }   // 1段目の消費は別（ゲームと同じ）
@@ -867,19 +1071,19 @@ void ComboStepEditor::DrawComboTimeline()
 		totalSec, totalStamina, totalStep);
 
 	// 色
-	const ImU32 colBg      = ImGui::GetColorU32(ImVec4(0.20f, 0.20f, 0.20f, 1.0f));
-	const ImU32 colBorder  = ImGui::GetColorU32(ImVec4(0.50f, 0.50f, 0.50f, 1.0f));
-	const ImU32 colHit     = ImGui::GetColorU32(ImVec4(0.90f, 0.30f, 0.30f, 0.70f));
-	const ImU32 colTrail   = ImGui::GetColorU32(ImVec4(0.30f, 0.60f, 1.00f, 0.70f));
-	const ImU32 colAccept  = ImGui::GetColorU32(ImVec4(0.30f, 0.90f, 0.40f, 0.90f));
-	const ImU32 colEvasion = ImGui::GetColorU32(ImVec4(1.00f, 0.80f, 0.20f, 0.90f));
+	const ImU32 colBg      = ImGui::GetColorU32(kTimelineBgColor);
+	const ImU32 colBorder  = ImGui::GetColorU32(kTimelineBorderColor);
+	const ImU32 colHit     = ImGui::GetColorU32(kTimelineHitColor);
+	const ImU32 colTrail   = ImGui::GetColorU32(kTimelineTrailColor);
+	const ImU32 colAccept  = ImGui::GetColorU32(kTimelineAcceptColor);
+	const ImU32 colEvasion = ImGui::GetColorU32(kTimelineEvasionColor);
 	const ImU32 colCancel  = ImGui::GetColorU32(ImVec4(1.00f, 1.00f, 1.00f, 1.00f));
-	const ImU32 colHead    = ImGui::GetColorU32(ImVec4(1.00f, 0.40f, 1.00f, 1.00f));
+	const ImU32 colHead    = ImGui::GetColorU32(kTimelineHeadColor);
 	const ImU32 colText    = ImGui::GetColorU32(ImGuiCol_Text);
 
 	ImDrawList* draw = ImGui::GetWindowDrawList();
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
-	const float width = std::max(ImGui::GetContentRegionAvail().x, 100.0f);
+	const float width = std::max(ImGui::GetContentRegionAvail().x, kTimelineMinW);
 	const float barH = 34.0f;
 
 	float x = origin.x;
@@ -911,13 +1115,13 @@ void ComboStepEditor::DrawComboTimeline()
 		// 切替点
 		if (step.m_cancelPoint <= 1.0f)
 		{
-			draw->AddLine(ImVec2(px(step.m_cancelPoint), y0), ImVec2(px(step.m_cancelPoint), y1), colCancel, 2.0f);
+			draw->AddLine(ImVec2(px(step.m_cancelPoint), y0), ImVec2(px(step.m_cancelPoint), y1), colCancel, kCancelLineWidth);
 		}
 
 		// 段の区切りと名前
 		draw->AddRect(ImVec2(x0, y0), ImVec2(x0 + segW, y1), colBorder);
 		const std::string label = std::to_string(step.m_comboIndex) + " " + step.m_animeName;
-		draw->PushClipRect(ImVec2(x0, y1), ImVec2(x0 + segW, y1 + 18.0f), true);
+		draw->PushClipRect(ImVec2(x0, y1), ImVec2(x0 + segW, y1 + kLabelHeight), true);
 		draw->AddText(ImVec2(x0 + 3, y1 + 2), colText, label.c_str());
 		draw->PopClipRect();
 
@@ -927,22 +1131,22 @@ void ComboStepEditor::DrawComboTimeline()
 			const float length = GetAnimeLength(step.m_animeName);
 			const float progress = (length > 0.0f) ? m_preview.m_time / length : 0.0f;
 			const float hx = px(progress);
-			draw->AddLine(ImVec2(hx, y0 - 3), ImVec2(hx, y1 + 3), colHead, 3.0f);
+			draw->AddLine(ImVec2(hx, y0 - 3), ImVec2(hx, y1 + 3), colHead, kHeadLineWidth);
 		}
 
 		x += segW;
 	}
 
 	// タイムラインの分だけ場所を取る（次の部品が重ならないように）
-	ImGui::Dummy(ImVec2(width, barH + 20.0f));
+	ImGui::Dummy(ImVec2(width, barH + kTimelineBottomSpace));
 
 	// 凡例
-	ImGui::TextColored(ImVec4(0.30f, 0.60f, 1.00f, 1.0f), U8("■軌跡"));       ImGui::SameLine();
-	ImGui::TextColored(ImVec4(0.90f, 0.30f, 0.30f, 1.0f), U8("■当たり判定")); ImGui::SameLine();
-	ImGui::TextColored(ImVec4(0.30f, 0.90f, 0.40f, 1.0f), U8("▁受付"));       ImGui::SameLine();
-	ImGui::TextColored(ImVec4(1.00f, 0.80f, 0.20f, 1.0f), U8("▔回避で切れる")); ImGui::SameLine();
+	ImGui::TextColored(kLegendTrailColor, U8("■軌跡"));       ImGui::SameLine();
+	ImGui::TextColored(kLegendHitColor, U8("■当たり判定")); ImGui::SameLine();
+	ImGui::TextColored(kLegendAcceptColor, U8("▁受付"));       ImGui::SameLine();
+	ImGui::TextColored(kLegendEvasionColor, U8("▔回避で切れる")); ImGui::SameLine();
 	ImGui::TextUnformatted(U8("│切替点"));                                     ImGui::SameLine();
-	ImGui::TextColored(ImVec4(1.00f, 0.40f, 1.00f, 1.0f), U8("│再生位置"));
+	ImGui::TextColored(kLegendHeadColor, U8("│再生位置"));
 }
 
 //モデルを映す専用ウィンドウ
@@ -952,8 +1156,8 @@ void ComboStepEditor::DrawPreviewWindow()
 	const ImVec2 display = ImGui::GetIO().DisplaySize;
 	// 「初期配置に戻す」のときは毎回、それ以外は最初の1回だけ右側に置く
 	const ImGuiCond cond = m_resetLayout ? ImGuiCond_Always : ImGuiCond_FirstUseEver;
-	ImGui::SetNextWindowPos(ImVec2(display.x - 510.0f, 40.0f), cond);
-	ImGui::SetNextWindowSize(ImVec2(500.0f, std::max(display.y - 80.0f, 300.0f)), cond);
+	ImGui::SetNextWindowPos(ImVec2(display.x - kRightPanelX, kWindowPosY), cond);
+	ImGui::SetNextWindowSize(ImVec2(kRightPanelW, std::max(display.y - kWindowBottomSpace, kWindowMinH)), cond);
 	ImGui::SetNextWindowBgAlpha(1.0f);
 
 	if (!ImGui::Begin(U8("コンボのプレビュー###ComboPreviewModel"), &m_showPreviewModel, GetLockFlags()))
@@ -979,10 +1183,10 @@ void ComboStepEditor::DrawPreviewWindow()
 	}
 
 	// 下の操作欄の分を残して、残りを全部モデルの表示にする
-	const float controlsHeight = ImGui::GetFrameHeightWithSpacing() * 5.0f;
+	const float controlsHeight = ImGui::GetFrameHeightWithSpacing() * kControlsRowNum;
 	ImVec2 avail = ImGui::GetContentRegionAvail();
-	avail.y = std::max(avail.y - controlsHeight, 64.0f);
-	avail.x = std::max(avail.x, 64.0f);
+	avail.y = std::max(avail.y - controlsHeight, kPreviewMinSize);
+	avail.x = std::max(avail.x, kPreviewMinSize);
 
 	obj.SetViewSize(static_cast<int>(avail.x), static_cast<int>(avail.y));
 
@@ -1003,16 +1207,16 @@ void ComboStepEditor::DrawPreviewWindow()
 		const ImGuiIO& io = ImGui::GetIO();
 		if (ImGui::IsMouseDown(ImGuiMouseButton_Left))
 		{
-			obj.m_camYaw += io.MouseDelta.x * 0.4f;
-			obj.m_camPitch = std::clamp(obj.m_camPitch + io.MouseDelta.y * 0.4f, -80.0f, 80.0f);
+			obj.m_camYaw += io.MouseDelta.x * kCamRotSpeed;
+			obj.m_camPitch = std::clamp(obj.m_camPitch + io.MouseDelta.y * kCamRotSpeed, -kCamPitchLimit, kCamPitchLimit);
 		}
 		if (ImGui::IsMouseDown(ImGuiMouseButton_Right))
 		{
-			obj.m_camHeight = std::clamp(obj.m_camHeight + io.MouseDelta.y * 0.01f, -1.0f, 3.0f);
+			obj.m_camHeight = std::clamp(obj.m_camHeight + io.MouseDelta.y * kCamHeightSpeed, -1.0f, kCamHeightMax);
 		}
 		if (io.MouseWheel != 0.0f)
 		{
-			obj.m_camDistance = std::clamp(obj.m_camDistance - io.MouseWheel * 0.25f, 0.5f, 15.0f);
+			obj.m_camDistance = std::clamp(obj.m_camDistance - io.MouseWheel * kCamZoomSpeed, kCamDistanceMin, kCamDistanceMax);
 		}
 	}
 
@@ -1021,15 +1225,15 @@ void ComboStepEditor::DrawPreviewWindow()
 	if (ImGui::Button(U8("カメラを戻す"))) { obj.ResetCamera(); }
 	ImGui::SameLine();
 	ImGui::ColorEdit3(U8("背景"), &obj.m_bgColor.x, ImGuiColorEditFlags_NoInputs);
-	ImGui::SetNextItemWidth(150.0f);
-	ImGui::SliderFloat(U8("明るさ"), &obj.m_brightness, 0.5f, 4.0f, "%.1f");
+	ImGui::SetNextItemWidth(kSliderWidth);
+	ImGui::SliderFloat(U8("明るさ"), &obj.m_brightness, kBrightnessMin, kBrightnessMax, "%.1f");
 	ImGui::SameLine();
-	ImGui::SetNextItemWidth(150.0f);
+	ImGui::SetNextItemWidth(kSliderWidth);
 	ImGui::SliderFloat(U8("自己発光"), &obj.m_emissive, 0.0f, 1.0f, "%.2f");
 
 	// 武器の持ち方（ゲームと同じ値が初期値。プレビューの見た目だけ変わる）
-	ImGui::SetNextItemWidth(200.0f);
-	ImGui::DragFloat3(U8("武器の回転"), &obj.m_weaponRot.x, 1.0f, -180.0f, 180.0f, U8("%.0f 度"));
+	ImGui::SetNextItemWidth(kItemWidth);
+	ImGui::DragFloat3(U8("武器の回転"), &obj.m_weaponRot.x, 1.0f, -kHalfTurnDeg, kHalfTurnDeg, U8("%.0f 度"));
 	ImGui::SameLine();
 	ImGui::Checkbox(U8("軌跡"), &obj.m_showTrail);
 
@@ -1366,17 +1570,17 @@ void ComboStepEditor::CreateDummyData()
 		step.m_animeName = "Attack1";
 		step.m_comboIndex = 0;
 		step.m_speed = 1.0f;
-		step.m_acceptStart = 0.4f;
-		step.m_cancelPoint = 0.7f;
-		step.m_evasionCancel = 0.5f;
-		step.m_hitStart = 0.3f;
-		step.m_hitEnd = 0.5f;
-		step.m_trailStart = 0.25f;
-		step.m_trailEnd = 0.55f;
+		step.m_acceptStart = kStep1AcceptStart;
+		step.m_cancelPoint = kStep1CancelPoint;
+		step.m_evasionCancel = kStep1EvasionCancel;
+		step.m_hitStart = kStep1HitStart;
+		step.m_hitEnd = kStep1HitEnd;
+		step.m_trailStart = kStep1TrailStart;
+		step.m_trailEnd = kStep1TrailEnd;
 		step.m_damageRate = 1.0f;
 		step.m_knockbackRate = 1.0f;
-		step.m_hitStopTime = 0.03f;
-		step.m_stepForward = 0.3f;
+		step.m_hitStopTime = kStep1HitStopTime;
+		step.m_stepForward = kStep1StepForward;
 		step.m_staminaCost = 0.0f;   // 1段目は攻撃開始時に別で消費する想定
 		m_steps.push_back(step);
 	}
@@ -1386,19 +1590,19 @@ void ComboStepEditor::CreateDummyData()
 		ComboStep step;
 		step.m_animeName = "Attack2";
 		step.m_comboIndex = 1;
-		step.m_speed = 1.1f;
-		step.m_acceptStart = 0.45f;
-		step.m_cancelPoint = 0.75f;
-		step.m_evasionCancel = 0.55f;
-		step.m_hitStart = 0.35f;
-		step.m_hitEnd = 0.55f;
-		step.m_trailStart = 0.3f;
-		step.m_trailEnd = 0.6f;
-		step.m_damageRate = 1.2f;
+		step.m_speed = kStep2Speed;
+		step.m_acceptStart = kStep2AcceptStart;
+		step.m_cancelPoint = kStep2CancelPoint;
+		step.m_evasionCancel = kStep2EvasionCancel;
+		step.m_hitStart = kStep2HitStart;
+		step.m_hitEnd = kStep2HitEnd;
+		step.m_trailStart = kStep2TrailStart;
+		step.m_trailEnd = kStep2TrailEnd;
+		step.m_damageRate = kStep2DamageRate;
 		step.m_knockbackRate = 1.0f;
-		step.m_hitStopTime = 0.04f;
-		step.m_stepForward = 0.4f;
-		step.m_staminaCost = 10.0f;
+		step.m_hitStopTime = kStep2HitStopTime;
+		step.m_stepForward = kStep2StepForward;
+		step.m_staminaCost = kStep2StaminaCost;
 		m_steps.push_back(step);
 	}
 
@@ -1407,18 +1611,18 @@ void ComboStepEditor::CreateDummyData()
 		ComboStep step;
 		step.m_animeName = "Attack3";
 		step.m_comboIndex = 2;
-		step.m_speed = 0.9f;
+		step.m_speed = kStep3Speed;
 		// 最後の段なので acceptStart / cancelPoint は 9.9 のまま
-		step.m_evasionCancel = 0.7f;
-		step.m_hitStart = 0.4f;
-		step.m_hitEnd = 0.6f;
-		step.m_trailStart = 0.35f;
-		step.m_trailEnd = 0.65f;
-		step.m_damageRate = 1.8f;
-		step.m_knockbackRate = 2.0f;
-		step.m_hitStopTime = 0.08f;
-		step.m_stepForward = 0.8f;
-		step.m_staminaCost = 15.0f;
+		step.m_evasionCancel = kStep3EvasionCancel;
+		step.m_hitStart = kStep3HitStart;
+		step.m_hitEnd = kStep3HitEnd;
+		step.m_trailStart = kStep3TrailStart;
+		step.m_trailEnd = kStep3TrailEnd;
+		step.m_damageRate = kStep3DamageRate;
+		step.m_knockbackRate = kStep3KnockbackRate;
+		step.m_hitStopTime = kStep3HitStopTime;
+		step.m_stepForward = kStep3StepForward;
+		step.m_staminaCost = kStep3StaminaCost;
 		m_steps.push_back(step);
 	}
 }
@@ -1530,7 +1734,7 @@ void ComboStepEditor::UpdatePreview(float _dt)
 		switch (m_previewInputMode)
 		{
 		case PreviewInput_Fastest: push = true; break;
-		case PreviewInput_Latest:  push = (progress >= step.m_cancelPoint - 0.02f); break;
+		case PreviewInput_Latest:  push = (progress >= step.m_cancelPoint - kInputEarlyMargin); break;
 		case PreviewInput_Manual:  push = m_previewKeyPushed; break;
 		default: break;
 		}

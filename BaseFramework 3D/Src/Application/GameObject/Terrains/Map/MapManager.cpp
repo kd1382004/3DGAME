@@ -27,6 +27,12 @@
 //---- 標準ライブラリ ----
 #include <queue>										//キュー(std::queue)
 
+namespace
+{
+	//斜めに進むときのコスト(√2)
+	constexpr float kDiagonalCost = 1.41421356f;
+}
+
 //A*の探索で、優先度付きキューに入れる1件分
 struct PathQueueItem
 {
@@ -1049,7 +1055,7 @@ std::vector<Node*> MapManager::FindPath(Node* _start, Node* _goal)
 			if (neighbor->m_inClosed) continue;
 
 			// 直交か斜めかで移動コストを設定 (直交=1.0, 斜め=1.414)
-			float stepCost = (current->m_pos.x != neighbor->m_pos.x && current->m_pos.y != neighbor->m_pos.y) ? 1.41421356f : 1.0f;
+			float stepCost = (current->m_pos.x != neighbor->m_pos.x && current->m_pos.y != neighbor->m_pos.y) ? kDiagonalCost : 1.0f;
 			float newCost = current->m_gCost + stepCost;
 
 			// 新しいルートの方が安いなら更新

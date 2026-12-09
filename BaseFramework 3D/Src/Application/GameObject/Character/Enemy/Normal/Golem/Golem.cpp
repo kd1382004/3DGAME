@@ -7,6 +7,15 @@
 //---- カメラ ----
 #include"../../../../Camera/CameraBase.h"			//カメラの基底クラス
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
+namespace
+{
+	//効果音が聞こえる距離
+	constexpr float kSEDistance = 25.0f;
+	//プレイヤーを追いかけ直す距離
+	constexpr float kChaseResumeDist = 3.5f;
+}
 
 //=============================================
 // 基本の処理
@@ -66,7 +75,7 @@ void Golem::Init()
 				if (_spSE)
 				{
 					_spSE->Stop();
-					_spSE->SetCurveDistanceScaler(25.0f);
+					_spSE->SetCurveDistanceScaler(kSEDistance);
 				}
 			};
 		loadSE(m_spWalk3DSE, "Asset/Sound/SE/Enemy/Golem/Walk.wav");
@@ -74,7 +83,7 @@ void Golem::Init()
 	}
 
 	m_playerChaseDir = 3;
-	m_playerChaseResumeDir = 3.5f;
+	m_playerChaseResumeDir = kChaseResumeDist;
 	m_material = EnemyMaterial::Stone;
 
 	//攻撃パターン
@@ -180,7 +189,7 @@ void Golem::UpdateFootstepSE()
 	if (isMove)
 	{
 		m_spWalk3DSE->SetPos(m_pos);
-		m_spWalk3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 0.5f);
+		m_spWalk3DSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kWalkSEVolRate);
 		if (!m_spWalk3DSE->IsPlaying())
 		{
 			m_spWalk3DSE->Play();
@@ -208,19 +217,19 @@ void Golem::ChangeAnime()
 	switch (m_enemyAnimeMode)
 	{
 	case EnemyBase::EnemyAnimeMode_Idle:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_idleAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_idleAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Walk:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_walkAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_walkAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Run:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_dashAnime), 0.2f, true);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_dashAnime), kAnimeBlendTime, true);
 		break;
 	case EnemyBase::EnemyAnimeMode_Attack:
 		//攻撃のアニメは段を始めるとき(EnemyBase::StartStep)に切り替える
 		break;
 	case EnemyBase::EnemyAnimeMode_Die:
-		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_dieAnime), 0.2f, false);
+		m_spAnimator->CrossFade(m_spCharaModel->GetAnimation(m_golemAnimeName.m_dieAnime), kAnimeBlendTime, false);
 		break;
 	default:
 		break;

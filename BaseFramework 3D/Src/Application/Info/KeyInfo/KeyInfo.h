@@ -86,9 +86,6 @@ private:
 	//マウス
 	static const int kMousebuttonNum = 2;
 
-	//押しっぱなしで使えるようになるまでのフレーム数
-	static const int kPushMax = 20;
-
 	//---- メンバ変数 ----
 
 	//アルファベットのキーの状態('A'〜'Z')
