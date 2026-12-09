@@ -3,6 +3,7 @@
 
 //---- 消費アイテム ----
 #include"../../../../Consumable/ConsumableType.h"	//消費アイテムの種類
+#include"../../../../../Info/JsonUtil/JsonUtil.h"
 
 //=============================================
 // 取得
@@ -62,30 +63,32 @@ void LootTableManager::Load(const std::string& _path)
 {
 	m_path = _path;
 
-	std::ifstream ifs(_path);
-	if (!ifs.is_open()) {
-		std::cerr << "File open error: " << _path << std::endl;
+	nlohmann::json jsonData;
+	if (!JsonUtil::LoadJson(_path, jsonData))
+	{
+		std::cerr << "File load error: " << _path << std::endl;
 		return;
 	}
 
-	nlohmann::json j = nlohmann::json::parse(ifs, nullptr, false);
-	if (j.is_discarded() || !j.is_object()) {
-		std::cerr << "JSON parse error: " << _path << std::endl;
+	if (!jsonData.is_object())
+	{
+		std::cerr <<"JSON format error: " << _path << std::endl;
 		return;
 	}
+
 
 	// 読み込みに成功したときだけ入れ替える
 	m_tables.clear();
 
-	if (!j.contains("tables") && j.contains("slots"))
+	if (!jsonData.contains("tables") && jsonData.contains("slots"))
 	{
-		LoadOldFormat(j);
+		LoadOldFormat(jsonData);
 		return;
 	}
 
-	if (!j.contains("tables") || !j["tables"].is_object()) { return; }
+	if (!jsonData.contains("tables") || !jsonData["tables"].is_object()) { return; }
 
-	for (auto& [tableName, tableData] : j["tables"].items())
+	for (auto& [tableName, tableData] : jsonData["tables"].items())
 	{
 		if (!tableData.is_object()) { continue; }
 

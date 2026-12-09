@@ -31,6 +31,8 @@
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+#include"../../../Info/JsonUtil/JsonUtil.h"
+
 namespace
 {
 	//標準の予兆の光のエフェクト(イベントの名前が空のときに使う)
@@ -959,95 +961,95 @@ bool EnemyBase::LoadAttackPatterns()
 	// パスが空ならパターンを使わない敵
 	if (m_patternFilePath.empty()) { return false; }
 
-	std::ifstream file(m_patternFilePath);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(m_patternFilePath, data))
 	{
 		KdDebugGUI::Instance().AddLog(U8("[Error] パターン一覧が開けません : %s\n"), m_patternFilePath.c_str());
 		return false;
 	}
 
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded() || !data.is_object() || !data.contains("m_patterns") || !data["m_patterns"].is_array())
+	if (!data.is_object() || !data.contains("m_patterns") || !data["m_patterns"].is_array())
 	{
 		KdDebugGUI::Instance().AddLog(U8("[Error] パターン一覧の形が違います : %s\n"), m_patternFilePath.c_str());
 		return false;
 	}
 
-	for (const nlohmann::json& j : data["m_patterns"])
-	{
-		if (!j.is_object()) { continue; }
 
-		AttackPattern pattern;
-		pattern.m_name = j.value("m_name", std::string());
-		pattern.m_comboFilePath = j.value("m_comboFilePath", std::string());
-		pattern.m_minLV = j.value("m_minLV", 1);
-		pattern.m_minDistance = j.value("m_minDistance", 0.0f);
-		pattern.m_maxDistance = j.value("m_maxDistance", kDefaultMaxDistance);
-		pattern.m_weight = j.value("m_weight", 1.0f);
-		pattern.m_cooldown = j.value("m_cooldown", 0.0f);
-		pattern.m_waitAfter = j.value("m_waitAfter", 0.0f);
-
-		// 段の並びはコンボファイルから読む
-		ComboFileData combo;
-		if (!ComboStepSaveLoad::Load(pattern.m_comboFilePath, combo) || combo.m_steps.empty())
+		for (const nlohmann::json& j : data["m_patterns"])
 		{
-			KdDebugGUI::Instance().AddLog(U8("[Error] パターン %s : コンボファイルが読めないので飛ばします : %s\n"),
-				pattern.m_name.c_str(), pattern.m_comboFilePath.c_str());
-			continue;
-		}
-		pattern.m_steps = combo.m_steps;
-		const int stepNum = (int)pattern.m_steps.size();
+			if (!j.is_object()) { continue; }
 
-		// 段ごとの当たり判定の骨
-		if (j.contains("m_hitNodes") && j["m_hitNodes"].is_array())
-		{
-			for (const nlohmann::json& node : j["m_hitNodes"])
+			AttackPattern pattern;
+			pattern.m_name = j.value("m_name", std::string());
+			pattern.m_comboFilePath = j.value("m_comboFilePath", std::string());
+			pattern.m_minLV = j.value("m_minLV", 1);
+			pattern.m_minDistance = j.value("m_minDistance", 0.0f);
+			pattern.m_maxDistance = j.value("m_maxDistance", kDefaultMaxDistance);
+			pattern.m_weight = j.value("m_weight", 1.0f);
+			pattern.m_cooldown = j.value("m_cooldown", 0.0f);
+			pattern.m_waitAfter = j.value("m_waitAfter", 0.0f);
+
+			// 段の並びはコンボファイルから読む
+			ComboFileData combo;
+			if (!ComboStepSaveLoad::Load(pattern.m_comboFilePath, combo) || combo.m_steps.empty())
 			{
-				pattern.m_hitNodes.push_back(node.is_string() ? node.get<std::string>() : std::string());
+				KdDebugGUI::Instance().AddLog(U8("[Error] パターン %s : コンボファイルが読めないので飛ばします : %s\n"),
+					pattern.m_name.c_str(), pattern.m_comboFilePath.c_str());
+				continue;
 			}
-		}
+			pattern.m_steps = combo.m_steps;
+			const int stepNum = (int)pattern.m_steps.size();
 
-		// 段ごとの特別な設定
-		if (j.contains("m_stepExtras") && j["m_stepExtras"].is_array())
-		{
-			for (const nlohmann::json& extra : j["m_stepExtras"])
+			// 段ごとの当たり判定の骨
+			if (j.contains("m_hitNodes") && j["m_hitNodes"].is_array())
 			{
-				pattern.m_stepExtras.push_back(StepExtraFromJson(extra));
-			}
-		}
-
-		// 段の数に合わせる(足りない骨は1つ前の段の骨、足りない設定は普通の単発)
-		pattern.m_hitNodes.resize(stepNum);
-		for (int i = 1; i < stepNum; i++)
-		{
-			if (pattern.m_hitNodes[i].empty()) { pattern.m_hitNodes[i] = pattern.m_hitNodes[i - 1]; }
-		}
-		pattern.m_stepExtras.resize(stepNum);
-
-		// 打ち間違いの確認(見つからなくても読み込みは続ける)
-		if (m_spCharaModel)
-		{
-			for (int i = 0; i < stepNum; i++)
-			{
-				const std::string& anime = pattern.m_steps[i].m_animeName;
-				if (!m_spCharaModel->GetAnimation(anime))
+				for (const nlohmann::json& node : j["m_hitNodes"])
 				{
-					KdDebugGUI::Instance().AddLog(U8("[Warning] パターン %s %d段目 : アニメ %s がモデルにありません\n"),
-						pattern.m_name.c_str(), i + 1, anime.c_str());
-				}
-
-				const std::string& node = pattern.m_hitNodes[i];
-				if (!node.empty() && !m_spCharaModel->FindNode(node))
-				{
-					KdDebugGUI::Instance().AddLog(U8("[Warning] パターン %s %d段目 : 骨 %s がモデルにありません\n"),
-						pattern.m_name.c_str(), i + 1, node.c_str());
+					pattern.m_hitNodes.push_back(node.is_string() ? node.get<std::string>() : std::string());
 				}
 			}
-		}
 
-		KdDebugGUI::Instance().AddLog(U8("パターン %s : %d段 (LV%d〜)\n"), pattern.m_name.c_str(), stepNum, pattern.m_minLV);
-		m_patternList.push_back(pattern);
-	}
+			// 段ごとの特別な設定
+			if (j.contains("m_stepExtras") && j["m_stepExtras"].is_array())
+			{
+				for (const nlohmann::json& extra : j["m_stepExtras"])
+				{
+					pattern.m_stepExtras.push_back(StepExtraFromJson(extra));
+				}
+			}
+
+			// 段の数に合わせる(足りない骨は1つ前の段の骨、足りない設定は普通の単発)
+			pattern.m_hitNodes.resize(stepNum);
+			for (int i = 1; i < stepNum; i++)
+			{
+				if (pattern.m_hitNodes[i].empty()) { pattern.m_hitNodes[i] = pattern.m_hitNodes[i - 1]; }
+			}
+			pattern.m_stepExtras.resize(stepNum);
+
+			// 打ち間違いの確認(見つからなくても読み込みは続ける)
+			if (m_spCharaModel)
+			{
+				for (int i = 0; i < stepNum; i++)
+				{
+					const std::string& anime = pattern.m_steps[i].m_animeName;
+					if (!m_spCharaModel->GetAnimation(anime))
+					{
+						KdDebugGUI::Instance().AddLog(U8("[Warning] パターン %s %d段目 : アニメ %s がモデルにありません\n"),
+							pattern.m_name.c_str(), i + 1, anime.c_str());
+					}
+
+					const std::string& node = pattern.m_hitNodes[i];
+					if (!node.empty() && !m_spCharaModel->FindNode(node))
+					{
+						KdDebugGUI::Instance().AddLog(U8("[Warning] パターン %s %d段目 : 骨 %s がモデルにありません\n"),
+							pattern.m_name.c_str(), i + 1, node.c_str());
+					}
+				}
+			}
+
+			KdDebugGUI::Instance().AddLog(U8("パターン %s : %d段 (LV%d〜)\n"), pattern.m_name.c_str(), stepNum, pattern.m_minLV);
+			m_patternList.push_back(pattern);
+		}
 
 	return !m_patternList.empty();
 }
@@ -1673,14 +1675,14 @@ void EnemyBase::StartGlow(const AttackEvent& _ev)
 
 	std::weak_ptr<KdEffekseerObject> wpEffect = KdEffekseerManager::GetInstance().Play(effectName, GetBoneWorldPos(boneName), size, 1.0f, false);
 	if (wpEffect.expired()) { return; }
-	 GlowInfo  glow;
-	 glow.m_wpEffect = wpEffect;
-	 glow.m_bone = boneName;
-	 glow.m_timer = time;
-	 glow.m_path = effectName;
-	 glow.m_size = size;
+	GlowInfo  glow;
+	glow.m_wpEffect = wpEffect;
+	glow.m_bone = boneName;
+	glow.m_timer = time;
+	glow.m_path = effectName;
+	glow.m_size = size;
 
-	 m_glows.push_back(glow);
+	m_glows.push_back(glow);
 }
 
 //予兆の光を骨に付いていかせる・時間が来たら消す
@@ -1726,7 +1728,7 @@ void EnemyBase::UpdateGlows()
 //予兆の光を全部消す
 void EnemyBase::StopGlows()
 {
-	for(auto& glow : m_glows)
+	for (auto& glow : m_glows)
 	{
 		auto spEffect = glow.m_wpEffect.lock();
 		if (spEffect)

@@ -4,7 +4,7 @@
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
-
+#include"../../Info/JsonUtil/JsonUtil.h"
 
 //=============================================
 // 基本の処理
@@ -152,8 +152,11 @@ void ButtonBase::MouseChosen()
 void ButtonBase::DataLoad()
 {
 
-	std::ifstream ifs(m_filePath);
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(m_filePath, data))
+	{
+		return;
+	}
 
 	m_pos.x = data["pos"]["x"];
 	m_pos.y = data["pos"]["y"];

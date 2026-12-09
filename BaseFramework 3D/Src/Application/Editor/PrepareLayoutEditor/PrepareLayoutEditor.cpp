@@ -14,6 +14,8 @@
 #include"../../GameObject/Terrains/Camp/CampObject/CampObject.h"				//キャンプの置物
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+#include"../../Info/JsonUtil/JsonUtil.h"
+
 namespace
 {
 	//位置をドラッグで変える速さ
@@ -258,14 +260,11 @@ bool PrepareLayoutEditor::SaveTune()
 		{ "EffectPos",     Vec3ToJson(ConvPos(dep.m_effectPos)) },
 		{ "EffectScale",   dep.m_effectScale } };
 
-	std::ofstream file(spCamp->GetTuneFilePath());
-	if (!file.is_open())
+	if (!JsonUtil::SaveJson(spCamp->GetTuneFilePath(), root, 4))
 	{
 		m_message = U8("CampLayoutTune.json を保存できませんでした");
 		return false;
 	}
-
-	file << root.dump(4);
 
 	m_tuneDirty = false;
 	m_message   = U8("CampLayoutTune.json を保存しました");

@@ -7,6 +7,7 @@
 //---- UI ----
 #include"../../../UI/ItemGetUIController/ItemGetUIController.h"		//アイテム入手の表示
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Info/JsonUtil/JsonUtil.h"		
 
 //=============================================
 // 基本の処理
@@ -34,8 +35,12 @@ void PlayerInventory::Init()
 	{
 		std::vector<Inventory> weaponsStrengtheningInventoryList;
 
-		std::ifstream ifs(kWeaponsStrengtheningItemNamePath);
-		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
+		nlohmann::json jsonData;
+		if (!JsonUtil::LoadJson(kWeaponsStrengtheningItemNamePath, jsonData))
+		{
+			KdDebugGUI::Instance().AddLog(U8("[Error] 武器強化素材一覧が開けません : %s\n"), kWeaponsStrengtheningItemNamePath);
+			return;
+		}
 
 		for (auto& item : jsonData["inventory"])
 		{
