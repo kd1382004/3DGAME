@@ -6,6 +6,7 @@
 
 //---- カメラ ----
 #include"../../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -19,7 +20,7 @@ void PressBot::Init()
 	//体の光る溝・目などを光らせる
 	m_drawEmissive = { 1.0f, 1.0f, 1.0f };
 	m_wanderRadius = 50;
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/PressBot/Status/Status.json";
+	m_charaDefaultStatusFilePath = GetStatusPath();
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/PressBot.json";
 	if (!m_spCharaModel)
 	{

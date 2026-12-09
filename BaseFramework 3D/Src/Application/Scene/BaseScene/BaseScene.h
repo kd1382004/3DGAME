@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include"../SceneManager.h"
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 struct Inventory;
 
@@ -95,7 +96,7 @@ protected:
 	bool m_poseFlg=false;
 
 	//パス
-	const std::string m_inventoryFilePath = "Asset/Data/PlayerData/PlayerInventoryData.json";
+	const std::string m_inventoryFilePath = kPlayerInventoryDataPath;
 
 	//リザルト画面用の持ち物のファイルのパス
 	const std::string m_inventoryGameResultFilePath = "Asset/Data/GameResult/PlayerInventoryData.json";
@@ -120,10 +121,10 @@ protected:
 	const std::string m_gameRecordFilePath = "Asset/Data/PlayerData/GameRecordData.json";
 
 	//ショップの値段・最初の在庫数のファイルのパス
-	const std::string m_shopMasterFilePath = "Asset/Data/Shop/ShopMasterData.json";
+	const std::string m_shopMasterFilePath = kShopMasterDataPath;
 
 	//ショップの今の在庫のファイルのパス
-	const std::string m_shopStockFilePath = "Asset/Data/PlayerData/ShopStockData.json";
+	const std::string m_shopStockFilePath = kShopStockDataPath;
 
 	//---- 取得 ----
 

@@ -6,6 +6,7 @@
 
 //---- カメラ ----
 #include"../../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -16,7 +17,7 @@ void Golem::Init()
 {
 	EnemyAmbush::Init();
 	m_wanderRadius = 50;
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Golem/Status/Status.json";
+	m_charaDefaultStatusFilePath = kGolemStatusPath;
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Golem.json";
 	if (!m_spCharaModel)
 	{

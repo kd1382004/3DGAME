@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include"../BaseScene/BaseScene.h"
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class TitleSceneEditor;
 class MapManager;
@@ -128,8 +129,8 @@ private:
 	};
 
 	//プレイヤーの最初のステータスのファイルのパス
-	const std::string m_playerDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Praeyr/Status/Status.json";
+	const std::string m_playerDefaultStatusFilePath = kPlayerStatusPath;
 
 	//装備中の武器のファイルのパス
-	const std::string m_playerEquipFilePath = "Asset/Data/PlayerData/PlayerEquipData.json";
+	const std::string m_playerEquipFilePath = kPlayerEquipDataPath;
 };

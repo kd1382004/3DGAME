@@ -3,6 +3,7 @@
 #include"../../../../Scene/SceneManager.h"
 #include"../../../Consumable/ConsumableType.h"
 #include"../../../../Info/NumDraw/NumDraw.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;
 
@@ -271,13 +272,13 @@ private:
 	long m_money = 0;
 
 	//ショップのマスターデータのパス
-	const std::string m_shopMasterPath = "Asset/Data/Shop/ShopMasterData.json";
+	const std::string m_shopMasterPath = kShopMasterDataPath;
 
 	//在庫のデータのパス
-	const std::string m_shopStockPath = "Asset/Data/PlayerData/ShopStockData.json";
+	const std::string m_shopStockPath = kShopStockDataPath;
 
 	//持ち物のデータのパス
-	const std::string m_inventoryPath = "Asset/Data/PlayerData/PlayerInventoryData.json";
+	const std::string m_inventoryPath = kPlayerInventoryDataPath;
 
 	//武器の画像フォルダ名(PlayerWeaponInfoの順)
 	const std::string m_weaponName[PlayerWeaponInfoSize] =

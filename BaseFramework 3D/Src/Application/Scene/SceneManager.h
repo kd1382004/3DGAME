@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include"../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 
 
@@ -257,7 +258,7 @@ private:
 	PlayerWeaponInfo m_playerWeaponInfo = PlayerWeaponInfo::PlayerWeaponInfo_Dagger;
 
 	//装備中の武器のファイルのパス
-	std::string m_playerWeaponJsonFilePath = "Asset/Data/PlayerData/PlayerEquipData.json";
+	std::string m_playerWeaponJsonFilePath = kPlayerEquipDataPath;
 
 	//---- コンストラクタ・デストラクタ ----
 

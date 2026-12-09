@@ -442,6 +442,9 @@
     <Filter Include="Src\Application\Info\SE">
       <UniqueIdentifier>{048c2e5d-5041-428a-974b-19ef6104b41d}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\AssetPath">
+      <UniqueIdentifier>{40878c21-a2c8-4f8e-b4bc-eff558bc35ec}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\Info\VOL">
       <UniqueIdentifier>{70af1110-0a6d-47e6-b19e-82db1003a745}</UniqueIdentifier>
     </Filter>
@@ -1213,6 +1216,9 @@
     </ClInclude>
     <ClInclude Include="Src\Application\Info\SE\SEPlayer.h">
       <Filter>Src\Application\Info\SE</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\AssetPath\AssetPath.h">
+      <Filter>Src\Application\Info\AssetPath</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\Info\VOL\VOLInfo.h">
       <Filter>Src\Application\Info\VOL</Filter>

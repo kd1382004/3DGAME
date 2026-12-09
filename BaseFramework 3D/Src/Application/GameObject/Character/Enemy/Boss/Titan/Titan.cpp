@@ -11,6 +11,7 @@
 //---- UI ----
 #include"../../../../UI/HPBar/HPBar.h"						//HPバー
 #include"../../../../UI/AttackGauge/AttackGauge.h"			//攻撃(溜め)ゲージ
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -19,7 +20,7 @@
 //初期化
 void Titan::Init()
 {
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Boss/Titan/Status/Status.json";
+	m_charaDefaultStatusFilePath = kTitanStatusPath;
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Titan.json";
 	m_rootMotionNodeName = "root";	//ジャンプ攻撃などで動く一番上の骨
 	m_flinchRate = 0.5f;

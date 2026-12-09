@@ -6,6 +6,7 @@
 
 //---- UI ----
 #include"../../../UI/ItemGetUIController/ItemGetUIController.h"		//アイテム入手の表示
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -33,7 +34,7 @@ void PlayerInventory::Init()
 	{
 		std::vector<Inventory> weaponsStrengtheningInventoryList;
 
-		std::ifstream ifs("Asset/Data/ObjeData/Item/WeaponsStrengtheningItem/WeaponsStrengtheningItemName.json");
+		std::ifstream ifs(kWeaponsStrengtheningItemNamePath);
 		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
 
 		for (auto& item : jsonData["inventory"])

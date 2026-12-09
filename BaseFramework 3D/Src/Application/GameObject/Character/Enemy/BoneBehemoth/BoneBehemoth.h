@@ -3,7 +3,7 @@
 #include"../PressBot/PressBot.h"
 
 //敵(骨の巨躯・黄昏の霊廟)
-//無数の骨が寄り集まった獣の頭の巨躯。動き・攻撃・ステータスはプレスボットと同じ
+//無数の骨が寄り集まった獣の頭の巨躯。動き・攻撃はプレスボットと同じ。ステータスは専用のファイル(最初はプレスボットと同じ値)
 class BoneBehemoth :public PressBot
 {
 public:
@@ -27,6 +27,9 @@ protected:
 
 	//使うモデルのパス
 	std::string GetModelPath() const override { return "Asset/Models/Character/Enemy/Mausoleum/BoneBehemoth/BoneBehemoth.gltf"; }
+
+	//ステータスのファイルのパス
+	std::string GetStatusPath() const override { return kBoneBehemothStatusPath; }
 
 	//専用の効果音
 	std::string GetWalkSEPath() const override { return "Asset/Sound/SE/Enemy/Mausoleum/BoneBehemoth/Walk.wav"; }

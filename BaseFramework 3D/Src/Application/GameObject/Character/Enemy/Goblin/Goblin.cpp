@@ -6,6 +6,7 @@
 
 //---- カメラ ----
 #include"../../../Camera/CameraBase.h"			//カメラの基底クラス
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -16,7 +17,7 @@ void Goblin::Init()
 {
 	EnemyAmbush::Init();
 	m_wanderRadius = 20;
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Goblin/Status/Status.json";
+	m_charaDefaultStatusFilePath = kGoblinStatusPath;
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Goblin.json";
 	if (!m_spCharaModel)
 	{

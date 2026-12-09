@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include"../EnemyAmbush/EnemyAmbush.h"
+#include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //敵(スクラップボット)。工場マップのゴブリン枠。小さくてすばしっこいロボット
 class ScrapBot :public EnemyAmbush
@@ -32,6 +33,9 @@ protected:
 
 	//使うモデルのパス(同じ骨・アニメーションで見た目だけ違う敵を作るときに、子クラスで上書きする)
 	virtual std::string GetModelPath() const { return "Asset/Models/Character/Enemy/Factory/ScrapBot/ScrapBot.gltf"; }
+
+	//ステータスのファイルのパス(見た目違いの敵は、子クラスで自分のファイルに上書きする)
+	virtual std::string GetStatusPath() const { return kScrapBotStatusPath; }
 
 	//効果音のパス(火山・霊廟の敵は子クラスで自分の音に上書きする)
 	//歩き

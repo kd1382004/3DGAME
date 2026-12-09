@@ -398,6 +398,7 @@
     <ClInclude Include="Src\Application\GameObject\Weapon\Sword\Sword_FinalSlash\Sword_FinalSlash.h" />
     <ClInclude Include="Src\Application\GameObject\Weapon\WeaponBase.h" />
     <ClInclude Include="Src\Application\Info\DebugInfo\DebugInfo.h" />
+    <ClInclude Include="Src\Application\Info\AssetPath\AssetPath.h" />
     <ClInclude Include="Src\Application\Info\DeltaTime\DeltaTime.h" />
     <ClInclude Include="Src\Application\Info\FadeDraw\FadeDraw.h" />
     <ClInclude Include="Src\Application\Info\Fader\Fader.h" />

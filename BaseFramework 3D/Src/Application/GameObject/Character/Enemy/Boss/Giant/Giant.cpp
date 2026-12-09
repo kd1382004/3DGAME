@@ -11,6 +11,7 @@
 //---- UI ----
 #include"../../../../UI/HPBar/HPBar.h"						//HPバー
 #include"../../../../UI/AttackGauge/AttackGauge.h"			//攻撃(溜め)ゲージ
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 基本の処理
@@ -19,7 +20,7 @@
 //初期化
 void Giant::Init()
 {
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Enemy/Boss/Giant/Status/Status.json";
+	m_charaDefaultStatusFilePath = kGiantStatusPath;
 	m_patternFilePath = "Asset/Data/ObjeData/EnemyAttackPattern/Giant.json";
 	m_rootMotionNodeName = "mixamorigHips";
 	m_flinchRate = 0.5f;

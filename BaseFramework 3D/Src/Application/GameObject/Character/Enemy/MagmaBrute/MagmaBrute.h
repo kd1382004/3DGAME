@@ -3,7 +3,7 @@
 #include"../PressBot/PressBot.h"
 
 //敵(溶岩の剛鬼・火山帯)
-//背中に小さな火口を背負った岩の巨体。動き・攻撃・ステータスはプレスボットと同じ
+//背中に小さな火口を背負った岩の巨体。動き・攻撃はプレスボットと同じ。ステータスは専用のファイル(最初はプレスボットと同じ値)
 class MagmaBrute :public PressBot
 {
 public:
@@ -27,6 +27,9 @@ protected:
 
 	//使うモデルのパス
 	std::string GetModelPath() const override { return "Asset/Models/Character/Enemy/Volcano/MagmaBrute/MagmaBrute.gltf"; }
+
+	//ステータスのファイルのパス
+	std::string GetStatusPath() const override { return kMagmaBruteStatusPath; }
 
 	//専用の効果音
 	std::string GetWalkSEPath() const override { return "Asset/Sound/SE/Enemy/Volcano/MagmaBrute/Walk.wav"; }

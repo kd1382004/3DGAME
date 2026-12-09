@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 // 宝箱のドロップテーブル（slot.json）を編集する ImGui ウィンドウ
 //  ・テーブルの追加 / 複製 / 削除 / 名前変更
 //  ・テーブルごとに出る個数（最小〜最大）
@@ -12,7 +13,7 @@ public:
 
 	//コンストラクタ(ファイルを読み込む)
 	// _filePath ... 編集するjsonのパス
-	explicit TreasureChestTableEditor(const std::string& _filePath = "Asset/Data/ObjeData/Item/TreasureChestTable/slot.json");
+	explicit TreasureChestTableEditor(const std::string& _filePath = kTreasureChestTablePath);
 
 	//---- 基本の処理 ----
 
@@ -73,7 +74,7 @@ private:
 	const std::string m_consumableMasterPath = "Asset/Data/ObjeData/Item/Potions/PotionsName.json";
 
 	//武器強化素材の名前一覧のパス
-	const std::string m_materialMasterPath = "Asset/Data/ObjeData/Item/WeaponsStrengtheningItem/WeaponsStrengtheningItemName.json";
+	const std::string m_materialMasterPath = kWeaponsStrengtheningItemNamePath;
 
 	//---- 基本の処理 ----
 

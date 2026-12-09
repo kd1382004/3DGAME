@@ -6,6 +6,7 @@
 
 //---- 消費アイテム ----
 #include"../../GameObject/Consumable/ConsumableType.h"						//消費アイテムの種類
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // 取得
@@ -266,7 +267,7 @@ void ItemTexInfo::Load()
 	{
 		std::vector<Texs> inventoryList;
 
-		std::ifstream ifs("Asset/Data/ObjeData/Item/WeaponsStrengtheningItem/WeaponsStrengtheningItemName.json");
+		std::ifstream ifs(kWeaponsStrengtheningItemNamePath);
 		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
 
 		for (auto& item : jsonData["inventory"])

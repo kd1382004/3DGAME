@@ -1,5 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "CharaStatusEditor.h"		//キャラステータス編集エディター
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 namespace
 {
@@ -13,10 +14,17 @@ namespace
 	};
 	const CharaDef kCharaDefList[] =
 	{
-		{ U8("プレイヤー"),     "Asset/Data/ObjeData/Character/Praeyr/Status/Status.json",          true  },
-		{ U8("ゴブリン"),       "Asset/Data/ObjeData/Character/Enemy/Goblin/Status/Status.json",    false },
-		{ U8("ゴーレム"),       "Asset/Data/ObjeData/Character/Enemy/Golem/Status/Status.json",     false },
-		{ U8("巨人(ボス)"),     "Asset/Data/ObjeData/Character/Enemy/Boss/Giant/Status/Status.json", false },
+		{ U8("プレイヤー"),     kPlayerStatusPath,          true  },
+		{ U8("ゴブリン"),       kGoblinStatusPath,    false },
+		{ U8("ゴーレム"),       kGolemStatusPath,     false },
+		{ U8("スクラップボット"), kScrapBotStatusPath,  false },
+		{ U8("燼鬼"),           kCinderImpStatusPath,       false },
+		{ U8("骸骨兵"),         kSkeletonWarriorStatusPath, false },
+		{ U8("プレスボット"),   kPressBotStatusPath,  false },
+		{ U8("溶岩の剛鬼"),     kMagmaBruteStatusPath,      false },
+		{ U8("骨の巨躯"),       kBoneBehemothStatusPath,    false },
+		{ U8("巨人(ボス)"),     kGiantStatusPath,     false },
+		{ U8("タイタン(ボス)"), kTitanStatusPath,     false },
 	};
 
 	// グループ(JSONの1段目のキー)と、画面に出す見出し

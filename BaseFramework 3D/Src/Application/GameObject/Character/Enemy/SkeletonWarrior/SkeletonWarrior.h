@@ -3,7 +3,7 @@
 #include"../ScrapBot/ScrapBot.h"
 
 //敵(骸骨兵・黄昏の霊廟)
-//錆びた剣と盾、鉄兜を身に着けた骸骨の兵士。動き・攻撃・ステータスはスクラップボットと同じ
+//錆びた剣と盾、鉄兜を身に着けた骸骨の兵士。動き・攻撃はスクラップボットと同じ。ステータスは専用のファイル(最初はスクラップボットと同じ値)
 class SkeletonWarrior :public ScrapBot
 {
 public:
@@ -27,6 +27,9 @@ protected:
 
 	//使うモデルのパス
 	std::string GetModelPath() const override { return "Asset/Models/Character/Enemy/Mausoleum/SkeletonWarrior/SkeletonWarrior.gltf"; }
+
+	//ステータスのファイルのパス
+	std::string GetStatusPath() const override { return kSkeletonWarriorStatusPath; }
 
 	//専用の効果音
 	std::string GetWalkSEPath() const override { return "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Walk.wav"; }

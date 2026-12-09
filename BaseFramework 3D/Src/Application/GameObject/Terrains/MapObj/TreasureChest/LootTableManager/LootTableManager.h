@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //宝箱から出るアイテムの種類
 enum ItemType
@@ -36,7 +37,7 @@ public:
 	//---- 定数 ----
 
 	//ドロップテーブルのファイルのパス
-	static constexpr const char* kDefaultPath = "Asset/Data/ObjeData/Item/TreasureChestTable/slot.json";
+	static constexpr const char* kDefaultPath = kTreasureChestTablePath;
 
 	//---- コンストラクタ・デストラクタ ----
 

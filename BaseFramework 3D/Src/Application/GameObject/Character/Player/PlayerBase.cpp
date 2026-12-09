@@ -40,6 +40,7 @@
 #include"../../../Info/SE/SEPlayer.h"								//効果音
 
 #include"../Enemy/EnemyBase.h"
+#include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 //=============================================
 // コンストラクタ・デストラクタ
 //=============================================
@@ -59,7 +60,7 @@ PlayerBase::~PlayerBase()
 void PlayerBase::Init()
 {
 	m_keyConfigFilePath = "Asset/Data/KeyConfig/KeyConfig.json";
-	m_charaDefaultStatusFilePath = "Asset/Data/ObjeData/Character/Praeyr/Status/Status.json";
+	m_charaDefaultStatusFilePath = kPlayerStatusPath;
 
 	m_statusEditorName = "player";
 

@@ -27,6 +27,7 @@
 #include"../../Info/DebugInfo/DebugInfo.h"													//デバッグ用の状態
 #include"../../Info/MouseInfo/MouseInfo.h"													//マウス入力
 #include"../../Info/KeyInfo/KeyInfo.h"														//キー入力
+#include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 //=============================================
 // コンストラクタ・デストラクタ
@@ -138,7 +139,7 @@ void PrepareScene::Init()
 	m_spUIManager->AddUIObj(m_spShopDisplay);
 
 	// ショップの値段を決めるEditor
-	m_spShopEditor = std::make_shared<ShopEditor>("Asset/Data/Shop/ShopMasterData.json");
+	m_spShopEditor = std::make_shared<ShopEditor>(kShopMasterDataPath);
 
 	// キャラの初期ステータスを決めるEditor
 	m_spCharaStatusEditor = std::make_shared<CharaStatusEditor>(m_playerStatusFilePath);
