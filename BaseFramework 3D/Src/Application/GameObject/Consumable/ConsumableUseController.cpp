@@ -18,7 +18,6 @@
 #include"StaminaMaxUPPotion/StaminaMaxUPPotion.h"					//最大スタミナアップポーション
 
 //---- 便利機能 ----
-#include"../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"ConsumableType.h"		//消費アイテムの種類
 

@@ -8,7 +8,6 @@
 #include"../../../../UI/NextFloorGaugeUI/NextFloorGaugeUI.h"		//次の階へ進むゲージ
 
 //---- 便利機能 ----
-#include"../../../../../Info/VOL/VOLInfo.h"							//音量設定
 #include"../../../../../Info/KeyInfo/KeyInfo.h"						//キー入力
 #include"../../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 

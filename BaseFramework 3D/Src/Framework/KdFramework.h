@@ -83,4 +83,3 @@
 
 //自分追加
 #include"Shader/EffectShaderManager.h"
-#include"../Application/Info/VOL/VOLInfo.h"

@@ -4,9 +4,6 @@
 //---- プレイヤー ----
 #include"../../../Character/Player/PlayerBase.h"		//プレイヤー
 
-//---- 便利機能 ----
-#include"../../../../Info/VOL/VOLInfo.h"				//音量設定
-
 namespace
 {
 	//階段の環境音が聞こえる距離

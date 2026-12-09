@@ -405,6 +405,7 @@
     <ClInclude Include="Src\Application\Info\Fader\Fader.h" />
     <ClInclude Include="Src\Application\Info\FrameProfiler\FrameProfiler.h" />
     <ClInclude Include="Src\Application\Info\ItemTexInfo\ItemTexInfo.h" />
+    <ClInclude Include="Src\Application\Info\JsonUtil\JsonUtil.h" />
     <ClInclude Include="Src\Application\Info\KeyInfo\KeyInfo.h" />
     <ClInclude Include="Src\Application\Info\MouseInfo\MouseInfo.h" />
     <ClInclude Include="Src\Application\Info\NumDraw\NumDraw.h" />
@@ -590,6 +591,7 @@
     <ClCompile Include="Src\Application\Info\FrameProfiler\FrameProfiler.cpp" />
     <ClCompile Include="Src\Application\Info\FadeDraw\FadeDraw.cpp" />
     <ClCompile Include="Src\Application\Info\ItemTexInfo\ItemTexInfo.cpp" />
+    <ClCompile Include="Src\Application\Info\JsonUtil\JsonUtil.cpp" />
     <ClCompile Include="Src\Application\Info\KeyInfo\KeyInfo.cpp" />
     <ClCompile Include="Src\Application\Info\MouseInfo\MouseInfo.cpp" />
     <ClCompile Include="Src\Application\Info\NumDraw\NumDraw.cpp" />

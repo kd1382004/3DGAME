@@ -18,7 +18,6 @@
 #include"../../../../Info/ItemTexInfo/ItemTexInfo.h"					//アイテムの名前・画像情報
 
 //---- 便利機能 ----
-#include"../../../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画

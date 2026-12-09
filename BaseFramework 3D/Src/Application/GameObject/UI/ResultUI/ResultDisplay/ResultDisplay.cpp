@@ -14,7 +14,6 @@
 //---- 便利機能 ----
 #include"../../../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
-#include"../../../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 

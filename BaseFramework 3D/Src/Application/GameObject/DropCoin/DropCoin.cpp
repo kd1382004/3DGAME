@@ -6,7 +6,6 @@
 #include"../Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
 
 //---- 便利機能 ----
-#include"../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 

@@ -1,6 +1,4 @@
 ﻿#pragma once
-//---- 便利機能 ----
-#include"../VOL/VOLInfo.h"		//音量設定
 
 //効果音を鳴らすための小さな便利関数
 //(Play → SetVolume の2行を毎回書かなくていいようにする)

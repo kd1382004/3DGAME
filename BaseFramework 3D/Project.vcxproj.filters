@@ -475,6 +475,9 @@
     <Filter Include="Src\Application\Scene\TitleScene">
       <UniqueIdentifier>{6036b8f3-498e-401e-865a-f8632985b816}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\JsonUtil">
+      <UniqueIdentifier>{08def705-e657-4dbf-b3bb-b9e3b505654c}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -639,6 +642,9 @@
     <ClInclude Include="Src\Framework\Shader\EffectShaderManager.h">
       <Filter>Src\Framework\Shader</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\Info\JsonUtil\JsonUtil.h">
+      <Filter>Src\Application\Info\JsonUtil</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -772,6 +778,9 @@
     </ClCompile>
     <ClCompile Include="Src\Framework\Shader\EffectShaderManager.cpp">
       <Filter>Src\Framework\Shader</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Info\JsonUtil\JsonUtil.cpp">
+      <Filter>Src\Application\Info\JsonUtil</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

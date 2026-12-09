@@ -23,7 +23,6 @@
 #include"../../../UI/KeyGuideUI/KeyGuideUI.h"											//キー表示付きUIの基底クラス
 
 //---- 便利機能 ----
-#include"../../../../Info/VOL/VOLInfo.h"									//音量設定
 #include"../../../../Info/KeyInfo/KeyInfo.h"								//キー入力
 
 //=============================================
