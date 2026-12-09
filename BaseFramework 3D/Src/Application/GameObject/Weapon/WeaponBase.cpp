@@ -15,6 +15,9 @@
 #include"ComboStep/ComboStepValidator.h"		//コンボデータのチェック
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+//---- 便利機能 ----
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 namespace
 {
 	//ヒットストップの時間の初期値(コンボの段に設定がないとき)
@@ -327,18 +330,10 @@ void WeaponBase::LoadWeaponStatus(const std::string& _filePath)
 {
 	WeaponStatus ws;
 
-	std::ifstream ifs(_filePath);
-	if (!ifs.is_open())
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data))
 	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] 武器ステータスファイルが見つかりません : %s\n"), _filePath.c_str());
-		return;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] 武器ステータスファイルの読み込みに失敗しました : %s\n"), _filePath.c_str());
+		KdDebugGUI::Instance().AddLog(U8("[Error] 武器ステータスファイルが見つからないか、読み込みに失敗しました : %s\n"), _filePath.c_str());
 		return;
 	}
 
@@ -394,8 +389,7 @@ void WeaponBase::SaveWeaponStatus(const std::string& _filePath)
 	data["recovery"] = m_baseWeaponStatus.m_recovery;
 	data["cancelWindow"] = m_baseWeaponStatus.m_cancelWindow;
 
-	std::ofstream ofs(_filePath);
-	ofs << data.dump(4);
+	JsonUtil::SaveJson(_filePath, data, 4);
 }
 
 // MyNodeID から配列index（=種類）を探す。見つからなければ -1

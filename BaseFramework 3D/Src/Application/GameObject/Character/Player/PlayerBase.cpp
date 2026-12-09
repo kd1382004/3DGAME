@@ -38,6 +38,7 @@
 //---- 便利機能 ----
 #include"../../../Info/KeyInfo/KeyInfo.h"							//キー入力
 #include"../../../Info/SE/SEPlayer.h"								//効果音
+#include"../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 #include"../Enemy/EnemyBase.h"		//敵の基底クラス
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
@@ -1213,20 +1214,10 @@ void PlayerBase::LoadKeyConfig(std::string _filePath)
 {
 	ActionKeyConfig cfg;
 
-	std::ifstream ifs(_filePath);
-
-	if (!ifs.is_open())
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data))
 	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] キー設定ファイルが見つかりません : %s\n"), _filePath.c_str());
-		return;
-	}
-
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] キー設定 JSON の読み込みに失敗しました : %s\n"), _filePath.c_str());
+		KdDebugGUI::Instance().AddLog(U8("[Error] キー設定ファイルが見つからないか、読み込みに失敗しました : %s\n"), _filePath.c_str());
 		return;
 	}
 
@@ -1333,8 +1324,7 @@ void PlayerBase::SaveKeyConfig(std::string _filePath)
 	data["lockOnLeft"] = m_keyConfig.m_lockOnLeft;
 	data["lockOnRight"] = m_keyConfig.m_lockOnRight;
 
-	std::ofstream ofs(_filePath);
-	ofs << data.dump(4);
+	JsonUtil::SaveJson(_filePath, data, 4);
 }
 
 //移動

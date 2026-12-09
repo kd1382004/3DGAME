@@ -12,6 +12,7 @@
 
 //---- 便利機能 ----
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
@@ -148,18 +149,10 @@ void CharacterBase::LoadCharaStatus(std::string _filePath)
 {
 	Status status;
 
-	std::ifstream ifs(_filePath);
-	if (!ifs.is_open())
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data))
 	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] ステータスファイルが見つかりません : %s\n"), _filePath.c_str());
-		return;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] ステータスファイルの読み込みに失敗しました : %s\n"), _filePath.c_str());
+		KdDebugGUI::Instance().AddLog(U8("[Error] ステータスファイルが見つからないか、読み込みに失敗しました : %s\n"), _filePath.c_str());
 		return;
 	}
 
@@ -271,14 +264,11 @@ void CharacterBase::SaveCharaStatus(std::string _filePath)
 	//LV
 	data["LV"]["LV"] = m_status.m_LV;
 
-	std::ofstream ofs(_filePath);
-	if (!ofs.is_open())
+	if (!JsonUtil::SaveJson(_filePath, data, 4))
 	{
 		KdDebugGUI::Instance().AddLog(U8("[Error] ステータスファイルの保存に失敗しました : %s\n"), _filePath.c_str());
 		return;
 	}
-
-	ofs << data.dump(4);
 }
 
 // カメラを揺らす（カメラが無ければ何もしない）

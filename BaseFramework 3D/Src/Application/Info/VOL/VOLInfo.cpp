@@ -1,6 +1,9 @@
 ﻿//---- 自分のヘッダー ----
 #include "VOLInfo.h"		//音量設定
 
+//---- 便利機能 ----
+#include"../JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 //=============================================
 // 基本の処理
 //=============================================
@@ -8,11 +11,8 @@
 //初期化(音量をファイルから読み込む)
 void VOLInfo::Init()
 {
-	std::ifstream ifs(m_path);
-	if (!ifs.is_open()) return;
-
 	nlohmann::json jsonData;
-	ifs >> jsonData;
+	if (!JsonUtil::LoadJson(m_path, jsonData) || !jsonData.is_object()) { return; }
 
 	m_MSVol = jsonData.value("MSVol", 1.0f);
 	m_SEVol = jsonData.value("SEVol", 1.0f);
@@ -32,6 +32,5 @@ void VOLInfo::Save()
 	jsonData["SEVol"] = m_SEVol;
 	jsonData["BGMVol"] = m_BGMVol;
 
-	std::ofstream ofs(m_path);
-	ofs << jsonData.dump(4);
+	JsonUtil::SaveJson(m_path, jsonData, 4);
 }

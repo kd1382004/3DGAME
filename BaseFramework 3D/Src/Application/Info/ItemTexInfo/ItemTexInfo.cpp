@@ -8,6 +8,9 @@
 #include"../../GameObject/Consumable/ConsumableType.h"						//消費アイテムの種類
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+//---- 便利機能 ----
+#include"../JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 //=============================================
 // 取得
 //=============================================
@@ -193,8 +196,11 @@ void ItemTexInfo::Load()
 	{
 		std::vector<Texs> inventoryList;
 
-		std::ifstream ifs(kWeaponsStrengtheningNamePath);
-		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
+		nlohmann::json jsonData;
+		if (!JsonUtil::LoadJson(kWeaponsStrengtheningNamePath, jsonData))
+		{
+			KdDebugGUI::Instance().AddLog(U8("[Error] 武器強化の名前一覧が見つからないか、壊れています : %s\n"), kWeaponsStrengtheningNamePath);
+		}
 
 		for (auto& item : jsonData["inventory"])
 		{
@@ -267,8 +273,11 @@ void ItemTexInfo::Load()
 	{
 		std::vector<Texs> inventoryList;
 
-		std::ifstream ifs(kWeaponsStrengtheningItemNamePath);
-		nlohmann::json jsonData = nlohmann::json::parse(ifs, nullptr, false);
+		nlohmann::json jsonData;
+		if (!JsonUtil::LoadJson(kWeaponsStrengtheningItemNamePath, jsonData))
+		{
+			KdDebugGUI::Instance().AddLog(U8("[Error] 武器強化素材の名前一覧が見つからないか、壊れています : %s\n"), kWeaponsStrengtheningItemNamePath);
+		}
 
 		for (auto& item : jsonData["inventory"])
 		{

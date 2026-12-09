@@ -35,6 +35,7 @@
 //---- 便利機能 ----
 #include"../../Info/DebugInfo/DebugInfo.h"							//デバッグ用の状態
 #include"../../Info/MouseInfo/MouseInfo.h"							//マウス入力
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 //---- データのリセット ----
 #include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"	//プレイヤーの所持品
@@ -67,15 +68,10 @@ void TitleScene::ResetShopStock()
 {
 	//マスターを読む
 	nlohmann::json master = nlohmann::json::object();
+	if (!JsonUtil::LoadJson(m_shopMasterFilePath, master))
 	{
-		std::ifstream file(m_shopMasterFilePath);
-		if (!file)
-		{
-			KdDebugGUI::Instance().AddLog(U8("[Error] ショップのマスターが見つかりません : %s\n"), m_shopMasterFilePath.c_str());
-			return;
-		}
-		master = nlohmann::json::parse(file, nullptr, false);
-		if (master.is_discarded()) { return; }
+		KdDebugGUI::Instance().AddLog(U8("[Error] ショップのマスターが見つからないか、壊れています : %s\n"), m_shopMasterFilePath.c_str());
+		return;
 	}
 
 	//マスターの "startStock" を在庫にして作り直す
@@ -95,9 +91,7 @@ void TitleScene::ResetShopStock()
 		}
 	}
 
-	std::ofstream file(m_shopStockFilePath);
-	if (!file) { return; }
-	file << stock.dump(4);
+	if (!JsonUtil::SaveJson(m_shopStockFilePath, stock, 4)) { return; }
 
 	KdDebugGUI::Instance().AddLog(U8("ショップの在庫をリセットしました\n"));
 }
@@ -108,15 +102,10 @@ void TitleScene::ResetPlayerData()
 {
 	//---- ステータス:最初のステータス(Status.json)をそのまま写す ----
 	{
-		std::ifstream src(m_playerDefaultStatusFilePath);
-		if (src)
+		nlohmann::json status;
+		if (JsonUtil::LoadJson(m_playerDefaultStatusFilePath, status))
 		{
-			nlohmann::json status = nlohmann::json::parse(src, nullptr, false);
-			if (!status.is_discarded())
-			{
-				std::ofstream dst(m_playerStatusFilePath);
-				if (dst) { dst << status.dump(4); }
-			}
+			JsonUtil::SaveJson(m_playerStatusFilePath, status, 4);
 		}
 	}
 
@@ -139,8 +128,7 @@ void TitleScene::ResetPlayerData()
 	//---- 装備中の武器:ダガーにする ----
 	SceneManager::Instance().SetPlayerWeaponInfo(PlayerWeaponInfo_Dagger);
 	{
-		std::ofstream file(m_playerEquipFilePath);
-		if (file) { file << nlohmann::json{ {"equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger)} }.dump(4); }
+		JsonUtil::SaveJson(m_playerEquipFilePath, nlohmann::json{ {"equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger)} }, 4);
 	}
 
 	KdDebugGUI::Instance().AddLog(U8("プレイヤーのデータをリセットしました\n"));
@@ -153,9 +141,7 @@ void TitleScene::ResetGameRecord()
 	nlohmann::json data = nlohmann::json::object();
 	data["Best"] = nlohmann::json::array();
 
-	std::ofstream file(m_gameRecordFilePath);
-	if (!file) { return; }
-	file << data.dump(4);
+	if (!JsonUtil::SaveJson(m_gameRecordFilePath, data, 4)) { return; }
 
 	KdDebugGUI::Instance().AddLog(U8("歴代の記録を削除しました\n"));
 }
@@ -218,16 +204,12 @@ bool TitleScene::LoadPresentationData()
 
 	//装備中の武器は SceneManager が覚えているので、写したファイルから読み直して入れる
 	{
-		std::ifstream file(m_playerEquipFilePath);
-		if (file)
+		nlohmann::json data;
+		if (JsonUtil::LoadJson(m_playerEquipFilePath, data) && data.is_object())
 		{
-			nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-			if (!data.is_discarded())
-			{
-				int weapon = data.value("equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger));
-				if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
-				SceneManager::Instance().SetPlayerWeaponInfo(static_cast<PlayerWeaponInfo>(weapon));
-			}
+			int weapon = data.value("equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger));
+			if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
+			SceneManager::Instance().SetPlayerWeaponInfo(static_cast<PlayerWeaponInfo>(weapon));
 		}
 	}
 
@@ -361,8 +343,11 @@ void TitleScene::Init()
 void TitleScene::SetObjectList()
 {
 	nlohmann::json root;
-	std::ifstream ifs(kTitleObjectListPath);
-	ifs >> root;
+	if (!JsonUtil::LoadJson(kTitleObjectListPath, root) || !root.is_object())
+	{
+		KdDebugGUI::Instance().AddLog(U8("[Error] タイトルの配置ファイルが見つからないか、壊れています : %s\n"), kTitleObjectListPath);
+		return;
+	}
 
 	for (auto& item : root["objects"]) {
 		std::string name = item["name"];

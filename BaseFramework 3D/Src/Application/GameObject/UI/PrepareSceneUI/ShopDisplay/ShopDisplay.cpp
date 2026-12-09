@@ -10,6 +10,7 @@
 #include"../../../../Info/KeyInfo/KeyInfo.h"				//キー入力
 #include"../../../../Info/SE/SEPlayer.h"					//効果音
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
@@ -759,18 +760,15 @@ void ShopDisplay::LoadOneTex(std::shared_ptr<KdTexture>& _spTex, const std::stri
 //戻り値 ... 読んだデータ
 nlohmann::json ShopDisplay::ReadJson(const std::string& _path, bool _isLog)
 {
-	std::ifstream file(_path);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_path, data))
 	{
 		if (_isLog)
 		{
-			KdDebugGUI::Instance().AddLog(U8("[Error] ShopDisplayのファイルが見つかりません : %s\n"), _path.c_str());
+			KdDebugGUI::Instance().AddLog(U8("[Error] ShopDisplayのファイルが見つからないか、壊れています : %s\n"), _path.c_str());
 		}
 		return nlohmann::json::object();
 	}
-
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded()) { return nlohmann::json::object(); }
 
 	return data;
 }
@@ -780,15 +778,11 @@ nlohmann::json ShopDisplay::ReadJson(const std::string& _path, bool _isLog)
 // _data ... 書くデータ
 void ShopDisplay::WriteJson(const std::string& _path, const nlohmann::json& _data)
 {
-	std::ofstream file(_path);
-	if (!file)
+	//4 … 字下げの幅(今のファイルと同じ見た目)
+	if (!JsonUtil::SaveJson(_path, _data, 4))
 	{
 		KdDebugGUI::Instance().AddLog(U8("[Error] ShopDisplayの保存に失敗しました : %s\n"), _path.c_str());
-		return;
 	}
-
-	//4 … 字下げの幅(今のファイルと同じ見た目)
-	file << _data.dump(4);
 }
 
 //マスターデータから値段を読む

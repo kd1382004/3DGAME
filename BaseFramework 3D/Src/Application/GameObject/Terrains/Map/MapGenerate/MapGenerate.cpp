@@ -13,6 +13,9 @@
 #include"../../MapObj/Torch/Torch.h"		//松明
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
+//---- 便利機能 ----
+#include"../../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 namespace
 {
 	//部屋IDの初期値
@@ -1122,18 +1125,10 @@ void MapGenerate::UpdateComplexityByDepth()
 // _filePath ... 読み込むファイルのパス
 void MapGenerate::LoadRoomSize(std::string _filePath)
 {
-	std::ifstream ifs(_filePath);
-	if (!ifs.is_open())
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data))
 	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] 部屋サイズファイルが見つかりません : %s\n"), _filePath.c_str());
-		return;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] 部屋サイズファイルの読み込みに失敗しました : %s\n"), _filePath.c_str());
+		KdDebugGUI::Instance().AddLog(U8("[Error] 部屋サイズファイルが見つからないか、読み込みに失敗しました : %s\n"), _filePath.c_str());
 		return;
 	}
 
@@ -1152,8 +1147,7 @@ void MapGenerate::SaveRoomSize(std::string _filePath)
 	data["room"]["sizeMax"] = m_roomMax;
 
 	// 保存（書き込み）
-	std::ofstream ofs(_filePath);
-	ofs << data.dump(4);
+	JsonUtil::SaveJson(_filePath, data, 4);
 }
 
 //=============================================

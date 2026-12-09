@@ -5,6 +5,9 @@
 #include"../../GameObject/Weapon/ComboStep/ComboStepSaveLoad.h"		//コンボの保存・読み込み
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+//---- 便利機能 ----
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 namespace
 {
 	//入力欄の幅
@@ -235,15 +238,14 @@ bool EnemyAttackPatternEditor::Load()
 	if (m_nowEnemyName.empty()) { return false; }
 
 	const std::string path = m_dirPath + m_nowEnemyName + ".json";
-	std::ifstream file(path);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(path, data))
 	{
-		m_message = U8("読み込み失敗: ファイルが開けません");
+		m_message = U8("読み込み失敗: ファイルが開けないか、JSONが壊れています");
 		return false;
 	}
 
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded() || !data.is_object())
+	if (!data.is_object())
 	{
 		m_message = U8("読み込み失敗: JSONが壊れています");
 		return false;
@@ -275,15 +277,13 @@ bool EnemyAttackPatternEditor::Save()
 	std::filesystem::create_directories(m_dirPath, ec);
 
 	const std::string path = m_dirPath + m_nowEnemyName + ".json";
-	std::ofstream file(path);
-	if (!file)
+	m_data["version"] = 1;
+	if (!JsonUtil::SaveJson(path, m_data, 4))
 	{
 		m_message = U8("保存失敗: ファイルが開けません");
 		return false;
 	}
 
-	m_data["version"] = 1;
-	file << m_data.dump(4);
 	m_dirty = false;
 	m_savedFlg = true;
 	m_message = U8("保存しました");

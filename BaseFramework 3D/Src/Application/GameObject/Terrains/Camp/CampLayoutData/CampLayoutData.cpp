@@ -2,6 +2,9 @@
 #include "CampLayoutData.h"		//キャンプの配置データ
 #include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+//---- 便利機能 ----
+#include"../../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 
 namespace
 {
@@ -48,12 +51,8 @@ CampLayoutData LoadCampLayout(const std::string& _filePath)
 {
 	CampLayoutData result;
 
-	std::ifstream ifs(_filePath);
-	if (!ifs.is_open()) { return result; }
-
-	// 壊れていても例外を投げず is_discarded() になる
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-	if (data.is_discarded()) { return result; }
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data)) { return result; }
 
 	//---- 置物 ----
 	if (data.contains("Objects"))
@@ -164,11 +163,8 @@ namespace
 
 void ApplyCampLayoutTune(CampLayoutData& _layout, const std::string& _filePath)
 {
-	std::ifstream ifs(_filePath);
-	if (!ifs.is_open()) { SetDefaultDepartTarget(_layout); return; }	// まだ調整していなければ仮の値だけ
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-	if (data.is_discarded()) { SetDefaultDepartTarget(_layout); return; }
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_filePath, data)) { SetDefaultDepartTarget(_layout); return; }	// まだ調整していなければ仮の値だけ
 
 	//---- カメラを丸ごと差し替える ----
 	if (data.contains("Cameras"))
@@ -230,12 +226,8 @@ bool SaveCampLayout(const CampLayoutData& _layout, const std::string& _filePath)
 	// 今のファイルを読んで、置物とライト以外(カメラなど)を残す
 	nlohmann::json root = nlohmann::json::object();
 	{
-		std::ifstream ifs(_filePath);
-		if (ifs.is_open())
-		{
-			nlohmann::json old = nlohmann::json::parse(ifs, nullptr, false);
-			if (!old.is_discarded() && old.is_object()) { root = old; }
-		}
+		nlohmann::json old;
+		if (JsonUtil::LoadJson(_filePath, old) && old.is_object()) { root = old; }
 	}
 
 	// 初めて上書きするときだけ、元のファイル(Blender から書き出した物)を残しておく
@@ -274,11 +266,7 @@ bool SaveCampLayout(const CampLayoutData& _layout, const std::string& _filePath)
 	}
 	root["Lights"] = lights;
 
-	std::ofstream ofs(_filePath);
-	if (!ofs.is_open()) { return false; }
-
-	ofs << root.dump(4);
-	return true;
+	return JsonUtil::SaveJson(_filePath, root, 4);
 }
 
 //=============================================

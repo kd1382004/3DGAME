@@ -14,7 +14,7 @@
             "num": 0
         },
         {
-            "ItemBarFlg": true,
+            "ItemBarFlg": false,
             "id": 2,
             "name": "InstantStaminaHealPotion",
             "num": 0

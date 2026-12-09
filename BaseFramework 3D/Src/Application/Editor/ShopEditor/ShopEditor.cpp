@@ -3,6 +3,9 @@
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+//---- 便利機能 ----
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 namespace
 {
 	//種類を選ぶ欄の幅
@@ -127,17 +130,10 @@ void ShopEditor::Draw(bool* _open)
 //戻り値 ... 読み込めたらtrue
 bool ShopEditor::Load()
 {
-	std::ifstream file(m_filePath);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(m_filePath, data))
 	{
-		m_message = U8("読み込み失敗: ファイルが開けません");
-		return false;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded())
-	{
-		m_message = U8("読み込み失敗: JSONが壊れています");
+		m_message = U8("読み込み失敗: ファイルが開けないか、JSONが壊れています");
 		return false;
 	}
 
@@ -158,14 +154,12 @@ bool ShopEditor::Save()
 		return false;
 	}
 
-	std::ofstream file(m_filePath);
-	if (!file)
+	if (!JsonUtil::SaveJson(m_filePath, m_data, 4))
 	{
 		m_message = U8("保存失敗: ファイルが開けません");
 		return false;
 	}
 
-	file << m_data.dump(4);
 	m_dirty = false;
 	m_savedFlg = true;
 	m_message = U8("保存しました");

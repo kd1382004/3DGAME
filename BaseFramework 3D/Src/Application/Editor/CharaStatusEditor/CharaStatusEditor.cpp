@@ -3,6 +3,9 @@
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
+//---- 便利機能 ----
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
+
 namespace
 {
 	//ImGuiの入力で速く増やすときの倍率
@@ -501,15 +504,14 @@ bool CharaStatusEditor::LoadChara(CharaFile& _chara)
 {
 	_chara.m_dirty = false;
 
-	std::ifstream file(_chara.m_filePath);
-	if (!file)
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(_chara.m_filePath, data))
 	{
 		_chara.m_loaded = false;
 		return false;
 	}
 
-	nlohmann::json data = nlohmann::json::parse(file, nullptr, false);
-	if (data.is_discarded() || !data.is_object())
+	if (!data.is_object())
 	{
 		_chara.m_loaded = false;
 		return false;
@@ -524,10 +526,8 @@ bool CharaStatusEditor::LoadChara(CharaFile& _chara)
 //戻り値 ... 保存できたらtrue
 bool CharaStatusEditor::SaveChara(CharaFile& _chara)
 {
-	std::ofstream file(_chara.m_filePath);
-	if (!file) { return false; }
+	if (!JsonUtil::SaveJson(_chara.m_filePath, _chara.m_data, 4)) { return false; }
 
-	file << _chara.m_data.dump(4);
 	_chara.m_dirty = false;
 	return true;
 }
@@ -544,14 +544,12 @@ bool CharaStatusEditor::ResetPlayerSaveData(const CharaFile& _chara)
 		SetValue(data, field, GetValue(_chara.m_data, field));
 	}
 
-	std::ofstream file(m_playerSaveFilePath);
-	if (!file)
+	if (!JsonUtil::SaveJson(m_playerSaveFilePath, data, 4))
 	{
 		m_message = U8("セーブデータが開けませんでした");
 		return false;
 	}
 
-	file << data.dump(4);
 	m_message = U8("セーブデータを初期ステータスで上書きしました");
 	return true;
 }

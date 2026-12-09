@@ -4,6 +4,7 @@
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
@@ -52,14 +53,15 @@ void ButtonBase::ImGUI()
 
 
 
-		std::ifstream ifs(m_filePath);
-		nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
+		nlohmann::json data;
+		if (JsonUtil::LoadJson(m_filePath, data))
+		{
+			m_pos.x = data["pos"]["x"];
+			m_pos.y = data["pos"]["y"];
 
-		m_pos.x = data["pos"]["x"];
-		m_pos.y = data["pos"]["y"];
-
-		m_defScale = data["size"]["m_defScale"];
-		m_hitScale = data["size"]["m_hitScale"];
+			m_defScale = data["size"]["m_defScale"];
+			m_hitScale = data["size"]["m_hitScale"];
+		}
 	}
 
 
@@ -72,7 +74,6 @@ void ButtonBase::ImGUI()
 		data["size"]["m_defScale"] = m_defScale;
 		data["size"]["m_hitScale"] = m_hitScale;
 
-		std::ofstream ofs(m_filePath);
-		ofs << data.dump(4);   // 4 = インデント幅（整形）
+		JsonUtil::SaveJson(m_filePath, data, 4);   // 4 = インデント幅（整形）
 	}
 }
