@@ -165,8 +165,8 @@ void GameScene::Init()
 	m_spPlayer->LoadCharaStatus(m_playerStatusFilePath);
 	m_objList.push_back(m_spPlayer);
 
-
-	std::vector<std::vector<Inventory>> inventoryData = LoadInventoryData(m_inventoryFilePath);;
+	
+	std::vector<std::vector<Inventory>> inventoryData = SaveDataIO::Instance().LoadInventoryData(m_inventoryFilePath);
 	m_spPlayer->SetConsumableInventoryList(inventoryData[0]);
 	m_spPlayer->SetWeaponsStrengtheningInventoryList(inventoryData[1]);
 	m_spPlayer->GetPlayerInventory()->SetMoney(SaveDataIO::Instance().LoadMoney());	// 所持金
@@ -512,7 +512,7 @@ void GameScene::SetGameResult()
 		bool saveFlg = !gameResult.m_playerDead;
 
 		//セーブデータに保存
-		SaveInventoryData(saveFlg, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryFilePath, nowMoney);
+		SaveDataIO::Instance().SaveInventoryData(saveFlg, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryFilePath, nowMoney);
 		if (m_spWeapon)
 		{
 			SaveWeaponStrengtheningData(saveFlg, m_weaponStrengtheningFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());
@@ -520,7 +520,7 @@ void GameScene::SetGameResult()
 
 
 		//ゲームResultに保存
-		SaveInventoryData(true, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryGameResultFilePath, nowMoney);
+		SaveDataIO::Instance().SaveInventoryData(true, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryGameResultFilePath, nowMoney);
 		if (m_spWeapon)
 		{
 			SaveWeaponStrengtheningData(true, m_weaponStrengtheningGameResultFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());

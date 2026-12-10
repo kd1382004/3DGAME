@@ -98,7 +98,7 @@ void ResultScene::Init()
 	spResultDisplay->SetSpWeaponBase(spWeaponBase);
 	spResultDisplay->Set2DPos({ 0,200 });
 	spResultDisplay->SetDisplayFloorInfo(gameResult.m_displayFloorInfo);
-	spResultDisplay->SetPlayerInventoryList(LoadInventoryData(m_inventoryGameResultFilePath));
+	spResultDisplay->SetPlayerInventoryList(SaveDataIO::Instance().LoadInventoryData(m_inventoryGameResultFilePath));
 	spResultDisplay->SetPlayerStatusGameResultFilePath(m_playerStatusGameResultFilePath);
 	spResultDisplay->SetPlayerDead(gameResult.m_playerDead);
 	spUIManager->AddUIObj(spResultDisplay);

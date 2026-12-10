@@ -29,10 +29,21 @@ public:
 	//戻り値・引数の[PlayerWeaponInfo] = その武器を持っているか
 	std::vector<bool> LoadOwnedWeapons();
 
-
 	//武器の所持情報を保存する
 	// _owned ... [PlayerWeaponInfo] = その武器を持っているか
 	void SaveOwnedWeapons(const std::vector<bool>& _owned);
+
+	//Inventoryの情報
+	// _isSave ... セーブするか(true)・リセットするか(false)
+	// _money ... 所持金(PlayerInventoryの値)。-1のときは元のファイルの値を引き継ぐ
+	// _inventoryConsumableList ... 持っている消費アイテムのリスト
+	// _inventoryWeaponsList ... 持っている強化素材のリスト
+	// _filePath ... 保存するファイルのパス
+	void SaveInventoryData(bool _isSave, const std::vector<Inventory>& _inventoryConsumableList, const std::vector<Inventory>& _inventoryWeaponsList, std::string _filePath, long _money = -1);
+
+	//ロード
+	// _filePath ... 読み込むファイルのパス
+	std::vector<std::vector<Inventory>> LoadInventoryData(std::string _filePath);
 
 	//---- シングルトン ----
 
@@ -62,6 +73,13 @@ private:
 	//戻り値 ... ゲーム結果
 	GameResult JsonToGameResult(const nlohmann::json& _data);
 
+
+
+	//JSONから持ち物のリストを読み込む
+	// _data ... 読み込んだJSON
+	// _key ... 読むリストのキー("potions"など)
+	//戻り値 ... 持ち物のリスト
+	std::vector<Inventory> ReadInventoryList(const nlohmann::json& _data, const std::string& _key);
 
 	//---- コンストラクタ・デストラクタ ----
 

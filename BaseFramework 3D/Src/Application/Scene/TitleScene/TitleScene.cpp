@@ -111,8 +111,8 @@ void TitleScene::ResetPlayerData()
 
 	//---- 持ち物:個数を0・所持金を0にする(倒れたときと同じ) ----
 	{
-		std::vector<std::vector<Inventory>> lists = LoadInventoryData(m_inventoryFilePath);
-		SaveInventoryData(false, lists[0], lists[1], m_inventoryFilePath, 0);
+		std::vector<std::vector<Inventory>> lists = SaveDataIO::Instance().LoadInventoryData(m_inventoryFilePath);
+		SaveDataIO::Instance().SaveInventoryData(false, lists[0], lists[1], m_inventoryFilePath, 0);
 	}
 
 	//---- 持っている武器:ダガーだけにする ----

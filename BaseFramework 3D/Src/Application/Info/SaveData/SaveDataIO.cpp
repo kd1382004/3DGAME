@@ -1,6 +1,9 @@
 ﻿//---- 自分のヘッダー ----
 #include "SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
+//---- 消費アイテム ----
+#include"../../GameObject/Consumable/ConsumableType.h"	//消費アイテムの種類
+
 //---- 便利機能 ----
 #include"../AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../JsonUtil/JsonUtil.h"		//JSONの読み書き
@@ -41,7 +44,7 @@ GameRecord SaveDataIO::LoadGameRecord()
 {
 	GameRecord record;
 	nlohmann::json data;
-	
+
 	if (!JsonUtil::LoadJson(kGameRecordDataPath, data))
 	{
 		KdDebugGUI::Instance().AddLog(U8("[Error] GameRecordファイルが見つからないか、読み込みに失敗しました : %s\n"), kGameRecordDataPath);
@@ -73,7 +76,7 @@ long SaveDataIO::LoadMoney()
 {
 	nlohmann::json data;
 
-	if(!JsonUtil::LoadJson(kPlayerInventoryDataPath, data))
+	if (!JsonUtil::LoadJson(kPlayerInventoryDataPath, data))
 	{
 		return 0;
 	}
@@ -150,6 +153,101 @@ void SaveDataIO::SaveOwnedWeapons(const std::vector<bool>& _owned)
 	}
 
 	JsonUtil::SaveJson(kPlayerInventoryDataPath, data, 4);
+}
+
+
+//Inventoryの情報
+// _isSave ... セーブするか(true)・リセットするか(false)
+// _money ... 所持金(PlayerInventoryの値)。-1のときは元のファイルの値を引き継ぐ
+// _inventoryConsumableList ... 持っている消費アイテムのリスト
+// _inventoryWeaponsList ... 持っている強化素材のリスト
+// _filePath ... 保存するファイルのパス
+void SaveDataIO::SaveInventoryData(bool _isSave, const std::vector<Inventory>& _inventoryConsumableList, const std::vector<Inventory>& _inventoryWeaponsList, std::string _filePath, long _money)
+{
+	nlohmann::json data;
+
+	// アイテムが0個のときも、nullではなく [] として保存する
+	data["potions"] = nlohmann::json::array();
+	data["weaponStrengtheningMaterials"] = nlohmann::json::array();
+
+	for (const Inventory& consumable : _inventoryConsumableList)
+	{
+		int num = 0;
+		if (_isSave)
+		{
+			num = consumable.m_num;
+		}
+
+		data["potions"].push_back({
+			{ "id", consumable.m_ID },
+			{ "num", num },
+			{ "name", consumable.m_name },
+			{ "ItemBarFlg", consumable.m_itemBarFlg }
+			});
+	}
+
+	for (const Inventory& weapon : _inventoryWeaponsList)
+	{
+		int num = 0;
+		if (_isSave)
+		{
+			num = weapon.m_num;
+		}
+
+		data["weaponStrengtheningMaterials"].push_back({
+			{ "id", weapon.m_ID },
+			{ "num", num },
+			{ "name", weapon.m_name }
+			});
+	}
+
+	// 所持金:力尽きたら(リセット)全部失う
+	// 持ち帰れたら PlayerInventory の値。-1 のときは下で元のファイルから引き継ぐ
+	data["money"] = (_isSave && _money >= 0) ? _money : 0;
+
+	// 武器の所持情報はゲーム中に変わらないので、元のファイルから引き継ぐ
+	// (ここで書き直すと、買った武器の情報が消えてしまうため)
+	// 力尽きたら(リセット)、最初から持っているダガーだけを残して、買った武器は失う
+	nlohmann::json oldData;
+	if (JsonUtil::LoadJson(_filePath, oldData))
+	{
+		if (oldData.contains("weapons"))
+		{
+			data["weapons"] = oldData["weapons"];
+
+			if (!_isSave && data["weapons"].is_array())
+			{
+				for (auto& weapon : data["weapons"])
+				{
+					weapon["owned"] = (weapon.value("id", -1) == PlayerWeaponInfo_Dagger);
+				}
+			}
+		}
+
+		// 所持金:値が渡されなかった(-1)ときだけ、元のファイルから引き継ぐ
+		if (_isSave && _money < 0 && oldData.contains("money"))
+		{
+			data["money"] = oldData["money"];
+		}
+	}
+
+	JsonUtil::SaveJson(_filePath, data, 4);
+}
+
+//ロード
+// _filePath ... 読み込むファイルのパス
+std::vector<std::vector<Inventory>> SaveDataIO::LoadInventoryData(std::string _filePath)
+{
+	std::ifstream file(_filePath);
+	if (!file) return { {},{} }; // 初回起動などでファイルがない場合は空のリストを返す
+
+
+	nlohmann::json data = nlohmann::json::parse(file);
+
+	std::vector<Inventory> consumable = ReadInventoryList(data, "potions");
+	std::vector<Inventory> materials = ReadInventoryList(data, "weaponStrengtheningMaterials");
+
+	return { consumable, materials };
 }
 
 // _aが_bより上の順位か(到達階 → 脱出 → 時間の短さ)
@@ -229,4 +327,36 @@ GameResult SaveDataIO::JsonToGameResult(const nlohmann::json& _data)
 	}
 
 	return result;
+}
+
+
+
+//JSONから持ち物のリストを読み込む
+// _data ... 読み込んだJSON
+// _key ... 読むリストのキー("potions"など)
+//戻り値 ... 持ち物のリスト
+std::vector<Inventory> SaveDataIO::ReadInventoryList(const nlohmann::json& _data, const std::string& _key)
+{
+	std::vector<Inventory> list;
+
+	if (!_data.contains(_key) || !_data[_key].is_array())
+	{
+		return list;
+	}
+
+	for (const nlohmann::json& itemData : _data[_key])
+	{
+		Inventory item;
+		item.m_ID = GetJsonItemID(itemData, _key);	// 消費アイテムは名前で探す
+		item.m_num = itemData.value("num", 0);
+		item.m_name = itemData.value("name", std::string{});
+		item.m_itemBarFlg = itemData.value("ItemBarFlg", true);
+
+		// 消した消費アイテムなど、今の表に無いものは読み飛ばす
+		if (item.m_ID < 0) { continue; }
+
+		list.push_back(item);
+	}
+
+	return list;
 }

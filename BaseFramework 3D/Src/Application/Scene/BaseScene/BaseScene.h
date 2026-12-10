@@ -138,23 +138,9 @@ protected:
 	// 継承先シーンで必要ならオーバーライドする
 	virtual void Event();
 
-	//Inventoryの情報
-	// _isSave ... セーブするか(true)・リセットするか(false)
-	// _money ... 所持金(PlayerInventoryの値)。-1のときは元のファイルの値を引き継ぐ
-	// _inventoryConsumableList ... 持っている消費アイテムのリスト
-	// _inventoryWeaponsList ... 持っている強化素材のリスト
-	// _filePath ... 保存するファイルのパス
-	void SaveInventoryData(bool _isSave, const std::vector<Inventory>& _inventoryConsumableList, const std::vector<Inventory>& _inventoryWeaponsList, std::string _filePath, long _money = -1);
 
-	//ロード
-	// _filePath ... 読み込むファイルのパス
-	std::vector<std::vector<Inventory>> LoadInventoryData(std::string _filePath);
 
-	//JSONから持ち物のリストを読み込む
-	// _data ... 読み込んだJSON
-	// _key ... 読むリストのキー("potions"など)
-	//戻り値 ... 持ち物のリスト
-	std::vector<Inventory> ReadInventoryList(const nlohmann::json& _data, const std::string& _key);
+
 
 	//武器の強化情報の保存
 	// _isSave ... セーブするか(true)・リセットするか(false)
