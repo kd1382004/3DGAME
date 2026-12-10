@@ -13,6 +13,8 @@
 #include"../Info/KeyInfo/KeyInfo.h"			//キー入力
 #include"../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../GameObject/UI/PauseUI/PauseUI.h"		//ポーズメニュー
+#include"../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
+
 
 namespace
 {
@@ -179,6 +181,17 @@ void SceneManager::AddObject(const std::shared_ptr<KdGameObject>& _spObj)
 	m_spCurrentScene->AddObject(_spObj);
 }
 
+
+//プレイヤーの武器をセット
+// _playerWeaponInfo ... プレイヤーの武器
+//変わったときはファイルに保存して、次に起動したときも同じ武器にする
+void SceneManager::SetPlayerWeaponInfo(PlayerWeaponInfo _playerWeaponInfo)
+{
+	if (m_playerWeaponInfo == _playerWeaponInfo) { return; }
+	m_playerWeaponInfo = _playerWeaponInfo;
+	SaveDataIO::Instance().SavePlayerWeapon(m_playerWeaponInfo);
+}
+
 //=============================================
 // その他の処理
 //=============================================
@@ -216,7 +229,7 @@ void SceneManager::Init()
 {
 	{
 		// 前回の装備を読み込む(シーンより先に読んでおく)
-		PlayerWeaponJsonLoad();
+		m_playerWeaponInfo = SaveDataIO::Instance().LoadPlayerWeapon();
 
 		// 開始シーンに切り替え
 		ChangeScene(m_currentSceneType);
@@ -401,31 +414,3 @@ void SceneManager::FogAmbientJsonLoad()
 	KdShaderManager::Instance().WorkAmbientController().SetAmbientLight(m_ambient);
 }
 
-//装備中の武器をファイルに保存する
-void SceneManager::PlayerWeaponJsonSave()
-{
-	nlohmann::json data;
-	data["equippedWeapon"] = static_cast<int>(m_playerWeaponInfo);
-
-	std::ofstream ofs(m_playerWeaponJsonFilePath);
-	if (!ofs) { return; }
-	ofs << data.dump(4);
-}
-
-//装備中の武器をファイルから読み込む(ファイルが無いときはダガーのまま)
-void SceneManager::PlayerWeaponJsonLoad()
-{
-	std::ifstream ifs(m_playerWeaponJsonFilePath);
-	if (!ifs) { return; }	// 初回起動などでファイルが無いときはダガーのまま
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-	if (data.is_discarded()) { return; }
-
-	int weapon = data.value("equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger));
-
-	// 範囲外の値ならダガーにする
-	if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
-
-	// ここではSetPlayerWeaponInfoを使わない(読み込んだだけで保存しないため)
-	m_playerWeaponInfo = static_cast<PlayerWeaponInfo>(weapon);
-}

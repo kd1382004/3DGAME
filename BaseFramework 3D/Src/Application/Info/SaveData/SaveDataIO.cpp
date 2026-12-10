@@ -430,10 +430,10 @@ void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath
 			}
 
 			weaponData[kStrengtheningKeys[i]] = {
-				{"Lv", item.m_lv},
-				{"nextLvNum", item.m_nextLvNum},
-				{"strengtheningItemNum", item.m_strengtheningItemNum},
-				{"strengtheningFlg", item.m_strengtheningFlg}
+				{ "Lv", item.m_lv },
+				{ "nextLvNum", item.m_nextLvNum },
+				{ "strengtheningItemNum", item.m_strengtheningItemNum },
+				{ "strengtheningFlg", item.m_strengtheningFlg }
 			};
 		}
 
@@ -577,4 +577,30 @@ void SaveDataIO::RestockShop()
 
 	//---------- 保存 ----------
 	JsonUtil::SaveJson(kShopStockDataPath, stock, 4);
+}
+
+
+//装備中の武器を保存する
+// _playerWeaponInfo ... 装備中の武器
+void SaveDataIO::SavePlayerWeapon(PlayerWeaponInfo _playerWeaponInfo)
+{
+	nlohmann::json data;
+	data["equippedWeapon"] = static_cast<int>(_playerWeaponInfo);
+	JsonUtil::SaveJson(kPlayerEquipDataPath, data, 4);
+}
+
+
+//装備中の武器を読み込む(ファイルが無い・範囲外ならダガー)
+PlayerWeaponInfo SaveDataIO::LoadPlayerWeapon()
+{
+	nlohmann::json data;
+	// 初回起動などでファイルが無いときはダガー
+	if (!JsonUtil::LoadJson(kPlayerEquipDataPath, data)) { return PlayerWeaponInfo_Dagger; }
+
+	int weapon = data.value("equippedWeapon", static_cast<int>(PlayerWeaponInfo_Dagger));
+
+	// 範囲外の値ならダガーにする
+	if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
+
+	return static_cast<PlayerWeaponInfo>(weapon);
 }

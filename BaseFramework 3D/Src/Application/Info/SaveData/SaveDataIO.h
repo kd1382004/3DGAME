@@ -60,6 +60,13 @@ public:
 	//ダンジョンから帰ってきたとき(ResultScene::Init)に呼ぶ
 	void RestockShop();
 
+	//装備中の武器を保存する
+	// _playerWeaponInfo ... 装備中の武器
+	void SavePlayerWeapon(PlayerWeaponInfo _playerWeaponInfo);
+
+	//装備中の武器を読み込む(ファイルが無い・範囲外ならダガー)
+	PlayerWeaponInfo LoadPlayerWeapon();
+
 	//---- シングルトン ----
 
 	// シングルトンパターン
