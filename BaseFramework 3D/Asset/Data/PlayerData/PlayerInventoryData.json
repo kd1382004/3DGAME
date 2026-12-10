@@ -5,49 +5,49 @@
             "ItemBarFlg": true,
             "id": 0,
             "name": "InstantHealPotion",
-            "num": 3
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 1,
             "name": "AttackBoostPotion",
-            "num": 2
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "num": 2
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 3,
             "name": "StaminaMaxUPPotion",
-            "num": 1
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 4,
             "name": "StaminaRegenBoostPotion",
-            "num": 1
+            "num": 0
         },
         {
             "ItemBarFlg": true,
             "id": 5,
             "name": "MapScroll",
-            "num": 1
+            "num": 0
         }
     ],
     "weaponStrengtheningMaterials": [
         {
             "id": 0,
             "name": "WeaponStrengthening_Crystal1",
-            "num": 3
+            "num": 0
         },
         {
             "id": 1,
             "name": "WeaponStrengthening_Crystal2",
-            "num": 1
+            "num": 0
         }
     ],
     "weapons": [

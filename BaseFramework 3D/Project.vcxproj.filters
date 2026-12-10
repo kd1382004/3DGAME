@@ -481,6 +481,9 @@
     <Filter Include="Src\Application\Info\GameData">
       <UniqueIdentifier>{5f8ff0b4-7db2-483b-9482-6e757d72c3b1}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\SaveData">
+      <UniqueIdentifier>{17724d61-c941-4f00-9f04-2d80b884f1e9}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -660,6 +663,9 @@
     <ClInclude Include="Src\Application\Info\GameData\WeaponStrengtheningInfo.h">
       <Filter>Src\Application\Info\GameData</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\Info\SaveData\SaveDataIO.h">
+      <Filter>Src\Application\Info\SaveData</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">
@@ -796,6 +802,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\Info\JsonUtil\JsonUtil.cpp">
       <Filter>Src\Application\Info\JsonUtil</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\Info\SaveData\SaveDataIO.cpp">
+      <Filter>Src\Application\Info\SaveData</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>

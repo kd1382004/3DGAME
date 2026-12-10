@@ -194,16 +194,6 @@ protected:
 	// _saveFilePath ... セーブデータのファイルのパス
 	std::vector<WeaponsStrengtheningInfo> LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath);
 
-	//プレイ記録(最新1件 + 最高階層ベスト3)
-
-	// GameRecordの定義は Info/GameData/GameResult.h
-
-	// 今回の結果を記録に反映して保存(最新を上書き・ベスト3を更新)
-	// _result ... 今回のプレイの結果
-	void SaveGameRecord(const GameResult& _result);
-
-	// 記録を読み込む
-	GameRecord LoadGameRecord();
 
 	//ショップの再入荷
 	//在庫が0の商品だけ、ShopMasterData.json の startStock まで戻して保存する
@@ -211,21 +201,4 @@ protected:
 	void RestockShop();
 
 private:
-
-	//---- 取得 ----
-
-	// _aが_bより上の順位か(到達階 → 脱出 → 時間の短さ)
-	bool IsBetterResult(const GameResult& _a, const GameResult& _b);
-
-	//---- その他の処理 ----
-
-	//ゲーム結果をJSONにする
-	// _result ... ゲーム結果
-	//戻り値 ... JSON
-	nlohmann::json GameResultToJson(const GameResult& _result);
-
-	//JSONからゲーム結果を作る
-	// _data ... 読み込んだJSON
-	//戻り値 ... ゲーム結果
-	GameResult JsonToGameResult(const nlohmann::json& _data);
 };

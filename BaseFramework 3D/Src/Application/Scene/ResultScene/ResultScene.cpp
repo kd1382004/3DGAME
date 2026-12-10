@@ -24,6 +24,7 @@
 #include"../../Info/FadeDraw/FadeDraw.h"											//画面フェードの描画
 #include"../../Info/DebugInfo/DebugInfo.h"											//デバッグ用の状態
 #include"../../Info/MouseInfo/MouseInfo.h"											//マウス入力
+#include"../../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
 namespace
 {
@@ -67,7 +68,7 @@ void ResultScene::Init()
 
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
 	GameResult gameResult = SceneManager::Instance().GetGameResult();
-	SaveGameRecord(gameResult);
+	SaveDataIO::Instance().SaveGameRecord(gameResult);
 	std::shared_ptr<UIManager>spUIManager = std::make_shared<UIManager>();
 	spUIManager->Init();
 	m_objList.push_back(spUIManager);

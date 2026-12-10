@@ -28,6 +28,7 @@
 #include"../../Info/MouseInfo/MouseInfo.h"													//マウス入力
 #include"../../Info/KeyInfo/KeyInfo.h"														//キー入力
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
+#include"../../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
 namespace
 {
@@ -75,7 +76,7 @@ void PrepareScene::Init()
 	m_objList.push_back(m_spUIManager);
 
 	// プレイ記録の読み込み(メニューとPlay履歴で使う)
-	const GameRecord gameRecord = LoadGameRecord();
+	const GameRecord gameRecord = SaveDataIO::Instance().LoadGameRecord();
 
 	m_spPrepareSceneDisplay = std::make_shared<PrepareSceneDisplay>();
 	m_spPrepareSceneDisplay->SetPrepareScene(shared_from_this());
