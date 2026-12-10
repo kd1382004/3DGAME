@@ -3,7 +3,7 @@
 
 //---- 消費アイテム ----
 #include"../../../../Consumable/ConsumableType.h"	//消費アイテムの種類
-#include"../../../../../Info/JsonUtil/JsonUtil.h"
+#include"../../../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 //=============================================
 // 取得

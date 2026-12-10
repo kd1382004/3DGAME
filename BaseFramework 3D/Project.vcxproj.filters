@@ -478,6 +478,9 @@
     <Filter Include="Src\Application\Info\JsonUtil">
       <UniqueIdentifier>{08def705-e657-4dbf-b3bb-b9e3b505654c}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\Info\GameData">
+      <UniqueIdentifier>{5f8ff0b4-7db2-483b-9482-6e757d72c3b1}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="src\Pch.h">
@@ -644,6 +647,18 @@
     </ClInclude>
     <ClInclude Include="Src\Application\Info\JsonUtil\JsonUtil.h">
       <Filter>Src\Application\Info\JsonUtil</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\GameData\PlayerWeaponInfo.h">
+      <Filter>Src\Application\Info\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\GameData\GameResult.h">
+      <Filter>Src\Application\Info\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\GameData\Inventory.h">
+      <Filter>Src\Application\Info\GameData</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\Info\GameData\WeaponStrengtheningInfo.h">
+      <Filter>Src\Application\Info\GameData</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

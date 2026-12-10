@@ -3,7 +3,6 @@
 
 //---- シーン ----
 #include"../../../Scene/GameScene/GameScene.h"						//ゲームシーン
-#include"../../../Scene/SceneManager.h"								//シーンの管理
 
 //---- カメラ ----
 #include"../../Camera/CameraBase.h"									//カメラの基底クラス
@@ -43,6 +42,7 @@
 #include"../Enemy/EnemyBase.h"		//敵の基底クラス
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../../Info/GameData/PlayerWeaponInfo.h"		//プレイヤーの武器の種類
 
 namespace
 {

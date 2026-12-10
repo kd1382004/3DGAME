@@ -2,7 +2,7 @@
 #include "ResultDisplay_ConsumableInventory.h"										//リザルト画面(消費アイテム)
 
 //---- プレイヤー ----
-#include"../../../../Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
+#include"../../../../../Info/GameData/Inventory.h"		//持っているアイテム1種類分の情報
 
 //---- 消費アイテム ----
 #include"../../../../../Info/ItemTexInfo/ItemTexInfo.h"						//アイテムの名前・画像情報

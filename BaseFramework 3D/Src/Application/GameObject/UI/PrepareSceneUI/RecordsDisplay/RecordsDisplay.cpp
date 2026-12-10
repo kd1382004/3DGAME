@@ -1,9 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "RecordsDisplay.h"								//準備シーンの記録画面
 
-//---- シーン ----
-#include"../../../../Scene/SceneManager.h"				//シーンの管理
-
 //---- 便利機能 ----
 #include"../../../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../../../Info/KeyInfo/KeyInfo.h"			//キー入力

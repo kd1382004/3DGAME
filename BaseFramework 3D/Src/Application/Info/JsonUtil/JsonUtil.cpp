@@ -1,4 +1,4 @@
-﻿#include "JsonUtil.h"
+﻿#include "JsonUtil.h"		//JSONの読み書き
 
 bool JsonUtil::LoadJson(const std::string& _filePath, nlohmann::json& _outData)
 {

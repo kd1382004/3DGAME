@@ -2,7 +2,6 @@
 #include "ShopDisplay.h"									//準備シーンのショップ画面
 
 //---- シーン ----
-#include"../../../../Scene/SceneManager.h"					//シーンの管理
 #include"../../../../Scene/PrepareScene/PrepareScene.h"		//準備シーン
 
 //---- 便利機能 ----

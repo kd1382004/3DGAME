@@ -60,3 +60,8 @@ ImGui の置き場所
   自分のヘッダーは #include "〇〇.h"、それ以外は #include"〇〇.h" と書き、後ろに //説明 を付ける
   ヘッダーでポインタ(shared_ptr / weak_ptr / * / &)としてしか使わないクラスは、#include せずに前方宣言(class 〇〇;)にする
   5行以上ある関数の中身は .h に書かずに .cpp に書く（.h には宣言だけ）
+
+データの構造体の置き場所
+  いろいろな所から使うデータの構造体・enum は Info/GameData にまとめる（クラスのヘッダーに置かない）
+  ゲーム結果・プレイ記録（DisplayFloorInfo / CarryInInfo / GameResult / GameRecord）は Info/GameData/GameResult.h、武器の種類（PlayerWeaponInfo）は Info/GameData/PlayerWeaponInfo.h
+  持っているアイテム1種類分の情報（Inventory）は Info/GameData/Inventory.h、武器強化の項目の番号と情報（WeaponStrengtheningID / kStrengtheningKeys / WeaponsStrengtheningInfo）は Info/GameData/WeaponStrengtheningInfo.h

@@ -2,7 +2,7 @@
 #include "WeaponStrengtheningEditor.h"		//武器強化データ編集エディター
 
 //---- 武器 ----
-#include"../../GameObject/Weapon/WeaponBase.h"					//武器の基底クラス kStrengtheningKeys / WeaponsStrengtheningSiz
+#include"../../Info/GameData/WeaponStrengtheningInfo.h"		//武器強化の項目の番号と情報 kStrengtheningKeys / WeaponsStrengtheningSize
 
 //---- 便利機能 ----
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数

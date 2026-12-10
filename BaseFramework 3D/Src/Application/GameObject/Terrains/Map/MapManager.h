@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include <cmath>
+#include <cmath>		//数学関数(sqrt など)
 
 class MapBase;
 class CameraBase;

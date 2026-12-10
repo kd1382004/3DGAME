@@ -31,7 +31,7 @@
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
-#include"../../../Info/JsonUtil/JsonUtil.h"
+#include"../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {

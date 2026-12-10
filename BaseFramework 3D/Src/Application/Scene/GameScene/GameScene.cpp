@@ -1,6 +1,9 @@
 ﻿//---- 自分のヘッダー ----
 #include "GameScene.h"																								//ゲームシーン
 
+//---- シーン ----
+#include"../SceneManager.h"		//シーンの管理
+
 //---- カメラ ----
 #include"../../GameObject/Camera/TPSCamera/TPSCamera.h"																//三人称カメラ
 

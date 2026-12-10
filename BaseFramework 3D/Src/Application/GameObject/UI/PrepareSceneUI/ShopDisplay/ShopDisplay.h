@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include"../../UIBase.h"		//UIの基底クラス
-#include"../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../../Info/GameData/PlayerWeaponInfo.h"		//プレイヤーの武器の種類
 #include"../../../Consumable/ConsumableType.h"		//消費アイテムの種類
 #include"../../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス

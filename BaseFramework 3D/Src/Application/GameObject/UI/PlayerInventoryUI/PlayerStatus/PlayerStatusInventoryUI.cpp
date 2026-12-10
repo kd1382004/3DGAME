@@ -7,7 +7,7 @@
 
 //---- プレイヤー ----
 #include"../../../Character/Player/PlayerBase.h"							//プレイヤー
-#include"../../../Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
+#include"../../../../Info/GameData/Inventory.h"		//持っているアイテム1種類分の情報
 
 //---- 武器 ----
 #include"../../../Weapon/WeaponBase.h"										//武器の基底クラス

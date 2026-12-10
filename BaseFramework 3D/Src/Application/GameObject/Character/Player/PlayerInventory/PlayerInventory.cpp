@@ -7,7 +7,7 @@
 //---- UI ----
 #include"../../../UI/ItemGetUIController/ItemGetUIController.h"		//アイテム入手の表示
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
-#include"../../../../Info/JsonUtil/JsonUtil.h"		
+#include"../../../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 //=============================================
 // 基本の処理

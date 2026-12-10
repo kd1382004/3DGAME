@@ -37,8 +37,8 @@
 #include"../../Info/MouseInfo/MouseInfo.h"							//マウス入力
 
 //---- データのリセット ----
-#include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"	//プレイヤーの所持品
-#include"../../GameObject/Weapon/WeaponBase.h"								//武器の強化情報
+#include"../../Info/GameData/Inventory.h"		//持っているアイテム1種類分の情報
+#include"../../Info/GameData/WeaponStrengtheningInfo.h"		//武器強化の項目の番号と情報
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 namespace

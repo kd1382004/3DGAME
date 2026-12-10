@@ -1,7 +1,7 @@
 ﻿#pragma once
 #include"../ResultDisplayBase.h"		//リザルト画面の基底クラス
 
-#include"../../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../../../Info/GameData/GameResult.h"		//ゲーム結果・プレイ記録の構造体
 
 //リザルト画面(スコア)
 class ResultDisplay_Score: public ResultDisplayBase

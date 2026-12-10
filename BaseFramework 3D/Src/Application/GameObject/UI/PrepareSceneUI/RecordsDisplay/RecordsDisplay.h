@@ -1,6 +1,6 @@
 ﻿#pragma once
 #include"../../UIBase.h"		//UIの基底クラス
-#include"../../../../Scene/SceneManager.h"		//シーンの管理
+#include"../../../../Info/GameData/GameResult.h"		//ゲーム結果・プレイ記録の構造体
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 class PrepareScene;

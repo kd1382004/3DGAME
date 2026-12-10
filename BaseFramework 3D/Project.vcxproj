@@ -404,6 +404,10 @@
     <ClInclude Include="Src\Application\Info\FadeDraw\FadeDraw.h" />
     <ClInclude Include="Src\Application\Info\Fader\Fader.h" />
     <ClInclude Include="Src\Application\Info\FrameProfiler\FrameProfiler.h" />
+    <ClInclude Include="Src\Application\Info\GameData\GameResult.h" />
+    <ClInclude Include="Src\Application\Info\GameData\PlayerWeaponInfo.h" />
+    <ClInclude Include="Src\Application\Info\GameData\Inventory.h" />
+    <ClInclude Include="Src\Application\Info\GameData\WeaponStrengtheningInfo.h" />
     <ClInclude Include="Src\Application\Info\ItemTexInfo\ItemTexInfo.h" />
     <ClInclude Include="Src\Application\Info\JsonUtil\JsonUtil.h" />
     <ClInclude Include="Src\Application\Info\KeyInfo\KeyInfo.h" />

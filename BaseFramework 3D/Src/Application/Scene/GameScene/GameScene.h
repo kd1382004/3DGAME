@@ -1,7 +1,7 @@
 ﻿#pragma once
 
 #include"../BaseScene/BaseScene.h"		//シーンの基底クラス
-#include"../SceneManager.h"		//シーンの管理
+#include"../../Info/GameData/GameResult.h"		//ゲーム結果・プレイ記録の構造体
 
 
 class CharacterBase;

@@ -1,9 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "ResultDisplay_Score.h"					//リザルト画面(スコア)
 
-//---- シーン ----
-#include"../../../../../Scene/SceneManager.h"		//シーンの管理
-
 //---- 便利機能 ----
 #include"../../../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../../../Info/SE/SEPlayer.h"			//効果音

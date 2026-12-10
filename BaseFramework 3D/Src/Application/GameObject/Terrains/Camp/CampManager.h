@@ -1,6 +1,6 @@
 ﻿#pragma once
 
-#include"../../../Scene/SceneManager.h"		//武器の種類(PlayerWeaponInfo)
+#include"../../../Info/GameData/PlayerWeaponInfo.h"		//プレイヤーの武器の種類
 #include"CampLayoutData/CampLayoutData.h"	//キャンプの配置データ
 #include"MerchantReaction.h"					//商人の反応
 #include"../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス

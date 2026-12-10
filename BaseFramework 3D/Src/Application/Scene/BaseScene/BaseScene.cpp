@@ -8,7 +8,7 @@
 #include"../../GameObject/Consumable/ConsumableType.h"										//消費アイテムの種類
 
 //---- プレイヤー ----
-#include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"		//プレイヤーの所持品
+#include"../../Info/GameData/Inventory.h"		//持っているアイテム1種類分の情報
 
 //---- 武器 ----
 #include"../../GameObject/Weapon/WeaponBase.h"										//武器の基底クラス

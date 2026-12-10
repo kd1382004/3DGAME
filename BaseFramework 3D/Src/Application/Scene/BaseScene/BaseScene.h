@@ -1,5 +1,5 @@
 ﻿#pragma once
-#include"../SceneManager.h"		//シーンの管理
+#include"../../Info/GameData/GameResult.h"		//ゲーム結果・プレイ記録の構造体
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 
 struct Inventory;
@@ -196,7 +196,7 @@ protected:
 
 	//プレイ記録(最新1件 + 最高階層ベスト3)
 
-	// GameRecordの定義はSceneManager.h(GameResultの隣)
+	// GameRecordの定義は Info/GameData/GameResult.h
 
 	// 今回の結果を記録に反映して保存(最新を上書き・ベスト3を更新)
 	// _result ... 今回のプレイの結果

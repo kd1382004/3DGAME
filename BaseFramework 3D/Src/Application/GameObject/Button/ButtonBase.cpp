@@ -4,7 +4,7 @@
 //---- 便利機能 ----
 #include"../../Info/MouseInfo/MouseInfo.h"		//マウス入力
 #include"../../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
-#include"../../Info/JsonUtil/JsonUtil.h"
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 //=============================================
 // 基本の処理

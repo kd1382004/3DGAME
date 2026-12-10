@@ -14,7 +14,7 @@
 #include"../../GameObject/Terrains/Camp/CampObject/CampObject.h"				//キャンプの置物
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 
-#include"../../Info/JsonUtil/JsonUtil.h"
+#include"../../Info/JsonUtil/JsonUtil.h"		//JSONの読み書き
 
 namespace
 {
