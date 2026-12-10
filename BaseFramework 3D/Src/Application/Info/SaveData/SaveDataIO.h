@@ -15,6 +15,25 @@ public:
 	// 記録を読み込む
 	GameRecord LoadGameRecord();
 
+	//所持金(PlayerInventoryData.json の "money")
+	//ダンジョンの中では PlayerInventory が持つ。これはプレイヤーがいないシーン(準備画面など)と、
+	//ゲーム開始時の読み込みで使う
+	//力尽きたとき(SaveInventoryData で _isSave が false)は 0 になる
+	long LoadMoney();
+
+	//所持金を保存する
+	// _money ... 所持金
+	void SaveMoney(long _money);
+
+	//武器の所持情報(PlayerInventoryData.json の "weapons")
+	//戻り値・引数の[PlayerWeaponInfo] = その武器を持っているか
+	std::vector<bool> LoadOwnedWeapons();
+
+
+	//武器の所持情報を保存する
+	// _owned ... [PlayerWeaponInfo] = その武器を持っているか
+	void SaveOwnedWeapons(const std::vector<bool>& _owned);
+
 	//---- シングルトン ----
 
 	// シングルトンパターン

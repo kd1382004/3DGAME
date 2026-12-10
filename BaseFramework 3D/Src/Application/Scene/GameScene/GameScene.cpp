@@ -67,6 +67,7 @@
 #include"../../Info/SE/SEPlayer.h"																			//効果音
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+#include"../../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
 namespace
 {
@@ -168,7 +169,7 @@ void GameScene::Init()
 	std::vector<std::vector<Inventory>> inventoryData = LoadInventoryData(m_inventoryFilePath);;
 	m_spPlayer->SetConsumableInventoryList(inventoryData[0]);
 	m_spPlayer->SetWeaponsStrengtheningInventoryList(inventoryData[1]);
-	m_spPlayer->GetPlayerInventory()->SetMoney(LoadMoney());	// 所持金
+	m_spPlayer->GetPlayerInventory()->SetMoney(SaveDataIO::Instance().LoadMoney());	// 所持金
 
 	//出発したときの持ち込みを覚えておく(冒険の記録で使う)
 	m_carryIn.m_weapon = SceneManager::Instance().GetPlayerWeaponInfo();

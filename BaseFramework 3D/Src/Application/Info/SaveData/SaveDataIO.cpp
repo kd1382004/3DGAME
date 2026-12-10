@@ -65,6 +65,93 @@ GameRecord SaveDataIO::LoadGameRecord()
 	return record;
 }
 
+//所持金(PlayerInventoryData.json の "money")
+//ダンジョンの中では PlayerInventory が持つ。これはプレイヤーがいないシーン(準備画面など)と、
+//ゲーム開始時の読み込みで使う
+//力尽きたとき(SaveInventoryData で _isSave が false)は 0 になる
+long SaveDataIO::LoadMoney()
+{
+	nlohmann::json data;
+
+	if(!JsonUtil::LoadJson(kPlayerInventoryDataPath, data))
+	{
+		return 0;
+	}
+
+	return data.value("money", 0L);
+}
+
+
+//所持金を保存する
+// _money ... 所持金
+void SaveDataIO::SaveMoney(long _money)
+{
+	// 消費アイテムなど他の項目は消さずに、"money" だけを書き換える
+	nlohmann::json data = nlohmann::json::object();
+	{
+		if (!JsonUtil::LoadJson(kPlayerInventoryDataPath, data)) { data = nlohmann::json::object(); }
+	}
+
+	data["money"] = std::max(0L, _money);	// マイナスにはしない
+
+	JsonUtil::SaveJson(kPlayerInventoryDataPath, data, 4);
+}
+
+
+//武器の所持情報(PlayerInventoryData.json の "weapons")
+//戻り値・引数の[PlayerWeaponInfo] = その武器を持っているか
+std::vector<bool> SaveDataIO::LoadOwnedWeapons()
+{
+	// ファイルや項目が無いときは、ダガー(最初の武器)だけ持っている状態にする
+	std::vector<bool> owned(PlayerWeaponInfoSize, false);
+	owned[PlayerWeaponInfo_Dagger] = true;
+
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(kPlayerInventoryDataPath, data))
+	{
+		return owned;
+	}
+
+	if (data.is_discarded() || !data.contains("weapons") || !data["weapons"].is_array()) { return owned; }
+
+	for (const auto& weapon : data["weapons"])
+	{
+		int id = weapon.value("id", -1);
+		if (id < 0 || id >= PlayerWeaponInfoSize) { continue; }
+
+		owned[id] = weapon.value("owned", false);
+	}
+
+	return owned;
+}
+
+
+//武器の所持情報を保存する
+// _owned ... [PlayerWeaponInfo] = その武器を持っているか
+void SaveDataIO::SaveOwnedWeapons(const std::vector<bool>& _owned)
+{
+	// 消費アイテムなど他の項目は消さずに、"weapons" だけを書き換える
+	nlohmann::json data = nlohmann::json::object();
+	{
+		if (!JsonUtil::LoadJson(kPlayerInventoryDataPath, data)) { data = nlohmann::json::object(); }
+	}
+
+	const std::string weaponNames[PlayerWeaponInfoSize] = { "Dagger", "Sword" };	// PlayerWeaponInfoの順
+
+	data["weapons"] = nlohmann::json::array();
+	for (int id = 0; id < PlayerWeaponInfoSize; id++)
+	{
+		bool owned = (id < static_cast<int>(_owned.size())) ? static_cast<bool>(_owned[id]) : false;
+		data["weapons"].push_back({
+			{ "id", id },
+			{ "name", weaponNames[id] },
+			{ "owned", owned }
+			});
+	}
+
+	JsonUtil::SaveJson(kPlayerInventoryDataPath, data, 4);
+}
+
 // _aが_bより上の順位か(到達階 → 脱出 → 時間の短さ)
 bool SaveDataIO::IsBetterResult(const GameResult& _a, const GameResult& _b)
 {

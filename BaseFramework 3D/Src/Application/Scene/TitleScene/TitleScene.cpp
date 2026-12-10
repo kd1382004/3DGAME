@@ -41,7 +41,7 @@
 #include"../../GameObject/Character/Player/PlayerInventory/PlayerInventory.h"	//プレイヤーの所持品
 #include"../../GameObject/Weapon/WeaponBase.h"								//武器の強化情報
 #include"../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
-
+#include"../../Info/SaveData/SaveDataIO.h"
 
 //タイトルの BGM の音量の倍率(作ったときと毎フレームで同じ値を使う)
 namespace { constexpr float kTitleBGMVolRate = 0.5f; }
@@ -119,7 +119,7 @@ void TitleScene::ResetPlayerData()
 	{
 		std::vector<bool> owned(PlayerWeaponInfoSize, false);
 		owned[PlayerWeaponInfo_Dagger] = true;
-		SaveOwnedWeapons(owned);
+		SaveDataIO::Instance().SaveOwnedWeapons(owned);
 	}
 
 	//---- 武器の強化:全部の武器を最初の状態にする ----
