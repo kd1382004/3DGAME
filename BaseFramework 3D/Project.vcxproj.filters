@@ -666,6 +666,9 @@
     <ClInclude Include="Src\Application\Info\SaveData\SaveDataIO.h">
       <Filter>Src\Application\Info\SaveData</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\Info\GameData\FogAmbientSetting.h">
+      <Filter>Src\Application\Info\GameData</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="src\Pch.cpp">

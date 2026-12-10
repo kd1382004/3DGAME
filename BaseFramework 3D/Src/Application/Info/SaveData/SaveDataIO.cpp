@@ -10,6 +10,7 @@
 //---- 便利機能 ----
 #include"../AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../JsonUtil/JsonUtil.h"		//JSONの読み書き
+#include"../Constant/Constant.h"		//2つ以上のファイルで使う定数
 
 //---- 標準ライブラリ ----
 #include<cmath>		//数学関数(ceil / pow)
@@ -603,4 +604,90 @@ PlayerWeaponInfo SaveDataIO::LoadPlayerWeapon()
 	if (weapon < 0 || weapon >= PlayerWeaponInfoSize) { weapon = PlayerWeaponInfo_Dagger; }
 
 	return static_cast<PlayerWeaponInfo>(weapon);
+}
+
+//フォグとアンビエントの設定を保存する
+// _setting ... 保存する設定
+void SaveDataIO::SaveFogAmbient(const FogAmbientSetting& _setting)
+{
+	nlohmann::json data;
+
+	// Fog
+	data["Fog"]["Color"] = { _setting.m_fogColor.x, _setting.m_fogColor.y, _setting.m_fogColor.z };
+	data["Fog"]["Density"] = _setting.m_fogDensity;
+
+	// Ambient
+	data["Ambient"]["Color"] = { _setting.m_ambient.x, _setting.m_ambient.y, _setting.m_ambient.z, _setting.m_ambient.w };
+
+	JsonUtil::SaveJson(kFogAmbientPath, data, 4);
+}
+
+//フォグとアンビエントの設定を読み込む
+// _outSetting ... 読み込んだ設定を入れる先
+//戻り値 ... 読み込めたらtrue(読めなかったときは _outSetting を変えない)
+bool SaveDataIO::LoadFogAmbient(FogAmbientSetting& _outSetting)
+{
+	nlohmann::json data;
+	if (!JsonUtil::LoadJson(kFogAmbientPath, data))
+	{
+		KdDebugGUI::Instance().AddLog(U8("[Error] FogAmbientファイルが見つからないか、読み込みに失敗しました : %s\n"), kFogAmbientPath);
+		return false;
+	}
+
+	auto getFloat = [&](const nlohmann::json& _j, const char* _key, float _def = 0.0f)
+		{
+			if (_j.contains(_key) && _j[_key].is_number())
+				return _j[_key].get<float>();
+			return _def;
+		};
+
+	auto getArray = [&](const nlohmann::json& _j, const char* _key, int _count)
+		{
+			Math::Vector4 v = { 0,0,0,0 };
+			if (_j.contains(_key) && _j[_key].is_array())
+			{
+				for (int i = 0; i < _count; i++)
+				{
+					if (_j[_key].size() > i && _j[_key][i].is_number())
+					{
+						switch (i)
+						{
+						case 0:
+							v.x = _j[_key][i].get<float>();
+							break;
+						case 1:
+							v.y = _j[_key][i].get<float>();
+							break;
+						case 2:
+							v.z = _j[_key][i].get<float>();
+							break;
+						case 3:
+							v.w = _j[_key][i].get<float>();
+							break;
+						default:
+							break;
+						}
+					}
+
+				}
+			}
+			return v;
+		};
+
+	// Fog
+	{
+		auto fog = data["Fog"];
+		Math::Vector4 col = getArray(fog, "Color", 3);
+		_outSetting.m_fogColor = { col.x, col.y, col.z };
+		_outSetting.m_fogDensity = getFloat(fog, "Density", kDefaultFogDensity);
+	}
+
+	// Ambient
+	{
+		auto amb = data["Ambient"];
+		Math::Vector4 col = getArray(amb, "Color", 4);
+		_outSetting.m_ambient = col;
+	}
+
+	return true;
 }

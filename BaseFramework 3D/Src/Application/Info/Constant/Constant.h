@@ -204,3 +204,6 @@ constexpr float kThumbMinMargin = 2.0f;
 
 //項目を並べる距離
 constexpr float kVecLength = 150.0f;
+
+//フォグの濃さの初期値
+constexpr float kDefaultFogDensity = 0.02f;

@@ -16,13 +16,6 @@
 #include"../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
 
-namespace
-{
-	//フォグの濃さの初期値
-	constexpr float kDefaultFogDensity = 0.02f;
-}
-
-
 //=============================================
 // 基本の処理
 //=============================================
@@ -240,7 +233,15 @@ void SceneManager::Init()
 		//height ...高さ
 		KdShaderManager::Instance().WorkAmbientController().SetFogEnable(m_fogFlg, false);
 
-		FogAmbientJsonLoad();
+		//フォグとアンビエントの設定を読み込む(読めなかったときは今の値のまま)
+		FogAmbientSetting setting;
+		if (SaveDataIO::Instance().LoadFogAmbient(setting))
+		{
+			m_fogColor = setting.m_fogColor;
+			m_fogDensity = setting.m_fogDensity;
+			m_defaultAmbient = setting.m_ambient;
+			m_ambient = m_defaultAmbient;
+		}
 
 		//距離フォグの設定
 		//col...色
@@ -314,103 +315,3 @@ void SceneManager::ChangeScene(SceneType _sceneType)
 	// 現在のシーン情報を更新
 	m_currentSceneType = _sceneType;
 }
-
-//フォグとアンビエントの設定をファイルに保存する
-void SceneManager::FogAmbientJsonSave()
-{
-	nlohmann::json data;
-
-	// Fog
-	data["Fog"]["Color"] = { m_fogColor.x, m_fogColor.y, m_fogColor.z };
-	data["Fog"]["Density"] = m_fogDensity;
-
-	// Ambient
-	data["Ambient"]["Color"] = { m_defaultAmbient.x, m_defaultAmbient.y, m_defaultAmbient.z, m_defaultAmbient.w };
-
-	std::ofstream ofs(m_fogAmbientJsonFilePath);
-	ofs << data.dump(4);
-}
-
-//フォグとアンビエントの設定をファイルから読み込む
-void SceneManager::FogAmbientJsonLoad()
-{
-	std::ifstream ifs(m_fogAmbientJsonFilePath);
-	if (!ifs.is_open())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] FogAmbientファイルが見つかりません : %s\n"), m_fogAmbientJsonFilePath.c_str());
-		return;
-	}
-
-	nlohmann::json data = nlohmann::json::parse(ifs, nullptr, false);
-
-	if (data.is_discarded())
-	{
-		KdDebugGUI::Instance().AddLog(U8("[Error] FogAmbientファイルの読み込みに失敗しました : %s\n"), m_fogAmbientJsonFilePath.c_str());
-		return;
-	}
-
-	auto getFloat = [&](const nlohmann::json& _j, const char* _key, float _def = 0.0f)
-		{
-			if (_j.contains(_key) && _j[_key].is_number())
-				return _j[_key].get<float>();
-			return _def;
-		};
-
-	auto getArray = [&](const nlohmann::json& _j, const char* _key, int _count)
-		{
-			Math::Vector4 v = { 0,0,0,0 };
-			if (_j.contains(_key) && _j[_key].is_array())
-			{
-				for (int i = 0; i < _count; i++)
-				{
-					if (_j[_key].size() > i && _j[_key][i].is_number())
-					{
-						switch (i)
-						{
-						case 0:
-							v.x = _j[_key][i].get<float>();
-							break;
-						case 1:
-							v.y = _j[_key][i].get<float>();
-							break;
-						case 2:
-							v.z = _j[_key][i].get<float>();
-							break;
-						case 3:
-							v.w = _j[_key][i].get<float>();
-							break;
-						default:
-							break;
-						}
-					}
-
-				}
-			}
-			return v;
-		};
-
-	// Fog
-	{
-		auto fog = data["Fog"];
-		Math::Vector4 col = getArray(fog, "Color", 3);
-		m_fogColor = { col.x, col.y, col.z };
-		m_fogDensity = getFloat(fog, "Density", kDefaultFogDensity);
-	}
-
-	// Ambient
-	{
-		auto amb = data["Ambient"];
-		Math::Vector4 col = getArray(amb, "Color", 4);
-		m_defaultAmbient = col;
-		m_ambient = m_defaultAmbient;
-	}
-
-	//距離フォグの設定
-	//col...色
-	//density...密度
-	KdShaderManager::Instance().WorkAmbientController().SetDistanceFog(m_fogColor, m_fogDensity);
-
-	//アンビエント
-	KdShaderManager::Instance().WorkAmbientController().SetAmbientLight(m_ambient);
-}
-

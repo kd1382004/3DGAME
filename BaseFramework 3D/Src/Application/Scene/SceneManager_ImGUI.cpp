@@ -13,6 +13,7 @@
 #include"../Info/KeyInfo/KeyInfo.h"			//キー入力
 #include"../Info/DebugInfo/DebugInfo.h"		//デバッグ用の状態
 #include"../GameObject/UI/PauseUI/PauseUI.h"		//ポーズメニュー
+#include"../Info/SaveData/SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
 namespace
 {
@@ -53,7 +54,7 @@ void SceneManager::ImGUI()
 
 		if (ImGui::Button(U8("保存")))
 		{
-			FogAmbientJsonSave();
+			SaveDataIO::Instance().SaveFogAmbient({ m_fogColor, m_fogDensity, m_defaultAmbient });
 		}
 
 		ImGui::TreePop();
@@ -78,7 +79,7 @@ void SceneManager::ImGUI()
 
 		if (ImGui::Button(U8("保存")))
 		{
-			FogAmbientJsonSave();
+			SaveDataIO::Instance().SaveFogAmbient({ m_fogColor, m_fogDensity, m_defaultAmbient });
 		}
 
 	}

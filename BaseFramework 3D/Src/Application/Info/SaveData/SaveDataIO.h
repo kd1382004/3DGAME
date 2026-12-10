@@ -2,6 +2,7 @@
 #include"../GameData/GameResult.h"		//ゲーム結果・プレイ記録の構造体
 #include"../GameData/Inventory.h"		//持っているアイテム1種類分の情報
 #include"../GameData/WeaponStrengtheningInfo.h"		//武器強化の項目の番号と情報
+#include"../GameData/FogAmbientSetting.h"		//フォグとアンビエントの設定
 
 //セーブデータの読み込みと書き込み
 class SaveDataIO
@@ -66,6 +67,15 @@ public:
 
 	//装備中の武器を読み込む(ファイルが無い・範囲外ならダガー)
 	PlayerWeaponInfo LoadPlayerWeapon();
+
+	//フォグとアンビエントの設定を保存する
+	// _setting ... 保存する設定
+	void SaveFogAmbient(const FogAmbientSetting& _setting);
+
+	//フォグとアンビエントの設定を読み込む
+	// _outSetting ... 読み込んだ設定を入れる先
+	//戻り値 ... 読み込めたらtrue(読めなかったときは _outSetting を変えない)
+	bool LoadFogAmbient(FogAmbientSetting& _outSetting);
 
 	//---- シングルトン ----
 

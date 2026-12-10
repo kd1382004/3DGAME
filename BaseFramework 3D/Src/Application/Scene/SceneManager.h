@@ -178,8 +178,6 @@ private:
 	//このゲームのデフォルトのアンビエント
 	Math::Vector4 m_defaultAmbient = { 1,1,1,1 };
 
-	//フォグとアンビエントの設定のファイルのパス
-	std::string m_fogAmbientJsonFilePath = kFogAmbientPath;
 
 	//プレイヤーの武器
 	PlayerWeaponInfo m_playerWeaponInfo = PlayerWeaponInfo::PlayerWeaponInfo_Dagger;
@@ -203,10 +201,4 @@ private:
 	// シーン切り替え関数
 	// _sceneType ... 切り替えるシーン
 	void ChangeScene(SceneType _sceneType);
-
-	//フォグとアンビエントの設定をファイルに保存する
-	void FogAmbientJsonSave();
-
-	//フォグとアンビエントの設定をファイルから読み込む
-	void FogAmbientJsonLoad();
 };
