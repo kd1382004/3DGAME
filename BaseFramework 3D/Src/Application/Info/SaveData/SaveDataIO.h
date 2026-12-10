@@ -45,6 +45,21 @@ public:
 	// _filePath ... 読み込むファイルのパス
 	std::vector<std::vector<Inventory>> LoadInventoryData(std::string _filePath);
 
+	//武器の強化情報の保存
+	// _isSave ... セーブするか(true)・リセットするか(false)
+	// _filePath ... 保存するファイルのパス
+	// _weaponStrengtheningList ... 武器の強化情報のリスト
+	void SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList);
+
+	//マスタ（MsWeaponsStrengtheningInfo.json）を土台に、セーブの進行状況を重ねて返す
+	// _saveFilePath ... セーブデータのファイルのパス
+	std::vector<WeaponsStrengtheningInfo> LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath);
+
+	//ショップの再入荷
+	//在庫が0の商品だけ、ShopMasterData.json の startStock まで戻して保存する
+	//ダンジョンから帰ってきたとき(ResultScene::Init)に呼ぶ
+	void RestockShop();
+
 	//---- シングルトン ----
 
 	// シングルトンパターン
@@ -57,6 +72,11 @@ public:
 private:
 
 	//---- 取得 ----
+
+	//武器の種類から、JSONのキーを返す
+	// _weaponType ... 武器の種類(PlayerWeaponInfo)
+	//戻り値 ... JSONのキー("dagger"など)
+	std::string GetWeaponKey(int _weaponType);
 
 	// _aが_bより上の順位か(到達階 → 脱出 → 時間の短さ)
 	bool IsBetterResult(const GameResult& _a, const GameResult& _b);
@@ -80,6 +100,16 @@ private:
 	// _key ... 読むリストのキー("potions"など)
 	//戻り値 ... 持ち物のリスト
 	std::vector<Inventory> ReadInventoryList(const nlohmann::json& _data, const std::string& _key);
+
+	//武器の強化情報のロード(今の武器の分)
+	// _filePath ... 読み込むファイルのパス
+	std::vector<WeaponsStrengtheningInfo> LoadWeaponStrengtheningData(std::string _filePath);
+
+	//JSONから武器の強化情報のリストを読み込む
+	// _data ... 読み込んだJSON
+	// _key ... 読む武器のキー("dagger"など)
+	//戻り値 ... 武器の強化情報のリスト
+	std::vector<WeaponsStrengtheningInfo> ReadWeaponStrengtheningList(const nlohmann::json& _data, const std::string& _key);
 
 	//---- コンストラクタ・デストラクタ ----
 

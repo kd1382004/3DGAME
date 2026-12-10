@@ -64,7 +64,7 @@ void ResultScene::ImGUI()
 void ResultScene::Init()
 {
 	//ショップの再入荷
-	RestockShop();
+	SaveDataIO::Instance().RestockShop();
 
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
 	GameResult gameResult = SceneManager::Instance().GetGameResult();
@@ -91,7 +91,7 @@ void ResultScene::Init()
 	}
 	spWeaponBase->Init();
 	// セーブだけではLvMaxや前提ノードがないので、マスタと重ねてから渡す
-	spWeaponBase->SetWeaponsStrengtheningInfo(LoadMergedWeaponStrengtheningData(m_weaponStrengtheningGameResultFilePath));
+	spWeaponBase->SetWeaponsStrengtheningInfo(SaveDataIO::Instance().LoadMergedWeaponStrengtheningData(m_weaponStrengtheningGameResultFilePath));
 
 	spResultDisplay = std::make_shared<ResultDisplay>();
 	spResultDisplay->Init();

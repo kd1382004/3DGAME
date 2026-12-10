@@ -1,12 +1,18 @@
 ﻿//---- 自分のヘッダー ----
 #include "SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
+//---- シーン ----
+#include"../../Scene/SceneManager.h"		//シーンの管理(今の武器の種類)
+
 //---- 消費アイテム ----
 #include"../../GameObject/Consumable/ConsumableType.h"	//消費アイテムの種類
 
 //---- 便利機能 ----
 #include"../AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../JsonUtil/JsonUtil.h"		//JSONの読み書き
+
+//---- 標準ライブラリ ----
+#include<cmath>		//数学関数(ceil / pow)
 
 // 今回の結果を記録に反映して保存(最新を上書き・ベスト3を更新)
 // _result ... 今回のプレイの結果
@@ -359,4 +365,216 @@ std::vector<Inventory> SaveDataIO::ReadInventoryList(const nlohmann::json& _data
 	}
 
 	return list;
+}
+
+//武器の種類から、JSONのキーを返す
+// _weaponType ... 武器の種類(PlayerWeaponInfo)
+//戻り値 ... JSONのキー("dagger"など)
+std::string SaveDataIO::GetWeaponKey(int _weaponType)
+{
+	switch (_weaponType)
+	{
+	case PlayerWeaponInfo_Dagger: return "dagger";
+	case PlayerWeaponInfo_Sword:  return "sword";
+	default:                      return "";
+	}
+}
+
+//武器の強化情報の保存
+// _isSave ... セーブするか(true)・リセットするか(false)
+// _filePath ... 保存するファイルのパス
+// _weaponStrengtheningList ... 武器の強化情報のリスト
+void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList)
+{
+	// 他の武器のデータを残すために1度開く（ファイルがなくても続行する）
+	nlohmann::json oldData;
+	if (!JsonUtil::LoadJson(_filePath, oldData) || !oldData.is_object())
+	{
+		oldData = nlohmann::json::object();
+	}
+
+	nlohmann::json data = nlohmann::json::object();
+	const int currentWeapon = SceneManager::Instance().GetPlayerWeaponInfo();
+
+	// 武器ごとのループ
+	for (int weapon = 0; weapon < PlayerWeaponInfo::PlayerWeaponInfoSize; ++weapon)
+	{
+		const std::string key = GetWeaponKey(static_cast<PlayerWeaponInfo>(weapon));
+
+		std::vector<WeaponsStrengtheningInfo> infoList;
+
+		if (_isSave)
+		{
+			if (weapon == currentWeapon)
+			{
+				infoList = _weaponStrengtheningList;
+			}
+			else
+			{
+				infoList = ReadWeaponStrengtheningList(oldData, key);
+			}
+		}
+
+		// falseのときや保存データがないときは、初期値で全項目を作る
+		infoList.resize(WeaponsStrengtheningSize);
+
+		// 強化項目ごとのループ
+		nlohmann::json weaponData = nlohmann::json::object();
+		for (int i = 0; i < WeaponsStrengtheningSize; ++i)
+		{
+			WeaponsStrengtheningInfo item = infoList[i];
+
+			if (i == WeaponsStrengthening_Body)
+			{
+				item.m_lv = 1;
+			}
+
+			weaponData[kStrengtheningKeys[i]] = {
+				{"Lv", item.m_lv},
+				{"nextLvNum", item.m_nextLvNum},
+				{"strengtheningItemNum", item.m_strengtheningItemNum},
+				{"strengtheningFlg", item.m_strengtheningFlg}
+			};
+		}
+
+		data[key] = weaponData;
+	}
+
+	// ファイルに書き込む
+	JsonUtil::SaveJson(_filePath, data, 4);
+}
+
+//ロード
+// _filePath ... 読み込むファイルのパス
+std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadWeaponStrengtheningData(std::string _filePath)
+{
+	std::ifstream file(_filePath);
+	if (!file) return {}; // 初回起動などでファイルがない場合は何もしない
+	nlohmann::json data = nlohmann::json::parse(file);
+
+	std::string key = GetWeaponKey(SceneManager::Instance().GetPlayerWeaponInfo());
+
+	return ReadWeaponStrengtheningList(data, key);
+
+}
+
+//JSONから武器の強化情報のリストを読み込む
+// _data ... 読み込んだJSON
+// _key ... 読む武器のキー("dagger"など)
+//戻り値 ... 武器の強化情報のリスト
+std::vector<WeaponsStrengtheningInfo> SaveDataIO::ReadWeaponStrengtheningList(const nlohmann::json& _data, const std::string& _key)
+{
+	std::vector<WeaponsStrengtheningInfo> list;
+
+	if (!_data.contains(_key) || !_data[_key].is_object())
+	{
+		return list;
+	}
+
+	const nlohmann::json& weaponData = _data[_key];
+
+	for (int i = 0; i < WeaponsStrengtheningSize; ++i)
+	{
+		WeaponsStrengtheningInfo item;
+		item.m_myNodeID = i; // MyNodeID がないデータは種類の番号にしておく
+
+		// 保存データがない項目は初期値のまま追加し、番号がずれないようにする
+		if (weaponData.contains(kStrengtheningKeys[i]) && weaponData[kStrengtheningKeys[i]].is_object())
+		{
+			const nlohmann::json& itemData = weaponData[kStrengtheningKeys[i]];
+
+			item.m_myNodeID = itemData.value("MyNodeID", item.m_myNodeID);
+			item.m_lv = itemData.value("Lv", item.m_lv);
+			item.m_nextLvNum = itemData.value("nextLvNum", item.m_nextLvNum);
+			item.m_strengtheningItemNum = itemData.value("strengtheningItemNum", item.m_strengtheningItemNum);
+			item.m_strengtheningFlg = itemData.value("strengtheningFlg", item.m_strengtheningFlg);
+			item.m_lvMax = itemData.value("LvMax", item.m_lvMax);
+			item.m_strengtheningItemID = itemData.value("strengtheningItem_ID", item.m_strengtheningItemID);
+			item.m_initialNextLvNum = itemData.value("InitialNextLvNum", item.m_initialNextLvNum);
+			item.m_growthRate = itemData.value("GrowthRate", item.m_growthRate);
+			item.m_preconditionNodeID = itemData.value("PreconditionNodeID", item.m_preconditionNodeID);
+		}
+
+		list.push_back(item);
+	}
+
+	return list;
+}
+
+//マスタ（MsWeaponsStrengtheningInfo.json）を土台に、セーブの進行状況を重ねて返す
+// _saveFilePath ... セーブデータのファイルのパス
+std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath)
+{
+	const std::vector<WeaponsStrengtheningInfo> save = LoadWeaponStrengtheningData(_saveFilePath);   // セーブデータ
+	std::vector<WeaponsStrengtheningInfo> now = LoadWeaponStrengtheningData(kWeaponsStrengtheningMasterPath); // マスタを土台にする
+
+	for (size_t i = 0; i < now.size(); ++i)
+	{
+		WeaponsStrengtheningInfo& n = now[i];
+
+		// セーブにある分だけ進行状況を上書き（マスタで項目が増えてもOK）
+		if (i < save.size())
+		{
+			n.m_lv = save[i].m_lv;
+			n.m_strengtheningItemNum = save[i].m_strengtheningItemNum;
+			n.m_strengtheningFlg = save[i].m_strengtheningFlg;
+		}
+
+		// レベルが最大を超えないようにする
+		if (n.m_lv > n.m_lvMax) { n.m_lv = n.m_lvMax; }
+
+		// 次のレベルに必要な数はマスタの式で計算し直す
+		n.m_nextLvNum = static_cast<int>(std::ceil(n.m_initialNextLvNum * std::pow(n.m_growthRate, n.m_lv)));
+	}
+
+	return now;
+}
+
+//ショップの再入荷
+//在庫が0の商品だけ、ShopMasterData.json の startStock まで戻して保存する
+//ダンジョンから帰ってきたとき(ResultScene::Init)に呼ぶ
+void SaveDataIO::RestockShop()
+{
+	//---------- 2つのJSONを読む ----------
+	auto readJson = [](const std::string& _path) -> nlohmann::json
+		{
+			nlohmann::json data;
+			if (!JsonUtil::LoadJson(_path, data)) { return nlohmann::json::object(); }
+			return data;
+		};
+
+	const nlohmann::json master = readJson(kShopMasterDataPath);	// 値段・最初の在庫数
+	nlohmann::json       stock = readJson(kShopStockDataPath);	// 今の在庫
+
+	//---------- 配列1つ分を再入荷する ----------
+	// _key ... "potions" / "materials" / "weapons"
+	auto restock = [&](const char* _key)
+		{
+			if (!master.contains(_key) || !stock.contains(_key)) { return; }
+
+			for (auto& item : stock[_key])
+			{
+				// 在庫が残っている商品はそのまま
+				if (item.value("stock", 0) > 0) { continue; }
+
+				// マスターから、同じidの最初の在庫数を探す
+				const int id = GetJsonItemID(item, _key);	// 消費アイテムは名前で探す
+				if (id < 0) { continue; }
+				for (const auto& masterItem : master[_key])
+				{
+					if (GetJsonItemID(masterItem, _key) == id)
+					{
+						item["stock"] = masterItem.value("startStock", 0);
+						break;
+					}
+				}
+			}
+		};
+
+	restock("potions");
+	restock("materials");
+	restock("weapons");
+
+	//---------- 保存 ----------
+	JsonUtil::SaveJson(kShopStockDataPath, stock, 4);
 }
