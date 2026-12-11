@@ -91,7 +91,7 @@ void ResultScene::Init()
 	}
 	spWeaponBase->Init();
 	// セーブだけではLvMaxや前提ノードがないので、マスタと重ねてから渡す
-	spWeaponBase->SetWeaponsStrengtheningInfo(SaveDataIO::Instance().LoadMergedWeaponStrengtheningData(m_weaponStrengtheningGameResultFilePath));
+	spWeaponBase->SetWeaponsStrengtheningInfo(SaveDataIO::Instance().LoadMergedWeaponStrengtheningData(m_weaponStrengtheningGameResultFilePath, SceneManager::Instance().GetPlayerWeaponInfo()));
 
 	spResultDisplay = std::make_shared<ResultDisplay>();
 	spResultDisplay->Init();

@@ -1,9 +1,6 @@
 ﻿//---- 自分のヘッダー ----
 #include "SaveDataIO.h"		//セーブデータの読み込みと書き込み
 
-//---- シーン ----
-#include"../../Scene/SceneManager.h"		//シーンの管理(今の武器の種類)
-
 //---- 消費アイテム ----
 #include"../../GameObject/Consumable/ConsumableType.h"	//消費アイテムの種類
 
@@ -385,7 +382,8 @@ std::string SaveDataIO::GetWeaponKey(int _weaponType)
 // _isSave ... セーブするか(true)・リセットするか(false)
 // _filePath ... 保存するファイルのパス
 // _weaponStrengtheningList ... 武器の強化情報のリスト
-void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList)
+// _currentWeapon ... 今の武器(この武器の分だけ _weaponStrengtheningList で書き換える)
+void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList, PlayerWeaponInfo _currentWeapon)
 {
 	// 他の武器のデータを残すために1度開く（ファイルがなくても続行する）
 	nlohmann::json oldData;
@@ -395,7 +393,7 @@ void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath
 	}
 
 	nlohmann::json data = nlohmann::json::object();
-	const int currentWeapon = SceneManager::Instance().GetPlayerWeaponInfo();
+	const int currentWeapon = _currentWeapon;
 
 	// 武器ごとのループ
 	for (int weapon = 0; weapon < PlayerWeaponInfo::PlayerWeaponInfoSize; ++weapon)
@@ -447,13 +445,14 @@ void SaveDataIO::SaveWeaponStrengtheningData(bool _isSave, std::string _filePath
 
 //ロード
 // _filePath ... 読み込むファイルのパス
-std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadWeaponStrengtheningData(std::string _filePath)
+// _weapon ... 読み込む武器
+std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadWeaponStrengtheningData(std::string _filePath, PlayerWeaponInfo _weapon)
 {
 	std::ifstream file(_filePath);
 	if (!file) return {}; // 初回起動などでファイルがない場合は何もしない
 	nlohmann::json data = nlohmann::json::parse(file);
 
-	std::string key = GetWeaponKey(SceneManager::Instance().GetPlayerWeaponInfo());
+	std::string key = GetWeaponKey(_weapon);
 
 	return ReadWeaponStrengtheningList(data, key);
 
@@ -504,10 +503,11 @@ std::vector<WeaponsStrengtheningInfo> SaveDataIO::ReadWeaponStrengtheningList(co
 
 //マスタ（MsWeaponsStrengtheningInfo.json）を土台に、セーブの進行状況を重ねて返す
 // _saveFilePath ... セーブデータのファイルのパス
-std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath)
+// _weapon ... 読み込む武器
+std::vector<WeaponsStrengtheningInfo> SaveDataIO::LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath, PlayerWeaponInfo _weapon)
 {
-	const std::vector<WeaponsStrengtheningInfo> save = LoadWeaponStrengtheningData(_saveFilePath);   // セーブデータ
-	std::vector<WeaponsStrengtheningInfo> now = LoadWeaponStrengtheningData(kWeaponsStrengtheningMasterPath); // マスタを土台にする
+	const std::vector<WeaponsStrengtheningInfo> save = LoadWeaponStrengtheningData(_saveFilePath, _weapon);   // セーブデータ
+	std::vector<WeaponsStrengtheningInfo> now = LoadWeaponStrengtheningData(kWeaponsStrengtheningMasterPath, _weapon); // マスタを土台にする
 
 	for (size_t i = 0; i < now.size(); ++i)
 	{

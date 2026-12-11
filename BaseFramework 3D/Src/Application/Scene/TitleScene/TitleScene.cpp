@@ -123,7 +123,7 @@ void TitleScene::ResetPlayerData()
 	}
 
 	//---- 武器の強化:全部の武器を最初の状態にする ----
-	SaveDataIO::Instance().SaveWeaponStrengtheningData(false, m_weaponStrengtheningFilePath, {});
+	SaveDataIO::Instance().SaveWeaponStrengtheningData(false, m_weaponStrengtheningFilePath, {}, SceneManager::Instance().GetPlayerWeaponInfo());
 
 	//---- 装備中の武器:ダガーにする ----
 	SceneManager::Instance().SetPlayerWeaponInfo(PlayerWeaponInfo_Dagger);

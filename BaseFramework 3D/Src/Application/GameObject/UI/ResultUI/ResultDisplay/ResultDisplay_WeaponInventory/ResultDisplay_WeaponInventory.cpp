@@ -404,7 +404,9 @@ void ResultDisplay_WeaponInventory::DrawSprite()
 	// 選択中の強化に使うアイテム（インベントリと同じく strengtheningItem_ID で探す）
 	const int itemIndex = FindSelectItemIconIndex();
 
-	if (m_selectWeaponsStrengtheningID != WeaponStrengtheningID::WeaponsStrengthening_Icon)
+	// 最大レベルの強化は、次の強化に必要な素材を出さない
+	if (m_selectWeaponsStrengtheningID != WeaponStrengtheningID::WeaponsStrengthening_Icon &&
+		!m_weaponsStrengtheningInfo[m_selectWeaponsStrengtheningID].m_lvMaxFlg)
 	{
 		if (itemIndex >= 0 && m_weaponsStrengtheningIconInfoList[itemIndex].m_spIconTex)
 		{

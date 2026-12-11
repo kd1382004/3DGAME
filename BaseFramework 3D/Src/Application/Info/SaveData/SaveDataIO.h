@@ -50,11 +50,13 @@ public:
 	// _isSave ... セーブするか(true)・リセットするか(false)
 	// _filePath ... 保存するファイルのパス
 	// _weaponStrengtheningList ... 武器の強化情報のリスト
-	void SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList);
+	// _currentWeapon ... 今の武器(この武器の分だけ _weaponStrengtheningList で書き換える)
+	void SaveWeaponStrengtheningData(bool _isSave, std::string _filePath, std::vector<WeaponsStrengtheningInfo> _weaponStrengtheningList, PlayerWeaponInfo _currentWeapon);
 
 	//マスタ（MsWeaponsStrengtheningInfo.json）を土台に、セーブの進行状況を重ねて返す
 	// _saveFilePath ... セーブデータのファイルのパス
-	std::vector<WeaponsStrengtheningInfo> LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath);
+	// _weapon ... 読み込む武器
+	std::vector<WeaponsStrengtheningInfo> LoadMergedWeaponStrengtheningData(const std::string& _saveFilePath, PlayerWeaponInfo _weapon);
 
 	//ショップの再入荷
 	//在庫が0の商品だけ、ShopMasterData.json の startStock まで戻して保存する
@@ -120,7 +122,8 @@ private:
 
 	//武器の強化情報のロード(今の武器の分)
 	// _filePath ... 読み込むファイルのパス
-	std::vector<WeaponsStrengtheningInfo> LoadWeaponStrengtheningData(std::string _filePath);
+	// _weapon ... 読み込む武器
+	std::vector<WeaponsStrengtheningInfo> LoadWeaponStrengtheningData(std::string _filePath, PlayerWeaponInfo _weapon);
 
 	//JSONから武器の強化情報のリストを読み込む
 	// _data ... 読み込んだJSON

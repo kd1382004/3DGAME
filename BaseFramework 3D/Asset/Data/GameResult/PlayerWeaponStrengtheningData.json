@@ -1,58 +1,58 @@
 {
     "dagger": {
         "attack": {
-            "Lv": 2,
-            "nextLvNum": 3,
+            "Lv": 0,
+            "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 24
+            "strengtheningItemNum": 38
         },
         "body": {
             "Lv": 1,
             "nextLvNum": 2,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 24
+            "strengtheningItemNum": 38
         },
         "characteristic": {
-            "Lv": 2,
+            "Lv": 3,
             "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 33
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 20
         },
         "characteristic1": {
-            "Lv": 3,
-            "nextLvNum": 4,
+            "Lv": 0,
+            "nextLvNum": 3,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 33
+            "strengtheningItemNum": 20
         },
         "characteristic2": {
             "Lv": 0,
             "nextLvNum": 3,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 33
+            "strengtheningItemNum": 20
         },
         "characteristic3": {
             "Lv": 0,
             "nextLvNum": 3,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 33
+            "strengtheningItemNum": 20
         },
         "chargeTime": {
             "Lv": 0,
             "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 24
+            "strengtheningItemNum": 38
         },
         "defenseIgnore": {
-            "Lv": 8,
-            "nextLvNum": 5,
+            "Lv": 0,
+            "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 24
+            "strengtheningItemNum": 38
         },
         "stamina": {
             "Lv": 0,
             "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 24
+            "strengtheningItemNum": 38
         }
     },
     "sword": {
@@ -69,28 +69,28 @@
             "strengtheningItemNum": 36
         },
         "characteristic": {
-            "Lv": 2,
-            "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "Lv": 3,
+            "nextLvNum": 11,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 2
         },
         "characteristic1": {
-            "Lv": 5,
+            "Lv": 6,
             "nextLvNum": 9,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 2
         },
         "characteristic2": {
             "Lv": 3,
             "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 2
         },
         "characteristic3": {
             "Lv": 2,
             "nextLvNum": 7,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 18
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 2
         },
         "chargeTime": {
             "Lv": 1,

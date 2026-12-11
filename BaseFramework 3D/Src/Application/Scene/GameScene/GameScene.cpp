@@ -203,7 +203,7 @@ void GameScene::Init()
 
 	m_spWeapon->Init();
 	// マスタを土台にセーブの進行状況を重ねる
-	m_spWeapon->SetWeaponsStrengtheningInfo(SaveDataIO::Instance().LoadMergedWeaponStrengtheningData(m_weaponStrengtheningFilePath));
+	m_spWeapon->SetWeaponsStrengtheningInfo(SaveDataIO::Instance().LoadMergedWeaponStrengtheningData(m_weaponStrengtheningFilePath, SceneManager::Instance().GetPlayerWeaponInfo()));
 
 
 	m_objList.push_back(m_spWeapon);
@@ -515,7 +515,7 @@ void GameScene::SetGameResult()
 		SaveDataIO::Instance().SaveInventoryData(saveFlg, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryFilePath, nowMoney);
 		if (m_spWeapon)
 		{
-			SaveDataIO::Instance().SaveWeaponStrengtheningData(saveFlg, m_weaponStrengtheningFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());
+			SaveDataIO::Instance().SaveWeaponStrengtheningData(saveFlg, m_weaponStrengtheningFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList(), SceneManager::Instance().GetPlayerWeaponInfo());
 		}
 
 
@@ -523,7 +523,7 @@ void GameScene::SetGameResult()
 		SaveDataIO::Instance().SaveInventoryData(true, m_spPlayer->GetConsumableInventoryList(), m_spPlayer->GetWeaponsStrengtheningInventoryList(), m_inventoryGameResultFilePath, nowMoney);
 		if (m_spWeapon)
 		{
-			SaveDataIO::Instance().SaveWeaponStrengtheningData(true, m_weaponStrengtheningGameResultFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList());
+			SaveDataIO::Instance().SaveWeaponStrengtheningData(true, m_weaponStrengtheningGameResultFilePath, m_spWeapon->GetWeaponsStrengtheningInfoList(), SceneManager::Instance().GetPlayerWeaponInfo());
 		}
 		//プレイヤーのステータス状況を保存
 		m_spPlayer->ClearAllBuffs();
