@@ -23,6 +23,7 @@ class PlayerAccessory;
 class UIManager;
 class UIMap_Player;
 class SkillGauge;
+class LVGauge;
 
 //武器
 class WeaponBase;
@@ -403,6 +404,9 @@ protected:
 
 	//スキルゲージ
 	std::weak_ptr<SkillGauge>m_wpSkillGauge;
+
+	//レベル表示
+	std::weak_ptr<LVGauge>m_wpLVGauge;
 
 	//回避
 	bool m_evasionAnimeFlg = false;

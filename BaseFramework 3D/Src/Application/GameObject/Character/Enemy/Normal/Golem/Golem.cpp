@@ -28,6 +28,7 @@ void Golem::Init()
 	m_wanderRadius = 50;
 	m_charaDefaultStatusFilePath = kGolemStatusPath;
 	m_patternFilePath = kGolemAttackPatternPath;
+	m_exp = 25;	//倒したときの経験値の基本の額(大型)
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

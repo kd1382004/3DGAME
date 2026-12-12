@@ -28,6 +28,7 @@
 //---- UI ----
 #include"../../UI/UIManager.h"										//UIの管理
 #include"../../UI/HPBar/HPBar.h"									//HPバー
+#include"../../UI/LVGauge/LVGauge.h"								//プレイヤーのレベル表示
 #include"../../UI/UIMap/UIMapManager.h"								//ミニマップの管理
 #include"../../UI/UIMap/UIMap_Player/UIMap_Player.h"				//ミニマップのプレイヤーアイコン
 #include"../../UI/StaminaGauge/StaminaGauge.h"						//スタミナゲージ
@@ -603,8 +604,27 @@ void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 		float percent = m_status.m_HP.m_nowHP / m_status.m_HP.m_maxHP;
 		spHPBar->SetHPBarTexPercentNODelayOffset(percent);
 		spHPBar->SetDrawMemoryFlg(true);
+		spHPBar->SetDrawLVIconFlg(false);	//レベルの枠は LVGauge が描く
 		m_wpHPBar = spHPBar;
 		_spUIManager->AddUIObj(spHPBar);
+
+		//レベル表示(HPバーの左端の、今までレベルの枠があった位置に出す)
+		std::shared_ptr<LVGauge>spLVGauge = std::make_shared<LVGauge>();
+		spLVGauge->Init();
+		spLVGauge->SetSize(2);
+		spLVGauge->Set2DPos(spHPBar->GetLVIconPos());
+		//今のレベルの必要経験値を計算してから、演出なしで今の値に合わせる
+		//(ステータスの読み込みは Init より後なので、ここで計算する。しないと最初のレベルだけ初期値の10になる)
+		float expPercent = 0.0f;
+		if (m_spPlayerLV)
+		{
+			m_spPlayerLV->CalcNextLevelExp(m_status.m_LV);
+			expPercent = m_spPlayerLV->GetExpPercent();
+		}
+		spLVGauge->SetExpImmediate(m_status.m_LV, expPercent);
+		spLVGauge->SetDrawFlg(true);
+		m_wpLVGauge = spLVGauge;
+		_spUIManager->AddUIObj(spLVGauge);
 
 		m_wpUIMap_Player = _spUIManager->GetUIMapManager()->GetUIMap_Player();
 
@@ -696,25 +716,20 @@ void PlayerBase::SetLV(int _LV)
 	m_status.m_defense.m_baseDefensePower += 5;
 	m_status.m_defense.m_nowDefense = m_status.m_defense.m_baseDefensePower;
 	AddMaxHP(10, true);
-
-	std::shared_ptr<HPBar>spHPBar = m_wpHPBar.lock();
-	if (spHPBar)
-	{
-		spHPBar->SetLV(m_status.m_LV);
-	}
-
-	if (m_spPlayerLV)
-	{
-		m_spPlayerLV->CalcNextLevelExp(_LV);
-	}
 }
 
 // _gainedExp ... 経験値量
 void PlayerBase::AddExp(int _gainedExp)
 {
 	if (!m_spPlayerLV) { return; }
+	
 
-	m_spPlayerLV->AddExp(_gainedExp, this);
+	int upLV = m_spPlayerLV->AddExp(_gainedExp, this);
+
+	auto spLVGauge = m_wpLVGauge.lock();
+	if(!spLVGauge) { return; }
+	spLVGauge->AddLVUpNum(upLV);
+	spLVGauge->SetExpPercent(m_spPlayerLV->GetExpPercent());
 }
 
 //アクセサリーの管理をセット

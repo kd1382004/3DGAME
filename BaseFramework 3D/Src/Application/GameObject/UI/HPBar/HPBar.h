@@ -60,6 +60,16 @@ public:
 	// _flg ... 描くならtrue
 	void SetDrawMemoryFlg(bool _flg) { m_drawMemoryFlg = _flg; }
 
+	//レベルの枠を描くかをセット(プレイヤーは LVGauge が描くので false にする)
+	// _flg ... 描くならtrue
+	void SetDrawLVIconFlg(bool _flg) { m_drawLVIconFlg = _flg; }
+
+	//---- 取得 ----
+
+	//レベルの枠を描く位置(画面上)を返す
+	//戻り値 ... 枠の中心の座標
+	const Math::Vector2& GetLVIconPos() const { return m_HPBarIconFrameTex2DPos; }
+
 	//---- その他の処理 ----
 
 	//画面上の座標をセット(バーの左端の位置も計算する)
@@ -132,12 +142,14 @@ private:
 
 	//アイコン用フレーム
 	std::shared_ptr<KdTexture>m_spHPBarIconFrameTex = nullptr;
+	std::shared_ptr<KdTexture>m_spHPBarIconLvTex = nullptr;
 
 	//アイコン用フレームの描画位置
 	Math::Vector2 m_HPBarIconFrameTex2DPos = Math::Vector2::Zero;
 
 	//画像の立て横の長さ
 	Math::Vector2 m_HPBarIconFrameTexLength = Math::Vector2::Zero;
+	Math::Vector2 m_HPBarIconLvTexLength = Math::Vector2::Zero;
 
 	//画像の切り取り範囲
 	Math::Rectangle m_HPBarIconFrameTexRect;
@@ -153,6 +165,9 @@ private:
 
 	//目盛りを描くか
 	bool m_drawMemoryFlg = false;
+
+	//レベルの枠を描くか
+	bool m_drawLVIconFlg = true;
 
 	//---- その他の処理 ----
 

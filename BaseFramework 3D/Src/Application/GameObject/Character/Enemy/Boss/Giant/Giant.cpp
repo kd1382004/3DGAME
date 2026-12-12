@@ -31,6 +31,7 @@ void Giant::Init()
 {
 	m_charaDefaultStatusFilePath = kGiantStatusPath;
 	m_patternFilePath = kGiantAttackPatternPath;
+	m_exp = 150;	//倒したときの経験値の基本の額(ボス)
 	m_rootMotionNodeName = "mixamorigHips";
 	m_flinchRate = kFlinchRate;
 	m_attackWaitMax = 3;

@@ -30,6 +30,7 @@ void Goblin::Init()
 	m_wanderRadius = 20;
 	m_charaDefaultStatusFilePath = kGoblinStatusPath;
 	m_patternFilePath = kGoblinAttackPatternPath;
+	m_exp = 10;	//倒したときの経験値の基本の額(小型)
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

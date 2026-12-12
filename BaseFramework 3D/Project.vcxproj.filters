@@ -301,6 +301,9 @@
     <Filter Include="Src\Application\GameObject\UI\HPBar">
       <UniqueIdentifier>{8bf2daf3-9d52-4194-b38c-6e76a8c2e28f}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\UI\LVGauge">
+      <UniqueIdentifier>{6a723dcf-03d6-4b42-bbb7-18e57c6b6eb4}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\GameObject\UI\ItemBar">
       <UniqueIdentifier>{061eb046-ee66-408e-997d-a5c32ee353f8}</UniqueIdentifier>
     </Filter>
@@ -1100,6 +1103,9 @@
     <ClInclude Include="Src\Application\GameObject\UI\HPBar\HPBar.h">
       <Filter>Src\Application\GameObject\UI\HPBar</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\LVGauge\LVGauge.h">
+      <Filter>Src\Application\GameObject\UI\LVGauge</Filter>
+    </ClInclude>
     <ClInclude Include="Src\Application\GameObject\UI\ItemBar\ItemBar.h">
       <Filter>Src\Application\GameObject\UI\ItemBar</Filter>
     </ClInclude>
@@ -1527,6 +1533,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\UI\HPBar\HPBar.cpp">
       <Filter>Src\Application\GameObject\UI\HPBar</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\LVGauge\LVGauge.cpp">
+      <Filter>Src\Application\GameObject\UI\LVGauge</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\UI\ItemBar\ItemBar.cpp">
       <Filter>Src\Application\GameObject\UI\ItemBar</Filter>

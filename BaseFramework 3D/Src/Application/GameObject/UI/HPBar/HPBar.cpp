@@ -52,6 +52,13 @@ void HPBar::Init()
 		m_HPBarIconFrameTexRect = { 0,0,(long)m_HPBarIconFrameTexLength.x,(long)m_HPBarIconFrameTexLength.y };
 	}
 
+	if (!m_spHPBarIconLvTex)
+	{
+		m_spHPBarIconLvTex = std::make_shared<KdTexture>();
+		m_spHPBarIconLvTex->Load("Asset/Textures/GameUI/HPBar/Lv.png");
+		m_HPBarIconLvTexLength = { (float)m_spHPBarIconLvTex->GetWidth(),	(float)m_spHPBarIconLvTex->GetHeight() };
+	}
+
 	m_size = 1;
 	m_HPBarTexPercent = std::clamp(m_HPBarTexPercent, 0.0f, 1.0f);
 }
@@ -139,13 +146,19 @@ void HPBar::DrawSprite()
 		}
 	}
 
-	//アイコン用フレーム
-	if (m_spHPBarIconFrameTex)
+	//レベル用フレーム(プレイヤーは LVGauge が描くので描かない)
+	if (m_spHPBarIconFrameTex && m_drawLVIconFlg)
 	{
 		pivot = { 0.5f, 0.5f };
 		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spHPBarIconFrameTex, m_HPBarIconFrameTex2DPos.x, m_HPBarIconFrameTex2DPos.y, m_HPBarIconFrameTexLength.x * m_size, m_HPBarIconFrameTexLength.y * m_size, &m_HPBarIconFrameTexRect, &kWhiteColor, pivot);
 
-		// アイコンの枠の内側(8割)に収める
+
+		pivot = { 0.5f, 0};
+		Math::Vector2 pos = m_HPBarIconFrameTex2DPos;
+		pos.y -= m_HPBarIconLvTexLength.y * m_size * 0.5f;
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spHPBarIconLvTex, pos.x, pos.y, m_HPBarIconLvTexLength.x * m_size, m_HPBarIconLvTexLength.y * m_size, &m_HPBarIconFrameTexRect,nullptr, pivot);
+
+		// 枠の内側(8割)に収める
 		NumDraw::GetInstance().Draw(m_LV, CAligned, m_HPBarIconFrameTex2DPos, kWhiteColor, m_size, false, -1, { m_HPBarIconFrameTexLength.x * m_size * kLVNumWidthRate, m_HPBarIconFrameTexLength.y * m_size * kLVNumWidthRate });
 	}
 }

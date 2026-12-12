@@ -14,23 +14,28 @@
 //経験値を増やして、たまったらレベルを上げる
 // _gainedExp ... 手に入れた経験値量
 // _player ... プレイヤーのポインター
-void PlayerLV::AddExp(int _gainedExp, PlayerBase* _player)
+int PlayerLV::AddExp(int _gainedExp, PlayerBase* _player)
 {
 
-	if (!_player) { return; }
+	if (!_player) { return 0; }
 
 	m_nowExperiencePoints += _gainedExp;
 
 	bool lvUpFlg = false;	// このとき1回でもレベルが上がったか
+	
+	
+	// 今回で何レベル上がったか
+	int lvUpNum = 0;	
+
 
 	while (m_nowExperiencePoints >= m_nextLVExperiencePoints)
 	{
 		int nowLV = _player->GetLV();
 		nowLV += 1;
-
+		lvUpNum += 1;
 		m_nowExperiencePoints -= m_nextLVExperiencePoints;
 		_player->SetLV(nowLV);
-
+		CalcNextLevelExp(nowLV);
 		lvUpFlg = true;
 	}
 
@@ -45,6 +50,9 @@ void PlayerLV::AddExp(int _gainedExp, PlayerBase* _player)
 			if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
 		}
 	}
+
+
+	return lvUpNum;
 }
 
 //=============================================

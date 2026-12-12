@@ -31,6 +31,7 @@ void PressBot::Init()
 	m_wanderRadius = 50;
 	m_charaDefaultStatusFilePath = GetStatusPath();
 	m_patternFilePath = kPressBotAttackPatternPath;
+	m_exp = 25;	//倒したときの経験値の基本の額(大型。MagmaBrute・BoneBehemoth もこの値を引き継ぐ)
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

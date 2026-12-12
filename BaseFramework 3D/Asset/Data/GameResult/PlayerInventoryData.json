@@ -1,53 +1,53 @@
 {
-    "money": 13376,
+    "money": 615,
     "potions": [
         {
             "ItemBarFlg": true,
             "id": 0,
             "name": "InstantHealPotion",
-            "num": 11
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 1,
             "name": "AttackBoostPotion",
-            "num": 8
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "num": 6
+            "num": 4
         },
         {
             "ItemBarFlg": false,
             "id": 3,
             "name": "StaminaMaxUPPotion",
-            "num": 5
+            "num": 0
         },
         {
             "ItemBarFlg": false,
             "id": 4,
             "name": "StaminaRegenBoostPotion",
-            "num": 6
+            "num": 1
         },
         {
             "ItemBarFlg": true,
             "id": 5,
             "name": "MapScroll",
-            "num": 4
+            "num": 0
         }
     ],
     "weaponStrengtheningMaterials": [
         {
             "id": 0,
             "name": "WeaponStrengthening_Crystal1",
-            "num": 17
+            "num": 1
         },
         {
             "id": 1,
             "name": "WeaponStrengthening_Crystal2",
-            "num": 7
+            "num": 1
         }
     ]
 }

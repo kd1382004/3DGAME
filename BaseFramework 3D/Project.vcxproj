@@ -352,6 +352,7 @@
     <ClInclude Include="Src\Application\GameObject\UI\FloorTitleUI\FloorTitleUI.h" />
     <ClInclude Include="Src\Application\GameObject\UI\HitDamage\HitDamage.h" />
     <ClInclude Include="Src\Application\GameObject\UI\HPBar\HPBar.h" />
+    <ClInclude Include="Src\Application\GameObject\UI\LVGauge\LVGauge.h" />
     <ClInclude Include="Src\Application\GameObject\UI\ItemBar\ItemBar.h" />
     <ClInclude Include="Src\Application\GameObject\UI\ItemGetUIController\ItemGetUIController.h" />
     <ClInclude Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.h" />
@@ -550,6 +551,7 @@
     <ClCompile Include="Src\Application\GameObject\UI\FloorTitleUI\FloorTitleUI.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\HitDamage\HitDamage.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\HPBar\HPBar.cpp" />
+    <ClCompile Include="Src\Application\GameObject\UI\LVGauge\LVGauge.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\ItemBar\ItemBar.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\ItemGetUIController\ItemGetUIController.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.cpp" />

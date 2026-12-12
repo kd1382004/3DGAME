@@ -586,7 +586,10 @@ void EnemyBase::SetDead()
 	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
 	if (spPlayer)
 	{
-		spPlayer->AddExp(10);
+		// LV1 で m_exp、1上がるごとに +15%
+		float expScale = 1.0f + (m_status.m_LV - 1) * kCoinUpPerLV;
+		int totalexp = static_cast<int>(std::round(m_exp * expScale));  // 合計exp
+		spPlayer->AddExp(totalexp);
 	}
 
 	switch (m_material)
