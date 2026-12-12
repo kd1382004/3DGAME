@@ -1,0 +1,24 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Volcano/CinderImp/CinderImp.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Feint",
+			"cancelPoint": 9.9,
+			"comboIndex": 0,
+			"damageRate": 1.3,
+			"evasionCancel": 0.719,
+			"hitEnd": 0.719,
+			"hitStart": 0.625,
+			"hitStopTime": 0.06,
+			"knockbackRate": 2.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 1.2,
+			"trailEnd": 0.719,
+			"trailStart": 0.625
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

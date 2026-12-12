@@ -1,0 +1,41 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Mausoleum/LichKing/LichKing.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "SoulDive",
+			"cancelPoint": 0.75,
+			"comboIndex": 0,
+			"damageRate": 1.5,
+			"evasionCancel": 0.594,
+			"hitEnd": 0.594,
+			"hitStart": 0.516,
+			"hitStopTime": 0.06,
+			"knockbackRate": 8.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.594,
+			"trailStart": 0.516
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Nova",
+			"cancelPoint": 9.9,
+			"comboIndex": 1,
+			"damageRate": 1.2,
+			"evasionCancel": 0.674,
+			"hitEnd": 0.674,
+			"hitStart": 0.574,
+			"hitStopTime": 0.06,
+			"knockbackRate": 10.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.674,
+			"trailStart": 0.574
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

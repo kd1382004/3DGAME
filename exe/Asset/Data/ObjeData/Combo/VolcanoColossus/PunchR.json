@@ -1,0 +1,24 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Volcano/VolcanoColossus/VolcanoColossus.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "PunchR",
+			"cancelPoint": 9.9,
+			"comboIndex": 0,
+			"damageRate": 1.0,
+			"evasionCancel": 0.55,
+			"hitEnd": 0.55,
+			"hitStart": 0.475,
+			"hitStopTime": 0.06,
+			"knockbackRate": 4.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.55,
+			"trailStart": 0.475
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

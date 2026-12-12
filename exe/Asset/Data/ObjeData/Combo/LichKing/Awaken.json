@@ -1,0 +1,58 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Mausoleum/LichKing/LichKing.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Roar",
+			"cancelPoint": 0.9,
+			"comboIndex": 0,
+			"damageRate": 0.0,
+			"evasionCancel": 9.9,
+			"hitEnd": 9.9,
+			"hitStart": 9.9,
+			"hitStopTime": 0.0,
+			"knockbackRate": 0.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 9.9,
+			"trailStart": 9.9
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Pillar",
+			"cancelPoint": 0.66,
+			"comboIndex": 1,
+			"damageRate": 1.3,
+			"evasionCancel": 0.643,
+			"hitEnd": 0.643,
+			"hitStart": 0.536,
+			"hitStopTime": 0.06,
+			"knockbackRate": 3.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.643,
+			"trailStart": 0.536
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Pillar",
+			"cancelPoint": 9.9,
+			"comboIndex": 2,
+			"damageRate": 1.3,
+			"evasionCancel": 0.643,
+			"hitEnd": 0.643,
+			"hitStart": 0.536,
+			"hitStopTime": 0.06,
+			"knockbackRate": 3.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.643,
+			"trailStart": 0.536
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

@@ -1,0 +1,430 @@
+{
+    "m_patterns": [
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/Quick.json",
+            "m_cooldown": 0,
+            "m_hitNodes": [
+                "hand.R"
+            ],
+            "m_maxDistance": 3.0,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Quick",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.2,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.14,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 0.9,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/QuickPair.json",
+            "m_cooldown": 3,
+            "m_hitNodes": [
+                "hand.R",
+                "hand.R"
+            ],
+            "m_maxDistance": 3.0,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "QuickPair",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.2,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.14,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.22,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.16,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.0,
+            "m_weight": 2
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/Delay.json",
+            "m_cooldown": 3,
+            "m_hitNodes": [
+                "hand.R"
+            ],
+            "m_maxDistance": 3.2,
+            "m_minDistance": 0,
+            "m_minLV": 1,
+            "m_name": "Delay",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.63,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.458,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.5,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.0,
+            "m_weight": 2.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/Lunge.json",
+            "m_cooldown": 4,
+            "m_hitNodes": [
+                "hand.R"
+            ],
+            "m_maxDistance": 7,
+            "m_minDistance": 2.5,
+            "m_minLV": 1,
+            "m_name": "Lunge",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.49,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.267,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.0,
+            "m_weight": 2.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/QuickDelay.json",
+            "m_cooldown": 6,
+            "m_hitNodes": [
+                "hand.R",
+                "hand.R"
+            ],
+            "m_maxDistance": 3.0,
+            "m_minDistance": 0,
+            "m_minLV": 2,
+            "m_name": "QuickDelay",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.2,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.14,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.63,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.458,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.5,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.2,
+            "m_weight": 1.5
+        },
+        {
+            "m_comboFilePath": "Asset/Data/ObjeData/Combo/SkeletonWarrior/Rhythm.json",
+            "m_cooldown": 9,
+            "m_hitNodes": [
+                "hand.R",
+                "hand.R",
+                "hand.R",
+                "hand.R"
+            ],
+            "m_maxDistance": 3.0,
+            "m_minDistance": 0,
+            "m_minLV": 3,
+            "m_name": "Rhythm",
+            "m_stepExtras": [
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.2,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.14,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.22,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.0,
+                            "power": 1.0,
+                            "time": 0.16,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.63,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.458,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.5,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                },
+                {
+                    "m_aimLockEnd": 0.3,
+                    "m_cancelRootMotion": false,
+                    "m_events": [
+                        {
+                            "p": 0.49,
+                            "type": "Sound",
+                            "name": "Asset/Sound/SE/Enemy/Mausoleum/SkeletonWarrior/Slash.wav"
+                        },
+                        {
+                            "p": 0.267,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        }
+                    ],
+                    "m_hitBoxSize": [
+                        1,
+                        1,
+                        1
+                    ],
+                    "m_hitForward": 0.0,
+                    "m_hitRadius": 1.4,
+                    "m_hitShape": "Bone",
+                    "m_moveEnd": 0.3,
+                    "m_moveStart": 0.0,
+                    "m_moveType": "None",
+                    "m_specialType": "",
+                    "m_warnStart": 0.0
+                }
+            ],
+            "m_waitAfter": 1.6,
+            "m_weight": 1.5
+        }
+    ],
+    "version": 1
+}

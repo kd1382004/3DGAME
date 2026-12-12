@@ -6,16 +6,16 @@
     <Children>
       <Node>
         <IsRendered>True</IsRendered>
-        <Name>Flash</Name>
+        <Name>RedFlash</Name>
         <CommonValues>
           <MaxGeneration>
             <Value>1</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
-            <Center>8</Center>
-            <Max>8</Max>
-            <Min>8</Min>
+            <Center>14</Center>
+            <Max>14</Max>
+            <Min>14</Min>
           </Life>
           <GenerationTime>
             <Center>1.0</Center>
@@ -26,7 +26,7 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
           </PVA>
         </LocationValues>
         <RotationValues>
@@ -45,14 +45,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.5</Center>
-              <Max>0.5</Max>
-              <Min>0.5</Min>
+              <Center>1.2</Center>
+              <Max>1.2</Max>
+              <Min>1.2</Min>
             </Start>
             <End>
-              <Center>1.4</Center>
-              <Max>1.4</Max>
-              <Min>1.4</Min>
+              <Center>3.4</Center>
+              <Max>3.4</Max>
+              <Min>3.4</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -60,125 +60,6 @@
         </ScalingValues>
         <RendererCommonValues>
           <ColorTexture>hit_flash.png</ColorTexture>
-          <AlphaBlend>2</AlphaBlend>
-          <FadeOutType>1</FadeOutType>
-          <FadeOut>
-            <Frame>6</Frame>
-          </FadeOut>
-        </RendererCommonValues>
-        <DrawingValues>
-          <Type>2</Type>
-          <Sprite>
-            <Billboard>0</Billboard>
-            <ColorAll>2</ColorAll>
-            <ColorAll_Easing>
-              <Start>
-                <R>
-                  <Center>255</Center>
-                  <Max>255</Max>
-                  <Min>255</Min>
-                </R>
-                <G>
-                  <Center>110</Center>
-                  <Max>110</Max>
-                  <Min>110</Min>
-                </G>
-                <B>
-                  <Center>90</Center>
-                  <Max>90</Max>
-                  <Min>90</Min>
-                </B>
-                <A>
-                  <Center>255</Center>
-                  <Max>255</Max>
-                  <Min>255</Min>
-                </A>
-              </Start>
-              <End>
-                <R>
-                  <Center>160</Center>
-                  <Max>160</Max>
-                  <Min>160</Min>
-                </R>
-                <G>
-                  <Center>0</Center>
-                  <Max>0</Max>
-                  <Min>0</Min>
-                </G>
-                <B>
-                  <Center>0</Center>
-                  <Max>0</Max>
-                  <Min>0</Min>
-                </B>
-                <A>
-                  <Center>255</Center>
-                  <Max>255</Max>
-                  <Min>255</Min>
-                </A>
-              </End>
-              <StartSpeed>0</StartSpeed>
-              <EndSpeed>0</EndSpeed>
-            </ColorAll_Easing>
-          </Sprite>
-        </DrawingValues>
-        <Children/>
-      </Node>
-      <Node>
-        <IsRendered>True</IsRendered>
-        <Name>Ring</Name>
-        <CommonValues>
-          <MaxGeneration>
-            <Value>1</Value>
-            <Infinite>False</Infinite>
-          </MaxGeneration>
-          <Life>
-            <Center>12</Center>
-            <Max>12</Max>
-            <Min>12</Min>
-          </Life>
-          <GenerationTime>
-            <Center>1.0</Center>
-            <Max>1.0</Max>
-            <Min>1.0</Min>
-          </GenerationTime>
-        </CommonValues>
-        <LocationValues>
-          <Type>1</Type>
-          <PVA>
-            <Location/>
-          </PVA>
-        </LocationValues>
-        <RotationValues>
-          <Type>1</Type>
-          <PVA>
-            <Rotation>
-              <Z>
-                <Center>180</Center>
-                <Max>360</Max>
-                <Min>0</Min>
-              </Z>
-            </Rotation>
-          </PVA>
-        </RotationValues>
-        <ScalingValues>
-          <Type>4</Type>
-          <SingleEasing>
-            <Start>
-              <Center>0.3</Center>
-              <Max>0.3</Max>
-              <Min>0.3</Min>
-            </Start>
-            <End>
-              <Center>1.6</Center>
-              <Max>1.6</Max>
-              <Min>1.6</Min>
-            </End>
-            <StartSpeed>10</StartSpeed>
-            <EndSpeed>0</EndSpeed>
-          </SingleEasing>
-        </ScalingValues>
-        <RendererCommonValues>
-          <ColorTexture>slam_ring.png</ColorTexture>
           <AlphaBlend>2</AlphaBlend>
           <FadeOutType>1</FadeOutType>
           <FadeOut>
@@ -198,19 +79,19 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>80</Center>
-                  <Max>80</Max>
-                  <Min>80</Min>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
                 </G>
                 <B>
-                  <Center>60</Center>
-                  <Max>60</Max>
-                  <Min>60</Min>
+                  <Center>20</Center>
+                  <Max>20</Max>
+                  <Min>20</Min>
                 </B>
                 <A>
-                  <Center>220</Center>
-                  <Max>220</Max>
-                  <Min>220</Min>
+                  <Center>200</Center>
+                  <Max>200</Max>
+                  <Min>200</Min>
                 </A>
               </Start>
               <End>
@@ -240,20 +121,496 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
+      </Node>
+      <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Flash</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>10</Center>
+            <Max>10</Max>
+            <Min>10</Min>
+          </Life>
+          <GenerationTime>
+            <Center>1.0</Center>
+            <Max>1.0</Max>
+            <Min>1.0</Min>
+          </GenerationTime>
+        </CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
+          </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.7</Center>
+              <Max>0.7</Max>
+              <Min>0.7</Min>
+            </Start>
+            <End>
+              <Center>2.4</Center>
+              <Max>2.4</Max>
+              <Min>2.4</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>hit_flash.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>7</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>245</Center>
+                  <Max>245</Max>
+                  <Min>245</Min>
+                </G>
+                <B>
+                  <Center>230</Center>
+                  <Max>230</Max>
+                  <Min>230</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>200</Center>
+                  <Max>200</Max>
+                  <Min>200</Min>
+                </R>
+                <G>
+                  <Center>10</Center>
+                  <Max>10</Max>
+                  <Min>10</Min>
+                </G>
+                <B>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </B>
+                <A>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+      <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Core</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>5</Center>
+            <Max>5</Max>
+            <Min>5</Min>
+          </Life>
+          <GenerationTime>
+            <Center>1.0</Center>
+            <Max>1.0</Max>
+            <Min>1.0</Min>
+          </GenerationTime>
+        </CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
+          </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.5</Center>
+              <Max>0.5</Max>
+              <Min>0.5</Min>
+            </Start>
+            <End>
+              <Center>1.0</Center>
+              <Max>1.0</Max>
+              <Min>1.0</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>hit_flash.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>4</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </G>
+                <B>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>120</Center>
+                  <Max>120</Max>
+                  <Min>120</Min>
+                </G>
+                <B>
+                  <Center>80</Center>
+                  <Max>80</Max>
+                  <Min>80</Min>
+                </B>
+                <A>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+      <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Ring</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>14</Center>
+            <Max>14</Max>
+            <Min>14</Min>
+          </Life>
+          <GenerationTime>
+            <Center>1.0</Center>
+            <Max>1.0</Max>
+            <Min>1.0</Min>
+          </GenerationTime>
+        </CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
+          </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.4</Center>
+              <Max>0.4</Max>
+              <Min>0.4</Min>
+            </Start>
+            <End>
+              <Center>3.0</Center>
+              <Max>3.0</Max>
+              <Min>3.0</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>slam_ring.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>10</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>150</Center>
+                  <Max>150</Max>
+                  <Min>150</Min>
+                </G>
+                <B>
+                  <Center>110</Center>
+                  <Max>110</Max>
+                  <Min>110</Min>
+                </B>
+                <A>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>160</Center>
+                  <Max>160</Max>
+                  <Min>160</Min>
+                </R>
+                <G>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </G>
+                <B>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </B>
+                <A>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
+      </Node>
+      <Node>
+        <IsRendered>True</IsRendered>
+        <Name>Ring2</Name>
+        <CommonValues>
+          <MaxGeneration>
+            <Value>1</Value>
+            <Infinite>False</Infinite>
+          </MaxGeneration>
+          <Life>
+            <Center>12</Center>
+            <Max>12</Max>
+            <Min>12</Min>
+          </Life>
+          <GenerationTime>
+            <Center>1.0</Center>
+            <Max>1.0</Max>
+            <Min>1.0</Min>
+          </GenerationTime>
+        <GenerationTimeOffset><Center>3</Center><Max>3</Max><Min>3</Min></GenerationTimeOffset></CommonValues>
+        <LocationValues>
+          <Type>1</Type>
+          <PVA>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
+          </PVA>
+        </LocationValues>
+        <RotationValues>
+          <Type>1</Type>
+          <PVA>
+            <Rotation>
+              <Z>
+                <Center>180</Center>
+                <Max>360</Max>
+                <Min>0</Min>
+              </Z>
+            </Rotation>
+          </PVA>
+        </RotationValues>
+        <ScalingValues>
+          <Type>4</Type>
+          <SingleEasing>
+            <Start>
+              <Center>0.3</Center>
+              <Max>0.3</Max>
+              <Min>0.3</Min>
+            </Start>
+            <End>
+              <Center>2.0</Center>
+              <Max>2.0</Max>
+              <Min>2.0</Min>
+            </End>
+            <StartSpeed>10</StartSpeed>
+            <EndSpeed>0</EndSpeed>
+          </SingleEasing>
+        </ScalingValues>
+        <RendererCommonValues>
+          <ColorTexture>slam_ring.png</ColorTexture>
+          <AlphaBlend>2</AlphaBlend>
+          <FadeOutType>1</FadeOutType>
+          <FadeOut>
+            <Frame>10</Frame>
+          </FadeOut>
+        </RendererCommonValues>
+        <DrawingValues>
+          <Type>2</Type>
+          <Sprite>
+            <Billboard>0</Billboard>
+            <ColorAll>2</ColorAll>
+            <ColorAll_Easing>
+              <Start>
+                <R>
+                  <Center>255</Center>
+                  <Max>255</Max>
+                  <Min>255</Min>
+                </R>
+                <G>
+                  <Center>60</Center>
+                  <Max>60</Max>
+                  <Min>60</Min>
+                </G>
+                <B>
+                  <Center>40</Center>
+                  <Max>40</Max>
+                  <Min>40</Min>
+                </B>
+                <A>
+                  <Center>230</Center>
+                  <Max>230</Max>
+                  <Min>230</Min>
+                </A>
+              </Start>
+              <End>
+                <R>
+                  <Center>100</Center>
+                  <Max>100</Max>
+                  <Min>100</Min>
+                </R>
+                <G>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </G>
+                <B>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </B>
+                <A>
+                  <Center>0</Center>
+                  <Max>0</Max>
+                  <Min>0</Min>
+                </A>
+              </End>
+              <StartSpeed>0</StartSpeed>
+              <EndSpeed>0</EndSpeed>
+            </ColorAll_Easing>
+          </Sprite>
+        </DrawingValues>
+        <Children />
       </Node>
       <Node>
         <IsRendered>True</IsRendered>
         <Name>Sparks</Name>
         <CommonValues>
           <MaxGeneration>
-            <Value>10</Value>
+            <Value>24</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
-            <Center>14</Center>
-            <Max>18</Max>
-            <Min>10</Min>
+            <Center>16</Center>
+            <Max>16</Max>
+            <Min>16</Min>
           </Life>
           <GenerationTime>
             <Center>0.1</Center>
@@ -264,22 +621,22 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
             <Velocity>
               <X>
                 <Center>0.0</Center>
-                <Max>0.08</Max>
-                <Min>-0.08</Min>
+                <Max>0.15</Max>
+                <Min>-0.15</Min>
               </X>
               <Y>
-                <Center>0.04</Center>
-                <Max>0.08</Max>
+                <Center>0.075</Center>
+                <Max>0.15</Max>
                 <Min>0.0</Min>
               </Y>
               <Z>
                 <Center>0.0</Center>
-                <Max>0.08</Max>
-                <Min>-0.08</Min>
+                <Max>0.15</Max>
+                <Min>-0.15</Min>
               </Z>
             </Velocity>
             <Acceleration>
@@ -307,9 +664,9 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.1</Center>
-              <Max>0.13</Max>
-              <Min>0.07</Min>
+              <Center>0.16</Center>
+              <Max>0.2</Max>
+              <Min>0.12</Min>
             </Start>
             <End>
               <Center>0.02</Center>
@@ -341,14 +698,14 @@
                   <Min>255</Min>
                 </R>
                 <G>
-                  <Center>140</Center>
-                  <Max>140</Max>
-                  <Min>140</Min>
+                  <Center>230</Center>
+                  <Max>230</Max>
+                  <Min>230</Min>
                 </G>
                 <B>
-                  <Center>100</Center>
-                  <Max>100</Max>
-                  <Min>100</Min>
+                  <Center>180</Center>
+                  <Max>180</Max>
+                  <Min>180</Min>
                 </B>
                 <A>
                   <Center>255</Center>
@@ -383,20 +740,20 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
       </Node>
       <Node>
         <IsRendered>True</IsRendered>
         <Name>Drops</Name>
         <CommonValues>
           <MaxGeneration>
-            <Value>6</Value>
+            <Value>14</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
-            <Center>18</Center>
-            <Max>24</Max>
-            <Min>14</Min>
+            <Center>22</Center>
+            <Max>22</Max>
+            <Min>22</Min>
           </Life>
           <GenerationTime>
             <Center>0.1</Center>
@@ -407,22 +764,22 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location><Y><Center>0.33</Center><Max>0.33</Max><Min>0.33</Min></Y></Location>
             <Velocity>
               <X>
                 <Center>0.0</Center>
-                <Max>0.05</Max>
-                <Min>-0.05</Min>
+                <Max>0.08</Max>
+                <Min>-0.08</Min>
               </X>
               <Y>
-                <Center>0.045000000000000005</Center>
-                <Max>0.07</Max>
-                <Min>0.02</Min>
+                <Center>0.065</Center>
+                <Max>0.1</Max>
+                <Min>0.03</Min>
               </Y>
               <Z>
                 <Center>0.0</Center>
-                <Max>0.05</Max>
-                <Min>-0.05</Min>
+                <Max>0.08</Max>
+                <Min>-0.08</Min>
               </Z>
             </Velocity>
             <Acceleration>
@@ -450,14 +807,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.1</Center>
-              <Max>0.14</Max>
-              <Min>0.07</Min>
+              <Center>0.15</Center>
+              <Max>0.19</Max>
+              <Min>0.10999999999999999</Min>
             </Start>
             <End>
-              <Center>0.04</Center>
-              <Max>0.04</Max>
-              <Min>0.04</Min>
+              <Center>0.05</Center>
+              <Max>0.05</Max>
+              <Min>0.05</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -526,7 +883,7 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
       </Node>
     </Children>
   </Root>

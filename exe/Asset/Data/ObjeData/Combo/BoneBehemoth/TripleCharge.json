@@ -1,0 +1,58 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Mausoleum/BoneBehemoth/BoneBehemoth.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Charge",
+			"cancelPoint": 0.76,
+			"comboIndex": 0,
+			"damageRate": 1.1,
+			"evasionCancel": 0.7,
+			"hitEnd": 0.7,
+			"hitStart": 0.3,
+			"hitStopTime": 0.06,
+			"knockbackRate": 3.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.7,
+			"trailStart": 0.3
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Charge",
+			"cancelPoint": 0.76,
+			"comboIndex": 1,
+			"damageRate": 1.1,
+			"evasionCancel": 0.7,
+			"hitEnd": 0.7,
+			"hitStart": 0.3,
+			"hitStopTime": 0.06,
+			"knockbackRate": 3.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.7,
+			"trailStart": 0.3
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Charge",
+			"cancelPoint": 9.9,
+			"comboIndex": 2,
+			"damageRate": 1.1,
+			"evasionCancel": 0.7,
+			"hitEnd": 0.7,
+			"hitStart": 0.3,
+			"hitStopTime": 0.06,
+			"knockbackRate": 3.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.7,
+			"trailStart": 0.3
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

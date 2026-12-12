@@ -2,45 +2,59 @@
     "Best": [
         {
             "CarryIn": {
-                "Money": 2150,
-                "PotionNum": 626,
+                "Money": 9376,
+                "PotionNum": 40,
                 "Weapon": 1
             },
             "DisplayFloor": 4,
-            "EnemyKillCount": 6,
-            "GetMoney": 560,
-            "PlayDate": 1796017655,
-            "PlayTimeSc": 165.34934997558594,
+            "EnemyKillCount": 4,
+            "GetMoney": 475,
+            "PlayDate": 1796967176,
+            "PlayTimeSc": 201.28814697265625,
             "PlayerDead": false,
-            "TreasureChestsNum": 3
+            "TreasureChestsNum": 6
         },
         {
             "CarryIn": {
-                "Money": 2150,
-                "PotionNum": 626,
+                "Money": 2831,
+                "PotionNum": 30,
                 "Weapon": 1
             },
-            "DisplayFloor": 3,
+            "DisplayFloor": 2,
+            "EnemyKillCount": 5,
+            "GetMoney": 10545,
+            "PlayDate": 1796952277,
+            "PlayTimeSc": 109.77264404296875,
+            "PlayerDead": false,
+            "TreasureChestsNum": 9
+        },
+        {
+            "CarryIn": {
+                "Money": 0,
+                "PotionNum": 0,
+                "Weapon": 0
+            },
+            "DisplayFloor": 1,
             "EnemyKillCount": 0,
-            "GetMoney": 0,
-            "PlayDate": 1796008706,
-            "PlayTimeSc": 11.25102424621582,
+            "GetMoney": 10000,
+            "PlayDate": 1796952202,
+            "PlayTimeSc": 4.236995220184326,
             "PlayerDead": false,
             "TreasureChestsNum": 0
         }
     ],
     "Latest": {
         "CarryIn": {
-            "Money": 2150,
-            "PotionNum": 626,
+            "Money": 9851,
+            "PotionNum": 32,
             "Weapon": 1
         },
-        "DisplayFloor": 4,
-        "EnemyKillCount": 6,
-        "GetMoney": 560,
-        "PlayDate": 1796017655,
-        "PlayTimeSc": 165.34934997558594,
-        "PlayerDead": false,
-        "TreasureChestsNum": 3
+        "DisplayFloor": 1,
+        "EnemyKillCount": 0,
+        "GetMoney": 0,
+        "PlayDate": 1796967450,
+        "PlayTimeSc": 5.910004615783691,
+        "PlayerDead": true,
+        "TreasureChestsNum": 0
     }
 }

@@ -3,7 +3,7 @@
         "attack": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 1,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -51,7 +51,7 @@
         "chargeTime": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 6,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -59,7 +59,7 @@
         "defenseIgnore": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 7,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -67,7 +67,7 @@
         "stamina": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 8,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -77,7 +77,7 @@
         "attack": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 1,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -125,7 +125,7 @@
         "chargeTime": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 6,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -133,7 +133,7 @@
         "defenseIgnore": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 7,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0
@@ -141,7 +141,7 @@
         "stamina": {
             "GrowthRate": 1.1,
             "InitialNextLvNum": 2,
-            "LvMax": 10,
+            "LvMax": 99,
             "MyNodeID": 8,
             "PreconditionNodeID": 0,
             "strengtheningItem_ID": 0

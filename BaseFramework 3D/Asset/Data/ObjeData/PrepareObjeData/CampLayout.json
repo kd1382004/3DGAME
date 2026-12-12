@@ -177,9 +177,9 @@
             "Model": "Asset/Models/Terrains/Camp/CliffA/CliffA.gltf",
             "Name": "Cliff_L",
             "Pos": [
-                -8.399999618530273,
+                -7.725686550140381,
                 0.0,
-                -12.0
+                -11.09396743774414
             ],
             "Rot": [
                 0.0,
@@ -777,9 +777,9 @@
             "Model": "Asset/Models/Terrains/Camp/DungeonGate/DungeonGate.gltf",
             "Name": "DungeonGate.003",
             "Pos": [
+                0.18644852936267853,
                 0.0,
-                0.0,
-                -9.0
+                -9.283346176147461
             ],
             "Rot": [
                 0.0,

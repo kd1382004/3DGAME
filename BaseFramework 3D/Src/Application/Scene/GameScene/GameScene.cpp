@@ -931,6 +931,7 @@ void GameScene::Event()
 		{
 			m_spMapObjManager->MapObjHit(spEnemy);
 		}
+		m_spPlayer->RegisterHitObject(spEnemy);
 	}
 
 	///////////////////////////////////////////////////

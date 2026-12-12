@@ -1550,7 +1550,7 @@ void PlayerBase::JumpAndGravity()
 	{
 		m_jumpFlg = true;
 	}
-	/*m_jumpFlg = true;*/
+	m_jumpFlg = true;
 	//////////////////////////////////////////////////////////////
 	//ジャンプ処理
 	if (KeyInfo::Instance().GetValidKeyPush(m_keyConfig.m_jump, true, true))

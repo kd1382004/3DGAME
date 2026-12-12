@@ -9,7 +9,7 @@
         <Name>Dust</Name>
         <CommonValues>
           <MaxGeneration>
-            <Value>2</Value>
+            <Value>3</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
@@ -26,22 +26,22 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location />
             <Velocity>
               <X>
                 <Center>0.0</Center>
-                <Max>0.01</Max>
-                <Min>-0.01</Min>
+                <Max>0.015</Max>
+                <Min>-0.015</Min>
               </X>
               <Y>
-                <Center>0.008</Center>
-                <Max>0.012</Max>
-                <Min>0.004</Min>
+                <Center>0.012</Center>
+                <Max>0.018</Max>
+                <Min>0.006</Min>
               </Y>
               <Z>
                 <Center>0.0</Center>
-                <Max>0.01</Max>
-                <Min>-0.01</Min>
+                <Max>0.015</Max>
+                <Min>-0.015</Min>
               </Z>
             </Velocity>
           </PVA>
@@ -62,14 +62,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.5</Center>
-              <Max>0.5</Max>
-              <Min>0.5</Min>
+              <Center>0.75</Center>
+              <Max>0.75</Max>
+              <Min>0.75</Min>
             </Start>
             <End>
-              <Center>1.2</Center>
-              <Max>1.2</Max>
-              <Min>1.2</Min>
+              <Center>1.8</Center>
+              <Max>1.8</Max>
+              <Min>1.8</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -106,9 +106,9 @@
                   <Min>175</Min>
                 </B>
                 <A>
-                  <Center>170</Center>
-                  <Max>170</Max>
-                  <Min>170</Min>
+                  <Center>221.0</Center>
+                  <Max>221.0</Max>
+                  <Min>221.0</Min>
                 </A>
               </Start>
               <End>
@@ -138,14 +138,14 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
       </Node>
       <Node>
         <IsRendered>True</IsRendered>
         <Name>Sparks</Name>
         <CommonValues>
           <MaxGeneration>
-            <Value>14</Value>
+            <Value>28</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
@@ -162,22 +162,22 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location />
             <Velocity>
               <X>
                 <Center>0.0</Center>
-                <Max>0.12</Max>
-                <Min>-0.12</Min>
+                <Max>0.192</Max>
+                <Min>-0.192</Min>
               </X>
               <Y>
-                <Center>0.05</Center>
-                <Max>0.16999999999999998</Max>
-                <Min>0.014000000000000005</Min>
+                <Center>0.08</Center>
+                <Max>0.272</Max>
+                <Min>0.0224</Min>
               </Y>
               <Z>
                 <Center>0.0</Center>
-                <Max>0.12</Max>
-                <Min>-0.12</Min>
+                <Max>0.192</Max>
+                <Min>-0.192</Min>
               </Z>
             </Velocity>
             <Acceleration>
@@ -205,14 +205,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.1</Center>
-              <Max>0.13</Max>
-              <Min>0.07</Min>
+              <Center>0.13</Center>
+              <Max>0.169</Max>
+              <Min>0.091</Min>
             </Start>
             <End>
-              <Center>0.02</Center>
-              <Max>0.02</Max>
-              <Min>0.02</Min>
+              <Center>0.026</Center>
+              <Max>0.026</Max>
+              <Min>0.026</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -281,14 +281,14 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
       </Node>
       <Node>
         <IsRendered>True</IsRendered>
         <Name>Pebbles</Name>
         <CommonValues>
           <MaxGeneration>
-            <Value>8</Value>
+            <Value>14</Value>
             <Infinite>False</Infinite>
           </MaxGeneration>
           <Life>
@@ -305,22 +305,22 @@
         <LocationValues>
           <Type>1</Type>
           <PVA>
-            <Location/>
+            <Location />
             <Velocity>
               <X>
                 <Center>0.0</Center>
-                <Max>0.06</Max>
-                <Min>-0.06</Min>
+                <Max>0.09</Max>
+                <Min>-0.09</Min>
               </X>
               <Y>
-                <Center>0.05</Center>
-                <Max>0.11</Max>
-                <Min>0.032</Min>
+                <Center>0.075</Center>
+                <Max>0.165</Max>
+                <Min>0.048</Min>
               </Y>
               <Z>
                 <Center>0.0</Center>
-                <Max>0.06</Max>
-                <Min>-0.06</Min>
+                <Max>0.09</Max>
+                <Min>-0.09</Min>
               </Z>
             </Velocity>
             <Acceleration>
@@ -355,14 +355,14 @@
           <Type>4</Type>
           <SingleEasing>
             <Start>
-              <Center>0.1</Center>
-              <Max>0.14</Max>
-              <Min>0.07</Min>
+              <Center>0.13</Center>
+              <Max>0.182</Max>
+              <Min>0.091</Min>
             </Start>
             <End>
-              <Center>0.06</Center>
-              <Max>0.06</Max>
-              <Min>0.06</Min>
+              <Center>0.078</Center>
+              <Max>0.078</Max>
+              <Min>0.078</Min>
             </End>
             <StartSpeed>10</StartSpeed>
             <EndSpeed>0</EndSpeed>
@@ -431,7 +431,7 @@
             </ColorAll_Easing>
           </Sprite>
         </DrawingValues>
-        <Children/>
+        <Children />
       </Node>
     </Children>
   </Root>

@@ -30,6 +30,12 @@
                             "power": 0.35,
                             "time": 0.2,
                             "type": "CameraShake"
+                        },
+                        {
+                            "p": 0.389,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -59,7 +65,19 @@
                 {
                     "m_aimLockEnd": 0.334,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.103,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.334,
@@ -71,7 +89,19 @@
                 {
                     "m_aimLockEnd": 0.334,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.103,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.334,
@@ -100,7 +130,19 @@
                 {
                     "m_aimLockEnd": 0.334,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.139,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.334,
@@ -112,7 +154,19 @@
                 {
                     "m_aimLockEnd": 0.334,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.139,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.334,
@@ -140,6 +194,12 @@
                             "power": 0.45,
                             "time": 0.25,
                             "type": "CameraShake"
+                        },
+                        {
+                            "p": 0.389,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
                         }
                     ],
                     "m_hitRadius": 1.0,
@@ -214,7 +274,19 @@
                 {
                     "m_aimLockEnd": 0.277,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.368,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.598,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.277,
@@ -226,7 +298,19 @@
                 {
                     "m_aimLockEnd": 0.334,
                     "m_cancelRootMotion": false,
-                    "m_events": [],
+                    "m_events": [
+                        {
+                            "p": 0.03,
+                            "power": 1.0,
+                            "time": 0.35,
+                            "type": "Glow"
+                        },
+                        {
+                            "name": "Asset/Sound/SE/Enemy/Common/Swipe.wav",
+                            "p": 0.491,
+                            "type": "Sound"
+                        }
+                    ],
                     "m_hitRadius": 1.0,
                     "m_hitShape": "Bone",
                     "m_moveEnd": 0.334,

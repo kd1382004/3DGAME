@@ -1,0 +1,41 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Mausoleum/SkeletonWarrior/SkeletonWarrior.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "QuickR",
+			"cancelPoint": 0.5,
+			"comboIndex": 0,
+			"damageRate": 0.7,
+			"evasionCancel": 0.462,
+			"hitEnd": 0.462,
+			"hitStart": 0.215,
+			"hitStopTime": 0.06,
+			"knockbackRate": 1.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.462,
+			"trailStart": 0.215
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "DelaySlash",
+			"cancelPoint": 9.9,
+			"comboIndex": 1,
+			"damageRate": 1.5,
+			"evasionCancel": 0.726,
+			"hitEnd": 0.726,
+			"hitStart": 0.642,
+			"hitStopTime": 0.06,
+			"knockbackRate": 2.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.726,
+			"trailStart": 0.642
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}

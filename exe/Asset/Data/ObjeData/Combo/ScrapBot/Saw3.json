@@ -1,0 +1,58 @@
+{
+	"charaModelPath": "Asset/Models/Character/Enemy/Factory/ScrapBot/ScrapBot.gltf",
+	"steps": [
+		{
+			"acceptStart": 9.9,
+			"animeName": "Saw",
+			"cancelPoint": 0.88,
+			"comboIndex": 0,
+			"damageRate": 0.35,
+			"evasionCancel": 0.867,
+			"hitEnd": 0.867,
+			"hitStart": 0.133,
+			"hitStopTime": 0.06,
+			"knockbackRate": 1.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.867,
+			"trailStart": 0.133
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Saw",
+			"cancelPoint": 0.88,
+			"comboIndex": 1,
+			"damageRate": 0.35,
+			"evasionCancel": 0.867,
+			"hitEnd": 0.867,
+			"hitStart": 0.133,
+			"hitStopTime": 0.06,
+			"knockbackRate": 1.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.867,
+			"trailStart": 0.133
+		},
+		{
+			"acceptStart": 9.9,
+			"animeName": "Saw",
+			"cancelPoint": 9.9,
+			"comboIndex": 2,
+			"damageRate": 0.35,
+			"evasionCancel": 0.867,
+			"hitEnd": 0.867,
+			"hitStart": 0.133,
+			"hitStopTime": 0.06,
+			"knockbackRate": 1.0,
+			"speed": 1.0,
+			"staminaCost": 0.0,
+			"stepForward": 0.0,
+			"trailEnd": 0.867,
+			"trailStart": 0.133
+		}
+	],
+	"version": 1,
+	"weaponModelPath": ""
+}
