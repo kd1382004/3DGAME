@@ -179,6 +179,7 @@ void GameScene::Init()
 		m_carryIn.m_consumableNum += consumable.m_num;
 	}
 	m_carryIn.m_money = m_spPlayer->GetPlayerInventory()->GetMoney();
+	m_carryIn.m_LV = m_spPlayer->GetLV();	//出発したときのレベル(ステータスは上で読み込み済み)
 	m_playDate = static_cast<long long>(std::time(nullptr));
 
 

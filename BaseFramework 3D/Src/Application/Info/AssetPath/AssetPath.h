@@ -266,6 +266,27 @@ constexpr const char* kPlayerStatusNameFolderPath = "Asset/Textures/GameUI/Item/
 //ステータスのアイコンの画像(後ろに続きを足して使う)
 constexpr const char* kPlayerStatusIconFolderPath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusIcon";
 
+//「レベル」の文字
+constexpr const char* kPlayerStatusLVLabelTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusLVLabel.png";
+
+//「EXP」の文字
+constexpr const char* kPlayerStatusExpLabelTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusExpLabel.png";
+
+//経験値の数字の間の「/」(数字の画像と同じ 9×14)
+constexpr const char* kPlayerStatusSlashTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/PlayerStatusInfo/PlayerStatusSlash.png";
+
+//レベルの枠(HUD のレベル枠と同じ画像)
+constexpr const char* kLVFrameTexPath = "Asset/Textures/GameUI/HPBar/HPBarIconFrameTex.png";
+
+//経験値ゲージの中身(白一色。色をかけて使う)
+constexpr const char* kExpFillTexPath = "Asset/Textures/GameUI/HPBar/ExpFill.png";
+
+//レベルアップしたときの「LEVEL UP!」の文字
+constexpr const char* kLevelUpTexPath = "Asset/Textures/GameUI/HPBar/LevelUp.png";
+
+//数字の前の「+」(数字の画像と同じ 9×14)
+constexpr const char* kPlusTexPath = "Asset/Textures/Num/Plus.png";
+
 //---------- 効果音 ----------
 
 //ページをめくる音

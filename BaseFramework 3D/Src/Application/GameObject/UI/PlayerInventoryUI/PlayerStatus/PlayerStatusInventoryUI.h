@@ -1,6 +1,8 @@
 ﻿#pragma once
 #include"../InventoryUIContext.h"		//アイテム画面の種類と共通部品
 
+class LVExpDisplay;
+
 //////////////////////////////////////////////////////////////
 // インベントリ：プレイヤーステータス画面
 //////////////////////////////////////////////////////////////
@@ -79,4 +81,7 @@ private:
 
 	//ステータスの背景の画像
 	std::shared_ptr<KdTexture>m_spPlayerStatusInfoBackTex;
+
+	//レベル・経験値の表示(左下)
+	std::shared_ptr<LVExpDisplay>m_spLVExpDisplay;
 };

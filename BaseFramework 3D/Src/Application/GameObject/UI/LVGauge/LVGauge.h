@@ -52,6 +52,10 @@ public:
 	// _expPercent ... 経験値の割合(0.0～1.0)
 	void SetExpImmediate(int _LV, float _expPercent);
 
+	//レベルアップの表示を出す基準の位置(HPバーの中心)をセット
+	// _pos ... HPバーの中心
+	void SetPopupBasePos(const Math::Vector2& _pos) { m_popupBasePos = _pos; }
+
 	//---- その他の処理 ----
 
 	//消すときの処理
@@ -136,6 +140,35 @@ private:
 
 	//レベルアップの光の更新(光り終わったらレベル+1・中身を0に戻して次へ)
 	void UpdateFlash();
+
+	//---- レベルアップの表示(HPバーの上に「LEVEL UP!」と上がった数値) ----
+
+	//「LEVEL UP!」の文字
+	std::shared_ptr<KdTexture>m_spLevelUpTex = nullptr;
+
+	//数値の前の「+」
+	std::shared_ptr<KdTexture>m_spPlusTex = nullptr;
+
+	//上がる数値の数(HP・攻撃力・防御力)
+	static constexpr int kLVUpStatusNum = 3;
+
+	//上がる数値のアイコン(HP・攻撃力・防御力。ステータス画面と同じ画像)
+	std::shared_ptr<KdTexture>m_spLVUpIconTex[kLVUpStatusNum];
+
+	//表示の基準の位置(HPバーの中心)
+	Math::Vector2 m_popupBasePos = { 0.0f, -260.0f };
+
+	//表示している残り時間(秒。0なら出していない)
+	float m_popupTimer = 0.0f;
+
+	//表示する時間(秒)
+	const float kLevelUpPopupTime = 1.6f;
+
+	//レベルアップの表示を始める(音も鳴らす)
+	void StartLevelUpPopup();
+
+	//レベルアップの表示を描く
+	void DrawLevelUpPopup();
 
 	//イーズアウト(最初は速く、最後はゆっくり)
 	// _t ... 進行度(0.0～1.0)

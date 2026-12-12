@@ -207,3 +207,14 @@ constexpr float kVecLength = 150.0f;
 
 //フォグの濃さの初期値
 constexpr float kDefaultFogDensity = 0.02f;
+
+//---------- レベルアップ ----------
+
+//レベルが1上がるごとに増える最大HP
+constexpr int kLVUpAddHP = 10;
+
+//レベルが1上がるごとに増える攻撃力
+constexpr int kLVUpAddAttack = 5;
+
+//レベルが1上がるごとに増える防御力
+constexpr int kLVUpAddDefense = 5;

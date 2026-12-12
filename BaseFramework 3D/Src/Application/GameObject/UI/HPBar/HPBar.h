@@ -64,6 +64,10 @@ public:
 	// _flg ... 描くならtrue
 	void SetDrawLVIconFlg(bool _flg) { m_drawLVIconFlg = _flg; }
 
+	//レベルの数字の色をセット(敵:プレイヤーより高いと赤・低いと灰色)
+	// _color ... 色
+	void SetLVColor(const Math::Color& _color) { m_LVColor = _color; }
+
 	//---- 取得 ----
 
 	//レベルの枠を描く位置(画面上)を返す
@@ -142,14 +146,12 @@ private:
 
 	//アイコン用フレーム
 	std::shared_ptr<KdTexture>m_spHPBarIconFrameTex = nullptr;
-	std::shared_ptr<KdTexture>m_spHPBarIconLvTex = nullptr;
 
 	//アイコン用フレームの描画位置
 	Math::Vector2 m_HPBarIconFrameTex2DPos = Math::Vector2::Zero;
 
 	//画像の立て横の長さ
 	Math::Vector2 m_HPBarIconFrameTexLength = Math::Vector2::Zero;
-	Math::Vector2 m_HPBarIconLvTexLength = Math::Vector2::Zero;
 
 	//画像の切り取り範囲
 	Math::Rectangle m_HPBarIconFrameTexRect;
@@ -168,6 +170,9 @@ private:
 
 	//レベルの枠を描くか
 	bool m_drawLVIconFlg = true;
+
+	//レベルの数字の色
+	Math::Color m_LVColor = { 1.0f, 1.0f, 1.0f, 1.0f };
 
 	//---- その他の処理 ----
 

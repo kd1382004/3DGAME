@@ -138,6 +138,14 @@ public:
 	//戻り値 ... 今のレベル
 	int GetLV() { return m_status.m_LV; }
 
+	//経験値とレベルアップの管理を返す(ステータス画面で経験値を出すのに使う)
+	//戻り値 ... PlayerLV
+	std::shared_ptr<PlayerLV> GetPlayerLV() const { return m_spPlayerLV; }
+
+	//ステータスに入っている経験値を返す(セーブデータから読んだ値。リザルトで使う)
+	//戻り値 ... 経験値
+	int GetStatusExp() const { return m_status.m_exp; }
+
 	//ボーンの位置(ワールド)を返す
 	// _boneName ... ボーンの名前
 	Math::Vector3 GetBonePosition(std::string _boneName);

@@ -7,6 +7,10 @@
 
 //---- プレイヤー ----
 #include"../../../Character/Player/PlayerBase.h"							//プレイヤー
+#include"../../../Character/Player/PlayerLV/PlayerLV.h"					//プレイヤーのレベル
+
+//---- UI ----
+#include"../../LVExpDisplay/LVExpDisplay.h"							//レベルと経験値の表示
 #include"../../../../Info/GameData/Inventory.h"		//持っているアイテム1種類分の情報
 
 //---- 武器 ----
@@ -23,6 +27,7 @@
 #include"../../../../Info/NumDraw/NumDraw.h"								//数字の画像描画
 #include"../../../../Info/AssetPath/AssetPath.h"		//Assetのファイルのパス
 #include"../../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
+
 
 
 //初期化
@@ -79,6 +84,14 @@ void PlayerStatusInventoryUI::Init()
 	{
 		m_spPlayerStatusInfoBackTex = std::make_shared<KdTexture>();
 		m_spPlayerStatusInfoBackTex->Load(kPlayerStatusBackTexPath);
+	}
+
+	//レベル・経験値の表示(左下)
+	if (!m_spLVExpDisplay)
+	{
+		m_spLVExpDisplay = std::make_shared<LVExpDisplay>();
+		m_spLVExpDisplay->Init();
+		m_spLVExpDisplay->SetPos({ -442.0f, -150.0f });
 	}
 
 	if (!m_spStatusCamera)
@@ -145,6 +158,12 @@ void PlayerStatusInventoryUI::PreDraw()
 
 	if (spPlayer)
 	{
+		//レベルと経験値(武器がなくても出す)
+		std::shared_ptr<PlayerLV> spPlayerLV = spPlayer->GetPlayerLV();
+		if (spPlayerLV && m_spLVExpDisplay)
+		{
+			m_spLVExpDisplay->SetValue(spPlayer->GetLV(), spPlayerLV->GetNowExp(), spPlayerLV->GetNextExp());
+		}
 
 		std::shared_ptr<WeaponBase>spWeapon = spPlayer->GetWeapon().lock();
 		if (!spWeapon) { return; }
@@ -228,5 +247,11 @@ void PlayerStatusInventoryUI::DrawSprite()
 		{
 			KdShaderManager::Instance().m_spriteShader.DrawTex(m_playerStatusInfo[i].m_spIconTex, m_playerStatusInfo[i].m_iconPos.x, m_playerStatusInfo[i].m_iconPos.y, nullptr, nullptr, pivot);
 		}
+	}
+
+	//レベルと経験値(左下)
+	if (m_spLVExpDisplay)
+	{
+		m_spLVExpDisplay->Draw();
 	}
 }

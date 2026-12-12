@@ -40,15 +40,10 @@ int PlayerLV::AddExp(int _gainedExp, PlayerBase* _player)
 	}
 
 	// レベルアップの光（足元）。一度に何レベル上がっても1回だけ
+	// (音は LVGauge がゲージの光るタイミングで鳴らす)
 	if (lvUpFlg)
 	{
 		KdEffekseerManager::GetInstance().Play("LevelUp/LevelUp.efkefc", _player->GetPos(), 1.0f, 1.0f, false);
-
-		// レベルアップの音
-		{
-			std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/Player/LevelUp.wav", false);
-			if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * 1.0f); }
-		}
 	}
 
 
@@ -59,9 +54,12 @@ int PlayerLV::AddExp(int _gainedExp, PlayerBase* _player)
 // その他の処理
 //=============================================
 
-//次のレベルまでの経験値を計算する
 // _LV ... 今のレベル
 void PlayerLV::CalcNextLevelExp(int _LV)
 {
-	m_nextLVExperiencePoints = 20 + _LV * 5 + _LV * _LV;
+	//切り上げる単位
+	constexpr int kExpRoundUnit = 5;
+
+	const int rawExp = 20 + _LV * 5 + _LV * _LV;
+	m_nextLVExperiencePoints = (rawExp + kExpRoundUnit - 1) / kExpRoundUnit * kExpRoundUnit;
 }

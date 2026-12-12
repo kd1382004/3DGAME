@@ -323,6 +323,7 @@
     <ClInclude Include="Src\Application\GameObject\Consumable\StaminaMaxUPPotion\StaminaMaxUPPotion.h" />
     <ClInclude Include="Src\Application\GameObject\Consumable\StaminaRegenBoostPotion\StaminaRegenBoostPotion.h" />
     <ClInclude Include="Src\Application\GameObject\DropCoin\DropCoin.h" />
+    <ClInclude Include="Src\Application\GameObject\DropExp\DropExp.h" />
     <ClInclude Include="Src\Application\GameObject\Effect\DamageOverlay\DamageOverlay.h" />
     <ClInclude Include="Src\Application\GameObject\Effect\EffectBase.h" />
     <ClInclude Include="Src\Application\GameObject\Effect\EffectManager.h" />
@@ -353,6 +354,7 @@
     <ClInclude Include="Src\Application\GameObject\UI\HitDamage\HitDamage.h" />
     <ClInclude Include="Src\Application\GameObject\UI\HPBar\HPBar.h" />
     <ClInclude Include="Src\Application\GameObject\UI\LVGauge\LVGauge.h" />
+    <ClInclude Include="Src\Application\GameObject\UI\LVExpDisplay\LVExpDisplay.h" />
     <ClInclude Include="Src\Application\GameObject\UI\ItemBar\ItemBar.h" />
     <ClInclude Include="Src\Application\GameObject\UI\ItemGetUIController\ItemGetUIController.h" />
     <ClInclude Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.h" />
@@ -524,6 +526,7 @@
     <ClCompile Include="Src\Application\GameObject\Consumable\StaminaMaxUPPotion\StaminaMaxUPPotion.cpp" />
     <ClCompile Include="Src\Application\GameObject\Consumable\StaminaRegenBoostPotion\StaminaRegenBoostPotion.cpp" />
     <ClCompile Include="Src\Application\GameObject\DropCoin\DropCoin.cpp" />
+    <ClCompile Include="Src\Application\GameObject\DropExp\DropExp.cpp" />
     <ClCompile Include="Src\Application\GameObject\Effect\DamageOverlay\DamageOverlay.cpp" />
     <ClCompile Include="Src\Application\GameObject\Effect\EffectBase.cpp" />
     <ClCompile Include="Src\Application\GameObject\Effect\EffectManager.cpp" />
@@ -552,6 +555,7 @@
     <ClCompile Include="Src\Application\GameObject\UI\HitDamage\HitDamage.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\HPBar\HPBar.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\LVGauge\LVGauge.cpp" />
+    <ClCompile Include="Src\Application\GameObject\UI\LVExpDisplay\LVExpDisplay.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\ItemBar\ItemBar.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\ItemGetUIController\ItemGetUIController.cpp" />
     <ClCompile Include="Src\Application\GameObject\UI\KeyGuideUI\KeyGuideUI.cpp" />

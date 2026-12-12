@@ -20,6 +20,7 @@
 
 //---- アイテム ----
 #include"../../DropCoin/DropCoin.h"							//敵が落とすコイン
+#include"../../DropExp/DropExp.h"								//敵が落とす経験値の結晶
 
 //---- マップ ----
 #include"../../Terrains/Map/MapManager.h"					//マップの管理・経路探索
@@ -46,6 +47,14 @@ namespace
 	constexpr float kDeathEffectSize = 3.0f;
 	//LV1つで増えるコインの割合
 	constexpr float kCoinUpPerLV = 0.15f;
+	//レベルの数字の色(プレイヤーより高い:赤 / 同じ:白 / 低い:灰色)
+	const Math::Color kLVHigherColor = { 1.0f, 0.4f, 0.35f, 1.0f };
+	const Math::Color kLVSameColor = { 1.0f, 1.0f, 1.0f, 1.0f };
+	const Math::Color kLVLowerColor = { 0.6f, 0.6f, 0.6f, 1.0f };
+	//LV1 のときの経験値の結晶1つあたりの経験値
+	constexpr int kExpOrbBaseVal = 5;
+	//経験値の結晶を一度に出す最大の数(ボスで出しすぎないように)
+	constexpr int kExpOrbMaxNum = 12;
 	//LV1つで増えるHPの割合
 	constexpr float kHPUpPerLV = 0.20f;
 	//LV1つで増える攻撃力の割合
@@ -583,13 +592,31 @@ void EnemyBase::SetDead()
 	}
 
 
-	std::shared_ptr<PlayerBase>spPlayer = m_wpPlayer.lock();
-	if (spPlayer)
+	//---- 経験値の結晶を落とす処理(コインと同じ仕組み。拾ったときに経験値が入る) ----
 	{
 		// LV1 で m_exp、1上がるごとに +15%
 		float expScale = 1.0f + (m_status.m_LV - 1) * kCoinUpPerLV;
-		int totalexp = static_cast<int>(std::round(m_exp * expScale));  // 合計exp
-		spPlayer->AddExp(totalexp);
+		int totalExp = static_cast<int>(std::round(m_exp * expScale));  // 合計exp
+		totalExp = 100000;
+		if (totalExp > 0)
+		{
+			// 1つあたりの量も同じ倍率で増やす → 数はレベルに関係なくほぼ一定(多すぎるときは上限で止める)
+			int expVal = std::max(1, static_cast<int>(std::round(kExpOrbBaseVal * expScale)));
+			int expNum = std::clamp(totalExp / expVal, 1, kExpOrbMaxNum);
+			expVal = totalExp / expNum;
+			// 割り切れなかった余りは最後の1つに足して、合計がずれないようにする
+			int remainder = totalExp - expVal * expNum;
+
+			for (int i = 0; i < expNum; i++)
+			{
+				std::shared_ptr<DropExp> spDropExp = std::make_shared<DropExp>();
+				spDropExp->Init();
+				spDropExp->SetPos(m_pos);
+				spDropExp->SetValue(i == expNum - 1 ? expVal + remainder : expVal);
+				spDropExp->SetPlayer(m_wpPlayer.lock());
+				SceneManager::Instance().AddObject(spDropExp);
+			}
+		}
 	}
 
 	switch (m_material)
@@ -738,6 +765,15 @@ void EnemyBase::HPPosPostUpdate()
 		set2DPos.y += 40;
 		std::shared_ptr<CameraBase>spCamera = m_wpCamera.lock();
 		spHPBar->Set2DPos({ set2DPos.x,set2DPos.y });
+
+		//レベルの数字の色(プレイヤーより高い:赤 / 同じ:白 / 低い:灰色)
+		if (std::shared_ptr<PlayerBase> spPlayer = m_wpPlayer.lock())
+		{
+			const int diff = m_status.m_LV - spPlayer->GetLV();
+			if (diff > 0) { spHPBar->SetLVColor(kLVHigherColor); }
+			else if (diff < 0) { spHPBar->SetLVColor(kLVLowerColor); }
+			else { spHPBar->SetLVColor(kLVSameColor); }
+		}
 	}
 
 

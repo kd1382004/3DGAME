@@ -619,9 +619,11 @@ void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 		if (m_spPlayerLV)
 		{
 			m_spPlayerLV->CalcNextLevelExp(m_status.m_LV);
+			m_spPlayerLV->SetNowExp(m_status.m_exp);	//セーブデータから読み込んだ経験値
 			expPercent = m_spPlayerLV->GetExpPercent();
 		}
 		spLVGauge->SetExpImmediate(m_status.m_LV, expPercent);
+		spLVGauge->SetPopupBasePos({ 0,-260 });	//レベルアップの表示はHPバーの上に出す(HPバーと同じ位置)
 		spLVGauge->SetDrawFlg(true);
 		m_wpLVGauge = spLVGauge;
 		_spUIManager->AddUIObj(spLVGauge);
@@ -712,10 +714,11 @@ void PlayerBase::SetLV(int _LV)
 {
 	m_status.m_LV = _LV;
 
-	m_status.m_attack.m_baseAttackPower += 5;
-	m_status.m_defense.m_baseDefensePower += 5;
+	//上がる量はレベルアップの表示(LVGauge)と同じ定数を使う
+	m_status.m_attack.m_baseAttackPower += kLVUpAddAttack;
+	m_status.m_defense.m_baseDefensePower += kLVUpAddDefense;
 	m_status.m_defense.m_nowDefense = m_status.m_defense.m_baseDefensePower;
-	AddMaxHP(10, true);
+	AddMaxHP(kLVUpAddHP, true);
 }
 
 // _gainedExp ... 経験値量
@@ -725,6 +728,9 @@ void PlayerBase::AddExp(int _gainedExp)
 	
 
 	int upLV = m_spPlayerLV->AddExp(_gainedExp, this);
+
+	//セーブデータに書けるよう、ステータスにも今の経験値を入れておく
+	m_status.m_exp = m_spPlayerLV->GetNowExp();
 
 	auto spLVGauge = m_wpLVGauge.lock();
 	if(!spLVGauge) { return; }

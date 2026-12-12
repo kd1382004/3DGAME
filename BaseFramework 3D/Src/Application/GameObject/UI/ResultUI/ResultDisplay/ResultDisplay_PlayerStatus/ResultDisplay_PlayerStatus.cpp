@@ -6,6 +6,10 @@
 
 //---- プレイヤー ----
 #include"../../../../Character/Player/PlayerBase.h"		//プレイヤー
+#include"../../../../Character/Player/PlayerLV/PlayerLV.h"	//プレイヤーのレベル
+
+//---- UI ----
+#include"../../../LVExpDisplay/LVExpDisplay.h"			//レベルと経験値の表示
 
 //---- 武器 ----
 #include"../../../../Weapon/WeaponBase.h"				//武器の基底クラス
@@ -90,6 +94,14 @@ void ResultDisplay_PlayerStatus::Init()
 		m_spAnimator->SetAnimation(m_spPlayerModel->GetAnimation("Idle"), true);
 	}
 
+
+	//レベルと経験値の表示(モデルの左下)
+	if (!m_spLVExpDisplay)
+	{
+		m_spLVExpDisplay = std::make_shared<LVExpDisplay>();
+		m_spLVExpDisplay->Init();
+		m_spLVExpDisplay->SetPos({ -470.0f, -150.0f });
+	}
 
 	if (!m_spStatusTitleTex)
 	{
@@ -234,6 +246,12 @@ void ResultDisplay_PlayerStatus::DrawSprite()
 			KdShaderManager::Instance().m_spriteShader.DrawTex(m_playerStatusInfo[i].m_spIconTex, m_playerStatusInfo[i].m_iconPos.x, m_playerStatusInfo[i].m_iconPos.y, nullptr, nullptr, pivot);
 		}
 	}
+
+	//レベルと経験値
+	if (m_spLVExpDisplay)
+	{
+		m_spLVExpDisplay->Draw();
+	}
 }
 
 //=============================================
@@ -247,6 +265,22 @@ void ResultDisplay_PlayerStatus::SetPlayerStatusGameResultFilePath(std::string _
 	m_spResultPlayer = std::make_shared<PlayerBase>();
 	m_spResultPlayer->Init();
 	m_spResultPlayer->LoadCharaStatus(_path);
+
+	//レベルと経験値(このランで上がったレベルの数も)
+	if (m_spLVExpDisplay)
+	{
+		const int LV = m_spResultPlayer->GetLV();
+		int nextExp = 0;
+		if (std::shared_ptr<PlayerLV> spPlayerLV = m_spResultPlayer->GetPlayerLV())
+		{
+			spPlayerLV->CalcNextLevelExp(LV);
+			nextExp = spPlayerLV->GetNextExp();
+		}
+		m_spLVExpDisplay->SetValue(LV, m_spResultPlayer->GetStatusExp(), nextExp);
+
+		//出発したときのレベルとの差
+		m_spLVExpDisplay->SetLVUpNum(LV - SceneManager::Instance().GetGameResult().m_carryIn.m_LV);
+	}
 
 	RefreshStatusNum();
 }

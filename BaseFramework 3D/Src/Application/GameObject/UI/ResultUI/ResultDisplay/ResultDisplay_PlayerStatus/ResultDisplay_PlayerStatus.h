@@ -3,6 +3,7 @@
 
 class PlayerBase;
 class WeaponBase;
+class LVExpDisplay;
 
 //リザルト画面(ステータス)
 class ResultDisplay_PlayerStatus :public ResultDisplayBase
@@ -114,6 +115,9 @@ private:
 
 	//「ステータス」の位置
 	Math::Vector2 m_statusTitleTexPos;
+
+	//レベルと経験値の表示(ステータス画面と同じ部品。このランで上がったレベルの数も出す)
+	std::shared_ptr<LVExpDisplay> m_spLVExpDisplay = nullptr;
 
 	//---- その他の処理 ----
 

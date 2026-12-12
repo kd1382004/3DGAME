@@ -5,6 +5,7 @@
 #include"../../../Info/NumDraw/NumDraw.h"		//数字の画像描画
 #include"../../../Info/Constant/Constant.h"		//2つ以上のファイルで使う定数
 #include"../../../Info/DeltaTime/DeltaTime.h"	//経過時間
+#include"../../../Info/AssetPath/AssetPath.h"	//Assetのファイルのパス
 
 namespace
 {
@@ -13,6 +14,34 @@ namespace
 
 	//これより小さい差は同じ割合とみなす(float の誤差対策)
 	constexpr float kExpPercentEpsilon = 0.001f;
+
+	//---- レベルアップの表示 ----
+
+	//「LEVEL UP!」の位置(HPバーの中心から)
+	const Math::Vector2 kLevelUpTitleOffset = { 0.0f, 500.0f };
+	//上がった数値の列の位置(HPバーの中心から)
+	const Math::Vector2 kLevelUpStatusOffset = { 0.0f, 450.0f };
+	//出た瞬間の「LEVEL UP!」の大きさ(1.0 まで縮む)
+	constexpr float kLevelUpPopScale = 1.4f;
+	//大きさが 1.0 に戻るまでの時間(秒)
+	constexpr float kLevelUpPopTime = 0.12f;
+	//表示している間に上へ動く量
+	constexpr float kLevelUpRise = 12.0f;
+	//消えていく時間(秒。表示の最後のこの時間で薄くなる)
+	constexpr float kLevelUpFadeTime = 0.4f;
+	//アイコンの大きさ(元の画像は 64×64)
+	constexpr float kLevelUpIconSize = 32.0f;
+	//数字の大きさの倍率
+	constexpr float kLevelUpNumSize = 2.0f;
+	//アイコンと「+」のあいだ・項目どうしのあいだ
+	constexpr float kLevelUpIconGap = 4.0f;
+	constexpr float kLevelUpItemGap = 24.0f;
+	//上がった数値の色(緑)
+	const Math::Color kLevelUpNumColor = { 0.6f, 1.0f, 0.6f, 1.0f };
+	//アイコンの画像の番号(ステータス画面と同じ。0:HP 2:攻撃力 3:防御力)
+	constexpr int kLVUpIconIndex[] = { 0, 2, 3 };
+	//レベルアップの音の大きさ
+	constexpr float kLevelUpSEVol = 1.0f;
 }
 
 //=============================================
@@ -31,6 +60,24 @@ void LVGauge::Init()
 		m_LVFrameTexRect = { 0,0,(long)m_LVFrameTexLength.x,(long)m_LVFrameTexLength.y };
 	}
 
+	//レベルアップの表示
+	if (!m_spLevelUpTex)
+	{
+		m_spLevelUpTex = std::make_shared<KdTexture>();
+		m_spLevelUpTex->Load(kLevelUpTexPath);
+	}
+	if (!m_spPlusTex)
+	{
+		m_spPlusTex = std::make_shared<KdTexture>();
+		m_spPlusTex->Load(kPlusTexPath);
+	}
+	for (int i = 0; i < kLVUpStatusNum; i++)
+	{
+		if (m_spLVUpIconTex[i]) { continue; }
+		m_spLVUpIconTex[i] = std::make_shared<KdTexture>();
+		m_spLVUpIconTex[i]->Load(std::string(kPlayerStatusIconFolderPath) + std::to_string(kLVUpIconIndex[i]) + ".png");
+	}
+
 	//経験値ゲージの中身(白一色。枠の内側と同じ大きさ)
 	if (!m_spExpFillTex)
 	{
@@ -45,6 +92,12 @@ void LVGauge::Init()
 //更新(経験値ゲージのせり上がり・レベルアップの光)
 void LVGauge::Update()
 {
+	//レベルアップの表示の残り時間
+	if (m_popupTimer > 0.0f)
+	{
+		m_popupTimer = std::max(0.0f, m_popupTimer - DeltaTime::Instance().GetRealDeltaTime());
+	}
+
 	//せり上がり中
 	if (m_fillProgress < 1.0f)
 	{
@@ -105,6 +158,9 @@ void LVGauge::DrawSprite()
 
 	//レベルの数字(枠の内側(8割)に収める)
 	NumDraw::GetInstance().Draw(m_LV, CAligned, m_2DPos, kWhiteColor, m_size, false, -1, { m_LVFrameTexLength.x * m_size * kLVNumWidthRate, m_LVFrameTexLength.y * m_size * kLVNumWidthRate });
+
+	//レベルアップの表示
+	DrawLevelUpPopup();
 }
 
 //=============================================
@@ -173,6 +229,9 @@ void LVGauge::UpdateFill()
 		if (m_fillEndPercent >= 1.0f && m_LVUpNum >= 1)
 		{
 			m_flashTimer = kExpLevelUpFlashTime;
+
+			//光り始めと同時に「LEVEL UP!」と音
+			StartLevelUpPopup();
 		}
 	}
 }
@@ -201,4 +260,78 @@ float LVGauge::EaseOutCubic(float _t) const
 {
 	_t = std::clamp(_t, 0.0f, 1.0f);
 	return 1.0f - powf(1.0f - _t, 3.0f);
+}
+
+//レベルアップの表示を始める(音も鳴らす)
+void LVGauge::StartLevelUpPopup()
+{
+	m_popupTimer = kLevelUpPopupTime;
+
+	//レベルアップの音(ゲージが光る瞬間に合わせる)
+	std::shared_ptr<KdSoundInstance> spSE = KdAudioManager::Instance().Play("Asset/Sound/SE/Player/LevelUp.wav", false);
+	if (spSE) { spSE->SetVolume(VOLInfo::Instance().GetMSSEVol() * kLevelUpSEVol); }
+}
+
+//レベルアップの表示を描く
+void LVGauge::DrawLevelUpPopup()
+{
+	if (m_popupTimer <= 0.0f) { return; }
+
+	auto& sprite = KdShaderManager::Instance().m_spriteShader;
+
+	//経過時間と、そこから決まる動き(出た瞬間に大きく → 縮む・少しずつ上へ・最後に薄くなる)
+	const float elapsed = kLevelUpPopupTime - m_popupTimer;
+	const float popRate = std::clamp(elapsed / kLevelUpPopTime, 0.0f, 1.0f);
+	const float scale = kLevelUpPopScale + (1.0f - kLevelUpPopScale) * EaseOutCubic(popRate);
+	const float rise = kLevelUpRise * EaseOutCubic(elapsed / kLevelUpPopupTime);
+	const float alpha = std::clamp(m_popupTimer / kLevelUpFadeTime, 0.0f, 1.0f);
+
+	//「LEVEL UP!」
+	if (m_spLevelUpTex)
+	{
+		const Math::Vector2 pos = m_popupBasePos + kLevelUpTitleOffset + Math::Vector2(0.0f, rise);
+		const Math::Color color = { 1.0f, 1.0f, 1.0f, alpha };
+		sprite.DrawTex(m_spLevelUpTex, pos.x, pos.y, m_spLevelUpTex->GetWidth() * scale, m_spLevelUpTex->GetHeight() * scale, nullptr, &color);
+	}
+
+	//上がった数値(アイコン +数)を横に並べる。全体の幅を先に出して真ん中にそろえる
+	const int addValue[kLVUpStatusNum] = { kLVUpAddHP, kLVUpAddAttack, kLVUpAddDefense };
+	const float charW = NumDraw::GetInstance().GetCharWidth() * kLevelUpNumSize;
+	const float charH = NumDraw::GetInstance().GetCharHeight() * kLevelUpNumSize;
+
+	float itemW[kLVUpStatusNum] = {};
+	float totalW = 0.0f;
+	for (int i = 0; i < kLVUpStatusNum; i++)
+	{
+		//アイコン + あいだ + 「+」 + 数字
+		itemW[i] = kLevelUpIconSize + kLevelUpIconGap + charW * (1 + std::to_string(addValue[i]).size());
+		totalW += itemW[i];
+	}
+	totalW += kLevelUpItemGap * (kLVUpStatusNum - 1);
+
+	const float rowY = m_popupBasePos.y + kLevelUpStatusOffset.y + rise;
+	float x = m_popupBasePos.x + kLevelUpStatusOffset.x - totalW * 0.5f;
+	const Math::Color iconColor = { 1.0f, 1.0f, 1.0f, alpha };
+	const Math::Color numColor = { kLevelUpNumColor.R(), kLevelUpNumColor.G(), kLevelUpNumColor.B(), alpha };
+
+	for (int i = 0; i < kLVUpStatusNum; i++)
+	{
+		//アイコン
+		if (m_spLVUpIconTex[i])
+		{
+			sprite.DrawTex(m_spLVUpIconTex[i], x, rowY, kLevelUpIconSize, kLevelUpIconSize, nullptr, &iconColor, { 0.0f, 0.5f });
+		}
+
+		//「+」
+		const float plusX = x + kLevelUpIconSize + kLevelUpIconGap + charW * 0.5f;
+		if (m_spPlusTex)
+		{
+			sprite.DrawTex(m_spPlusTex, plusX, rowY, charW, charH, nullptr, &numColor);
+		}
+
+		//数字
+		NumDraw::GetInstance().Draw(addValue[i], LAligned, { plusX + charW * 0.5f, rowY }, numColor, kLevelUpNumSize);
+
+		x += itemW[i] + kLevelUpItemGap;
+	}
 }

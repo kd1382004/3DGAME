@@ -214,6 +214,8 @@ void CharacterBase::LoadCharaStatus(std::string _filePath)
 
 	//LV
 	status.m_LV = getFloat(data["LV"], "LV");
+	//今持っている経験値(無ければ0)
+	status.m_exp = static_cast<int>(getFloat(data["LV"], "exp", 0.0f));
 
 	m_status = status;
 
@@ -263,6 +265,7 @@ void CharacterBase::SaveCharaStatus(std::string _filePath)
 
 	//LV
 	data["LV"]["LV"] = m_status.m_LV;
+	data["LV"]["exp"] = m_status.m_exp;
 
 	if (!JsonUtil::SaveJson(_filePath, data, 4))
 	{

@@ -220,6 +220,9 @@
     <Filter Include="Src\Application\GameObject\DropCoin">
       <UniqueIdentifier>{92a0fefd-5ce8-455f-bfb9-3cb737d7968a}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Src\Application\GameObject\DropExp">
+      <UniqueIdentifier>{5294b1a6-73d5-4d12-99ac-21d7f292cbf5}</UniqueIdentifier>
+    </Filter>
     <Filter Include="Src\Application\GameObject\Effect">
       <UniqueIdentifier>{5212fb79-3ca0-4270-9d2c-f0fe2d999feb}</UniqueIdentifier>
     </Filter>
@@ -303,6 +306,9 @@
     </Filter>
     <Filter Include="Src\Application\GameObject\UI\LVGauge">
       <UniqueIdentifier>{6a723dcf-03d6-4b42-bbb7-18e57c6b6eb4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Src\Application\GameObject\UI\LVExpDisplay">
+      <UniqueIdentifier>{9be78fb3-18e3-4343-be0f-269a9f15b4a9}</UniqueIdentifier>
     </Filter>
     <Filter Include="Src\Application\GameObject\UI\ItemBar">
       <UniqueIdentifier>{061eb046-ee66-408e-997d-a5c32ee353f8}</UniqueIdentifier>
@@ -1016,6 +1022,9 @@
     <ClInclude Include="Src\Application\GameObject\DropCoin\DropCoin.h">
       <Filter>Src\Application\GameObject\DropCoin</Filter>
     </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\DropExp\DropExp.h">
+      <Filter>Src\Application\GameObject\DropExp</Filter>
+    </ClInclude>
     <ClInclude Include="Src\Application\GameObject\Effect\DamageOverlay\DamageOverlay.h">
       <Filter>Src\Application\GameObject\Effect\DamageOverlay</Filter>
     </ClInclude>
@@ -1105,6 +1114,9 @@
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\UI\LVGauge\LVGauge.h">
       <Filter>Src\Application\GameObject\UI\LVGauge</Filter>
+    </ClInclude>
+    <ClInclude Include="Src\Application\GameObject\UI\LVExpDisplay\LVExpDisplay.h">
+      <Filter>Src\Application\GameObject\UI\LVExpDisplay</Filter>
     </ClInclude>
     <ClInclude Include="Src\Application\GameObject\UI\ItemBar\ItemBar.h">
       <Filter>Src\Application\GameObject\UI\ItemBar</Filter>
@@ -1453,6 +1465,9 @@
     <ClCompile Include="Src\Application\GameObject\DropCoin\DropCoin.cpp">
       <Filter>Src\Application\GameObject\DropCoin</Filter>
     </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\DropExp\DropExp.cpp">
+      <Filter>Src\Application\GameObject\DropExp</Filter>
+    </ClCompile>
     <ClCompile Include="Src\Application\GameObject\Effect\DamageOverlay\DamageOverlay.cpp">
       <Filter>Src\Application\GameObject\Effect\DamageOverlay</Filter>
     </ClCompile>
@@ -1536,6 +1551,9 @@
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\UI\LVGauge\LVGauge.cpp">
       <Filter>Src\Application\GameObject\UI\LVGauge</Filter>
+    </ClCompile>
+    <ClCompile Include="Src\Application\GameObject\UI\LVExpDisplay\LVExpDisplay.cpp">
+      <Filter>Src\Application\GameObject\UI\LVExpDisplay</Filter>
     </ClCompile>
     <ClCompile Include="Src\Application\GameObject\UI\ItemBar\ItemBar.cpp">
       <Filter>Src\Application\GameObject\UI\ItemBar</Filter>
