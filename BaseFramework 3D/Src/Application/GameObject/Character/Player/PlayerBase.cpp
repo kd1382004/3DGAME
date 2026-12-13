@@ -612,7 +612,7 @@ void PlayerBase::AddUIList(std::shared_ptr<UIManager> _spUIManager)
 		std::shared_ptr<LVGauge>spLVGauge = std::make_shared<LVGauge>();
 		spLVGauge->Init();
 		spLVGauge->SetSize(2);
-		spLVGauge->Set2DPos(spHPBar->GetLVIconPos());
+		spLVGauge->Set2DPosByRight(spHPBar->GetLVIconPos(), spHPBar->GetLVIconWidth());	//右端をHPバーの元のレベル枠にそろえて左へのばす
 		//今のレベルの必要経験値を計算してから、演出なしで今の値に合わせる
 		//(ステータスの読み込みは Init より後なので、ここで計算する。しないと最初のレベルだけ初期値の10になる)
 		float expPercent = 0.0f;

@@ -32,6 +32,9 @@ void PressBot::Init()
 	m_charaDefaultStatusFilePath = GetStatusPath();
 	m_patternFilePath = kPressBotAttackPatternPath;
 	m_exp = 25;	//倒したときの経験値の基本の額(大型。MagmaBrute・BoneBehemoth もこの値を引き継ぐ)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 0.71f;
+	m_runAnimeStrideSpeed = 1.93f;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

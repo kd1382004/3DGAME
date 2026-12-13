@@ -34,6 +34,9 @@ void Titan::Init()
 	m_charaDefaultStatusFilePath = kTitanStatusPath;
 	m_patternFilePath = kTitanAttackPatternPath;
 	m_exp = 150;	//倒したときの経験値の基本の額(ボス。LichKing・VolcanoColossus もこの値を引き継ぐ)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 1.01f;
+	m_runAnimeStrideSpeed = 2.84f;
 	m_rootMotionNodeName = "root";	//ジャンプ攻撃などで動く一番上の骨
 	m_flinchRate = kFlinchRate;
 	m_attackWaitMax = 3;

@@ -284,8 +284,49 @@ constexpr const char* kExpFillTexPath = "Asset/Textures/GameUI/HPBar/ExpFill.png
 //レベルアップしたときの「LEVEL UP!」の文字
 constexpr const char* kLevelUpTexPath = "Asset/Textures/GameUI/HPBar/LevelUp.png";
 
+//HUD のレベル枠(横長。左に「LV」、右に数字)
+constexpr const char* kLVGaugeFrameTexPath = "Asset/Textures/GameUI/HPBar/LVGaugeFrame.png";
+
+//HUD のレベル枠の中身(白一色。横長の枠の内側と同じ大きさ)
+constexpr const char* kLVGaugeFillTexPath = "Asset/Textures/GameUI/HPBar/LVGaugeFill.png";
+
+//HUD のレベル枠の「LV」の文字
+constexpr const char* kLVGaugeTextTexPath = "Asset/Textures/GameUI/HPBar/LVGaugeText.png";
+
 //数字の前の「+」(数字の画像と同じ 9×14)
 constexpr const char* kPlusTexPath = "Asset/Textures/Num/Plus.png";
+
+//---------- クイックスロットの編集ウィンドウの画像 ----------
+
+//画面全体を暗くする黒(引き伸ばして使う)
+constexpr const char* kQuickSlotDimTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotDim.png";
+
+//ウィンドウの背景(上の帯と本体)
+constexpr const char* kQuickSlotWindowBackTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotWindowBack.png";
+
+//「クイックスロット」の文字
+constexpr const char* kQuickSlotTitleTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotTitle.png";
+
+//空のマス
+constexpr const char* kQuickSlotCellTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotCell.png";
+
+//マウスを乗せたマスに重ねる赤い枠と×
+constexpr const char* kQuickSlotRemoveTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotRemove.png";
+
+//閉じるボタン(通常)
+constexpr const char* kQuickSlotCloseTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotClose.png";
+
+//閉じるボタン(マウスを乗せたとき)
+constexpr const char* kQuickSlotCloseHoverTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotClose_Hover.png";
+
+//案内文「クリックで外す」
+constexpr const char* kQuickSlotGuideRemoveTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotGuideRemove.png";
+
+//案内文「Esc：閉じる」
+constexpr const char* kQuickSlotGuideCloseTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotGuideClose.png";
+
+//ウィンドウを開くきっかけの「スロット編集」
+constexpr const char* kQuickSlotEditTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotEditTex.png";
 
 //---------- 効果音 ----------
 

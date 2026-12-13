@@ -35,6 +35,12 @@ public:
 	// _size ... 倍率
 	void SetSize(float _size) { m_size = _size; }
 
+	//右端の位置を合わせて置く(枠が横長なので、HPバーの元のレベル枠の右端にそろえて左へのばす)
+	//Init と SetSize の後に呼ぶ
+	// _iconCenter ... HPバーの元のレベル枠の中心
+	// _iconWidth ... HPバーの元のレベル枠の幅(画面上)
+	void Set2DPosByRight(const Math::Vector2& _iconCenter, float _iconWidth);
+
 	//表示するレベルをセット
 	// _LV ... レベル
 	void SetLV(int _LV) { m_LV = _LV; }
@@ -73,6 +79,9 @@ private:
 
 	//レベル用フレーム
 	std::shared_ptr<KdTexture>m_spLVFrameTex = nullptr;
+
+	//枠の左に出す「LV」の文字
+	std::shared_ptr<KdTexture>m_spLVTextTex = nullptr;
 
 	//画像の立て横の長さ
 	Math::Vector2 m_LVFrameTexLength = Math::Vector2::Zero;

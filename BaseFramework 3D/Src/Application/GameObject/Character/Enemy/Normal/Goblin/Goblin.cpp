@@ -31,6 +31,9 @@ void Goblin::Init()
 	m_charaDefaultStatusFilePath = kGoblinStatusPath;
 	m_patternFilePath = kGoblinAttackPatternPath;
 	m_exp = 10;	//倒したときの経験値の基本の額(小型)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 1.98f;
+	m_runAnimeStrideSpeed = 3.58f;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

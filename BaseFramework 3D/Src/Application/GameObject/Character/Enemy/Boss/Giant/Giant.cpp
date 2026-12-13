@@ -32,6 +32,9 @@ void Giant::Init()
 	m_charaDefaultStatusFilePath = kGiantStatusPath;
 	m_patternFilePath = kGiantAttackPatternPath;
 	m_exp = 150;	//倒したときの経験値の基本の額(ボス)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値。歩きも走りのアニメを使う)
+	m_walkAnimeStrideSpeed = 8.34f;
+	m_runAnimeStrideSpeed = 8.34f;
 	m_rootMotionNodeName = "mixamorigHips";
 	m_flinchRate = kFlinchRate;
 	m_attackWaitMax = 3;

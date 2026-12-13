@@ -15,32 +15,32 @@
         {
             "id": 0,
             "name": "InstantHealPotion",
-            "stock": 18
+            "stock": 5
         },
         {
             "id": 1,
             "name": "AttackBoostPotion",
-            "stock": 16
+            "stock": 3
         },
         {
             "id": 2,
             "name": "InstantStaminaHealPotion",
-            "stock": 18
+            "stock": 5
         },
         {
             "id": 3,
             "name": "StaminaMaxUPPotion",
-            "stock": 14
+            "stock": 1
         },
         {
             "id": 4,
             "name": "StaminaRegenBoostPotion",
-            "stock": 16
+            "stock": 3
         },
         {
             "id": 5,
             "name": "MapScroll",
-            "stock": 14
+            "stock": 1
         }
     ],
     "weapons": [

@@ -17,4 +17,8 @@ void LichKing::Init()
 
 	//骨の体なので、石のヒットエフェクトと音にする
 	m_material = EnemyMaterial::Stone;
+
+	//浮いていて足がほとんど動かないので、移動アニメは移動の速さに合わせない
+	m_walkAnimeStrideSpeed = 0.0f;
+	m_runAnimeStrideSpeed = 0.0f;
 }

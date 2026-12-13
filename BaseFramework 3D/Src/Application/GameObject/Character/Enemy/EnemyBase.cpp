@@ -47,6 +47,9 @@ namespace
 	constexpr float kDeathEffectSize = 3.0f;
 	//LV1つで増えるコインの割合
 	constexpr float kCoinUpPerLV = 0.15f;
+	//移動アニメの再生速度の倍率の下限・上限(速くしすぎると足がバタバタして見えるので止める)
+	constexpr float kMoveAnimeRateMin = 0.5f;
+	constexpr float kMoveAnimeRateMax = 3.0f;
 	//レベルの数字の色(プレイヤーより高い:赤 / 同じ:白 / 低い:灰色)
 	const Math::Color kLVHigherColor = { 1.0f, 0.4f, 0.35f, 1.0f };
 	const Math::Color kLVSameColor = { 1.0f, 1.0f, 1.0f, 1.0f };
@@ -597,7 +600,6 @@ void EnemyBase::SetDead()
 		// LV1 で m_exp、1上がるごとに +15%
 		float expScale = 1.0f + (m_status.m_LV - 1) * kCoinUpPerLV;
 		int totalExp = static_cast<int>(std::round(m_exp * expScale));  // 合計exp
-		totalExp = 100000;
 		if (totalExp > 0)
 		{
 			// 1つあたりの量も同じ倍率で増やす → 数はレベルに関係なくほぼ一定(多すぎるときは上限で止める)
@@ -710,8 +712,9 @@ void EnemyBase::EnemyAnimeModeUpdate()
 	if (!m_spAnimator) { return; }
 	if (!m_spCharaModel) { return; }
 
-	//攻撃中は段の m_speed の速さで再生する(攻撃していなければ1)
-	m_spAnimator->AdvanceTime(m_spCharaModel->WorkNodes(), 60 * m_animeSpeedRate);
+	//攻撃中は段の m_speed の速さ、移動中は移動の速さに合わせた速さで再生する
+	const float animeRate = m_attackFlg ? m_animeSpeedRate : m_animeSpeedRate * CalcMoveAnimeRate();
+	m_spAnimator->AdvanceTime(m_spCharaModel->WorkNodes(), 60 * animeRate);
 
 	//m_cancelRootMotion の段は、アニメ自体の前後の動き(腰の骨の x・z)を打ち消す
 	//(Giant の AttackJumpSlamAnimeUpdate と同じ。上下の動きは残す)
@@ -743,6 +746,18 @@ void EnemyBase::EnemyAnimeModeUpdate()
 	}
 
 	m_spCharaModel->CalcNodeMatrices();
+}
+
+//移動アニメの再生速度の倍率(今の移動の速さ ÷ 足が進む速さ。移動中でなければ1)
+//戻り値 ... 倍率
+float EnemyBase::CalcMoveAnimeRate() const
+{
+	float strideSpeed = 0.0f;
+	if (m_enemyAnimeMode == EnemyAnimeMode::EnemyAnimeMode_Walk) { strideSpeed = m_walkAnimeStrideSpeed; }
+	else if (m_enemyAnimeMode == EnemyAnimeMode::EnemyAnimeMode_Run) { strideSpeed = m_runAnimeStrideSpeed; }
+
+	if (strideSpeed <= 0.0f) { return 1.0f; }
+	return std::clamp(m_status.m_moveSpeed.m_nowSpeed / strideSpeed, kMoveAnimeRateMin, kMoveAnimeRateMax);
 }
 
 //HPバーの位置を更新する

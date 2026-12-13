@@ -135,6 +135,8 @@ GameScene::~GameScene()
 //シーンの初期化
 void GameScene::Init()
 {
+	m_gameResultSavedFlg = false;
+
 	DebugInfo::Instance().SetSceneManagerImGUIFlg(false);
 	MouseInfo::Instance().SetMouseFreeFlg(false);
 
@@ -489,6 +491,8 @@ void GameScene::Init()
 //ゲーム結果の保存
 void GameScene::SetGameResult()
 {
+	if (m_gameResultSavedFlg) { return; }
+
 	GameResult gameResult;
 	gameResult.m_displayFloorInfo = m_displayFloorInfo;
 	gameResult.m_carryIn = m_carryIn;
@@ -533,7 +537,6 @@ void GameScene::SetGameResult()
 		{
 			//セーブデータに保存
 			m_spPlayer->SaveCharaStatus(m_playerStatusFilePath);
-			m_spPlayer->SaveCharaStatus(m_playerStatusFilePath);
 		}
 		else
 		{
@@ -546,6 +549,7 @@ void GameScene::SetGameResult()
 	}
 
 	SceneManager::Instance().SetGameResult(gameResult);
+	m_gameResultSavedFlg = true;
 }
 
 //倒した敵の数を1増やす

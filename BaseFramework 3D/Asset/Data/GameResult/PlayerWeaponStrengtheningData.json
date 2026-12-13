@@ -60,55 +60,55 @@
             "Lv": 1,
             "nextLvNum": 3,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 16
+            "strengtheningItemNum": 14
         },
         "body": {
             "Lv": 1,
             "nextLvNum": 2,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 16
+            "strengtheningItemNum": 14
         },
         "characteristic": {
-            "Lv": 2,
-            "nextLvNum": 7,
+            "Lv": 3,
+            "nextLvNum": 11,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 6
+            "strengtheningItemNum": 0
         },
         "characteristic1": {
-            "Lv": 0,
-            "nextLvNum": 5,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 6
+            "Lv": 1,
+            "nextLvNum": 6,
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 0
         },
         "characteristic2": {
             "Lv": 0,
             "nextLvNum": 5,
-            "strengtheningFlg": true,
-            "strengtheningItemNum": 6
+            "strengtheningFlg": false,
+            "strengtheningItemNum": 0
         },
         "characteristic3": {
-            "Lv": 2,
-            "nextLvNum": 7,
+            "Lv": 0,
+            "nextLvNum": 5,
             "strengtheningFlg": false,
-            "strengtheningItemNum": 6
+            "strengtheningItemNum": 0
         },
         "chargeTime": {
-            "Lv": 1,
-            "nextLvNum": 3,
+            "Lv": 0,
+            "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 16
+            "strengtheningItemNum": 14
         },
         "defenseIgnore": {
-            "Lv": 2,
-            "nextLvNum": 3,
+            "Lv": 7,
+            "nextLvNum": 4,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 16
+            "strengtheningItemNum": 14
         },
         "stamina": {
             "Lv": 0,
             "nextLvNum": 2,
             "strengtheningFlg": true,
-            "strengtheningItemNum": 16
+            "strengtheningItemNum": 14
         }
     }
 }

@@ -1,5 +1,5 @@
 {
-    "money": 115,
+    "money": 0,
     "potions": [
         {
             "ItemBarFlg": true,
@@ -11,10 +11,10 @@
             "ItemBarFlg": false,
             "id": 1,
             "name": "AttackBoostPotion",
-            "num": 0
+            "num": 1
         },
         {
-            "ItemBarFlg": false,
+            "ItemBarFlg": true,
             "id": 2,
             "name": "InstantStaminaHealPotion",
             "num": 0
@@ -42,7 +42,7 @@
         {
             "id": 0,
             "name": "WeaponStrengthening_Crystal1",
-            "num": 0
+            "num": 2
         },
         {
             "id": 1,

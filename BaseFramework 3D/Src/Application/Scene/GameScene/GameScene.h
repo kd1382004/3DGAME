@@ -289,4 +289,7 @@ private:
 	//チャンクで絞る／全部更新するを切り替えて、FPS・処理時間を比べるImGui
 	void ChunkProfileImGUI();
 
+
+	//ゲーム結果をもう保存したか
+	bool m_gameResultSavedFlg = false;
 };

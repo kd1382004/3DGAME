@@ -1,20 +1,20 @@
 {
     "HP": {
         "baseHP": 1000.0,
-        "maxHP": 1630.0,
-        "nowHP": 1450.0
+        "maxHP": 1000.0,
+        "nowHP": 809.0908813476563
     },
     "LV": {
-        "LV": 64,
-        "exp": 3190
+        "LV": 1,
+        "exp": 0
     },
     "attck": {
         "addAttack": 0.0,
-        "baseAttckPowe": 415.0
+        "baseAttckPowe": 100.0
     },
     "defense": {
         "addDefense": 0.0,
-        "baseDefensePowe": 325.0
+        "baseDefensePowe": 10.0
     },
     "moveSpeed": {
         "baseSpeed": 10.0,

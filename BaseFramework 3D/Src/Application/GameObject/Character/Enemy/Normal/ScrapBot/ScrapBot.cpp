@@ -32,6 +32,9 @@ void ScrapBot::Init()
 	m_charaDefaultStatusFilePath = GetStatusPath();
 	m_patternFilePath = kScrapBotAttackPatternPath;
 	m_exp = 10;	//倒したときの経験値の基本の額(小型。CinderImp・SkeletonWarrior もこの値を引き継ぐ)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 1.43f;
+	m_runAnimeStrideSpeed = 5.36f;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();

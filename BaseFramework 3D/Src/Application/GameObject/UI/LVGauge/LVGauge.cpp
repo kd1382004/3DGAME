@@ -9,8 +9,16 @@
 
 namespace
 {
-	//LVの数字を収める幅の割合
-	constexpr float kLVNumWidthRate = 0.8f;
+	//---- 横長のレベル枠(左に「LV」、右に数字) ----
+
+	//枠の縁の太さ(元の画像のピクセル。内側はここから)
+	constexpr float kLVFrameBorder = 3.0f;
+	//「LV」の左の空き(元の画像のピクセル)
+	constexpr float kLVTextMargin = 1.0f;
+	//数字の右の空き(元の画像のピクセル)
+	constexpr float kLVNumMargin = 1.0f;
+	//「LV」と数字のあいだの空き(元の画像のピクセル)
+	constexpr float kLVTextNumGap = 2.0f;
 
 	//これより小さい差は同じ割合とみなす(float の誤差対策)
 	constexpr float kExpPercentEpsilon = 0.001f;
@@ -54,10 +62,17 @@ void LVGauge::Init()
 	if (!m_spLVFrameTex)
 	{
 		m_spLVFrameTex = std::make_shared<KdTexture>();
-		m_spLVFrameTex->Load("Asset/Textures/GameUI/HPBar/HPBarIconFrameTex.png");
+		m_spLVFrameTex->Load(kLVGaugeFrameTexPath);
 
 		m_LVFrameTexLength = { (float)m_spLVFrameTex->GetWidth(),	(float)m_spLVFrameTex->GetHeight() };
 		m_LVFrameTexRect = { 0,0,(long)m_LVFrameTexLength.x,(long)m_LVFrameTexLength.y };
+	}
+
+	//「LV」の文字
+	if (!m_spLVTextTex)
+	{
+		m_spLVTextTex = std::make_shared<KdTexture>();
+		m_spLVTextTex->Load(kLVGaugeTextTexPath);
 	}
 
 	//レベルアップの表示
@@ -82,7 +97,7 @@ void LVGauge::Init()
 	if (!m_spExpFillTex)
 	{
 		m_spExpFillTex = std::make_shared<KdTexture>();
-		m_spExpFillTex->Load("Asset/Textures/GameUI/HPBar/ExpFill.png");
+		m_spExpFillTex->Load(kLVGaugeFillTexPath);
 
 		m_expFillTexLength = { (float)m_spExpFillTex->GetWidth(),	(float)m_spExpFillTex->GetHeight() };
 		m_expFillTexRect = { 0,0,(long)m_expFillTexLength.x,(long)m_expFillTexLength.y };
@@ -156,8 +171,25 @@ void LVGauge::DrawSprite()
 		}
 	}
 
-	//レベルの数字(枠の内側(8割)に収める)
-	NumDraw::GetInstance().Draw(m_LV, CAligned, m_2DPos, kWhiteColor, m_size, false, -1, { m_LVFrameTexLength.x * m_size * kLVNumWidthRate, m_LVFrameTexLength.y * m_size * kLVNumWidthRate });
+	//---- 左に「LV」、右に数字 ----
+	const float innerLeftX = m_2DPos.x - (m_LVFrameTexLength.x * 0.5f - kLVFrameBorder) * m_size;
+	const float innerRightX = m_2DPos.x + (m_LVFrameTexLength.x * 0.5f - kLVFrameBorder) * m_size;
+	const float innerH = (m_LVFrameTexLength.y - kLVFrameBorder * 2.0f) * m_size;
+
+	//「LV」(内側の左端にそろえる)
+	float textW = 0.0f;
+	if (m_spLVTextTex)
+	{
+		textW = m_spLVTextTex->GetWidth() * m_size;
+		const float textX = innerLeftX + kLVTextMargin * m_size;
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spLVTextTex, textX, m_2DPos.y, textW, m_spLVTextTex->GetHeight() * m_size, nullptr, &kWhiteColor, { 0.0f, 0.5f });
+		textW += (kLVTextMargin + kLVTextNumGap) * m_size;
+	}
+
+	//レベルの数字(「LV」の右から内側の右端までに収めて、右にそろえる)
+	const float numRightX = innerRightX - kLVNumMargin * m_size;
+	const float numAreaW = numRightX - (innerLeftX + textW);
+	NumDraw::GetInstance().Draw(m_LV, RAligned, { numRightX, m_2DPos.y }, kWhiteColor, m_size, false, -1, { numAreaW, innerH });
 
 	//レベルアップの表示
 	DrawLevelUpPopup();
@@ -166,6 +198,16 @@ void LVGauge::DrawSprite()
 //=============================================
 // 設定
 //=============================================
+
+//右端の位置を合わせて置く(枠が横長なので、HPバーの元のレベル枠の右端にそろえて左へのばす)
+//Init と SetSize の後に呼ぶ
+// _iconCenter ... HPバーの元のレベル枠の中心
+// _iconWidth ... HPバーの元のレベル枠の幅(画面上)
+void LVGauge::Set2DPosByRight(const Math::Vector2& _iconCenter, float _iconWidth)
+{
+	const float rightX = _iconCenter.x + _iconWidth * 0.5f;
+	m_2DPos = { rightX - m_LVFrameTexLength.x * m_size * 0.5f, _iconCenter.y };
+}
 
 //演出なしで、レベルと経験値の割合をすぐ合わせる(開始時・階の移動など)
 // _LV ... レベル

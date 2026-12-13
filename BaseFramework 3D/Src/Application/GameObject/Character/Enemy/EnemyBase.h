@@ -337,6 +337,11 @@ protected:
 	//倒したときに落とす経験値の基本の額(敵それぞれ違う。LVが上がると増える)
 	int m_exp = 0;
 
+	//移動アニメを1倍で流したときに、足が地面を進む速さ(歩き・走り。0なら移動の速さに合わせない)
+	//アニメの再生速度を「今の移動の速さ ÷ この値」にして、足が滑らないようにする
+	float m_walkAnimeStrideSpeed = 0.0f;
+	float m_runAnimeStrideSpeed = 0.0f;
+
 private:
 
 	//視錐台用のBoxInfo
@@ -368,6 +373,10 @@ protected:
 
 	//状態に合わせてアニメーションを変える
 	void EnemyAnimeModeUpdate();
+
+	//移動アニメの再生速度の倍率(今の移動の速さ ÷ 足が進む速さ。移動中でなければ1)
+	//戻り値 ... 倍率
+	float CalcMoveAnimeRate() const;
 
 	//HPバーの位置を更新する
 	void HPPosPostUpdate();

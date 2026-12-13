@@ -17,4 +17,8 @@ void CinderImp::Init()
 
 	//岩の体なので、石のヒットエフェクトと音にする
 	m_material = EnemyMaterial::Stone;
+
+	//移動アニメで足が進む速さ(親とアニメが違うので上書き。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 1.58f;
+	m_runAnimeStrideSpeed = 6.92f;
 }

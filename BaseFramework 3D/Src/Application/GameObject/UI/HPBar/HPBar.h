@@ -74,6 +74,10 @@ public:
 	//戻り値 ... 枠の中心の座標
 	const Math::Vector2& GetLVIconPos() const { return m_HPBarIconFrameTex2DPos; }
 
+	//レベルの枠の幅(画面上)を返す
+	//戻り値 ... 幅
+	float GetLVIconWidth() const { return m_HPBarIconFrameTexLength.x * m_size; }
+
 	//---- その他の処理 ----
 
 	//画面上の座標をセット(バーの左端の位置も計算する)

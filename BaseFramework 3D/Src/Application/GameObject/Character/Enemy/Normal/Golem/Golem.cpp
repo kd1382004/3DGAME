@@ -29,6 +29,9 @@ void Golem::Init()
 	m_charaDefaultStatusFilePath = kGolemStatusPath;
 	m_patternFilePath = kGolemAttackPatternPath;
 	m_exp = 25;	//倒したときの経験値の基本の額(大型)
+	//移動アニメで足が進む速さ(歩き・走り。モデルのアニメから測った値)
+	m_walkAnimeStrideSpeed = 1.6f;
+	m_runAnimeStrideSpeed = 3.45f;
 	if (!m_spCharaModel)
 	{
 		m_spCharaModel = std::make_shared<KdModelWork>();
