@@ -49,7 +49,8 @@ public:
 	// _isCritical ... クリティカルかどうか
 	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
-	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr)override;
+	// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr, bool _isCounter = false)override;
 
 protected:
 

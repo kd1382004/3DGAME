@@ -269,7 +269,8 @@ void Sword::Update()
 				m_baseWeaponStatus.m_startup,
 				false,
 				m_defenseIgnore,
-				&effectPos	// 当たった位置
+				&effectPos,	// 当たった位置
+				IsComboCounter()	// ジャスト回避の反撃か(ダメージ数字を青くする)
 			);
 
 			// ヒットストップ（段・チャージ・最後の段・とどめで強弱をつける）

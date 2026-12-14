@@ -29,6 +29,10 @@ namespace
 	const Math::Color kKillColor = { 1.0f, 0.85f, 0.3f, 1.0f };
 	//プレイヤーが受けたダメージの数字の色(赤)
 	const Math::Color kPlayerDamageColor = { 1.0f, 0.25f, 0.25f, 1.0f };
+	//ジャスト回避の反撃の数字の大きさの倍率
+	constexpr float kCounterScale = 1.15f;
+	//ジャスト回避の反撃の数字の色(青。オーラと同じ色)
+	const Math::Color kCounterColor = { 0.45f, 0.85f, 1.0f, 1.0f };
 }
 
 //初期化
@@ -147,6 +151,10 @@ void HitDamage::DrawSprite()
 		case HitDamageType::Player:		// プレイヤーが受けた：赤
 			color = kPlayerDamageColor;
 			typeScale = kPlayerDamageScale;
+			break;
+		case HitDamageType::Counter:	// ジャスト回避の反撃：青
+			color = kCounterColor;
+			typeScale = kCounterScale;
 			break;
 		}
 		color.w = damage.m_alpha;

@@ -60,6 +60,10 @@ namespace
 	constexpr float kHeartbeatHPRate = 0.25f;
 	//スタミナ回復力アップのエフェクトのパス
 	constexpr const char* kStaminaRegenBoostEffectPath = "StaminaRegenBoost/StaminaRegenBoost.efkefc";
+	//攻撃力アップのエフェクト
+	constexpr const char* kAttackBoostEffectPath = "AttackBoost/AttackBoost.efkefc";
+	//ジャスト回避後にまとう青いオーラのエフェクト
+	constexpr const char* kJustEvadeAuraEffectPath = "JustEvadeAura/JustEvadeAura.efkefc";
 	//ダメージの大きさ(最大HPに対する割合)に合わせてカメラを揺らす(最小〜最大)
 	constexpr float kDamageShakeMinRatio = 0.05f;
 	constexpr float kDamageShakeMaxRatio = 0.40f;
@@ -94,6 +98,12 @@ namespace
 	constexpr float kEffectOffsetY = 0.5f;
 	//ジャスト回避のエフェクトの大きさ
 	constexpr float kJustEvadeEffectSize = 2.0f;
+	//ジャスト回避後に反撃を受け付ける時間(秒)
+	constexpr float kJustEvadeCounterTime = 2.5f;
+	//反撃コンボのダメージ倍率(全段)
+	constexpr float kJustEvadeDamageRate = 1.3f;
+	//反撃コンボの最終段のノックバック倍率
+	constexpr float kJustEvadeFinishKnockbackRate = 2.0f;
 	//心臓の音の間隔の割合の最小
 	constexpr float kHeartbeatRateMin = 0.5f;
 }
@@ -250,11 +260,17 @@ void PlayerBase::PreUpdate()
 
 	m_isDetectedByEnemyNum = 0;
 
-	////デバック
-	//if (GetAsyncKeyState('2') & 0x8000)
-	//{
-	//	SetDead();
-	//}
+
+	if (m_justEvadeCounterTimer > 0.0f)
+	{
+		m_justEvadeCounterTimer -= DeltaTime::Instance().GetRealDeltaTime();
+
+		if (m_justEvadeCounterTimer <= 0.0f)
+		{
+			m_justEvadeCounterTimer = 0.0f;
+			StopJustEvadeAuraEffect();
+		}
+	}
 
 }
 
@@ -381,38 +397,17 @@ void PlayerBase::PostUpdate()
 	}
 
 
+	// まとい続けるエフェクト(1周終わるたびに再生し直す)
+	const Math::Vector3 auraPos = m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 };
+
 	if (m_isAttackBoostActive)
 	{
-		Math::Vector3 pos = m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 };
-
-		auto spEffect = m_wpAttackBoostEffect.lock();
-		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
-		if (!spEffect)
-		{
-			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
-			m_wpAttackBoostEffect = KdEffekseerManager::GetInstance().Play(
-				"AttackBoost/AttackBoost.efkefc", pos, 1.0f, 1.0f, false);
-			spEffect = m_wpAttackBoostEffect.lock();
-		}
-
-		if (spEffect) { spEffect->SetPos(pos); }
+		UpdateLoopEffect(m_wpAttackBoostEffect, m_attackBoostRequestedFlg, kAttackBoostEffectPath, auraPos);
 	}
 
 	if (m_isStaminaRegenBoostActive)
 	{
-		Math::Vector3 pos = m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 };
-
-		auto spEffect = m_wpStaminaRegenBoostEffect.lock();
-		// 再生を頼んだばかりは IsPlaying が false になるので、オブジェクトが残っているか(終わると解放される)で判断する
-		if (!spEffect)
-		{
-			// 1周終わったら自分で再生し直す（毎回新しいオブジェクトを受け取る）
-			m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-				kStaminaRegenBoostEffectPath, pos, 1.0f, 1.0f, false);
-			spEffect = m_wpStaminaRegenBoostEffect.lock();
-		}
-
-		if (spEffect) { spEffect->SetPos(pos); }
+		UpdateLoopEffect(m_wpStaminaRegenBoostEffect, m_staminaRegenBoostRequestedFlg, kStaminaRegenBoostEffectPath, auraPos);
 	}
 
 	if (m_isDashActive && m_groundHit)
@@ -437,6 +432,13 @@ void PlayerBase::PostUpdate()
 		{
 			spEffect->StopEffect();
 		}
+	}
+
+
+
+	if (m_isJustEvadeAuraActive)
+	{
+		UpdateLoopEffect(m_wpJustEvadeAuraEffect, m_justEvadeAuraRequestedFlg, kJustEvadeAuraEffectPath, auraPos);
 	}
 }
 
@@ -822,7 +824,8 @@ void PlayerBase::ReloadCombo()
 // _isCritical ... クリティカルかどうか
 // _ignoreRate ... 防御無視
 // _hitPos ... 当たった位置(無ければnullptr)
-void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
+// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos, bool _isCounter)
 {
 	//無敵中(デバッグ用)はダメージを受けない
 	if (m_godModeFlg) { return; }
@@ -833,6 +836,12 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 		if (m_justEvadeDone) { return; }
 		m_justEvadeDone = true;
 
+		//回避で使ったスタミナを戻す
+		StaminaHeal(m_evasionCost);
+
+		//しばらくの間、次のコンボを反撃にする
+		m_justEvadeCounterTimer = kJustEvadeCounterTime;
+		m_isJustEvadeAuraActive = true;
 		//スロー
 		DeltaTime::Instance().SetTimeScale(kDeathSlowTimeScale);
 		DeltaTime::Instance().SetSlowTimer(1);
@@ -864,7 +873,7 @@ void PlayerBase::OnAttackHit(float _damage, float _knockbackDistance, const Math
 
 	const float hpBefore = m_status.m_HP.m_nowHP;
 
-	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
+	CharacterBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos, _isCounter);
 
 	//被弾アニメ(倒れたときは SetDead で死亡アニメになっているので、上書きしない)
 	if (!m_isDead)
@@ -1079,11 +1088,8 @@ void PlayerBase::PlayAttackBoostEffect()
 {
 	m_isAttackBoostActive = true;
 
-	auto spEffect = m_wpAttackBoostEffect.lock();
-	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
-
-	m_wpAttackBoostEffect = KdEffekseerManager::GetInstance().Play(
-		"AttackBoost/AttackBoost.efkefc", m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 }, 1.0f, 1.0f, false);
+	// 再生中(再生を頼んだばかりも含む)ならそのまま。終わっていれば再生し直す
+	UpdateLoopEffect(m_wpAttackBoostEffect, m_attackBoostRequestedFlg, kAttackBoostEffectPath, m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 });
 }
 
 //攻撃力アップのエフェクトを止める
@@ -1096,6 +1102,7 @@ void PlayerBase::StopAttackBoostEffect()
 		spEffect->StopEffect();   // 中で SetLoop(false) も呼ばれる
 	}
 	m_wpAttackBoostEffect.reset();
+	m_attackBoostRequestedFlg = false;
 }
 
 //スタミナ回復力アップEffect
@@ -1103,11 +1110,8 @@ void PlayerBase::PlayStaminaRegenBoostEffect()
 {
 	m_isStaminaRegenBoostActive = true;
 
-	auto spEffect = m_wpStaminaRegenBoostEffect.lock();
-	if (spEffect) { return; }   // 再生中(再生を頼んだばかりも含む)ならそのまま
-
-	m_wpStaminaRegenBoostEffect = KdEffekseerManager::GetInstance().Play(
-		kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 }, 1.0f, 1.0f, false);
+	// 再生中(再生を頼んだばかりも含む)ならそのまま。終わっていれば再生し直す
+	UpdateLoopEffect(m_wpStaminaRegenBoostEffect, m_staminaRegenBoostRequestedFlg, kStaminaRegenBoostEffectPath, m_pos + Math::Vector3{ 0, kEffectOffsetY, 0 });
 }
 
 //スタミナ回復力アップのエフェクトを止める
@@ -1120,6 +1124,7 @@ void PlayerBase::StopStaminaRegenBoostEffect()
 		spEffect->StopEffect();   // 中で SetLoop(false) も呼ばれる
 	}
 	m_wpStaminaRegenBoostEffect.reset();
+	m_staminaRegenBoostRequestedFlg = false;
 }
 
 //武器の更新
@@ -1826,7 +1831,30 @@ void PlayerBase::StartComboStep(int _step)
 {
 	if (_step < 0 || _step >= (int)m_attackCombo.size()) { return; }
 
-	const ComboStep& c = m_attackCombo[_step];
+	ComboStep c = m_attackCombo[_step];
+
+	//1段目を始めた時点で、反撃コンボかどうかを決める
+	if (_step == 0)
+	{
+		m_isJustEvadeCounter = (m_justEvadeCounterTimer > 0.0f);
+		m_justEvadeCounterTimer = 0.0f;
+	}
+
+	if (m_isJustEvadeCounter)
+	{
+		//反撃の段の印(当てたダメージ数字を青くする)
+		c.m_isCounter = true;
+
+		//コンボ全段のダメージアップ
+		c.m_damageRate *= kJustEvadeDamageRate;
+
+		//最終段だけ大きく吹き飛ばす
+		if (_step == (int)m_attackCombo.size() - 1)
+		{
+			c.m_knockbackRate *= kJustEvadeFinishKnockbackRate;
+		}
+	}
+
 	m_comboStep = _step;
 	m_comboReserved = false;
 	m_stepForwardDone = 0.0f;
@@ -1919,6 +1947,8 @@ void PlayerBase::ComboUpdate()
 	{
 		m_comboStep = -1;
 		m_animeSpeedRate = 1.0f;
+		m_isJustEvadeCounter = false;
+		StopJustEvadeAuraEffect();
 		if (auto spWeapon = m_wpWeapon.lock())
 		{
 			spWeapon->ClearComboStep();   // 武器の値をコンボ以外の攻撃用に戻す
@@ -1935,7 +1965,8 @@ void PlayerBase::CancelCombo()
 	m_comboReserved = false;
 	m_animeSpeedRate = 1.0f;
 	m_nowNormalAttack = false;
-
+	m_isJustEvadeCounter = false;
+	StopJustEvadeAuraEffect();
 	if (auto spWeapon = m_wpWeapon.lock())
 	{
 		spWeapon->SetAttackFlg(false);   // 当たり判定と軌跡を止める
@@ -1993,4 +2024,46 @@ bool PlayerBase::IsHitLock() const
 
 
 	return false;
+}
+
+//ジャスト回避の青いオーラを止める(フラグを下ろして、出ているエフェクトも止める)
+void PlayerBase::StopJustEvadeAuraEffect()
+{
+	m_isJustEvadeAuraActive = false;
+
+	auto spEffect = m_wpJustEvadeAuraEffect.lock();
+	if (spEffect)
+	{
+		spEffect->StopEffect();
+	}
+	m_wpJustEvadeAuraEffect.reset();
+	m_justEvadeAuraRequestedFlg = false;
+}
+
+//まとい続けるエフェクトを、1周終わるたびに再生し直してプレイヤーに付いていかせる
+// (KdEffekseerManager は最初に読み込んだときのオブジェクトをキャッシュに持ち続けるので、
+//  「オブジェクトが残っているか」ではなく「再生中か」で終わったかを判断する)
+// _wpEffect ... 再生中のエフェクト(再生し直したら新しいものに入れ替わる)
+// _requestedFlg ... 再生を頼んだばかりで、まだ始まっていないか
+// _path ... エフェクトのファイル
+// _pos ... 出す位置
+void PlayerBase::UpdateLoopEffect(std::weak_ptr<KdEffekseerObject>& _wpEffect, bool& _requestedFlg, const std::string& _path, const Math::Vector3& _pos)
+{
+	std::shared_ptr<KdEffekseerObject> spEffect = _wpEffect.lock();
+
+	if (spEffect && spEffect->IsPlaying())
+	{
+		// 再生が始まった(頼んだばかりの状態は終わり)
+		_requestedFlg = false;
+	}
+	else if (!spEffect || !_requestedFlg)
+	{
+		// まだ再生していない、または1周終わった → 再生し直す
+		_wpEffect = KdEffekseerManager::GetInstance().Play(_path, _pos, 1.0f, 1.0f, false);
+		_requestedFlg = true;
+		spEffect = _wpEffect.lock();
+	}
+	// それ以外は、頼んだばかりでまだ始まっていないので待つ(ここで頼み直すと二重に出る)
+
+	if (spEffect) { spEffect->SetPos(_pos); }
 }

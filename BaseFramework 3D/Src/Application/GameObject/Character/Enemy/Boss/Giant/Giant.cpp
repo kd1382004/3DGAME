@@ -238,10 +238,11 @@ void Giant::DrawLit()
 // _isCritical ... クリティカルかどうか
 // _ignoreRate ... 防御無視
 // _hitPos ... 当たった位置(ダメージ数字を出す場所。nullptrなら頭の上)
-void Giant::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
+// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+void Giant::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos, bool _isCounter)
 {
 	//ダメージ・ひるみ・質感ごとのヒットエフェクトと音(EnemyBase)
-	EnemyBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos);
+	EnemyBase::OnAttackHit(_damage, _knockbackDistance, _knockbackDir, _hitStunTime, _isCritical, _ignoreRate, _hitPos, _isCounter);
 }
 
 //=============================================

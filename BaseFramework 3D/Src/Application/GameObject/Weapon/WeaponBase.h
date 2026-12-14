@@ -125,6 +125,10 @@ public:
 	//戻り値 ... ノックバック倍率
 	float GetComboKnockbackRate() const { return m_hasComboStep ? m_comboStepNow.m_knockbackRate : 1.0f; }
 
+	//今の段がジャスト回避の反撃か(コンボ中でなければ false)
+	//戻り値 ... 反撃なら true
+	bool IsComboCounter() const { return m_hasComboStep && m_comboStepNow.m_isCounter; }
+
 	// 段のヒットストップ（コンボ中でなければ _default）
 	float GetComboHitStopTime(float _default) const { return m_hasComboStep ? m_comboStepNow.m_hitStopTime : _default; }
 

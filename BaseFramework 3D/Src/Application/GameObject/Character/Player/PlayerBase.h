@@ -253,7 +253,8 @@ public:
 	// _isCritical ... クリティカルかどうか
 	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置(無ければnullptr)
-	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr)override;
+	// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+	void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr, bool _isCounter = false)override;
 
 	//HPを回復する
 	// _heal ... 回復する量
@@ -505,11 +506,17 @@ protected:
 	//攻撃力アップのエフェクトが出ているか
 	bool m_isAttackBoostActive = false;
 
+	//攻撃力アップのエフェクトの再生を頼んだばかりで、まだ始まっていないか(二重に再生しないため)
+	bool m_attackBoostRequestedFlg = false;
+
 	//スタミナ回復力アップのエフェクト
 	std::weak_ptr<KdEffekseerObject> m_wpStaminaRegenBoostEffect;
 
 	//スタミナ回復力アップのエフェクトが出ているか
 	bool m_isStaminaRegenBoostActive = false;
+
+	//スタミナ回復力アップのエフェクトの再生を頼んだばかりで、まだ始まっていないか(二重に再生しないため)
+	bool m_staminaRegenBoostRequestedFlg = false;
 
 	//ダッシュのエフェクト
 	std::weak_ptr<KdEffekseerObject> m_wpDashEffect;
@@ -590,4 +597,29 @@ protected:
 	//被弾のアニメ中で動けないか
 	//戻り値 ... 動けないならtrue
 	bool IsHitLock() const;
+
+
+
+	//---------- ジャスト回避の反撃 ----------
+
+	//ジャスト回避後にまとう青いオーラのエフェクト(1周終わるたびに再生し直す)
+	std::weak_ptr<KdEffekseerObject> m_wpJustEvadeAuraEffect;
+	//ジャスト回避後の反撃受付の残り時間(0より大きい間にコンボを始めると反撃になる)
+	float m_justEvadeCounterTimer = 0.0f;
+	//青いオーラを出しているか(true の間は Update で再生し続ける)
+	bool m_isJustEvadeAuraActive = false;
+	//青いオーラの再生を頼んだばかりで、まだ始まっていないか(二重に再生しないため)
+	bool m_justEvadeAuraRequestedFlg = false;
+	//今のコンボが反撃か(true の間はコンボ全段のダメージが上がる)
+	bool m_isJustEvadeCounter = false;
+
+	//ジャスト回避の青いオーラを止める(フラグを下ろして、出ているエフェクトも止める)
+	void StopJustEvadeAuraEffect();
+
+	//まとい続けるエフェクトを、1周終わるたびに再生し直してプレイヤーに付いていかせる
+	// _wpEffect ... 再生中のエフェクト(再生し直したら新しいものに入れ替わる)
+	// _requestedFlg ... 再生を頼んだばかりで、まだ始まっていないか
+	// _path ... エフェクトのファイル
+	// _pos ... 出す位置
+	void UpdateLoopEffect(std::weak_ptr<KdEffekseerObject>& _wpEffect, bool& _requestedFlg, const std::string& _path, const Math::Vector3& _pos);
 };

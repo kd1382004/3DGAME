@@ -310,7 +310,8 @@ void CharacterBase::CameraShakeAt(const Math::Vector3& _pos, float _time, float 
 // _isCritical ... クリティカルかどうか
 // _ignoreRate ... 防御無視
 // _hitPos ... 当たった位置（ダメージ数字を出す場所。nullptr ならキャラの頭の上）
-void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos)
+// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos, bool _isCounter)
 {
 	if (m_isDead) { return; }
 
@@ -339,6 +340,7 @@ void CharacterBase::OnAttackHit(float _damage, float _knockbackDistance, const M
 		HitDamageType type = HitDamageType::Normal;
 		if (IsPlayer())			{ type = HitDamageType::Player; }	// プレイヤーが受けた
 		else if (m_isDead)		{ type = HitDamageType::Kill; }		// とどめ
+		else if (_isCounter)	{ type = HitDamageType::Counter; }	// ジャスト回避の反撃
 		else if (_isCritical)	{ type = HitDamageType::Critical; }	// 会心
 
 		// 出す位置：当たった位置。分からないときはキャラの頭の上

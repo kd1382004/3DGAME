@@ -291,7 +291,8 @@ public:
 	// _isCritical ... クリティカルかどうか
 	// _ignoreRate ... 防御無視
 	// _hitPos ... 当たった位置（ダメージ数字を出す場所。nullptr ならキャラの頭の上）
-	virtual void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr);
+	// _isCounter ... ジャスト回避の反撃コンボの攻撃か(ダメージ数字を青くする)
+	virtual void OnAttackHit(float _damage, float _knockbackDistance, const Math::Vector3& _knockbackDir, float _hitStunTime, bool _isCritical, float _ignoreRate, const Math::Vector3* _hitPos = nullptr, bool _isCounter = false);
 
 	//基礎攻撃力アップ
 	// _boost ... 増やす量

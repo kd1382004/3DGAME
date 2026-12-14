@@ -10,6 +10,7 @@ enum class HitDamageType
 	Kill,		// とどめの一撃（金色・大きい）
 	Critical,	// 会心（オレンジ・少し大きい）
 	Player,		// プレイヤーが受けた（赤）
+	Counter,	// 反撃（青）
 };
 
 //表示中のダメージ数字1つ分の情報
