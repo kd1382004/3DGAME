@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include"../InventoryUIContext.h"		//アイテム画面の種類と共通部品
+#include"../../QuickSlotWindow/QuickSlotWindow.h"	//クイックスロットの編集ウィンドウ
 
 //////////////////////////////////////////////////////////////
 // インベントリ：消費アイテム画面
@@ -75,6 +76,19 @@ private:
 
 	// 登録の案内を出す位置
 	Math::Vector2 m_slotTexPos;
+
+	//---------- クイックスロットの編集ウィンドウ ----------
+	// 登録中のスロットを1つずつ外すウィンドウ(「n / max」をクリックで開く)
+	QuickSlotWindow m_quickSlotWindow;
+
+	// 「n / max」にマウスが乗っているか(乗っていたら色を変える)
+	bool m_slotCountHoverFlg = false;
+
+	// 「n / max」を囲むボタンの枠(押せると分かるように)
+	std::shared_ptr<KdTexture> m_spSlotCountFrameTex;
+
+	// 「n / max」を囲むボタンの枠(マウスを乗せたとき。明るい)
+	std::shared_ptr<KdTexture> m_spSlotCountFrameHoverTex;
 
 	//---------- 種類の切り替えボタン（消耗品／素材） ----------
 	// 通常（選ばれていないとき）の画像
@@ -179,6 +193,13 @@ private:
 
 	//つまみの長さと位置を計算する
 	void ScrollBarCalcThumb();
+
+	//「n / max」のクリックで、クイックスロットの編集ウィンドウを開く
+	//戻り値 ... 開いたら true
+	bool QuickSlotWindowOpenUpdate();
+
+	//使用ボタン・クイックスロットの登録の案内・「n / max」を描く(消耗品のときだけ)
+	void DrawQuickSlotInfo();
 
 	//その高さのマスが今見えている範囲か
 	// _y ... マスの中心のy

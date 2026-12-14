@@ -75,6 +75,11 @@ struct InventoryUIContext
 	Math::Vector2              m_useTex2DPos;		// 使用ボタンの位置
 
 	std::shared_ptr<KdTexture> m_spConsumableSelectTex;	// 選択中の枠
+
+
+	//---------- クイックスロットの編集ウィンドウ ----------
+	// 開いているか(開いている間は、ほかのインベントリの操作を止める)
+	bool m_quickSlotWindowOpenFlg = false;
 };
 
 // アイテムのアイコン情報（アイテム画面と武器強化画面で使う）

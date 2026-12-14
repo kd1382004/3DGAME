@@ -322,11 +322,17 @@ constexpr const char* kQuickSlotCloseHoverTexPath = "Asset/Textures/GameUI/Item/
 //案内文「クリックで外す」
 constexpr const char* kQuickSlotGuideRemoveTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotGuideRemove.png";
 
-//案内文「Esc：閉じる」
+//案内文「右クリック：閉じる」
 constexpr const char* kQuickSlotGuideCloseTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotGuideClose.png";
 
 //ウィンドウを開くきっかけの「スロット編集」
 constexpr const char* kQuickSlotEditTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotEditTex.png";
+
+//「n / max」を囲むボタンの枠(押すと編集ウィンドウが開く)
+constexpr const char* kQuickSlotCountFrameTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotCountFrame.png";
+
+//「n / max」を囲むボタンの枠(マウスを乗せたとき)
+constexpr const char* kQuickSlotCountFrameHoverTexPath = "Asset/Textures/GameUI/Item/PlayerInventory/QuickSlot/QuickSlotCountFrame_Hover.png";
 
 //---------- 効果音 ----------
 

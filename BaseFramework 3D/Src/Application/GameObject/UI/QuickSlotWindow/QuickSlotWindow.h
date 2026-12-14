@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 struct InventoryUIContext;
+class PlayerInventory;
 
 //////////////////////////////////////////////////////////////
 // クイックスロットの編集ウィンドウ
@@ -37,7 +38,7 @@ public:
 	// _spContext ... 共有する情報
 	void SetContext(const std::shared_ptr<InventoryUIContext>& _spContext) { m_spContext = _spContext; }
 
-	//ウィンドウの中心の位置をセット
+	//ウィンドウの位置をセット(1段のときのウィンドウの中心。段が増えたら下に伸びる)
 	// _pos ... ウィンドウの中心(画面中央が原点、y は上向き)
 	void SetPos(const Math::Vector2& _pos) { m_pos = _pos; }
 
@@ -80,7 +81,7 @@ private:
 	//案内文「クリックで外す」
 	std::shared_ptr<KdTexture> m_spGuideRemoveTex;
 
-	//案内文「Esc：閉じる」
+	//案内文「右クリック：閉じる」
 	std::shared_ptr<KdTexture> m_spGuideCloseTex;
 
 	//「n / max」の「/」
@@ -89,7 +90,7 @@ private:
 	//各タブで共有する情報(プレイヤーと開閉フラグを持つ)
 	std::shared_ptr<InventoryUIContext> m_spContext = nullptr;
 
-	//ウィンドウの中心(画面中央が原点、y は上向き)
+	//1段のときのウィンドウの中心(画面中央が原点、y は上向き)
 	Math::Vector2 m_pos = Math::Vector2::Zero;
 
 	//マウスを乗せているマスの番号(乗せていなければ -1)
@@ -101,13 +102,24 @@ private:
 	//開いた直後か(開いたときのクリックで、すぐマスを外さないため)
 	bool m_openedThisFrameFlg = false;
 
+	//---- 取得 ----
+
+	//プレイヤーの所持品を返す(取れなければ nullptr)
+	std::shared_ptr<PlayerInventory> GetPlayerInventory() const;
+
+	//クイックスロットの枠の数を返す(取れなければ 0)
+	int GetSlotMax() const;
+
 	//---- その他の処理 ----
 
-	//段の数を返す(枠の数を1段の数で割って切り上げ)
+	//段の数を返す(枠の数を1段の数で割って切り上げ。最低1段)
 	int CalcRowNum() const;
 
 	//ウィンドウの大きさを返す(段の数から計算)
 	Math::Vector2 CalcWindowSize() const;
+
+	//ウィンドウの今の中心を返す(上の端は動かさず、段が増えた分だけ下に伸ばす)
+	Math::Vector2 CalcWindowCenter() const;
 
 	//i 番目のマスの中心の位置を返す(段ごとに中央寄せ)
 	// _index ... マスの番号
@@ -126,10 +138,15 @@ private:
 	bool HitWindow(const Math::Vector2& _pos) const;
 
 	//マスの当たり判定と、クリックで外す処理
-	void UpdateSlot();
+	// _mousePos ... マウスの位置
+	// _clickFlg ... このフレームに左クリックしたか
+	void UpdateSlot(const Math::Vector2& _mousePos, bool _clickFlg);
 
-	//閉じる操作(×ボタン・Esc・右クリック・ウィンドウの外のクリック)の処理
-	void UpdateClose();
+	//閉じる操作(×ボタン・右クリック・ウィンドウの外のクリック)の処理
+	// _mousePos ... マウスの位置
+	// _clickFlg ... このフレームに左クリックしたか
+	//戻り値 ... 閉じたら true
+	bool UpdateClose(const Math::Vector2& _mousePos, bool _clickFlg);
 
 	//画面全体を暗くする
 	void DrawDim();
@@ -137,7 +154,7 @@ private:
 	//背景・タイトル・「n / max」・閉じるボタンを描く
 	void DrawFrame();
 
-	//マス・アイコン・所持数0の「0」・赤い枠と×を描く
+	//マス・マスの番号・アイコン・所持数0の「0」・赤い枠と×を描く
 	void DrawSlot();
 
 	//案内文を描く

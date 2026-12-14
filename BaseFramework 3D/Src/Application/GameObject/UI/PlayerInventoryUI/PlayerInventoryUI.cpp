@@ -234,7 +234,11 @@ void PlayerInventoryUI::Update()
 
 	if (m_playerInventoryUIFlg)
 	{
-		InventoryTypeChangeUpdate();
+		// クイックスロットの編集ウィンドウが開いている間は、タブを切り替えない
+		if (!m_spContext->m_quickSlotWindowOpenFlg)
+		{
+			InventoryTypeChangeUpdate();
+		}
 
 		InventoryTabBase* tab = GetTab(m_nowInventoryType);
 		if (tab)
@@ -431,6 +435,7 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 		if (spPlayer->GetIsDead())
 		{
 			m_playerInventoryUIFlg = false;
+			m_spContext->m_quickSlotWindowOpenFlg = false;	// クイックスロットの編集ウィンドウも閉じる
 			return;
 		}
 	}
@@ -439,6 +444,12 @@ void PlayerInventoryUI::PlayerInventoryOpen()
 	if (KeyInfo::Instance().GetValidKeyPush(m_openKey, true))
 	{
 		m_playerInventoryUIFlg = !m_playerInventoryUIFlg;
+
+		// インベントリを閉じたら、クイックスロットの編集ウィンドウも閉じる(次に開いたときに残らないように)
+		if (!m_playerInventoryUIFlg)
+		{
+			m_spContext->m_quickSlotWindowOpenFlg = false;
+		}
 
 		// 開ける音・閉じる音（かばん）
 		if (m_playerInventoryUIFlg)

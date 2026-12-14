@@ -152,5 +152,5 @@ private:
 	long m_money = 0;
 
 	//クイックスロットに設定できる数
-	static const int kQuickSlotMax = 3;
+	static const int kQuickSlotMax = 5;
 };

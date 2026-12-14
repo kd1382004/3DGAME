@@ -26,6 +26,13 @@ namespace
 	constexpr float kSelectScaleUp = 0.3f;
 	//数字の大きさ
 	constexpr double kItemNumSize = 1.5;
+
+	//「n / max」の当たり判定の中心(使用ボタンの中心からの相対位置)
+	const Math::Vector2 kSlotCountHitOffset = { 0.0f, 43.0f };
+	//「n / max」の当たり判定とボタンの枠の大きさ(枠の画像は 84×34)
+	const Math::Vector2 kSlotCountHitSize = { 84.0f, 34.0f };
+	//「n / max」にマウスが乗っているときの色(金色)
+	const Math::Color kSlotCountHoverColor = { 1.0f, 0.85f, 0.4f, 1.0f };
 }
 
 //=============================================
@@ -124,11 +131,20 @@ void ConsumableInventoryUI::Init()
 	loadTex(m_spSlotUnregisterTex, "Asset/Textures/GameUI/Item/PlayerInventory/SlotUnregisterTex.png");
 	loadTex(m_spSlotFullTex, "Asset/Textures/GameUI/Item/PlayerInventory/SlotFullTex.png");
 	loadTex(m_spNumSlashTex, kNumSlashTexPath);
+	loadTex(m_spSlotCountFrameTex, kQuickSlotCountFrameTexPath);
+	loadTex(m_spSlotCountFrameHoverTex, kQuickSlotCountFrameHoverTexPath);
 
 
 	m_slotTexPos = m_spContext->m_useTex2DPos;
 	m_slotTexPos.x += 20;
 	m_slotTexPos.y += 80;
+
+	//---------- クイックスロットの編集ウィンドウ ----------
+	// アイテム一覧のマスの真ん中に重ねる
+	const Math::Vector2 windowPos = { m_spContext->m_back1Tex2DPos.x, m_slotBasePos.y - (m_slotRows - 1) * step * 0.5f };
+	m_quickSlotWindow.SetContext(m_spContext);
+	m_quickSlotWindow.SetPos(windowPos);
+	m_quickSlotWindow.Init();
 }
 
 //= 旧 ConsumableInfoInit
@@ -151,6 +167,18 @@ void ConsumableInventoryUI::OnSelect()
 //= 旧 ConsumableUpdate
 void ConsumableInventoryUI::Update()
 {
+	// クイックスロットの編集ウィンドウが開いている間は、ウィンドウだけ動かす
+	// (アイテム一覧のクリック・Rキー・使用ボタン・種類の切り替え・スクロールを止める)
+	if (m_quickSlotWindow.IsOpen())
+	{
+		m_slotCountHoverFlg = false;
+		m_quickSlotWindow.Update();
+		return;
+	}
+
+	// 「n / max」のクリックで開いたら、このフレームはほかの処理をしない
+	if (QuickSlotWindowOpenUpdate()) { return; }
+
 	CategoryUpdate();
 
 
@@ -240,83 +268,11 @@ void ConsumableInventoryUI::DrawSprite()
 	//スクロールバーの描画
 	ScrollBarDraw();
 
-	//消耗品のときだけ
-	if (m_nowCategory == ItemCategory_Consumable)
-	{
-		if (m_spContext->m_spUseTex)
-		{
-			//使用ボタン
-			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spContext->m_spUseTex, m_spContext->m_useTex2DPos.x, m_spContext->m_useTex2DPos.y);
-		}
+	//使用ボタン・クイックスロットの登録の案内・「n / max」
+	DrawQuickSlotInfo();
 
-		//クイックスロット
-		if (m_selectConsumableID == -999) { return; }
-		std::shared_ptr<PlayerBase>spPlayer = m_spContext->m_wpPlayer.lock();
-		if (!spPlayer) { return; }
-
-		std::shared_ptr<PlayerInventory> spPlayerInventory = spPlayer->GetPlayerInventory();
-		if (!spPlayerInventory) { return; }
-
-		std::shared_ptr<KdTexture>spTex;
-		Math::Vector2 texPos = m_slotTexPos;
-
-
-		if (spPlayerInventory->GetQuickSlotFlg(m_selectConsumableID))
-		{
-			spTex = m_spSlotUnregisterTex;
-		}
-		else
-		{
-			//上限かどうか
-			if (spPlayerInventory->IsQuickSlotFull())
-			{
-				spTex = m_spSlotFullTex;
-				texPos.x = m_spContext->m_useTex2DPos.x;
-			}
-			else
-			{
-				spTex = m_spSlotRegisterTex;
-			}
-		}
-
-
-		if (spTex)
-		{
-			KdShaderManager::Instance().m_spriteShader.DrawTex(spTex, texPos.x, m_slotTexPos.y);
-		}
-
-		if (!spPlayerInventory->IsQuickSlotFull() || spPlayerInventory->GetQuickSlotFlg(m_selectConsumableID))
-		{
-			Math::Vector2 keyPos = m_slotTexPos;
-			keyPos.x -= 60;
-			Math::Vector2 keySiz = { 30,30 };
-			KeyInfo::Instance().Draw2Dkey(m_slotSetKey, keyPos, keySiz);
-		}
-
-		//数を出す
-		const int listSiz = spPlayerInventory->GetConsumableItemBarInventoryListSize();
-		const int listMaxSiz = spPlayerInventory->GetQuickSlotMax();
-
-		Math::Vector2 listSizPos = m_spContext->m_useTex2DPos;
-		Math::Vector2 listMaxPos = m_spContext->m_useTex2DPos;
-
-		listSizPos += {-10, 45};
-		listMaxPos += {10, 41};
-		float numSize = kItemNumSize;
-		NumDraw::GetInstance().Draw(listSiz, RAligned, listSizPos, kWhiteColor, numSize);
-
-		//「/」
-		if (m_spNumSlashTex)
-		{
-			Math::Rectangle rec = { 0,0,9,14 };
-			float slashSize = numSize;
-			KdShaderManager::Instance().m_spriteShader.DrawTex(m_spNumSlashTex, (int)m_spContext->m_useTex2DPos.x, (int)m_spContext->m_useTex2DPos.y + 43, (int)(9 * slashSize), (int)(14 * slashSize),&rec);
-		}
-
-		NumDraw::GetInstance().Draw(listMaxSiz, LAligned, listMaxPos, kWhiteColor, numSize);
-
-	}
-
+	//クイックスロットの編集ウィンドウ(一番手前に出すので最後)
+	m_quickSlotWindow.Draw();
 }
 
 // インベントリを開いたとき（アイテムがあれば true）
@@ -875,4 +831,122 @@ bool ConsumableInventoryUI::IsInSlotView(float _y) const
 	const float topY = m_slotBasePos.y + step * 0.5f;
 	const float botY = m_slotBasePos.y - (m_slotRows - 1) * step - step * 0.5f;
 	return (_y <= topY && _y >= botY);
+}
+
+//「n / max」のクリックで、クイックスロットの編集ウィンドウを開く
+//戻り値 ... 開いたら true
+bool ConsumableInventoryUI::QuickSlotWindowOpenUpdate()
+{
+	m_slotCountHoverFlg = false;
+
+	// 消耗品のときだけ
+	if (m_nowCategory != ItemCategory_Consumable) { return false; }
+
+	// 「n / max」の四角にマウスが乗っているか
+	const POINT mousePos = MouseInfo::Instance().m_windowPos;
+	const Math::Vector2 center = m_spContext->m_useTex2DPos + kSlotCountHitOffset;
+	const Math::Vector2 half = kSlotCountHitSize * 0.5f;
+
+	if (mousePos.x < center.x - half.x || mousePos.x > center.x + half.x ||
+		mousePos.y < center.y - half.y || mousePos.y > center.y + half.y)
+	{
+		return false;
+	}
+
+	m_slotCountHoverFlg = true;
+	MouseInfo::Instance().SetMouseType(MouseInfo::MouseType::MouseType_HIT);
+
+	if (!KeyInfo::Instance().GetValidKeyPush(VK_LBUTTON, true)) { return false; }
+
+	MouseInfo::Instance().SEMouseClickPlay();
+	m_quickSlotWindow.Open();
+	return true;
+}
+
+//使用ボタン・クイックスロットの登録の案内・「n / max」を描く(消耗品のときだけ)
+void ConsumableInventoryUI::DrawQuickSlotInfo()
+{
+	if (m_nowCategory != ItemCategory_Consumable) { return; }
+
+	if (m_spContext->m_spUseTex)
+	{
+		//使用ボタン
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spContext->m_spUseTex, m_spContext->m_useTex2DPos.x, m_spContext->m_useTex2DPos.y);
+	}
+
+	std::shared_ptr<PlayerBase>spPlayer = m_spContext->m_wpPlayer.lock();
+	if (!spPlayer) { return; }
+
+	std::shared_ptr<PlayerInventory> spPlayerInventory = spPlayer->GetPlayerInventory();
+	if (!spPlayerInventory) { return; }
+
+	//「n / max」を囲むボタンの枠(マウスが乗っていたら明るい方)
+	std::shared_ptr<KdTexture> spFrameTex = m_slotCountHoverFlg ? m_spSlotCountFrameHoverTex : m_spSlotCountFrameTex;
+	if (spFrameTex)
+	{
+		const Math::Vector2 framePos = m_spContext->m_useTex2DPos + kSlotCountHitOffset;
+		KdShaderManager::Instance().m_spriteShader.DrawTex(spFrameTex, (int)framePos.x, (int)framePos.y, (int)kSlotCountHitSize.x, (int)kSlotCountHitSize.y);
+	}
+
+	//数を出す(アイテムを持っていなくても、編集ウィンドウを開けるように出す)
+	const int listSiz = spPlayerInventory->GetConsumableItemBarInventoryListSize();
+	const int listMaxSiz = spPlayerInventory->GetQuickSlotMax();
+
+	Math::Vector2 listSizPos = m_spContext->m_useTex2DPos;
+	Math::Vector2 listMaxPos = m_spContext->m_useTex2DPos;
+
+	listSizPos += {-10, 45};
+	listMaxPos += {10, 41};
+	float numSize = kItemNumSize;
+
+	// マウスが乗っていたら金色(クリックできると分かるように)
+	const Math::Color numColor = m_slotCountHoverFlg ? kSlotCountHoverColor : kWhiteColor;
+	NumDraw::GetInstance().Draw(listSiz, RAligned, listSizPos, numColor, numSize);
+
+	//「/」
+	if (m_spNumSlashTex)
+	{
+		Math::Rectangle rec = { 0,0,9,14 };
+		float slashSize = numSize;
+		KdShaderManager::Instance().m_spriteShader.DrawTex(m_spNumSlashTex, (int)m_spContext->m_useTex2DPos.x, (int)m_spContext->m_useTex2DPos.y + 43, (int)(9 * slashSize), (int)(14 * slashSize), &rec, &numColor);
+	}
+
+	NumDraw::GetInstance().Draw(listMaxSiz, LAligned, listMaxPos, numColor, numSize);
+
+	//クイックスロットの登録の案内(選んでいるアイテムがあるときだけ)
+	if (m_selectConsumableID == -999) { return; }
+
+	std::shared_ptr<KdTexture>spTex;
+	Math::Vector2 texPos = m_slotTexPos;
+
+	if (spPlayerInventory->GetQuickSlotFlg(m_selectConsumableID))
+	{
+		spTex = m_spSlotUnregisterTex;
+	}
+	else
+	{
+		//上限かどうか
+		if (spPlayerInventory->IsQuickSlotFull())
+		{
+			spTex = m_spSlotFullTex;
+			texPos.x = m_spContext->m_useTex2DPos.x;
+		}
+		else
+		{
+			spTex = m_spSlotRegisterTex;
+		}
+	}
+
+	if (spTex)
+	{
+		KdShaderManager::Instance().m_spriteShader.DrawTex(spTex, texPos.x, m_slotTexPos.y);
+	}
+
+	if (!spPlayerInventory->IsQuickSlotFull() || spPlayerInventory->GetQuickSlotFlg(m_selectConsumableID))
+	{
+		Math::Vector2 keyPos = m_slotTexPos;
+		keyPos.x -= 60;
+		Math::Vector2 keySiz = { 30,30 };
+		KeyInfo::Instance().Draw2Dkey(m_slotSetKey, keyPos, keySiz);
+	}
 }
